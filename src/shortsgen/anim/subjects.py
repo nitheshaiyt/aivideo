@@ -1,0 +1,137 @@
+"""Make sure every pictured subject is depicted truthfully.
+
+After the storyboard is planned, one LLM call reviews every emoji in it: what real subject is meant, is it a
+generic symbol or a specific thing (species, landmark, person, artifact), and does the emoji truly depict it
+(🐻‍❄️ is NOT a tardigrade, 🏛️ is NOT the Colosseum, 🦐 is NOT a mantis shrimp). Specific subjects whose emoji is
+wrong get a real picture from assets.resolve(); if none is found the object is dropped (story shots) or shown as a
+neutral sparkle badge (data shots) rather than as a misleading emoji. Generic subjects keep their emoji.
+"""
+from __future__ import annotations
+
+import logging
+
+from .. import llm
+from . import assets
+from .icons import IMG_PREFIX
+
+log = logging.getLogger("shortsgen.subjects")
+NEUTRAL = "\u2728"
+CTX_KEYS = ("subject", "label", "headline", "text", "title", "year")
+
+
+def _walk(obj, scene: int, parent_ctx: str, out: list):
+    if isinstance(obj, dict):
+        ctx = " / ".join(str(obj[k]) for k in CTX_KEYS if obj.get(k)) or parent_ctx
+        if isinstance(obj.get("emoji"), str) and obj["emoji"] and not obj["emoji"].startswith(IMG_PREFIX):
+            out.append({"ref": obj, "scene": scene, "ctx": ctx[:90]})
+        for k, v in obj.items():
+            if isinstance(v, (dict, list)):
+                _walk(v, scene, ctx, out)
+    elif isinstance(obj, list):
+        for x in obj:
+            _walk(x, scene, parent_ctx, out)
+
+
+def review(entries: list, topic: str, narration: list[str]) -> dict:
+    lines = []
+    for i, e in enumerate(entries):
+        hint = ""
+        if "specific" in e["ref"]:
+            hint = f" | planner says specific={e['ref']['specific']}"
+        lines.append(f"{i}. emoji {e['ref']['emoji']} | shows: {e['ctx']} | narration: {narration[e['scene']][:110]}{hint}")
+    prompt = f"""Video topic: {topic}
+Below are the emoji pictures planned for an explainer video. For EACH one decide:
+- "subject": the real thing the picture is meant to show, as a short common English name (singular, e.g. "tardigrade",
+  "mantis shrimp", "Colosseum", "clock", "fire"). Use the video's main subject when the line is about it.
+- "specific": true if it is a particular species/animal, plant, landmark, building, person, artifact, vehicle or
+  machine that viewers expect to see ACCURATELY - then "subject" must be its exact proper/common name (e.g.
+  "Foton-M3", "mantis shrimp"), never a vague description. Vague or generic things ("a European spacecraft",
+  "a satellite", "a scientist", "a study", "space") are NOT specific. false for generic symbols/ideas (fire, clock, money, sparkles,
+  thermometer, water drop, heart, rocket as a generic idea, light bulb, globe).
+- "emoji_ok": true ONLY if the emoji literally depicts that exact subject (🦈 for a shark = true; 🐻‍❄️ for a
+  tardigrade/"water bear" = false; 🏛️ for the Colosseum = false; 🦐 for a mantis shrimp = false; 🐙 for an octopus = true).
+- "look": 4-10 words describing what the subject looks like (only when specific).
+
+{chr(10).join(lines)}
+
+Return JSON: {{"items": [{{"i": 0, "subject": "...", "specific": true, "emoji_ok": false, "look": "..."}}, ...]}}"""
+
+    def _v(d):
+        return None if isinstance(d.get("items"), list) and d["items"] else "missing 'items'"
+    d = llm.complete_json(prompt, "You are a strict science-video fact checker for visuals. Reply with strict JSON only.",
+                          _v, temperature=0.1, attempts=3)
+    out = {}
+    for it in d["items"]:
+        try:
+            out[int(it["i"])] = it
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out
+
+
+def resolve_subjects(specs: list[dict], topic: str, narration: list[str], theme, max_subjects: int = 4) -> dict:
+    """Rewrite emoji fields in-place. Returns a report with resolved assets and credit lines."""
+    entries = []
+    for i, sp in enumerate(specs):
+        _walk(sp, i, "", entries)
+    report = {"assets": {}, "credits": [], "replaced": 0, "dropped": 0, "kept": 0}
+    if not entries:
+        return report
+    try:
+        verdicts = review(entries, topic, narration)
+    except llm.LLMError as e:
+        log.warning("subject review failed (%s); keeping emojis", e)
+        return report
+    style = theme.d.get("assets", {}).get("style_key", "cartoon")
+    hint = theme.d.get("assets", {}).get("prompt_style", "cute flat vector cartoon")
+    wanted: dict[str, dict] = {}
+    for i, e in enumerate(entries):
+        v = verdicts.get(i) or {}
+        e["v"] = v
+        if v.get("specific") and not v.get("emoji_ok") and v.get("subject"):
+            slug = assets.slugify(v["subject"])
+            w = wanted.setdefault(slug, {"subject": v["subject"], "look": v.get("look", ""), "n": 0, "aliases": set()})
+            w["n"] += 1
+            if e["ref"].get("subject") and assets.slugify(e["ref"]["subject"]) != slug:
+                w["aliases"].add(e["ref"]["subject"])
+    # most used subjects first, bounded so a video never spends minutes on pictures
+    for slug, w in sorted(wanted.items(), key=lambda kv: -kv[1]["n"])[:max_subjects]:
+        meta = assets.resolve(w["subject"], w["look"], style=style, style_hint=hint, aliases=sorted(w["aliases"]))
+        if meta:
+            report["assets"][slug] = {k: meta.get(k) for k in ("file", "source", "title", "license", "author", "page", "cutout", "quality")}
+            cl = assets.credit_line(meta)
+            if cl and cl not in report["credits"]:
+                report["credits"].append(cl)
+    for e in entries:
+        v, ref = e["v"], e["ref"]
+        if not (v.get("specific") and not v.get("emoji_ok") and v.get("subject")):
+            report["kept"] += 1
+            continue
+        a = report["assets"].get(assets.slugify(v["subject"]))
+        if a:
+            ref["emoji"] = IMG_PREFIX + a["file"]
+            ref["subject"] = v["subject"]
+            report["replaced"] += 1
+        else:
+            ref["emoji"] = NEUTRAL
+            ref["_drop"] = True
+            report["dropped"] += 1
+    # story objects without a truthful picture are removed instead of shown as a sparkle
+    for sp in specs:
+        if sp.get("type") == "story":
+            sp["objects"] = [o for o in sp.get("objects", []) if not o.get("_drop")]
+        for o in _iter_dicts(sp):
+            o.pop("_drop", None)
+    log.info("subjects: %d emojis kept, %d replaced by pictures, %d dropped; assets: %s",
+             report["kept"], report["replaced"], report["dropped"], list(report["assets"]))
+    return report
+
+
+def _iter_dicts(obj):
+    if isinstance(obj, dict):
+        yield obj
+        for v in obj.values():
+            yield from _iter_dicts(v)
+    elif isinstance(obj, list):
+        for x in obj:
+            yield from _iter_dicts(x)

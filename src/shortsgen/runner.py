@@ -1,0 +1,100 @@
+"""Scheduled + manual entry points with auto-retry and Telegram alerts."""
+from __future__ import annotations
+
+import logging
+import time
+import traceback
+
+from . import notify, pipeline, schedule
+from .config import load_settings, now_ist
+
+log = logging.getLogger("shortsgen.runner")
+
+
+def _retrying(kw: dict, attempts: int) -> dict:
+    last = None
+    for i in range(attempts):
+        try:
+            return pipeline.run(**kw)
+        except Exception as e:     # noqa: BLE001  - any failure: alert, wait, retry with a fresh topic
+            last = e
+            log.error("run attempt %d/%d failed: %s\n%s", i + 1, attempts, e, traceback.format_exc())
+            if i + 1 < attempts:
+                notify.send(f"\U0001F501 Attempt {i + 1} failed ({notify.esc(str(e)[:200])}) - retrying", silent=True)
+                time.sleep(20)
+                kw = {**kw, "topic": None if not kw.get("calendar_entry") else kw.get("topic")}
+    raise last
+
+
+def scheduled(mode: str, upload: bool = True, dry: bool = False) -> dict:
+    """Cron entry: find the slot this run is for, honour the calendar + clip replacement, render, schedule publish."""
+    from . import niches
+    settings = load_settings()
+    slot = schedule.next_slot(mode, settings)
+    if not slot:
+        log.info("No %s slot due now (%s IST) - nothing to do", mode, now_ist().strftime("%a %H:%M"))
+        return {"skipped": "no slot due"}
+    log.info("Slot: %s", slot)
+    # clip backlog too long -> this Short slot posts a teaser clip instead of a fresh render (quota + minutes)
+    if mode == "short":
+        rep = _maybe_clip_slot(slot, settings)
+        if rep:
+            return rep
+    entry = schedule.calendar_entry(slot, mode)
+    niche = niches.choose(mode)
+    kw = dict(mode=mode, upload=upload, record_history=not dry, publish_at=slot["publish_at"], slot=slot,
+              niche_obj=niche, post="direct")
+    if entry:
+        log.info("Calendar entry for this slot: %s", entry)
+        if entry.get("niche"):
+            kw["niche_override"] = entry["niche"]
+        kw.update(topic=entry.get("topic") or None, fmt=entry.get("format") or None, theme=entry.get("style") or None,
+                  series=entry.get("series") or None, part=int(entry["part"]) if entry.get("part") else None,
+                  calendar_entry=entry)
+        if kw.get("theme") == pipeline.AI_STYLE:      # never for automated runs
+            kw["theme"] = None
+    try:
+        summary = _retrying(kw, int(settings.get("retry", {}).get("attempts", 2)))
+    except Exception as e:
+        notify.error(f"Scheduled {mode} for {slot['date']} slot {slot['slot']}", e)
+        raise
+    if not dry:
+        schedule.mark_slot(slot, {"title": summary["title"], "youtube": (summary["uploads"].get("youtube") or {}).get("id")})
+        if entry:
+            schedule.mark_calendar(entry, {"title": summary["title"]})
+    return summary
+
+
+def _maybe_clip_slot(slot, settings) -> dict | None:
+    from . import ops, store
+    q = settings.get("quota", {})
+    if int(slot["slot"]) not in [int(x) for x in q.get("clip_replace_slots", [1])]:
+        return None
+    try:
+        backlog = store.list_items("clip")
+    except Exception:
+        return None
+    if len(backlog) <= int(q.get("clip_backlog_replace_threshold", 3)):
+        return None
+    it = sorted(backlog, key=lambda x: x.get("created", ""))[0]
+    log.info("Clip backlog %d > threshold: slot %s posts clip %r", len(backlog), slot["slot"], it.get("title"))
+    r = ops._post_stored(it, "clip", settings, publish_at=slot["publish_at"], priority="scheduled")
+    schedule.mark_slot(slot, {"clip": it["id"], "title": it.get("title")})
+    return {"clip_slot": r}
+
+
+def manual(mode: str, niche: str | None, topic: str | None, theme: str | None, fmt: str | None, seconds: float | None,
+           post: str, trend: bool = False) -> dict:
+    """Dashboard trigger. post = direct | verify. niche '' = default pool; trend=True = pick a viral news topic."""
+    settings = load_settings()
+    kw = dict(mode=mode, niche_override=niche or None, topic=topic or None, theme=theme or None, fmt=fmt or None,
+              seconds=seconds or None, post=post, manual=True, upload=True, record_history=True)
+    if trend:
+        import os
+        os.environ["TREND_FORCE"] = "1"
+    try:
+        s = _retrying(kw, int(settings.get("retry", {}).get("attempts", 2)))
+    except Exception as e:
+        notify.error(f"Manual {mode}", e)
+        raise
+    return s

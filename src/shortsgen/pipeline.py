@@ -1,0 +1,516 @@
+"""End-to-end orchestration:
+niche -> format -> unique topic -> script -> fact-check -> character voices -> storyboard + subject pictures ->
+captions -> render (music, SFX, CTA, poster first frame, watermark, fades) -> thumbnail -> metadata (SEO, links,
+disclosures) -> post (direct / verify-before-post / none) -> Long-to-Shorts clips -> history -> Telegram."""
+from __future__ import annotations
+
+import logging
+import os
+import re
+import shutil
+import time
+from pathlib import Path
+
+from . import formats as F
+from . import notify, writer
+from .captions import build_ass
+from .config import OUTPUT_DIR, ROOT, load_niche, load_settings, now_ist, save_json, slugify
+from .history import load_history, load_index, record
+from .metadata import build_metadata, first_comment
+from .render import render_video
+from .tts import synthesize
+from .uploaders import upload_all
+from .visuals import generate_images
+
+log = logging.getLogger("shortsgen.pipeline")
+AI_STYLE = "ai-cartoon"                                     # the manual-trigger-only "AI cartoon subjects" style
+FORMAT_SCENES = ("quiz", "reveal", "myth", "fact", "rank")  # format cards that show their own text (no captions)
+
+
+def _collect_emojis(obj) -> list[str]:
+    from .anim.icons import IMG_PREFIX
+    out = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in ("emoji", "traveler", "pin_emoji") and isinstance(v, str):
+                out.append(v)
+            elif k == "extras" and isinstance(v, list):
+                out += [x for x in v if isinstance(x, str)]
+            else:
+                out += _collect_emojis(v)
+    elif isinstance(obj, list):
+        for x in obj:
+            out += _collect_emojis(x)
+    return [e for e in out if not e.startswith(IMG_PREFIX)]
+
+
+def _rate_str(pct: int) -> str:
+    return f"{'+' if pct >= 0 else ''}{pct}%"
+
+
+def _parse_rate(rate: str) -> int:
+    m = re.match(r"([+-]?\d+)%", rate or "+0%")
+    return int(m.group(1)) if m else 0
+
+
+# ------------------------------------------------------------------ voices
+DEFAULT_VOICES = {"narrator": None, "scientist": "en-GB-RyanNeural", "explorer": "en-AU-WilliamNeural",
+                  "kid": "en-US-AnaNeural", "astronaut": "en-US-GuyNeural", "diver": "en-CA-LiamNeural",
+                  "doctor": "en-US-JennyNeural", "engineer": "en-IN-PrabhatNeural", "king": "en-GB-ThomasNeural",
+                  "pharaoh": "en-GB-ThomasNeural", "roman": "en-GB-RyanNeural", "knight": "en-IE-ConnorNeural",
+                  "pirate": "en-IE-ConnorNeural", "caveman": "en-US-ChristopherNeural", "viking": "en-NZ-MitchellNeural"}
+
+
+def voice_for(role: str | None, settings: dict) -> tuple[str, str]:
+    base = settings.get("voice", "en-US-AndrewNeural"), settings.get("voice_pitch", "+0Hz")
+    if not role or role == "narrator" or not settings.get("character_voices", {}).get("enabled", True):
+        return base
+    v = {**DEFAULT_VOICES, **(settings.get("character_voices", {}).get("map") or {})}.get(role)
+    if not v:
+        return base
+    pitch = {"caveman": "-8Hz", "viking": "-6Hz", "pirate": "-4Hz", "kid": "+6Hz"}.get(role, "+0Hz")
+    return v, pitch
+
+
+def voice_scenes(scenes: list[dict], workdir: Path, settings: dict, rate: str) -> float:
+    total = 0.0
+    for i, sc in enumerate(scenes):
+        voice, pitch = voice_for(sc.get("speaker"), settings)
+        try:
+            res = synthesize(sc["text"], workdir / f"tts_{i:03d}.mp3", voice, rate, pitch)
+        except RuntimeError:
+            if voice == settings.get("voice", "en-US-AndrewNeural"):
+                raise
+            log.warning("character voice %s failed; using the narrator voice", voice)
+            res = synthesize(sc["text"], workdir / f"tts_{i:03d}.mp3", settings.get("voice", "en-US-AndrewNeural"), rate,
+                             settings.get("voice_pitch", "+0Hz"))
+        sc["audio"], sc["audio_duration"], sc["words_rel"], sc["voice"] = res["path"], res["duration"], res["words"], voice
+        total += res["duration"] + settings.get("scene_gap_seconds", 0.12)
+    return total
+
+
+# ------------------------------------------------------------------ style
+def auto_theme(script: dict, niche: dict) -> str:
+    """Best animation style for the topic when the user left it blank."""
+    t = " ".join(str(x) for x in (script.get("topic"), script.get("category"), niche.get("niche"), script.get("subject"))).lower()
+    if re.search(r"space|planet|star|galax|black hole|nasa|moon|mars|astronom|universe|comet|asteroid|robot|future|ai\b|cyber|tech", t):
+        return "neon-space"
+    if re.search(r"histor|ancient|empire|pharaoh|roman|egypt|medieval|viking|king|queen|war\b|civiliz|mytholog|legend", t):
+        return "vintage-history"
+    return "flat-cartoon"
+
+
+def _theme_choice(theme: str | None, niche: dict, settings: dict) -> tuple[str | None, bool]:
+    """-> (theme name or None for auto, ai_subjects). Only the explicit manual 'ai-cartoon' style enables AI drawings."""
+    raw = (theme or "").strip().lower()
+    if raw == AI_STYLE:
+        return None, True
+    if raw in ("", "auto"):
+        fixed = niche.get("theme") or settings.get("theme")
+        return (fixed if fixed and fixed != "auto" else None), False
+    return raw, False
+
+
+# ------------------------------------------------------------------ series
+def series_links(series: str | None, part: int | None) -> tuple[list[str], dict | None]:
+    """Description lines linking earlier parts of the same series (from the channel index)."""
+    if not series:
+        return [], None
+    prev = [v for v in load_index() if v.get("series") == series and v.get("youtube_id")]
+    prev.sort(key=lambda v: v.get("part") or 0)
+    lines = [f"\u25B6 Part {v.get('part')}: {v.get('title')} - https://youtu.be/{v['youtube_id']}" for v in prev]
+    return lines, (prev[-1] if prev else None)
+
+
+# ------------------------------------------------------------------ main
+def run(mode: str = "short", niche_override: str | None = None, topic: str | None = None, upload: bool = True,
+        record_history: bool = True, out: str | None = None, max_sections: int | None = None,
+        sfx: bool | None = None, music: str | None = None, keep_temp: bool = True,
+        visual_mode: str | None = None, theme: str | None = None, fmt: str | None = None,
+        seconds: float | None = None, post: str = "direct", publish_at: str | None = None, slot: dict | None = None,
+        niche_obj: dict | None = None, series: str | None = None, part: int | None = None, make_clips: bool | None = None,
+        manual: bool = False, calendar_entry: dict | None = None) -> dict:
+    """post: 'direct' (upload now / scheduled), 'verify' (store privately + Telegram + dashboard Approve & post),
+    'none' (render only)."""
+    settings = load_settings()
+    if niche_obj:
+        niche = niche_obj
+    else:
+        niche = load_niche()
+    if niche_override:
+        niche = {**niche, "niche": niche_override, "description": "", "categories": [], "provider": "manual"}
+    visual_mode = (visual_mode or os.getenv("VISUAL_MODE") or niche.get("visual_mode")
+                   or settings.get("visual_mode") or "animated").strip().lower()
+    if visual_mode not in ("animated", "images"):
+        visual_mode = "animated"
+    theme_req = theme if theme is not None else os.getenv("THEME")
+    theme_name, ai_subjects = _theme_choice(theme_req, niche, settings)
+    if ai_subjects and not manual:
+        log.warning("'AI cartoon subjects' is only available in a manual dashboard run - ignored")
+        ai_subjects = False
+    os.environ["ASSET_AI_RUN"] = "1" if ai_subjects else "0"
+    history = load_history(niche["niche"])
+    cfg = settings[mode]
+    w, h, fps = cfg["width"], cfg["height"], cfg.get("fps", 30)
+    fmt = F.pick_format(settings, history, mode, fmt)
+    log.info("Mode=%s niche=%r (%s, %d past videos) format=%s", mode, niche["niche"], niche.get("provider", "default"),
+             len(history["videos"]), fmt)
+
+    # 1) topic + script (+ fact-check; a failed check retries once with a fresh script)
+    links, prev_part = series_links(series, part)
+    forced = topic
+    if series and part and part > 1 and not forced:
+        forced = f"{series} - Part {part}" + (f" (continues '{prev_part['title']}')" if prev_part else "")
+    t = writer.pick_topic(niche, history, settings, mode, forced_topic=forced, fmt=fmt)
+    from .factcheck import FactCheckError, check
+    for attempt in range(2):
+        script = writer.write_short(t, niche, settings, fmt, seconds) if mode == "short" else \
+            writer.write_long(t, niche, settings, max_sections, fmt, seconds)
+        try:
+            check(script, settings)
+            break
+        except FactCheckError as e:
+            log.warning("fact-check rejected the script (%s)%s", e, "; rewriting" if attempt == 0 else "")
+            if attempt == 1:
+                raise
+    script["series"], script["part"] = series, part
+    if series and part:
+        script["title"] = (script["title"][:80] + f" (Part {part})") if "part" not in script["title"].lower() else script["title"]
+    from .audio import pick_mood
+    script["mood"] = pick_mood(script)
+    if theme_name is None:
+        theme_name = auto_theme(script, niche)
+    stamp = now_ist().strftime("%Y%m%d-%H%M%S")
+    workdir = OUTPUT_DIR / "runs" / f"{stamp}-{mode}-{slugify(script['title'], 40)}"
+    workdir.mkdir(parents=True, exist_ok=True)
+    save_json(workdir / "script.json", script)
+    save_json(workdir / "topic.json", t)
+    log.info("Script: %r (%d scenes, %d words, %s, theme %s%s)", script["title"], len(script["scenes"]), script["word_count"],
+             fmt, theme_name, ", AI cartoon subjects" if ai_subjects else "")
+
+    # 2) voiceover with character voices (adjust speed to land inside the duration window)
+    scenes = script["scenes"]
+    rate = settings.get("voice_rate", "+8%")
+    total = voice_scenes(scenes, workdir, settings, rate)
+    lo, hi = (seconds * 0.85, seconds * 1.15) if seconds else (cfg.get("min_seconds", 60), cfg.get("max_seconds", 120))
+    if not max_sections and (total < lo or total > hi):
+        target = (lo + 3) if total < lo else (hi - 3)
+        new_pct = max(-15, min(30, _parse_rate(rate) + int(round((total / target - 1) * 100))))
+        log.info("Duration %.1fs outside %.0f-%.0fs; re-voicing at rate %s", total, lo, hi, _rate_str(new_pct))
+        total = voice_scenes(scenes, workdir, settings, _rate_str(new_pct))
+    log.info("Narration length: %.1fs", total)
+
+    # 3) visuals
+    sources: dict = {}
+    anim_theme = None
+    ambient: list[str] = []
+    world = None
+    asset_report: dict = {}
+    if visual_mode == "animated":
+        from .anim.icons import prefetch
+        from .anim.planner import plan
+        from .anim.theme import Theme
+        try:
+            anim_theme = Theme(theme_name)
+        except FileNotFoundError as e:
+            log.warning("%s - falling back to flat-cartoon", e)
+            theme_name = "flat-cartoon"
+            anim_theme = Theme(theme_name)
+        specs, ambient = plan(script, niche)
+        if settings.get("assets", {}).get("enabled", True):
+            from .anim.subjects import resolve_subjects
+            t_a = time.time()
+            asset_report = resolve_subjects(specs, script["topic"], [sc["text"] for sc in scenes], anim_theme,
+                                            max_subjects=settings.get("assets", {}).get("max_subjects", 4))
+            asset_report["seconds"] = round(time.time() - t_a, 1)
+        for sc, spec in zip(scenes, specs):
+            sc["anim"] = spec
+            sc["no_captions"] = spec.get("type") in FORMAT_SCENES
+        world = next((s.get("bg") for s in specs if s.get("bg")), "sky")
+        save_json(workdir / "animation_plan.json", {"theme": theme_name, "world": world, "ambient": ambient,
+                                                    "assets": asset_report, "scenes": specs, "ai_subjects": ai_subjects})
+        prefetch(_collect_emojis(specs) + ambient)
+        sources = {"animated": len(scenes)}
+    else:
+        imgs = generate_images(scenes, workdir / "images", w, h, settings.get("image_style", ""), script["topic"])
+        for sc, im in zip(scenes, imgs):
+            sc["image"] = im["path"]
+            sources[im["source"]] = sources.get(im["source"], 0) + 1
+
+    # 4) timeline + captions
+    gap = settings.get("scene_gap_seconds", 0.12)
+    t0 = 0.0
+    for sc in scenes:
+        sc["frames"] = max(1, round((sc["audio_duration"] + gap) * fps))
+        sc["start"], sc["end"] = t0, t0 + sc["frames"] / fps
+        sc["words"] = [{"word": x["word"], "start": t0 + x["start"], "end": t0 + x["end"]} for x in sc["words_rel"]]
+        t0 = sc["end"]
+    duration = t0
+    cap_style = None
+    if anim_theme is not None:
+        c = anim_theme.d.get("caption", {})
+        cap_style = {"font": c.get("font", "Anton"), "size": c.get("size_short" if mode == "short" else "size_long"),
+                     "primary": anim_theme.ass_colour(c.get("primary", "#FFFFFF")),
+                     "keyword": anim_theme.ass_colour(c.get("keyword", "#FFE500")),
+                     "outline": anim_theme.ass_colour(c.get("outline", "#000000")),
+                     "outline_width": c.get("outline_width"), "y_ratio": c.get("y_ratio_short"),
+                     "uppercase": c.get("uppercase", True)}
+    # CTA windows + poster known before captions so captions avoid them
+    ccfg = settings.get("cta", {})
+    cta_w = []
+    if anim_theme is not None and ccfg.get("enabled", True):
+        cta_w.append((max(1.0, scenes[-1]["start"] + 0.3), float(ccfg.get("seconds", 3.2))))
+        if mode == "long" and duration > 90:
+            cta_w.insert(0, (float(ccfg.get("long_first_at", 45)), float(ccfg.get("seconds", 3.2))))
+    use_poster_flag = anim_theme is not None and mode == "short" and settings.get("poster", {}).get("enabled", True)
+    ass = build_ass(scenes, workdir / "captions.ass", w, h, mode, settings,
+                    hook_text="" if anim_theme is not None else script["hook_text"],
+                    hook_seconds=settings.get("hook_seconds", 3.0), style=cap_style,
+                    delay=0.85 if use_poster_flag else 0.0,
+                    blackout=[(a, a + d) for a, d in cta_w] if mode == "short" else None,
+                    avoid=[(a, a + d) for a, d in cta_w])
+
+    # 5) render
+    music_file = music or (settings.get("music", {}).get("file") or None)
+    if music_file and not Path(music_file).is_absolute():
+        music_file = str(ROOT / music_file)
+    use_sfx = settings.get("sfx", {}).get("enabled", True) if sfx is None else sfx
+    final_name = f"{stamp}-{mode}-{slugify(script['title'], 50)}.mp4"
+    save_json(workdir / "timeline.json", {
+        "mode": mode, "width": w, "height": h, "fps": fps, "hook_text": script["hook_text"], "ambient": ambient, "world": world,
+        "theme": theme_name,
+        "scenes": [{k: sc.get(k) for k in ("text", "keywords", "anim", "audio", "audio_duration", "frames", "start", "end",
+                                           "words", "words_rel", "section", "section_start", "speaker", "voice")} for sc in scenes]})
+    video_raw, events = None, None
+    poster = None
+    hero = None
+    if anim_theme is not None:
+        from .anim.renderer import collect_sfx, render_animation
+        timeline = [{"spec": sc["anim"], "start": sc["start"], "end": sc["end"], "frames": sc["frames"],
+                     "words": sc["words_rel"], "text": sc["text"]} for sc in scenes]
+        hero = _hero(scenes)
+        badge = {"quiz": "QUIZ", "myth_fact": "MYTH OR FACT?", "top_list": "TOP 5" if mode == "short" else None}.get(fmt)
+        if part:
+            badge = f"PART {part}"
+        poster = {"title": script["hook_text"], "emoji": hero, "env": world, "role": _hero_role(scenes),
+                  "badge": badge, "seed": 7}
+        use_poster = poster if use_poster_flag else None
+        render_t0 = time.time()
+        video_raw = render_animation(timeline, anim_theme, w, h, fps, workdir, ambient, world=world, cta=cta_w,
+                                     poster=use_poster)
+        events = collect_sfx(timeline, anim_theme, w, h, fps, world, cta_w, use_poster) if use_sfx else []
+    else:
+        render_t0 = time.time()
+    final = render_video(scenes, ass, workdir / final_name, workdir, w, h, fps, settings, music_file=music_file,
+                         sfx=use_sfx, seed=hash(script["topic"]) % 10**6, video_raw=video_raw,
+                         extras={"mood": script["mood"], "sfx_events": events, "seed": hash(script["topic"]) % 1000})
+    render_seconds = round(time.time() - render_t0, 1)
+    log.info("Render finished in %.1fs", render_seconds)
+    final_out = Path(out) if out else final
+    if out:
+        final_out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(final, out)
+
+    # 6) thumbnail: long = 16:9 auto-thumbnail; short = the poster frame as 9:16 image
+    thumb = None
+    if anim_theme is not None and poster:
+        from .anim.thumbnail import render_png
+        tw, th_ = (1280, 720) if mode == "long" else (1080, 1920)
+        try:
+            thumb = render_png(workdir / "thumbnail.png", anim_theme, tw, th_,
+                               **{**poster, "title": _thumb_title(script)})
+            if out:
+                shutil.copy(thumb, Path(out).with_suffix(".thumbnail.png"))
+        except Exception as e:
+            log.warning("thumbnail failed: %s", e)
+
+    # 7) metadata
+    meta = build_metadata(script, scenes, mode, niche=niche, links=links)
+    extra = []
+    if script.get("sources"):
+        extra.append("Sources:\n" + "\n".join(f"- {s}" for s in script["sources"][:5]))
+    fc = script.get("factcheck") or {}
+    if fc.get("sources"):
+        extra.append("Fact-checked against:\n" + "\n".join(f"- {s}" for s in fc["sources"][:4]))
+    if asset_report.get("credits"):
+        extra.append("Image credits:\n" + "\n".join(f"- {c}" for c in asset_report["credits"]))
+    if anim_theme is not None and settings.get("credit_line", True):
+        extra.append("Emoji graphics: Twemoji (CC-BY 4.0). Music & sound effects: original, generated for this channel.")
+    ai_images = visual_mode != "animated" or any(a.get("source") == "pollinations" for a in asset_report.get("assets", {}).values())
+    if settings.get("ai_disclosure", True):
+        extra.append("Made with AI assistance: AI-written and AI-fact-checked script" +
+                     (" grounded in the sources above" if script.get("sources") else "") +
+                     ", AI narration voices" + (", AI-generated images" if ai_images else "") + ", computer animation.")
+    meta["description"] = (meta["description"] + "\n\n" + "\n\n".join(extra))[:4990] if extra else meta["description"]
+    meta["synthetic"] = True
+    meta["first_comment"] = first_comment(script, mode)
+    save_json(workdir / "metadata.json", meta)
+
+    # 8) post
+    results: dict = {}
+    item_id = f"{stamp}-{mode}"
+    if not upload or post == "none":
+        results = {"skipped": "no-upload mode"}
+    elif post == "verify":
+        from . import store
+        rec = store.put("approval", item_id, {"mode": mode, "meta": meta, "duration": duration, "title": script["title"],
+                                              "niche": niche["niche"], "format": fmt, "publish_at": publish_at,
+                                              "history": _history_entry(script, mode, duration, fmt, niche, None),
+                                              "created": now_ist().isoformat(timespec="seconds")},
+                        [final_out] + ([thumb] if thumb else []))
+        results = {"pending_approval": rec["id"]}
+        link = os.getenv("DASHBOARD_URL", "").rstrip("/")
+        cap = (f"\U0001F440 <b>Review before posting</b> ({mode}, {duration:.0f}s)\n<b>{notify.esc(script['title'])}</b>\n"
+               f"Approve & post on the dashboard" + (f": {link}/#approvals" if link else "."))
+        notify.send_video(final_out, cap, fallback_link=(f"{link}/#approvals" if link else notify.run_url()))
+    else:
+        results = upload_all(final_out, meta, duration, mode, settings, publish_at=publish_at, thumbnail=thumb,
+                             comment=meta["first_comment"] if settings.get("youtube", {}).get("first_comment", True) else None,
+                             priority="normal" if manual else "scheduled")
+        _queue_followups(results, final_out, meta, duration, mode, publish_at, thumb, item_id)
+
+    # 9) Long-to-Shorts clips -> backlog
+    clips_out = []
+    want_clips = settings.get("clips", {}).get("enabled", True) if make_clips is None else make_clips
+    if mode == "long" and anim_theme is not None and want_clips and post != "none" and upload:
+        try:
+            from .clips import make_clips as _mk
+            long_id = (results.get("youtube") or {}).get("id")
+            clips_out = _mk(workdir, scenes, script, settings, anim_theme, world, voice_for)
+            from . import store
+            for k, c in enumerate(clips_out):
+                cm = _clip_meta(c, script, meta, long_id, niche)
+                store.put("clip", f"{item_id}-c{k + 1}", {"mode": "clip", "meta": cm, "duration": c["duration"],
+                                                          "title": c["title"], "parent_title": script["title"],
+                                                          "parent_youtube_id": long_id, "niche": niche["niche"],
+                                                          "created": now_ist().isoformat(timespec="seconds")},
+                          [Path(c["path"]), Path(c["poster"])])
+            log.info("Queued %d clips in the backlog", len(clips_out))
+        except Exception as e:
+            log.error("clip generation failed: %s", e)
+            notify.error("Long-to-Shorts clips", e)
+
+    # 10) history
+    ok_uploads = [k for k, v in results.items() if isinstance(v, dict) and v.get("id")]
+    failed_uploads = [k for k in results if k.endswith("_error")]
+    if record_history and failed_uploads and not ok_uploads:
+        log.error("All uploads failed (%s); NOT recording topic in history", failed_uploads)
+        record_history = False
+    if record_history and post != "verify":
+        entry = _history_entry(script, mode, duration, fmt, niche, results, publish_at)
+        writer.advance_category(history, niche)
+        record(niche["niche"], history, entry)
+        log.info("History updated: %s", entry["title"])
+    elif record_history and post == "verify":   # reserve the topic so nothing else picks it while waiting
+        writer.advance_category(history, niche)
+        record(niche["niche"], history, {**_history_entry(script, mode, duration, fmt, niche, None), "pending": item_id})
+
+    summary = {"mode": mode, "niche": niche["niche"], "niche_provider": niche.get("provider", "default"), "format": fmt,
+               "topic": script["topic"], "title": script["title"], "duration": round(duration, 2),
+               "resolution": f"{w}x{h}", "video": str(final_out), "thumbnail": str(thumb) if thumb else None,
+               "workdir": str(workdir), "image_sources": sources, "visual_mode": visual_mode, "theme": theme_name,
+               "ai_subjects": ai_subjects, "render_seconds": render_seconds, "uploads": results, "publish_at": publish_at,
+               "post": post, "slot": slot, "factcheck": {k: fc.get(k) for k in ("checked", "fixed", "flagged", "sources", "skipped")},
+               "clips": clips_out, "metadata": meta}
+    save_json(workdir / "summary.json", summary)
+    save_json(OUTPUT_DIR / "latest.json", summary)
+    _alert(summary)
+    if not keep_temp:
+        for p in list(workdir.glob("shots")) + list(workdir.glob("segments")) + list(workdir.glob("*.wav")):
+            shutil.rmtree(p, ignore_errors=True) if p.is_dir() else p.unlink(missing_ok=True)
+    return summary
+
+
+# ------------------------------------------------------------------ helpers
+GENERIC_EMOJI = set("\u2728\U0001F4A1\u26A1\u2B50\U0001F31F\u2753\u2757\U0001F4AC\U0001F525\U0001F4A5\u2705\u274C\U0001F44D\U0001F440\U0001F914")
+
+
+def _hero(scenes) -> str:
+    from .anim.icons import IMG_PREFIX
+    for sc in scenes[1:]:
+        sp = sc.get("anim") or {}
+        for o in sp.get("objects") or []:
+            e = o.get("emoji") if isinstance(o, dict) else None
+            if isinstance(e, str) and e.startswith(IMG_PREFIX):
+                return e
+    # otherwise the most frequent *specific* emoji in the video (generic symbols like sparkles make weak thumbnails)
+    from collections import Counter
+    count = Counter(e for e in _collect_emojis([sc.get("anim") or {} for sc in scenes])
+                    if e.replace("\ufe0f", "") not in GENERIC_EMOJI)
+    if count:
+        return count.most_common(1)[0][0]
+    return "\u2728"
+
+
+def _hero_role(scenes) -> str:
+    for sc in scenes:
+        for c in (sc.get("anim") or {}).get("characters") or []:
+            if c.get("role") and c["role"] != "narrator":
+                return c["role"]
+    return "narrator"
+
+
+def _thumb_title(script) -> str:
+    h = script.get("hook_text") or script["title"]
+    return " ".join(h.split()[:5])
+
+
+def _history_entry(script, mode, duration, fmt, niche, results, publish_at=None) -> dict:
+    e = {"topic": script["topic"], "title": script["title"], "category": script.get("category"),
+         "hook": script.get("hook_text"), "subject": script.get("subject"), "score": script.get("score"),
+         "trend": script.get("trend"), "format": fmt, "series": script.get("series"), "part": script.get("part"),
+         "mode": mode, "duration": round(duration, 1), "keywords": script.get("tags", [])[:10], "publish_at": publish_at,
+         "niche": niche["niche"]}
+    for platform in ("youtube", "facebook", "instagram"):
+        if results and isinstance(results.get(platform), dict) and results[platform].get("id"):
+            e[f"{platform}_id"] = results[platform]["id"]
+    if results and isinstance(results.get("youtube"), dict):
+        e["ab_titles"] = script.get("alt_titles")
+    return {k: v for k, v in e.items() if v is not None}
+
+
+def _clip_meta(c, script, long_meta, long_id, niche) -> dict:
+    s2 = {**script, "title": c["title"], "hook_text": c["hook"], "mode": "clip", "format": "clip"}
+    link = f"\u25B6 Full video: {script['title']} - https://youtu.be/{long_id}" if long_id else \
+        f"\u25B6 Full video on the channel: {script['title']}"
+    m = build_metadata(s2, [{"text": "Watch the full video on the channel!"}], "clip", niche=niche, links=[link])
+    m["description"] += "\n\nMade with AI assistance: AI-written script, AI narration voice, computer animation."
+    m["synthetic"] = True
+    m["first_comment"] = f"\U0001F3AC The full story: https://youtu.be/{long_id}" if long_id else "\U0001F3AC Full video on the channel!"
+    m["parent_youtube_id"] = long_id
+    return m
+
+
+def _queue_followups(results, video, meta, duration, mode, publish_at, thumb, item_id):
+    """Facebook scheduling refused / Instagram (no API scheduling) -> store + post at publish time by maintenance."""
+    need = [p for p in ("facebook", "instagram") if results.get(f"{p}_pending")]
+    if not need:
+        return
+    from . import store
+    try:
+        store.put("followup", item_id, {"platforms": need, "mode": mode, "meta": meta, "duration": duration,
+                                        "publish_at": publish_at, "facebook_id": (results.get("facebook") or {}).get("id")},
+                  [video] + ([thumb] if thumb else []))
+    except Exception as e:
+        log.error("could not queue follow-up posts: %s", e)
+
+
+def _alert(summary: dict) -> None:
+    up = summary.get("uploads") or {}
+    yt = up.get("youtube") or {}
+    lines = [f"\U0001F3AC <b>{notify.esc(summary['title'])}</b>",
+             f"{summary['mode']} \u00B7 {summary['format']} \u00B7 {summary['duration']:.0f}s \u00B7 {notify.esc(summary['niche'])}"]
+    if yt.get("url"):
+        lines.append(f"YouTube: {yt['url']}" + (f" (goes public {summary['publish_at'][:16].replace('T', ' ')} IST)"
+                                                 if summary.get("publish_at") else ""))
+    if (up.get("facebook") or {}).get("id"):
+        lines.append(f"Facebook: {up['facebook']['type']} {up['facebook']['id']}" +
+                     (" (scheduled)" if up["facebook"].get("scheduled") else ""))
+    for k, v in up.items():
+        if k.endswith("_error"):
+            lines.append(f"\u26A0\uFE0F {k}: {notify.esc(str(v)[:300])}")
+    if summary.get("clips"):
+        lines.append(f"\u2702\uFE0F {len(summary['clips'])} teaser clips queued")
+    if up.get("pending_approval") or up.get("skipped"):
+        return                                     # verify flow sends its own message; dry runs stay quiet
+    notify.send("\n".join(lines))

@@ -1,0 +1,130 @@
+{
+  "name": "vintage-history",
+  "description": "Old documentary / archive look: parchment paper, ink lines, sepia stamp icons, film grain, flicker and iris transitions.",
+  "palette": {
+    "bg_top": "#F3E5C8",
+    "bg_bottom": "#D8BF8E",
+    "bg_shapes": [
+      "#B08D57",
+      "#8C6A3F",
+      "#E9D5A8"
+    ],
+    "primary": "#7A3E1D",
+    "secondary": "#2F4858",
+    "accent": "#B3261E",
+    "positive": "#4E6E3A",
+    "ink": "#3B2614",
+    "text": "#3B2614",
+    "text_on_primary": "#F3E5C8",
+    "card": "#FBF3E0",
+    "track": "#3B261422",
+    "series": [
+      "#7A3E1D",
+      "#2F4858",
+      "#B3261E",
+      "#4E6E3A",
+      "#A67C2E",
+      "#5B4B8A"
+    ],
+    "land": "#C9A86A",
+    "ocean": "#E8D9B5"
+  },
+  "background": {
+    "style": "paper",
+    "count": 70,
+    "speed": 0.15,
+    "opacity": 0.25,
+    "pattern": "lines"
+  },
+  "fonts": {
+    "title": "AbrilFatface-Regular.ttf",
+    "body": "CourierPrime-Bold.ttf",
+    "number": "AbrilFatface-Regular.ttf"
+  },
+  "stroke": {
+    "width": 5,
+    "color": "ink",
+    "corner_radius": 10,
+    "glow": 0,
+    "shadow_offset": 8,
+    "shadow_color": "#3B261430"
+  },
+  "icons": {
+    "style": "stamp",
+    "outline_color": "#3B2614",
+    "outline_width": 0.035,
+    "shadow": true,
+    "tint": "sepia"
+  },
+  "character": {
+    "body": "#7A3E1D",
+    "belly": "#F3E5C8",
+    "outline": "ink",
+    "cheeks": "#C46A4A"
+  },
+  "motion": {
+    "easing": "easeOutCubic",
+    "entrance": "slide_up",
+    "stagger": 0.2,
+    "idle": "sway",
+    "idle_amplitude": 0.6,
+    "camera": "pan",
+    "camera_zoom": 0.04,
+    "entrance_duration": 0.6
+  },
+  "transition": {
+    "style": "iris",
+    "duration": 0.5,
+    "color": "ink",
+    "styles": [
+      "iris",
+      "zoom",
+      "slide"
+    ]
+  },
+  "caption": {
+    "font": "Anton",
+    "size_short": 122,
+    "size_long": 76,
+    "primary": "#FFF6E0",
+    "keyword": "#FFC94A",
+    "outline": "#2A1A0C",
+    "outline_width": 9,
+    "y_ratio_short": 0.755,
+    "uppercase": true
+  },
+  "overlay": {
+    "grain": 0.1,
+    "vignette": 0.45,
+    "scanlines": 0.0,
+    "sepia": 0.35,
+    "flicker": 0.05
+  },
+  "text_style": {
+    "fill": "ink",
+    "stroke": "card",
+    "stroke_width": 0.0,
+    "glow": 0,
+    "glow_color": "primary"
+  },
+  "world": {
+    "tint": "#D9C29A",
+    "amount": 0.42,
+    "outline": "ink",
+    "outline_width": 2.5,
+    "saturation": 0.7,
+    "dim_data": 0.45
+  },
+  "rig": {
+    "outline": "ink",
+    "outline_scale": 1.0,
+    "glow": 0,
+    "tint": "#C9A877",
+    "amount": 0.18,
+    "blush": true
+  },
+  "assets": {
+    "style_key": "vintage",
+    "prompt_style": "vintage engraved storybook illustration, sepia ink"
+  }
+}

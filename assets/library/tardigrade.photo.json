@@ -1,0 +1,28 @@
+{
+  "source": "wikimedia-commons",
+  "title": "First Recorded Image of Tardigrade.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:First_Recorded_Image_of_Tardigrade.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Johann August Ephraim Goeze",
+  "cutout": "u2netp",
+  "quality": 0.97,
+  "subject": "tardigrade",
+  "slug": "tardigrade",
+  "style": "photo",
+  "file": "tardigrade.photo.webp",
+  "aliases": [
+    "inactive tardigrade curled in a tun",
+    "microscopic tardigrade curled up while",
+    "rehydrated tardigrade moving again",
+    "space-exposed tardigrades reproducing",
+    "tardigrade dried before space exposure",
+    "tardigrade exposed to space vacuum",
+    "tardigrade surviving in orbit"
+  ],
+  "created": "2026-11-28",
+  "size": [
+    512,
+    336
+  ]
+}

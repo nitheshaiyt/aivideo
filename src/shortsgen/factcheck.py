@@ -1,0 +1,167 @@
+"""Fact-check pass before rendering: a SECOND AI (another provider/model than the writer) checks every scene of the
+script against Wikipedia (free REST + search APIs) and rewrites only the sentences that are wrong or unsupported.
+
+Output: script["factcheck"] = {"sources": [...], "checked": n, "fixed": [...], "flagged": [...], "ok": bool}.
+Never blocks a run because a service is down: on errors the script goes through unchanged and the report says so.
+If more than `max_unfixable` claims are judged false and cannot be fixed, the run raises FactCheckError (scheduled runs
+then pick another topic)."""
+from __future__ import annotations
+
+import logging
+import re
+from urllib.parse import quote
+
+import requests
+
+from . import llm
+
+log = logging.getLogger("shortsgen.factcheck")
+UA = {"User-Agent": "ai-shorts-generator/1.0 (fact-check; https://github.com/)"}
+
+
+class FactCheckError(RuntimeError):
+    pass
+
+
+def wiki_search(q: str, n: int = 3) -> list[str]:
+    try:
+        r = requests.get("https://en.wikipedia.org/w/api.php", headers=UA, timeout=20, params={
+            "action": "query", "list": "search", "srsearch": q, "srlimit": n, "format": "json", "srprop": ""})
+        return [x["title"] for x in r.json().get("query", {}).get("search", [])]
+    except Exception as e:
+        log.debug("wiki search failed: %s", e)
+        return []
+
+
+def wiki_extract(title: str, chars: int = 3500) -> dict | None:
+    try:
+        r = requests.get("https://en.wikipedia.org/w/api.php", headers=UA, timeout=20, params={
+            "action": "query", "prop": "extracts", "explaintext": 1, "exchars": chars, "titles": title,
+            "format": "json", "redirects": 1})
+        pages = r.json().get("query", {}).get("pages", {})
+        for p in pages.values():
+            if p.get("extract"):
+                t = p.get("title", title)
+                return {"title": t, "text": re.sub(r"\n{2,}", "\n", p["extract"]),
+                        "url": "https://en.wikipedia.org/wiki/" + quote(t.replace(" ", "_"))}
+    except Exception as e:
+        log.debug("wiki extract failed: %s", e)
+    return None
+
+
+FORMAT_WORDS = set("""quiz guess myth myths fact facts top countdown versus vs what if superpower superpowers secret
+secrets amazing weird strange crazy insane things reasons ways part series surprising mind blowing can you these
+those know believe""".split())
+
+
+def _query_terms(script: dict) -> list[str]:
+    from .history import STOPWORDS
+    text = " ".join(s["text"] for s in script.get("scenes", []))
+    src = " ".join(str(x) for x in (script.get("topic"), script.get("title")) if x).lower()
+    base = {w for w in re.findall(r"[a-z][a-z'-]{3,}", src) if w not in STOPWORDS and w not in FORMAT_WORDS}
+    freq = {k: len(re.findall(r"\b" + re.escape(k), text.lower())) for k in base}
+    return [k for k, _ in sorted(freq.items(), key=lambda x: -x[1]) if freq[k] > 0] or sorted(base)
+
+
+def gather(script: dict, max_pages: int = 4) -> list[dict]:
+    terms = _query_terms(script)
+    queries = [q for q in (script.get("subject"), " ".join(terms[:3]), terms[0] if terms else None) if q]
+    titles: list[str] = []
+    for q in dict.fromkeys(queries):
+        for t in wiki_search(q, 4):
+            low = t.lower()
+            if low.startswith("list of") or "(disambiguation)" in low or "episode" in low:
+                continue
+            if terms and not any(k[:5] in low for k in terms[:4]):     # page must be about our subject
+                continue
+            if t not in titles:
+                titles.append(t)
+        if len(titles) >= max_pages:
+            break
+    pages = [p for p in (wiki_extract(t) for t in titles[:max_pages + 2]) if p]
+    return [p for p in pages if not _off_topic(p, script)][:max_pages]
+
+
+# A page whose lead says it is a team / band / film / fictional character is about a namesake, not the subject
+# ("San Jose Sharks", "Doctor Octopus") - unless the video itself is about that kind of thing.
+_KINDS = ("team", "club", "band", "album", "film", "song", "novel", "video game", "television series", "tv series",
+          "comic", "superhero", "supervillain", "fictional character", "franchise", "company", "brand")
+_OFF = re.compile(r"\b(?:is|was|are|were)\s+(?:an?|the)\s+(?:[\w'-]+\s+){0,5}?(" + "|".join(_KINDS) + r")s?\b", re.I)
+
+
+def _off_topic(page: dict, script: dict) -> bool:
+    m = _OFF.search(page.get("text", "")[:300])
+    if not m:
+        return False
+    own = " ".join(str(script.get(k) or "") for k in ("topic", "title", "niche")).lower()
+    return m.group(1).lower() not in own
+
+
+def check(script: dict, settings: dict | None = None) -> dict:
+    cfg = (settings or {}).get("factcheck", {})
+    rep = {"ok": True, "checked": 0, "fixed": [], "flagged": [], "sources": []}
+    if cfg.get("enabled", True) is False:
+        rep["skipped"] = "disabled"
+        script["factcheck"] = rep
+        return rep
+    pages = gather(script, int(cfg.get("max_pages", 4)))
+    if not pages:
+        rep.update(ok=True, skipped="no Wikipedia pages found")
+        script["factcheck"] = rep
+        return rep
+    rep["sources"] = [p["url"] for p in pages]
+    src = "\n\n".join(f"[{i + 1}] {p['title']}\n{p['text'][:3200]}" for i, p in enumerate(pages))
+    scenes = script["scenes"]
+    listing = "\n".join(f"{i + 1}. {s['text']}" for i, s in enumerate(scenes))
+    prompt = f"""You are a strict fact-checker for an educational video. Check each numbered narration line against the
+WIKIPEDIA SOURCES and your own reliable knowledge.
+
+WIKIPEDIA SOURCES:
+{src[:12000]}
+
+NARRATION:
+{listing}
+
+For every line that contains a factual error, an exaggeration presented as fact, a wrong number/name/date, or a claim
+that contradicts the sources, return a fix. Do NOT touch lines that are correct, opinions, questions, jokes or calls to
+action. A fix must keep the same meaning, tone and roughly the same length (+-20% words), stay punchy, and must keep any
+quiz/myth/fact wording ("Myth or fact", "Three, two, one", "Number 3") intact.
+Return JSON: {{"issues": [{{"n": <line number>, "problem": "...", "fixed": "corrected line", "severity": "minor|major"}}],
+"verdict": "pass|fixed|fail"}}"""
+    try:
+        data = llm.complete_json(prompt, "You are a meticulous fact-checker. Reply with strict JSON only.",
+                                 lambda d: None if isinstance(d.get("issues", []), list) else "issues must be a list",
+                                 temperature=0.1, attempts=3, reviewer=True)
+    except llm.LLMError as e:
+        log.warning("fact-check LLM unavailable: %s (continuing unchanged)", e)
+        rep["skipped"] = f"llm unavailable: {e}"[:200]
+        script["factcheck"] = rep
+        return rep
+    rep["checked"] = len(scenes)
+    unfixable = 0
+    for it in data.get("issues") or []:
+        try:
+            n = int(it.get("n")) - 1
+        except (TypeError, ValueError):
+            continue
+        if not (0 <= n < len(scenes)):
+            continue
+        new = re.sub(r"\s+", " ", str(it.get("fixed") or "")).strip()
+        old = scenes[n]["text"]
+        ow, nw = len(old.split()), len(new.split())
+        if new and new != old and 0.6 * ow <= nw <= 1.5 * ow + 3:
+            scenes[n]["text"] = new
+            scenes[n]["keywords"] = [k for k in scenes[n].get("keywords", []) if k.lower() in new.lower()]
+            rep["fixed"].append({"n": n + 1, "old": old, "new": new, "problem": str(it.get("problem", ""))[:200]})
+        else:
+            rep["flagged"].append({"n": n + 1, "text": old, "problem": str(it.get("problem", ""))[:200]})
+            if str(it.get("severity", "")).lower() == "major":
+                unfixable += 1
+    script["word_count"] = sum(len(re.findall(r"[A-Za-z0-9']+", s["text"])) for s in scenes)
+    rep["ok"] = unfixable <= int(cfg.get("max_unfixable", 1))
+    script["factcheck"] = rep
+    log.info("Fact-check: %d lines checked, %d fixed, %d flagged (%s)", rep["checked"], len(rep["fixed"]),
+             len(rep["flagged"]), ", ".join(p["title"] for p in pages))
+    if not rep["ok"]:
+        raise FactCheckError(f"{unfixable} major unfixable claims: {rep['flagged'][:3]}")
+    return rep

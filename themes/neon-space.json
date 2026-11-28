@@ -1,0 +1,132 @@
+{
+  "name": "neon-space",
+  "description": "Dark cosmic synthwave: parallax starfield, nebula glow, neon strokes, glowing icons, glitch transitions.",
+  "palette": {
+    "bg_top": "#0B0221",
+    "bg_bottom": "#1A0B3D",
+    "bg_shapes": [
+      "#7B2FF7",
+      "#00E5FF",
+      "#FF2BD6"
+    ],
+    "primary": "#00E5FF",
+    "secondary": "#FF2BD6",
+    "accent": "#B6FF3B",
+    "positive": "#B6FF3B",
+    "ink": "#00E5FF",
+    "text": "#FFFFFF",
+    "text_on_primary": "#0B0221",
+    "card": "#140A33E6",
+    "track": "#FFFFFF22",
+    "series": [
+      "#00E5FF",
+      "#FF2BD6",
+      "#B6FF3B",
+      "#FFB800",
+      "#9D7BFF",
+      "#FF5470"
+    ],
+    "land": "#2BE4FF",
+    "ocean": "#120A3A"
+  },
+  "background": {
+    "style": "stars",
+    "count": 220,
+    "speed": 0.6,
+    "opacity": 0.55,
+    "pattern": "grid"
+  },
+  "fonts": {
+    "title": "RussoOne-Regular.ttf",
+    "body": "ChakraPetch-Bold.ttf",
+    "number": "RussoOne-Regular.ttf"
+  },
+  "stroke": {
+    "width": 5,
+    "color": "primary",
+    "corner_radius": 22,
+    "glow": 18,
+    "shadow_offset": 0,
+    "shadow_color": "#00000000"
+  },
+  "icons": {
+    "style": "glow",
+    "outline_color": "#00E5FF",
+    "outline_width": 0.0,
+    "shadow": false,
+    "tint": null
+  },
+  "character": {
+    "body": "#7B2FF7",
+    "belly": "#00E5FF",
+    "outline": "#00E5FF",
+    "cheeks": "#FF2BD6"
+  },
+  "motion": {
+    "easing": "easeOutExpo",
+    "entrance": "flicker_zoom",
+    "stagger": 0.12,
+    "idle": "hover",
+    "idle_amplitude": 0.8,
+    "camera": "push",
+    "camera_zoom": 0.07,
+    "entrance_duration": 0.5
+  },
+  "transition": {
+    "style": "glitch",
+    "duration": 0.32,
+    "color": "secondary",
+    "styles": [
+      "glitch",
+      "zoom",
+      "whip"
+    ]
+  },
+  "caption": {
+    "font": "Anton",
+    "size_short": 122,
+    "size_long": 76,
+    "primary": "#FFFFFF",
+    "keyword": "#00F0FF",
+    "outline": "#120033",
+    "outline_width": 9,
+    "y_ratio_short": 0.755,
+    "uppercase": true
+  },
+  "overlay": {
+    "grain": 0.03,
+    "vignette": 0.35,
+    "scanlines": 0.06,
+    "sepia": 0.0,
+    "flicker": 0.0
+  },
+  "text_style": {
+    "fill": "#FFFFFF",
+    "stroke": "#0B0221",
+    "stroke_width": 0.05,
+    "glow": 22,
+    "glow_color": "primary"
+  },
+  "world": {
+    "tint": "#1A0B3D",
+    "amount": 0.62,
+    "night": true,
+    "outline": "primary",
+    "outline_width": 2.5,
+    "glow": 8,
+    "saturation": 1.2,
+    "dim_data": 0.5
+  },
+  "rig": {
+    "outline": "primary",
+    "outline_scale": 0.9,
+    "glow": 5,
+    "tint": "#1A0B3D",
+    "amount": 0.2,
+    "blush": false
+  },
+  "assets": {
+    "style_key": "neon",
+    "prompt_style": "glowing neon line-art illustration, vivid magenta and cyan"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "name": "flat-cartoon",
+  "description": "Bright flat-vector explainer look: warm gradient, floating blobs, thick ink outlines, sticker icons, bouncy motion.",
+  "palette": {
+    "bg_top": "#FFE7A3",
+    "bg_bottom": "#FF9E9E",
+    "bg_shapes": [
+      "#FFFFFF",
+      "#FFD36E",
+      "#FF7A93",
+      "#7FD8FF"
+    ],
+    "primary": "#3D5AFE",
+    "secondary": "#FF3D7F",
+    "accent": "#FFD600",
+    "positive": "#00C853",
+    "ink": "#1B1B3A",
+    "text": "#1B1B3A",
+    "text_on_primary": "#FFFFFF",
+    "card": "#FFFFFF",
+    "track": "#FFFFFF99",
+    "series": [
+      "#3D5AFE",
+      "#FF3D7F",
+      "#00BFA5",
+      "#FF9100",
+      "#AA00FF",
+      "#00B0FF"
+    ],
+    "land": "#7ED957",
+    "ocean": "#4FC3F7"
+  },
+  "background": {
+    "style": "blobs",
+    "count": 10,
+    "speed": 0.35,
+    "opacity": 0.35,
+    "pattern": "dots"
+  },
+  "fonts": {
+    "title": "LilitaOne-Regular.ttf",
+    "body": "Poppins-ExtraBold.ttf",
+    "number": "LilitaOne-Regular.ttf"
+  },
+  "stroke": {
+    "width": 7,
+    "color": "ink",
+    "corner_radius": 40,
+    "glow": 0,
+    "shadow_offset": 12,
+    "shadow_color": "#1B1B3A40"
+  },
+  "icons": {
+    "style": "sticker",
+    "outline_color": "#FFFFFF",
+    "outline_width": 0.06,
+    "shadow": true,
+    "tint": null
+  },
+  "character": {
+    "body": "primary",
+    "belly": "#FFFFFF",
+    "outline": "ink",
+    "cheeks": "#FF8FAB"
+  },
+  "motion": {
+    "easing": "easeOutBack",
+    "entrance": "pop",
+    "stagger": 0.14,
+    "idle": "float",
+    "idle_amplitude": 1.0,
+    "camera": "drift",
+    "camera_zoom": 0.05,
+    "entrance_duration": 0.45
+  },
+  "transition": {
+    "style": "circle",
+    "duration": 0.38,
+    "color": "accent",
+    "styles": [
+      "circle",
+      "whip",
+      "zoom"
+    ]
+  },
+  "caption": {
+    "font": "Anton",
+    "size_short": 122,
+    "size_long": 76,
+    "primary": "#FFFFFF",
+    "keyword": "#FFE500",
+    "outline": "#000000",
+    "outline_width": 9,
+    "y_ratio_short": 0.755,
+    "uppercase": true
+  },
+  "overlay": {
+    "grain": 0.0,
+    "vignette": 0.12,
+    "scanlines": 0.0,
+    "sepia": 0.0,
+    "flicker": 0.0
+  },
+  "text_style": {
+    "fill": "#FFFFFF",
+    "stroke": "ink",
+    "stroke_width": 0.11,
+    "glow": 0,
+    "glow_color": "primary"
+  },
+  "world": {
+    "outline": "ink",
+    "outline_width": 3,
+    "amount": 0,
+    "dim_data": 0.42
+  },
+  "rig": {
+    "outline": "ink",
+    "outline_scale": 1.0,
+    "glow": 0,
+    "blush": true
+  },
+  "assets": {
+    "style_key": "cartoon",
+    "prompt_style": "cute flat vector cartoon illustration, bold dark outline, bright friendly colours"
+  }
+}
