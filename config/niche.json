@@ -1,0 +1,21 @@
+{
+  "niche": "Interesting Facts Mix",
+  "description": "A rotating mix of mind-blowing, curiosity-driven topics for a general English-speaking audience. Every video should make the viewer say 'wait, what?!'",
+  "categories": [
+    "general mind-blowing facts",
+    "'what if' scenarios",
+    "space and astronomy facts",
+    "unsolved history mysteries",
+    "amazing animal facts",
+    "science facts that sound fake",
+    "human body facts",
+    "ocean and deep-sea mysteries",
+    "ancient civilizations",
+    "geography and strange places on Earth",
+    "technology and invention origins",
+    "psychology and brain facts"
+  ],
+  "category_mode": "rotate",
+  "language": "English",
+  "updated_at": "2026-11-28T00:00:00+05:30"
+}

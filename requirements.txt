@@ -1,0 +1,13 @@
+# Core (all free / open source)
+edge-tts>=7.0          # Microsoft Edge neural voices, no key
+requests>=2.31
+rapidfuzz>=3.6         # fuzzy topic de-duplication
+pillow>=10
+numpy>=1.26
+skia-python>=138.0     # animated mode: fast CPU vector renderer (single wheel, no browser)
+faster-whisper>=1.1    # fallback word timings if edge-tts returns none
+onnxruntime>=1.17      # subject cutouts: u2netp background removal (4.6 MB model, cached)
+# Uploaders (optional at runtime; only used when secrets are set)
+google-api-python-client>=2.100
+google-auth>=2.25
+google-auth-oauthlib>=1.2   # only needed for get_youtube_token.py (run once on your PC)

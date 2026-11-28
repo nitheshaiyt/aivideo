@@ -1,0 +1,33 @@
+[build]
+  publish = "web"
+  functions = "netlify/functions"
+  command = "echo 'static site - no build needed'"
+  # Credit savers (Netlify credit plans: 15 credits per production deploy, Free = 300 credits/month):
+  #  - no build step at all (static files + functions bundled by Netlify)
+  #  - bot/data commits carry "[skip netlify]", and this ignore rule cancels any build that doesn't touch the
+  #    dashboard itself (exit 0 = skip). Cancelled/ignored builds don't consume credits.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- web/ netlify/ netlify.toml"
+
+[functions]
+  node_bundler = "esbuild"
+  # Functions only call GitHub; no AI SDKs are bundled, so Netlify AI Gateway is never used from this site.
+
+# No deploy previews / branch deploys needed for a private control panel (set "Deploy previews: None" and
+# "Branch deploys: None" in Project configuration > Build & deploy > Branches and deploy contexts too).
+[context.deploy-preview]
+  ignore = "exit 0"
+[context.branch-deploy]
+  ignore = "exit 0"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Content-Security-Policy = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'"

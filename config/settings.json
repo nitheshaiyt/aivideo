@@ -1,0 +1,209 @@
+{
+  "visual_mode": "animated",
+  "theme": "flat-cartoon",
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+8%",
+  "voice_pitch": "+0Hz",
+  "image_style": "cinematic digital painting, dramatic lighting, rich vivid colors, highly detailed, epic composition, 4k, no text, no watermark, no letters",
+  "short": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "min_seconds": 60,
+    "max_seconds": 120,
+    "min_words": 175,
+    "max_words": 260,
+    "scenes": [
+      12,
+      18
+    ]
+  },
+  "long": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "sections": [
+      5,
+      7
+    ],
+    "words_per_section": [
+      150,
+      200
+    ],
+    "min_seconds": 300,
+    "max_seconds": 480
+  },
+  "max_shot_seconds": 5.5,
+  "scene_gap_seconds": 0.12,
+  "music": {
+    "enabled": true,
+    "file": "",
+    "volume": 0.14
+  },
+  "sfx": {
+    "enabled": true,
+    "volume": 1.0
+  },
+  "captions": {
+    "font": "Anton",
+    "title_font": "Anton",
+    "short_font_size": 122,
+    "short_y_ratio": 0.42,
+    "long_font_size": 76,
+    "keyword_color": "yellow",
+    "uppercase": true
+  },
+  "hook_seconds": 3.0,
+  "similarity": {
+    "fuzzy_threshold": 85,
+    "keyword_jaccard": 0.6,
+    "avoid_recent": 80
+  },
+  "youtube": {
+    "privacy": "public",
+    "category_id": "27",
+    "made_for_kids": false,
+    "contains_synthetic_media": true,
+    "first_comment": true,
+    "shorts_thumbnail": true
+  },
+  "facebook": {
+    "enabled": true,
+    "post_longform": true
+  },
+  "instagram": {
+    "enabled": true
+  },
+  "ai_disclosure": true,
+  "assets": {
+    "enabled": true,
+    "max_subjects": 4
+  },
+  "topics": {
+    "candidates": 12,
+    "history_weeks_same_subject": 8,
+    "category_window": 10,
+    "min_score": 6.0
+  },
+  "trends": {
+    "enabled": true,
+    "max_per_day_short": 2,
+    "max_per_week_long": 1,
+    "geos": [
+      "US",
+      "IN",
+      "GB"
+    ],
+    "timeliness_bonus": 1.5,
+    "sources": [
+      "google_trends",
+      "wikipedia",
+      "reddit",
+      "google_news"
+    ],
+    "subreddits": [
+      "worldnews",
+      "science",
+      "space",
+      "todayilearned"
+    ]
+  },
+  "fade_seconds": 0.2,
+  "watermark": {
+    "enabled": true,
+    "text": "NidhiVerse Simplified",
+    "opacity": 0.38,
+    "font": "Poppins-ExtraBold.ttf"
+  },
+  "schedule": {
+    "short_windows": [
+      [
+        "09:00",
+        "12:00"
+      ],
+      [
+        "12:00",
+        "15:00"
+      ],
+      [
+        "15:00",
+        "18:00"
+      ],
+      [
+        "18:00",
+        "21:00"
+      ]
+    ],
+    "long_days": [
+      6,
+      2,
+      4
+    ],
+    "long_time": "20:00",
+    "min_lead_minutes": 25,
+    "clip_times": [
+      "08:00",
+      "21:30"
+    ],
+    "_comment": "IST. long_days: 0=Mon ... 6=Sun (Sun, Wed, Fri)."
+  },
+  "quota": {
+    "daily_limit": 10000,
+    "reserve_units": 300,
+    "low_priority_reserve": 1700,
+    "upkeep_units": 400,
+    "clip_backlog_replace_threshold": 3,
+    "clip_replace_slots": [
+      1
+    ],
+    "max_clip_replacements_per_day": 1
+  },
+  "clips": {
+    "enabled": true,
+    "per_long": 3,
+    "max_seconds": 52,
+    "max_per_day": 1
+  },
+  "formats": {
+    "short": {
+      "standard": 3,
+      "quiz": 2,
+      "myth_fact": 2,
+      "top_list": 2,
+      "what_if": 1,
+      "versus": 1
+    },
+    "long": {
+      "standard": 3,
+      "top_list": 2,
+      "myth_fact": 1,
+      "what_if": 1
+    }
+  },
+  "factcheck": {
+    "enabled": true,
+    "max_pages": 4,
+    "max_unfixable": 1
+  },
+  "ab_test": {
+    "enabled": true,
+    "hours": 6,
+    "decay": 0.8
+  },
+  "cta": {
+    "enabled": true,
+    "seconds": 3.2,
+    "long_first_at": 45
+  },
+  "poster": {
+    "enabled": true,
+    "hold_seconds": 0.55
+  },
+  "character_voices": {
+    "enabled": true,
+    "map": {}
+  },
+  "retry": {
+    "attempts": 2
+  }
+}

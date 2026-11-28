@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>NidhiVerse Simplified · Control Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎬 NidhiVerse Simplified <span>control panel</span></h1>
+    <nav id="nav" hidden>
+      <a href="#overview">Overview</a><a href="#manual">Manual</a><a href="#approvals">Approvals</a>
+      <a href="#niches">Niches</a><a href="#calendar">Calendar</a><a href="#runs">Runs</a>
+      <button id="logout" class="ghost">Log out</button>
+    </nav>
+  </header>
+
+  <section id="login" class="card narrow">
+    <h2>Log in</h2>
+    <form id="loginForm">
+      <input id="password" type="password" placeholder="Admin password" autocomplete="current-password" required>
+      <button type="submit">Log in</button>
+    </form>
+    <p id="loginMsg" class="msg"></p>
+    <p class="muted">The password is checked on the server; your browser only keeps a signed, HttpOnly session cookie.</p>
+  </section>
+
+  <main id="app" hidden>
+    <!-- ======================= OVERVIEW ======================= -->
+    <section id="overview" class="card">
+      <h2>Overview</h2>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2">
+        <div><h3>Views by niche</h3><table id="byNiche" class="tbl"></table></div>
+        <div><h3>Top videos</h3><table id="topVideos" class="tbl"></table></div>
+      </div>
+      <div class="grid2">
+        <div><h3>Health <small id="healthAt" class="muted"></small></h3><ul id="health" class="list"></ul></div>
+        <div><h3>YouTube quota today <small class="muted">(Pacific day)</small></h3>
+          <div class="bar"><div id="quotaBar"></div></div><p id="quotaTxt" class="muted"></p>
+          <h3>Learned best hours (IST)</h3><div id="bestHours" class="hours"></div></div>
+      </div>
+    </section>
+
+    <!-- ======================= MANUAL ======================= -->
+    <section id="manual" class="card">
+      <h2>Manual trigger</h2>
+      <form id="manualForm">
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="format" value="short" checked> Short (9:16)</label>
+          <label><input type="radio" name="format" value="long"> Long (16:9)</label>
+        </div>
+        <div class="row">
+          <label>Niche
+            <select id="mNicheMode">
+              <option value="default">Default pool (auto)</option>
+              <option value="preset">Pick from my niches…</option>
+              <option value="custom">Type a niche…</option>
+              <option value="trend">Viral news topic (safe, trending)</option>
+            </select></label>
+          <label id="mPresetWrap" hidden>My niches <select id="mPreset"></select></label>
+          <label id="mCustomWrap" hidden>Niche <input id="mCustom" maxlength="120" placeholder="e.g. Deep sea creatures"></label>
+        </div>
+        <label>Topic (optional) <input id="mTopic" maxlength="200" placeholder="Empty = AI picks a unique, catchy topic"></label>
+        <div class="row">
+          <label>Length <input id="mSeconds" type="number" min="15" max="1800" placeholder="seconds (empty = default)"></label>
+          <label>Style / theme
+            <select id="mStyle">
+              <option value="">Auto (best pick)</option>
+              <option value="flat-cartoon">Flat cartoon</option>
+              <option value="neon-space">Neon space</option>
+              <option value="vintage-history">Vintage history</option>
+              <option value="ai-cartoon">AI cartoon subjects (Pollinations - manual only)</option>
+            </select></label>
+          <label>Format
+            <select id="mVFormat">
+              <option value="">Auto (rotation)</option>
+              <option value="standard">Facts</option><option value="quiz">Quiz (Shorts)</option>
+              <option value="myth_fact">Myth vs fact</option><option value="top_list">Top 5 / Top N</option>
+              <option value="what_if">What if</option><option value="versus">Versus (Shorts)</option>
+            </select></label>
+        </div>
+        <div class="row actions">
+          <button type="submit" name="post" value="direct">🚀 Direct post</button>
+          <button type="submit" name="post" value="verify" class="alt">👀 Verify before post</button>
+        </div>
+        <p class="muted">Verify before post: the video is rendered, sent to Telegram (if ≤ 50 MB, else a link) and kept
+          privately on GitHub until you press <b>Approve &amp; post</b> below.</p>
+      </form>
+      <p id="manualMsg" class="msg"></p>
+    </section>
+
+    <!-- ======================= APPROVALS ======================= -->
+    <section id="approvals" class="card">
+      <h2>Waiting for approval</h2>
+      <div id="approvalList" class="items"><p class="muted">Loading…</p></div>
+      <h3>Clip backlog <small class="muted">(Long-to-Shorts teasers waiting for quota)</small></h3>
+      <div id="clipList" class="items"></div>
+    </section>
+
+    <!-- ======================= NICHES ======================= -->
+    <section id="niches" class="card">
+      <h2>Niches</h2>
+      <h3>Default pool <small class="muted">(always included)</small></h3>
+      <form id="nicheForm">
+        <label>Niche <input id="nicheName" maxlength="120" required></label>
+        <label>Description <textarea id="nicheDesc" rows="2" maxlength="600"></textarea></label>
+        <label>Sub-topics to rotate <textarea id="nicheCats" rows="3"></textarea></label>
+        <button type="submit">Save default pool</button>
+      </form>
+      <p id="nicheMsg" class="msg"></p>
+      <div class="grid2">
+        <div><h3>Global niches · Shorts</h3><div id="gShort"></div></div>
+        <div><h3>Global niches · Long videos</h3><div id="gLong"></div></div>
+      </div>
+      <form id="gForm" class="row">
+        <label>For <select id="gMode"><option value="short">Shorts</option><option value="long">Long</option></select></label>
+        <label>Niche <input id="gName" maxlength="120" required placeholder="e.g. Dinosaurs"></label>
+        <label>Duration <input id="gDur" maxlength="20" placeholder="3d · 7 days · 14w (empty = forever)"></label>
+        <label>Count <input id="gCount" type="number" min="0" max="10000" placeholder="max videos (0 = unlimited)"></label>
+        <label>Sub-topics <input id="gCats" maxlength="400" placeholder="comma separated (optional)"></label>
+        <button type="submit">Add niche</button>
+      </form>
+      <p id="gMsg" class="msg"></p>
+    </section>
+
+    <!-- ======================= CALENDAR ======================= -->
+    <section id="calendar" class="card">
+      <h2>Content calendar</h2>
+      <p class="muted">Pin a topic to a date + slot (Shorts 1-4 = 09-12, 12-15, 15-18, 18-21 IST; long = 20:00 Sun/Wed/Fri),
+        or queue it for the next free slot.</p>
+      <form id="calForm" class="row">
+        <label>Mode <select id="cMode"><option value="short">Short</option><option value="long">Long</option></select></label>
+        <label>Date <input id="cDate" type="date"></label>
+        <label>Slot <select id="cSlot"><option value="">next free</option><option>1</option><option>2</option><option>3</option><option>4</option><option value="long">long</option></select></label>
+        <label>Topic <input id="cTopic" maxlength="200" required></label>
+        <label>Format <select id="cFormat"><option value="">auto</option><option value="quiz">quiz</option><option value="myth_fact">myth vs fact</option><option value="top_list">top list</option><option value="what_if">what if</option></select></label>
+        <label>Series <input id="cSeries" maxlength="80" placeholder="optional"></label>
+        <label>Part <input id="cPart" type="number" min="1" max="99"></label>
+        <button type="submit">Add</button>
+      </form>
+      <table id="calTable" class="tbl"></table>
+      <p id="calMsg" class="msg"></p>
+    </section>
+
+    <!-- ======================= RUNS ======================= -->
+    <section id="runs" class="card">
+      <h2>Recent runs <button id="refreshRuns" class="ghost small">↻</button></h2>
+      <ul id="runList" class="list"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "ai-shorts-generator-web",
+  "private": true,
+  "description": "Netlify control panel for the AI Shorts generator (no dependencies; Node 18+ fetch)",
+  "engines": { "node": ">=18" }
+}
