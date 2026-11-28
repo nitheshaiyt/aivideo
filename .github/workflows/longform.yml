@@ -1,0 +1,65 @@
+name: Scheduled long video
+
+# Sun / Wed / Fri, published 20:00 IST via publishAt. Render starts 17:00 IST. Also cuts 2-3 teaser Shorts
+# (Long-to-Shorts) into the private backlog; the quota budgeter posts them on later days.
+on:
+  schedule:
+    - cron: "30 11 * * 0,3,5"   # 17:00 IST Sun, Wed, Fri
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: long-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RENDER_WORKERS: ${{ vars.RENDER_WORKERS }}
+      LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
+      TTS_VOICE: ${{ vars.TTS_VOICE }}
+      YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY }}
+      DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+      ASSET_SOURCES: ${{ vars.ASSET_SOURCES }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      FB_APP_ID: ${{ secrets.FB_APP_ID }}
+      FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Generate + schedule the long video (+ teaser clips)
+        run: python generate.py --mode long --scheduled --clean
+      - name: Upload video as artifact (7 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: long-${{ github.run_number }}
+          path: |
+            output/runs/**/*.mp4
+            output/runs/**/thumbnail.png
+            output/runs/**/metadata.json
+            output/runs/**/script.json
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Commit bot data (history, slots, quota ledger, assets)
+        if: always()
+        run: |
+          find assets/library -type f -size +400k -print -delete 2>/dev/null || true
+          python scripts/commit_data.py "chore(data): scheduled long video [skip ci]" data/history data/schedule data/quota data/analytics assets/library config/calendar.json

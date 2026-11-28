@@ -1,0 +1,47 @@
+name: Setup generator
+description: Python, FFmpeg, deps and caches shared by every workflow
+inputs:
+  render:
+    description: "install render deps (ffmpeg, caches)"
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+        cache: pip
+    - name: Install FFmpeg
+      if: inputs.render == 'true'
+      shell: bash
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq ffmpeg libgl1 libegl1 libfontconfig1   # libGL/EGL: needed by the skia-python wheel
+        ffmpeg -version | head -1
+    - name: Install Python deps
+      shell: bash
+      run: pip install -r requirements.txt
+    - name: Cache emoji icons
+      if: inputs.render == 'true'
+      uses: actions/cache@v4
+      with:
+        path: data/icon-cache
+        key: icons-${{ github.run_id }}
+        restore-keys: icons-
+    - name: Cache background-removal model (u2netp, 4.6 MB)
+      if: inputs.render == 'true'
+      uses: actions/cache@v4
+      with:
+        path: data/models
+        key: models-u2netp-v1
+    - name: Cache Whisper model (fallback timings)
+      if: inputs.render == 'true'
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/huggingface
+        key: whisper-base-en-v1
+    - name: Git identity
+      shell: bash
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
