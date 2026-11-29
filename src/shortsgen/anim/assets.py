@@ -1,16 +1,17 @@
 """Subject asset resolver: real pictures for specific subjects (a tardigrade, the Colosseum, a mantis shrimp) that no
 emoji depicts correctly. Free sources only, in priority order:
 
-1. AI cutout via Pollinations (theme-styled prompt, plain background -> keyed out). Only used when a free
-   POLLINATIONS_TOKEN is set (or ASSET_AI_ANON=1): the anonymous "classic" endpoint serves a low-quality model with
-   a watermark that rarely draws niche subjects correctly.
+1. AI cutout via Pollinations (theme-styled prompt, plain background -> keyed out). ONLY in a manual run with the
+   "AI cartoon subjects" style (ASSET_AI_RUN=1) and POLLINATIONS_TOKEN (gen.pollinations.ai, sk_ key), or
+   ASSET_AI_ANON=1 for the anonymous endpoint. No other run ever sends the token.
 2. Openly licensed images from Wikimedia Commons and Openverse (CC0 / public domain / CC BY / CC BY-SA only;
    attribution is stored and appended to the video description). Backgrounds are removed with the free u2netp
    model (4.6 MB ONNX, onnxruntime) or by keying a solid background.
 3. Nothing: the caller only keeps an emoji when the subject is generic (fire, clock, rocket).
 
 Every result passes a quality gate (alpha coverage, one main blob, not cut off at the edges) and, when a free
-vision model is available (GEMINI_API_KEY or POLLINATIONS_TOKEN), a "does this picture show <subject>?" check.
+vision model is available (GEMINI_API_KEY; POLLINATIONS_TOKEN only in cartoon runs), a "does this picture show
+<subject>?" check.
 Results live in assets/library/<slug>.<style>.webp + .json, which the workflows commit back so recurring subjects
 look the same in every video.
 """
@@ -38,7 +39,9 @@ log = logging.getLogger("shortsgen.assets")
 LIB = ASSETS_DIR / "library"
 MODEL_DIR = DATA_DIR / "models"
 U2NETP_URL = "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx"
-UA = {"User-Agent": "SamsonFlixShortsGenerator/1.0 (open-source educational video tool; github.com)"}
+from ..config import wiki_headers  # noqa: E402
+
+UA = wiki_headers("pictures")
 MAX_PX = 512
 OK_LICENSE = re.compile(r"^(cc0|pdm?|public domain|cc[ -]?by(-sa)?([ -]?\d(\.\d)?)?( [a-z]{2,})?|by|by-sa)$", re.I)
 BAD_TITLE = re.compile(r"\b(map|distribution|range|logo|diagram|chart|graph|stamp|coin|flag|coat of arms|skeleton|"
@@ -224,8 +227,14 @@ def finalize(img: Image.Image) -> Image.Image:
 
 # ------------------------------------------------------------------ quality gate
 
-def quality(img: Image.Image) -> tuple[float, str]:
-    """0..1 score from alpha only (no vision model): one solid main blob, sensible coverage, not cut off."""
+ROUND = re.compile(r"\b(planet|earth|moon|sun|mercury|venus|mars|jupiter|saturn|uranus|neptune|pluto|ceres|star|"
+                   r"asteroid|comet|ball|sphere|orb|globe|coin|cell|egg|bubble|eye|wheel|pizza|donut|doughnut|orange|"
+                   r"cookie|plate|clock|button|pearl|marble|ring|disc|disk|round|spherical)s?\b", re.I)
+
+
+def quality(img: Image.Image, round_ok: bool = False) -> tuple[float, str]:
+    """0..1 score from alpha only (no vision model): one solid main blob, sensible coverage, not cut off.
+    round_ok: the subject IS round (a planet, a cell, a coin), so a disc shape is not a red flag."""
     a = np.asarray(img.convert("RGBA"))[..., 3] > 100
     cov = a.mean()
     if cov < 0.04:
@@ -255,7 +264,7 @@ def quality(img: Image.Image) -> tuple[float, str]:
     fill = a.sum() / float(bw * bh)                       # 1.0 = a rectangle chunk of background
     ell = a.sum() / (np.pi / 4 * bw * bh)                 # ~1.0 = a disc (microscope field, porthole, badge)
     shape = 1.0
-    if 0.94 < ell < 1.06 and 0.85 < bw / bh < 1.18:
+    if 0.94 < ell < 1.06 and 0.85 < bw / bh < 1.18 and not round_ok:
         shape = 0.2
     elif fill > 0.9:
         shape = 0.45
@@ -281,16 +290,24 @@ def vision_check(img: Image.Image, subject: str) -> bool | None:
     if os.getenv("ASSET_VISION") == "off":
         return None
     try:
+        txt = None
         if os.getenv("GEMINI_API_KEY"):
-            model = os.getenv("GEMINI_VISION_MODEL", os.getenv("GEMINI_MODEL", "gemini-2.5-flash"))
-            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                              params={"key": os.environ["GEMINI_API_KEY"]}, timeout=60,
-                              json={"contents": [{"parts": [{"text": q}, {"inline_data": {"mime_type": "image/jpeg",
-                                                                                          "data": _small_jpeg_b64(img)}}]}],
-                                    "generationConfig": {"responseMimeType": "application/json", "temperature": 0}})
-            r.raise_for_status()
-            txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
-        elif os.getenv("POLLINATIONS_TOKEN"):
+            models = [m for m in (os.getenv("GEMINI_VISION_MODEL") or "").split(",") if m] + [
+                "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-flash-lite-latest"]
+            for model in dict.fromkeys(models):
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                  headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=60,
+                                  json={"contents": [{"parts": [{"text": q}, {"inline_data": {
+                                      "mime_type": "image/jpeg", "data": _small_jpeg_b64(img)}}]}],
+                                        "generationConfig": {"responseMimeType": "application/json", "temperature": 0}})
+                if r.status_code in (404, 429, 500, 503):     # retired / busy model: try the next one
+                    continue
+                r.raise_for_status()
+                txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"]
+                              if not p.get("thought"))
+                break
+        elif ai_run() and os.getenv("POLLINATIONS_TOKEN"):
+            # the token is only spent inside the manually chosen "AI cartoon subjects" style
             r = requests.post("https://gen.pollinations.ai/v1/chat/completions", timeout=60,
                               headers={"Authorization": f"Bearer {os.environ['POLLINATIONS_TOKEN']}"},
                               json={"model": os.getenv("POLLINATIONS_VISION_MODEL", "openai"), "messages": [{"role": "user", "content": [
@@ -298,7 +315,7 @@ def vision_check(img: Image.Image, subject: str) -> bool | None:
                                   {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + _small_jpeg_b64(img)}}]}]})
             r.raise_for_status()
             txt = r.json()["choices"][0]["message"]["content"]
-        else:
+        if not txt:
             return None
         d = llm.parse_json(txt)
         log.info("vision check '%s': %s (%s)", subject, d.get("match"), d.get("shows"))
@@ -341,7 +358,9 @@ def ai_cutouts(subject: str, look: str, style_hint: str, n: int = 2) -> list[tup
               ", single full-body subject centered, isolated on a plain solid white background, no text, no frame, "
               "no shadow, sticker style, accurate anatomy")
     out = []
-    tok = os.getenv("POLLINATIONS_TOKEN")
+    tok = os.getenv("POLLINATIONS_TOKEN") if ai_run() else None     # never spent outside the cartoon style
+    if not ai_run():
+        return []
     for k in range(n):
         seed = 1000 + k * 7919 + sum(map(ord, subject))
         params = {"width": 768, "height": 768, "seed": seed, "nologo": "true", "private": "true", "enhance": "false"}
@@ -353,6 +372,9 @@ def ai_cutouts(subject: str, look: str, style_hint: str, n: int = 2) -> list[tup
         try:
             r = requests.get(url, params=params, timeout=180,
                              headers={**UA, **({"Authorization": f"Bearer {tok}"} if tok else {})})
+            if r.status_code in (401, 402, 403):
+                raise RuntimeError(f"Pollinations refused the token (HTTP {r.status_code}): {r.text[:200]} - check the "
+                                   "key's balance/permissions at https://enter.pollinations.ai")
             if r.status_code in (429, 503):
                 time.sleep(12)
                 r = requests.get(url, params=params, timeout=180, headers={**UA, **({"Authorization": f"Bearer {tok}"} if tok else {})})
@@ -415,7 +437,33 @@ def openverse_search(query: str, limit: int = 10) -> list[dict]:
     return out
 
 
-def _rank(subject: str, look: str, cands: list[dict]) -> list[dict]:
+def _saturation(img: Image.Image) -> float:
+    hsv = np.asarray(img.convert("RGB").resize((64, 64)).convert("HSV"), dtype=np.float32)
+    return float(hsv[..., 1].mean() / 255.0)
+
+
+def _card_from(ranked: list[dict], subject: str, src: str) -> dict | None:
+    dull = None
+    for k, c in enumerate(ranked[:4]):
+        try:
+            img = _get_image(c["url"])
+        except Exception as e:
+            log.debug("download failed %s: %s", c["url"], e)
+            continue
+        if min(img.size) < 300 or img.size[0] < img.size[1] * 0.7:    # scenery: landscape-ish photos only
+            continue
+        if _saturation(img) < 0.12 and k < len(ranked[:4]) - 1:       # grey/black-and-white: keep looking
+            dull = dull or c
+            continue
+        if vision_check(img.convert("RGBA"), subject) is False:
+            continue
+        log.info("asset '%s': %s photo card '%s' (%s)", subject, src, c["title"][:60], c["license"])
+        meta = {k: c[k] for k in ("source", "title", "page", "license", "license_url", "author")}
+        return _save(photo_card(img), subject, "card", dict(meta, cutout="card", quality=0.7), [])
+    return None
+
+
+def _rank(subject: str, look: str, cands: list[dict], scenic: bool = False) -> list[dict]:
     """Prefer titles that name the subject and aren't maps/diagrams; let the LLM pick the best few by text."""
     words = [w for w in re.findall(r"[a-z]{3,}", subject.lower())]
 
@@ -426,6 +474,8 @@ def _rank(subject: str, look: str, cands: list[dict]) -> list[dict]:
         s += 0.15 * (c.get("mime") == "image/png")
         return s
     need = 0.99 if len(words) <= 2 else 0.66            # every word of a short name must appear (no "Rosetta" for "European spacecraft")
+    if scenic:
+        need = 0.5                                       # "ocean wave": "Ocean waves at sunset.jpg" is fine
     cands = sorted([c for c in cands if h(c) + 0.6 * bool(BAD_TITLE.search(c["title"])) - 0.15 * (c.get("mime") == "image/png") >= need
                     and h(c) > 0.2], key=h, reverse=True)[:14]
     if len(cands) <= 2:
@@ -433,8 +483,9 @@ def _rank(subject: str, look: str, cands: list[dict]) -> list[dict]:
     listing = "\n".join(f"{i}. {c['title'][:90]} | {c['desc'][:110]}" for i, c in enumerate(cands))
     try:
         d = llm.complete_json(
-            f"We need ONE clear picture of a {subject}" + (f" ({look})" if look else "") + " to cut out and show in an "
-            "animated explainer video. From these openly licensed image files, pick up to 4 that most likely show the "
+            f"We need ONE clear picture of a {subject}" + (f" ({look})" if look else "") +
+            (" to show as a framed photo in an animated explainer video. Prefer a beautiful, typical, well-lit photo "
+             "of it." if scenic else " to cut out and show in an animated explainer video.") + " From these openly licensed image files, pick up to 4 that most likely show the "
             "whole subject clearly, alone, as a photo, render or illustration (NOT a map, diagram, chart, text, "
             "skeleton, specimen label, close-up of a part, or a different thing). Best first.\n\n" + listing +
             '\n\nReturn JSON: {"best": [index, ...]}',
@@ -447,12 +498,38 @@ def _rank(subject: str, look: str, cands: list[dict]) -> list[dict]:
         return cands
 
 
+# ------------------------------------------------------------------ photo cards (scenery, or no clean cutout)
+
+def photo_card(img: Image.Image, aspect: float = 4 / 3, size: int = 640) -> Image.Image:
+    """A real photo as a framed card: centre crop, rounded corners (alpha), so the theme's sticker outline frames it.
+    Used for scenery (ocean, desert, volcano) that can't be cut out, and as a fallback for specific subjects."""
+    img = img.convert("RGB")
+    w, h = img.size
+    if w / h > aspect:
+        nw = int(h * aspect)
+        img = img.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+    else:
+        nh = int(w / aspect)
+        top = max(0, (h - nh) // 3)                    # keep a bit more of the top (sky/head) than the bottom
+        img = img.crop((0, top, w, top + nh))
+    img = img.resize((size, int(size / aspect)), Image.LANCZOS)
+    mask = Image.new("L", img.size, 0)
+    from PIL import ImageDraw
+    r = int(min(img.size) * 0.09)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, img.size[0] - 1, img.size[1] - 1), r, fill=255)
+    out = img.convert("RGBA")
+    out.putalpha(mask)
+    return out
+
+
 # ------------------------------------------------------------------ main entry
 
 def resolve(subject: str, look: str = "", style: str = "cartoon", style_hint: str = "", aliases=(),
-            min_quality: float = 0.55) -> dict | None:
-    """Return library metadata for a picture of `subject` (cached, AI cutout or openly licensed photo), or None."""
-    hit = lookup(subject, style, aliases)
+            min_quality: float = 0.55, scenic: bool = False) -> dict | None:
+    """Return library metadata for a picture of `subject` (cached, AI cutout or openly licensed photo), or None.
+    scenic=True: a place/landscape/phenomenon (ocean, desert, lightning) -> a framed photo card instead of a cutout.
+    Specific subjects without a clean cutout also fall back to a photo card of the best verified photo."""
+    hit = lookup(subject, style, aliases) or (lookup(subject, "card", aliases) if not ai_run() else None)
     if hit:
         log.info("asset library hit: %s -> %s", subject, hit["file"])
         return hit
@@ -460,7 +537,7 @@ def resolve(subject: str, look: str = "", style: str = "cartoon", style_hint: st
     tried = []
     for src in order:
         if src == "ai":
-            if not ai_enabled():
+            if not ai_enabled() or scenic:
                 continue
             cands = ai_cutouts(subject, look, style_hint)
             for img, meta in cands:
@@ -474,7 +551,15 @@ def resolve(subject: str, look: str = "", style: str = "cartoon", style_hint: st
             q_ = subject if not look else subject
             cands = commons_search(q_) if src == "commons" else openverse_search(q_)
             best = None
-            for c in _rank(subject, look, cands)[:5]:
+            ranked = _rank(subject, look, cands, scenic=scenic)
+            if scenic:
+                card = _card_from(ranked, subject, src)
+                if card:
+                    return card
+                continue
+            round_ok = bool(ROUND.search(f"{subject} {look}"))
+            fallback = None
+            for c in ranked[:5]:
                 try:
                     img = _get_image(c["url"])
                 except Exception as e:
@@ -483,8 +568,9 @@ def resolve(subject: str, look: str = "", style: str = "cartoon", style_hint: st
                 if min(img.size) < 200:
                     continue
                 img.thumbnail((900, 900), Image.LANCZOS)
+                fallback = fallback or (img.copy(), c)
                 cut, how = cutout(img)
-                q, why = quality(cut)
+                q, why = quality(cut, round_ok=round_ok)
                 q += 0.08 * (how == "alpha")                  # a ready-made transparent cutout is the safest
                 tried.append(f"{src}:{q:.2f}")
                 log.info("candidate %s '%s': q=%.2f (%s; %s)", src, c["title"][:50], q, how, why)
@@ -500,6 +586,12 @@ def resolve(subject: str, look: str = "", style: str = "cartoon", style_hint: st
                 log.info("asset '%s': %s '%s' (%s, %s, q=%.2f)", subject, src, c["title"][:60], c["license"], how, q)
                 meta = {k: c[k] for k in ("source", "title", "page", "license", "license_url", "author")}
                 return _save(cut, subject, "photo", dict(meta, cutout=how, quality=round(float(q), 2)), aliases)
+            if fallback and os.getenv("ASSET_CARD_FALLBACK", "1") == "1":
+                img, c = fallback                      # no clean cutout: show the real photo as a framed card instead
+                if vision_check(img.convert("RGBA"), subject) is not False:
+                    log.info("asset '%s': %s photo card '%s' (no clean cutout)", subject, src, c["title"][:60])
+                    meta = {k: c[k] for k in ("source", "title", "page", "license", "license_url", "author")}
+                    return _save(photo_card(img), subject, "card", dict(meta, cutout="card", quality=0.6), aliases)
     log.warning("no acceptable picture for '%s' (tried %s)", subject, ", ".join(tried) or "nothing")
     return None
 

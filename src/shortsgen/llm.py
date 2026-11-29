@@ -1,6 +1,12 @@
-"""Free LLM access with fallbacks: Pollinations (no key) -> Gemini free tier -> Groq free tier.
+"""Free LLM access with fallbacks: Gemini free tier -> Groq free tier -> Pollinations (anonymous, last resort).
 
-Set LLM_PROVIDER=gemini|groq|pollinations to put a provider first.
+Set LLM_PROVIDER=gemini|groq|pollinations to put a provider first. Models are tried in order and the chain moves
+on when a model is retired (404), unknown (400), busy (503) or rate limited (429). Pin your own with GEMINI_MODEL /
+GROQ_MODEL / POLLINATIONS_TEXT_MODEL (comma-separated lists work too).
+
+POLLINATIONS_TOKEN is NEVER sent with text calls: it is reserved for the manually chosen "AI cartoon subjects"
+style (anim/assets.py), so normal runs never spend the account balance. Anonymous Pollinations text may stop
+working at any time (their docs now ask for a key); after a 401/402/403 it is skipped for the rest of the run.
 """
 from __future__ import annotations
 
@@ -11,7 +17,6 @@ import random
 import re
 import time
 from typing import Callable
-from urllib.parse import quote
 
 import requests
 
@@ -23,87 +28,181 @@ class LLMError(RuntimeError):
     pass
 
 
+class ModelUnavailable(LLMError):
+    """This model can't serve right now (retired / unknown / overloaded / rate-limited): try the next model."""
+
+
+class ProviderDisabled(LLMError):
+    """The provider refuses us (auth/balance): skip it for the rest of the run."""
+
+
 # --------------------------------------------------------------------------- providers
 _MODEL_OVERRIDE: dict = {}
+_DISABLED: dict[str, str] = {}          # provider -> reason (for this process)
+_BAD_MODELS: set[str] = set()           # "provider:model" that 404'd (retired) - don't retry them this run
+
+# measured Nov 2026 on a free key: 3.5-flash with low thinking ~7 s, 3.5-flash-lite ~1 s, 3.6/3.8-flash 35-60 s or
+# 503 "high demand". The 2.5 models return 404 "no longer available to new users".
+GEMINI_MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-flash-latest",
+                 "gemini-flash-lite-latest"]
+GROQ_MODELS = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "qwen/qwen3.6-27b", "openai/gpt-oss-20b"]
+POLLINATIONS_MODELS = ["openai", "openai-fast"]
+
+
+def _models(env: str, defaults: list[str], provider: str) -> list[str]:
+    pinned = [m.strip() for m in (os.getenv(env) or "").split(",") if m.strip()]
+    out = list(dict.fromkeys(pinned + defaults))
+    return [m for m in out if f"{provider}:{m}" not in _BAD_MODELS] or out[:1]
+
+
+def _err_text(r: requests.Response) -> str:
+    try:
+        d = r.json()
+        e = d.get("error", d) if isinstance(d, dict) else d
+        msg = e.get("message") if isinstance(e, dict) else str(e)
+    except ValueError:
+        msg = r.text
+    return re.sub(r"\s+", " ", str(msg or ""))[:300]
+
+
+def _check(r: requests.Response, provider: str, model: str) -> None:
+    """Raise a short, readable error (never the full URL: prompts used to be in it)."""
+    if r.ok:
+        return
+    msg = f"{provider} {model}: HTTP {r.status_code} {_err_text(r)}"
+    if r.status_code == 404 or (r.status_code == 400 and re.search(r"model", r.text, re.I)):
+        _BAD_MODELS.add(f"{provider}:{model}")
+        raise ModelUnavailable(msg)
+    if r.status_code == 429 and re.search(r"quota|per day|daily|limit: 0", r.text, re.I):
+        _BAD_MODELS.add(f"{provider}:{model}")       # daily free quota used up: skip this model for the rest of the run
+        raise ModelUnavailable(msg)
+    if r.status_code in (429, 500, 502, 503, 504):
+        raise ModelUnavailable(msg)
+    if r.status_code in (401, 402, 403):
+        raise ProviderDisabled(msg)
+    raise LLMError(msg)
+
+
+def _try_models(provider: str, models: list[str], call: Callable[[str], str]) -> str:
+    errs = []
+    for m in models:
+        try:
+            return call(m)
+        except ModelUnavailable as e:
+            errs.append(str(e))
+            log.info("LLM %s: model %s unavailable, trying the next one (%s)", provider, m, str(e)[:160])
+            time.sleep(1)
+        except requests.Timeout:
+            errs.append(f"{provider} {m}: timeout")
+    raise LLMError(" ; ".join(errs[-3:]) or f"{provider}: no model answered")
 
 
 def _pollinations(system: str, prompt: str, temperature: float, want_json: bool) -> str:
-    model = _MODEL_OVERRIDE.get("pollinations") or os.getenv("POLLINATIONS_TEXT_MODEL", "openai")
-    headers = {"Content-Type": "application/json"}
-    if os.getenv("POLLINATIONS_TOKEN"):  # optional free token from auth.pollinations.ai
-        headers["Authorization"] = f"Bearer {os.environ['POLLINATIONS_TOKEN']}"
-    body = {
-        "model": model,
-        "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
-        "temperature": temperature,
-        "seed": random.randint(1, 10**9),
-        "private": True,
-    }
-    if want_json:
-        body["response_format"] = {"type": "json_object"}
-    try:
-        r = requests.post("https://text.pollinations.ai/openai", json=body, headers=headers, timeout=TIMEOUT)
-        r.raise_for_status()
-        data = r.json()
-        return data["choices"][0]["message"]["content"]
-    except Exception as e:  # fall back to the simple GET endpoint
-        log.warning("pollinations POST failed (%s); trying GET endpoint", e)
-        url = "https://text.pollinations.ai/" + quote(prompt[:6000])
-        params = {"system": system[:2000], "model": model, "seed": random.randint(1, 10**9), "private": "true"}
+    """Anonymous OpenAI-compatible endpoints (no token, ever). POST only - long prompts in a GET URL give 404."""
+    def call(model: str) -> str:
+        body = {"model": model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+                "temperature": temperature, "seed": random.randint(1, 10**9), "private": True}
         if want_json:
-            params["json"] = "true"
-        r = requests.get(url, params=params, timeout=TIMEOUT)
-        r.raise_for_status()
-        return r.text
+            body["response_format"] = {"type": "json_object"}
+        last = None
+        for url in ("https://text.pollinations.ai/openai", "https://gen.pollinations.ai/v1/chat/completions"):
+            r = requests.post(url, json=body, headers={"Content-Type": "application/json"}, timeout=TIMEOUT)
+            try:
+                _check(r, "pollinations", model)
+                content = r.json()["choices"][0]["message"].get("content") or ""
+                if content.strip():
+                    return content
+                last = LLMError(f"pollinations {model}: empty reply from {url}")
+            except ModelUnavailable as e:
+                last = e
+            except ProviderDisabled as e:   # this host wants a key now: try the other host, then give up
+                last = e
+        if isinstance(last, ProviderDisabled):
+            raise last
+        raise last or LLMError("pollinations: no reply")
+
+    models = [_MODEL_OVERRIDE["pollinations"]] if _MODEL_OVERRIDE.get("pollinations") else []
+    return _try_models("pollinations", models + _models("POLLINATIONS_TEXT_MODEL", POLLINATIONS_MODELS, "pollinations"), call)
 
 
 def _gemini(system: str, prompt: str, temperature: float, want_json: bool) -> str:
     key = os.getenv("GEMINI_API_KEY")
     if not key:
-        raise LLMError("GEMINI_API_KEY not set")
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-    body = {
-        "systemInstruction": {"parts": [{"text": system}]},
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": temperature},
-    }
-    if want_json:
-        body["generationConfig"]["responseMimeType"] = "application/json"
-    r = requests.post(url, params={"key": key}, json=body, timeout=TIMEOUT)
-    r.raise_for_status()
-    data = r.json()
-    return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+        raise ProviderDisabled("GEMINI_API_KEY not set")
+
+    def call(model: str) -> str:
+        body = {"systemInstruction": {"parts": [{"text": system}]},
+                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": temperature}}
+        if want_json:
+            body["generationConfig"]["responseMimeType"] = "application/json"
+        if re.match(r"gemini-(3|4|flash)", model):     # long "thinking" makes 3.x Flash 5-10x slower; not needed here
+            body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": os.getenv("GEMINI_THINKING", "low")}
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=90)
+        for opt in ("thinking", "temperature"):        # a model that rejects an option: drop it and retry once
+            if r.status_code == 400 and opt in r.text.lower():
+                gc = body["generationConfig"]
+                gc.pop("thinkingConfig" if opt == "thinking" else "temperature", None)
+                r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=90)
+        _check(r, "gemini", model)
+        data = r.json()
+        cands = data.get("candidates") or []
+        if not cands:
+            raise ModelUnavailable(f"gemini {model}: no candidates ({str(data.get('promptFeedback', ''))[:120]})")
+        return "".join(p.get("text", "") for p in (cands[0].get("content") or {}).get("parts", []) if not p.get("thought"))
+
+    return _try_models("gemini", _models("GEMINI_MODEL", GEMINI_MODELS, "gemini"), call)
 
 
 def _groq(system: str, prompt: str, temperature: float, want_json: bool) -> str:
     key = os.getenv("GROQ_API_KEY")
     if not key:
-        raise LLMError("GROQ_API_KEY not set")
-    body = {
-        "model": os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
-        "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
-        "temperature": temperature,
-    }
-    if want_json:
-        body["response_format"] = {"type": "json_object"}
-    r = requests.post("https://api.groq.com/openai/v1/chat/completions", json=body,
-                      headers={"Authorization": f"Bearer {key}"}, timeout=TIMEOUT)
-    r.raise_for_status()
-    return r.json()["choices"][0]["message"]["content"]
+        raise ProviderDisabled("GROQ_API_KEY not set")
+
+    def call(model: str) -> str:
+        body = {"model": model,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+                "temperature": temperature, "max_tokens": 8192}
+        if want_json:
+            body["response_format"] = {"type": "json_object"}
+        r = requests.post("https://api.groq.com/openai/v1/chat/completions", json=body,
+                          headers={"Authorization": f"Bearer {key}"}, timeout=TIMEOUT)
+        _check(r, "groq", model)
+        return r.json()["choices"][0]["message"].get("content") or ""
+
+    return _try_models("groq", _models("GROQ_MODEL", GROQ_MODELS, "groq"), call)
 
 
 PROVIDERS: dict[str, Callable] = {"pollinations": _pollinations, "gemini": _gemini, "groq": _groq}
 
 
+def missing_keys() -> list[str]:
+    """Keyed providers whose API key is not present in the environment (secret missing / misnamed)."""
+    return [p for p in ("gemini", "groq") if not (os.getenv(f"{p.upper()}_API_KEY") or "").strip()]
+
+
+_WARNED_KEYS = False
+
+
 def provider_order() -> list[str]:
-    order = ["pollinations", "gemini", "groq"]
+    order = ["gemini", "groq", "pollinations"]
     first = (os.getenv("LLM_PROVIDER") or "").strip().lower()
     if first in order:
         order.remove(first)
         order.insert(0, first)
-    # skip keyed providers without keys
-    return [p for p in order if p == "pollinations" or os.getenv(f"{p.upper()}_API_KEY")]
+    off = {x.strip() for x in (os.getenv("LLM_DISABLE") or "").lower().split(",") if x.strip()}
+    global _WARNED_KEYS
+    if not _WARNED_KEYS:
+        log.info("LLM keys in this job: GEMINI_API_KEY=%s GROQ_API_KEY=%s (order: Gemini -> Groq -> Pollinations)",
+                 "set" if "gemini" not in missing_keys() else "MISSING", "set" if "groq" not in missing_keys() else "MISSING")
+    if not _WARNED_KEYS and missing_keys():
+        log.warning("LLM: no key for %s in this environment - only the remaining providers will be used",
+                    ", ".join(missing_keys()))
+    _WARNED_KEYS = True
+    # skip keyed providers without keys, providers switched off, and providers that refused us this run
+    return [p for p in order if p not in off and p not in _DISABLED
+            and (p == "pollinations" or (os.getenv(f"{p.upper()}_API_KEY") or "").strip())]
 
 
 # --------------------------------------------------------------------------- JSON parsing
@@ -194,7 +293,7 @@ def complete(prompt: str, system: str = "You are a helpful assistant.", temperat
     errors = []
     order = reviewer_order() if reviewer else provider_order()
     if reviewer and order == ["pollinations"]:
-        _MODEL_OVERRIDE["pollinations"] = os.getenv("POLLINATIONS_REVIEW_MODEL", "mistral")
+        _MODEL_OVERRIDE["pollinations"] = os.getenv("POLLINATIONS_REVIEW_MODEL", "openai-fast")
     try:
         return _complete(order, prompt, system, temperature, want_json, retries_per_provider, errors)
     finally:
@@ -203,6 +302,8 @@ def complete(prompt: str, system: str = "You are a helpful assistant.", temperat
 
 def _complete(order, prompt, system, temperature, want_json, retries_per_provider, errors) -> str:
     for name in order:
+        if name in _DISABLED:
+            continue
         fn = PROVIDERS[name]
         for attempt in range(retries_per_provider):
             try:
@@ -211,11 +312,19 @@ def _complete(order, prompt, system, temperature, want_json, retries_per_provide
                     log.info("LLM reply via %s (%d chars)", name, len(out))
                     return out
                 raise LLMError("empty reply")
+            except ProviderDisabled as e:
+                errors.append(f"{name}: {e}")
+                _DISABLED[name] = str(e)
+                log.warning("LLM %s skipped for this run: %s", name, e)
+                break
             except Exception as e:
-                errors.append(f"{name}#{attempt + 1}: {e}")
-                log.warning("LLM %s attempt %d failed: %s", name, attempt + 1, e)
+                errors.append(f"{name}#{attempt + 1}: {str(e)[:400]}")
+                log.warning("LLM %s attempt %d failed: %s", name, attempt + 1, str(e)[:400])
                 time.sleep(3 * (attempt + 1))
-    raise LLMError("All LLM providers failed: " + " | ".join(errors[-6:]))
+    missing = missing_keys()
+    hint = (" | not tried: " + ", ".join(f"{p} ({p.upper()}_API_KEY is empty in this job - add it under Settings > "
+                                         f"Secrets and variables > Actions > Repository secrets)" for p in missing)) if missing else ""
+    raise LLMError("All LLM providers failed: " + " | ".join(errors[-8:]) + hint)
 
 
 def complete_json(prompt: str, system: str, validate: Callable[[dict], str | None] | None = None,

@@ -18,6 +18,30 @@ DRY = os.getenv("NOTIFY_DRY_RUN", "").lower() in ("1", "true", "yes")
 SENT: list[dict] = []   # recorded in dry-run (tests)
 
 
+def once(key: str, text: str, every_days: float | None = None) -> bool:
+    """Send an alert only once (or once per `every_days`). State: data/analytics/alerts_sent.json (committed by the
+    workflows), so the same warning doesn't repeat on every run. Returns True if it was sent now."""
+    from datetime import datetime, timezone
+    from .config import DATA_DIR, load_json, save_json
+    path = DATA_DIR / "analytics" / "alerts_sent.json"
+    state = load_json(path, {}) or {}
+    last = state.get(key)
+    now = datetime.now(timezone.utc)
+    if last:
+        if every_days is None:
+            return False
+        try:
+            if (now - datetime.fromisoformat(last)).total_seconds() < every_days * 86400:
+                return False
+        except ValueError:
+            pass
+    send(text)
+    state[key] = now.isoformat(timespec="seconds")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    save_json(path, state)
+    return True
+
+
 def enabled() -> bool:
     return bool(os.getenv("TELEGRAM_BOT_TOKEN") and os.getenv("TELEGRAM_CHAT_ID"))
 

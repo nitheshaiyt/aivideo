@@ -133,69 +133,168 @@ def _hand(c, x, y, s, press):
     c.restore()
 
 
-def draw_cta(c: skia.Canvas, th: Theme, W: int, H: int, t: float, dur: float = 3.2, subscribed_label: str = "SUBSCRIBED") -> None:
-    """t = local time since the CTA started. Two buttons pop in, a hand taps Subscribe, then Follow."""
+CTA_DEFAULTS = {"seconds": 4.2, "headline": "ENJOYED THIS?", "youtube": "SUBSCRIBE ON YOUTUBE",
+                "facebook": "FOLLOW ON FACEBOOK", "youtube_done": "SUBSCRIBED", "facebook_done": "FOLLOWING",
+                "handle": "@NidhiVerseSimplified"}
+
+
+def _bell(c, x, y, r, col, ring: float = 0.0):
+    """Notification bell (original vector drawing) with optional ring waves."""
+    b = skia.Path()
+    b.moveTo(-r, r * 0.62); b.quadTo(-r * 0.9, -r * 0.95, 0, -r); b.quadTo(r * 0.9, -r * 0.95, r, r * 0.62); b.close()
+    c.save(); c.translate(x, y)
+    c.drawPath(b, skia.Paint(**AA, Color=col))
+    c.drawRect(skia.Rect.MakeXYWH(-r * 1.12, r * 0.55, r * 2.24, r * 0.2), skia.Paint(**AA, Color=col))
+    c.drawCircle(0, r * 0.95, r * 0.22, skia.Paint(**AA, Color=col))
+    c.drawCircle(0, -r * 1.05, r * 0.14, skia.Paint(**AA, Color=col))
+    if ring > 0:
+        wp = skia.Paint(**AA, Style=skia.Paint.kStroke_Style, StrokeWidth=r * 0.16, Color=col,
+                        StrokeCap=skia.Paint.kRound_Cap)
+        wp.setAlphaf(clamp(ring))
+        for side in (-1, 1):
+            for k in (1, 2):
+                rr = r * (1.25 + 0.42 * k)
+                c.drawArc(skia.Rect.MakeXYWH(-rr, -rr * 0.9, 2 * rr, 2 * rr),
+                          (-35 if side > 0 else 215 - 70) + (0 if side > 0 else 0), 70, False, wp)
+    c.restore()
+
+
+def _check(c, x, y, s, col=skia.ColorWHITE):
+    p = skia.Path(); p.moveTo(x - s * 0.5, y); p.lineTo(x - s * 0.12, y + s * 0.38); p.lineTo(x + s * 0.55, y - s * 0.4)
+    c.drawPath(p, skia.Paint(**AA, Style=skia.Paint.kStroke_Style, StrokeWidth=s * 0.22, Color=col,
+                             StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join))
+
+
+def draw_cta(c: skia.Canvas, th: Theme, W: int, H: int, t: float, dur: float = 4.2, subscribed_label: str = "",
+             cfg: dict | None = None) -> None:
+    """Catchy 'Subscribe on YouTube + Follow on Facebook' card. t = seconds since it started.
+    9:16: centred card, stacked buttons. 16:9: compact top banner, buttons side by side.
+    Pop-in with bounce, staggered buttons, a hand taps Subscribe (bell rings) then Follow, gentle bob, pop-out.
+    Icons are original vector drawings in the platforms' colours (no logo image files)."""
     if t < 0 or t > dur:
         return
+    k = {**CTA_DEFAULTS, **(cfg or {})}
+    if subscribed_label:
+        k["youtube_done"] = subscribed_label
     u = min(W, H) / 1080
     port = H > W
-    a = clamp(t / 0.25) * clamp((dur - t) / 0.3)
-    cy = H * (0.735 if port else 0.12)   # portrait: below the captions, above the Shorts UI; clear of speech bubbles
-    bw, bh = (W * 0.4, 112 * u) if port else (W * 0.19, 92 * u)
-    gap = 26 * u
-    xs = [W / 2 - gap / 2 - bw / 2, W / 2 + gap / 2 + bw / 2]
-    tap1, tap2 = 0.9, 1.9
-    f = th.font("title", bh * 0.36)
-    for k, x in enumerate(xs):
-        e = easeOutBack(clamp((t - 0.08 * k) / 0.45), 2.2)
-        c.saveLayerAlpha(None, int(255 * a))
-        c.save()
-        c.translate(x, cy)
-        tp = tap1 if k == 0 else tap2
-        press = math.exp(-((t - tp) / 0.08) ** 2)
-        s = e * (1 - 0.08 * press)
-        c.scale(s, s)
-        done = t > tp
-        col = (skia.Color(255, 0, 0) if not done else skia.Color(90, 90, 100)) if k == 0 else \
-              (skia.Color(24, 119, 242) if not done else skia.Color(90, 90, 100))
+    out = clamp((dur - t) / 0.35)
+    pop = easeOutBack(clamp(t / 0.5), 2.6) * (0.6 + 0.4 * out)
+    alpha = clamp(t / 0.15) * out
+    bob = math.sin(t * 4.2) * 6 * u * clamp((t - 0.6) / 0.4)
+    tap1, tap2 = 1.25, 2.35
+    red, blue, grey = skia.Color(232, 24, 24), skia.Color(24, 119, 242), skia.Color(84, 88, 100)
+    if port:
+        cw, bh = W * 0.84, 128 * u
+        ch = 175 * u + bh * 2 + 28 * u + 100 * u
+        cx, cy = W / 2, H * 0.64
+        btn = [(cx, cy - ch / 2 + 175 * u + bh / 2), (cx, cy - ch / 2 + 175 * u + bh * 1.5 + 28 * u)]
+        bw = cw - 70 * u
+        head_y, handle_y = cy - ch / 2 + 92 * u, cy + ch / 2 - 48 * u
+    else:
+        cw, bh = W * 0.62, 96 * u
+        ch = bh + 170 * u
+        cx, cy = W / 2, H * 0.03 + ch / 2
+        bw = (cw - 90 * u) / 2
+        btn = [(cx - bw / 2 - 15 * u, cy + 26 * u), (cx + bw / 2 + 15 * u, cy + 26 * u)]
+        head_y, handle_y = cy - ch / 2 + 50 * u, None
+    c.saveLayerAlpha(None, int(255 * alpha))
+    c.save()
+    c.translate(cx, cy + bob)
+    c.scale(pop, pop)
+    c.translate(-cx, -cy)
+    card = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(cx - cw / 2, cy - ch / 2, cw, ch), 44 * u, 44 * u)
+    c.drawRRect(card.makeOffset(0, 14 * u), skia.Paint(**AA, Color=skia.Color(0, 0, 0, 90)))
+    c.drawRRect(card, skia.Paint(**AA, Color=skia.Color(255, 255, 255, 246)))
+    c.drawRRect(card, skia.Paint(**AA, Style=skia.Paint.kStroke_Style, StrokeWidth=7 * u, Color=th.color("accent")))
+    # headline with a ringing bell
+    hf = th.font("title", (64 if port else 52) * u)
+    hw = hf.measureText(k["headline"])
+    ring_t = t - tap1
+    ang = math.sin(ring_t * 26) * 24 * math.exp(-ring_t * 2.2) if ring_t > 0 else math.sin(t * 9) * 6
+    bx = cx - hw / 2 - 52 * u
+    c.save(); c.translate(bx, head_y); c.rotate(ang)
+    _bell(c, 0, 0, 26 * u, skia.Color(255, 176, 0), ring=clamp(1 - ring_t / 1.2) if ring_t > 0 else 0)
+    c.restore()
+    gfx.text(c, th, k["headline"], cx + 30 * u, head_y, hf, fill=skia.Color(25, 25, 35))
+    # buttons
+    f = th.font("title", bh * (0.34 if port else 0.33))
+    for i, (x, y) in enumerate(btn):
+        tp = tap1 if i == 0 else tap2
+        e = easeOutBack(clamp((t - 0.22 - 0.14 * i) / 0.45), 3.0)
+        press = math.exp(-((t - tp) / 0.09) ** 2)
+        done = t > tp + 0.05
+        sc = e * (1 - 0.1 * press) * (1 + 0.035 * math.sin(t * 7 + i) * (0 if done else 1) * clamp(t - 0.7))
+        c.save(); c.translate(x, y); c.scale(sc, sc)
         rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-bw / 2, -bh / 2, bw, bh), bh / 2, bh / 2)
-        c.drawRRect(rr.makeOffset(0, 8 * u), skia.Paint(**AA, Color=skia.Color(0, 0, 0, 70)))
+        col = grey if done else (red if i == 0 else blue)
+        c.drawRRect(rr.makeOffset(0, 7 * u), skia.Paint(**AA, Color=skia.Color(0, 0, 0, 70)))
         c.drawRRect(rr, skia.Paint(**AA, Color=col))
-        c.drawRRect(rr, skia.Paint(**AA, Style=skia.Paint.kStroke_Style, StrokeWidth=5 * u, Color=skia.ColorWHITE))
-        lx = -bw / 2 + bh * 0.62
-        if k == 0:
-            c.drawCircle(lx, 0, bh * 0.36, skia.Paint(**AA, Color=skia.ColorWHITE))
-            _yt_logo(c, lx, 0, bh * 0.42)
-            label = subscribed_label if done else "SUBSCRIBE"
-        else:
-            _fb_logo(c, th, lx, 0, bh * 0.62)
-            label = "FOLLOWING" if done else "FOLLOW"
-        gfx.text(c, th, label, lx + bh * 0.42 + (bw - bh * 1.04) / 2, 0, f, fill="#FFFFFF")
-        if done and k == 0:   # bell wiggle
-            ang = math.sin((t - tp) * 25) * 20 * math.exp(-(t - tp) * 3)
-            c.save(); c.translate(bw / 2 - 6 * u, -bh * 0.5); c.rotate(ang)
-            b = skia.Path()
-            r = bh * 0.2
-            b.moveTo(-r, r * 0.6); b.quadTo(-r, -r, 0, -r); b.quadTo(r, -r, r, r * 0.6); b.close()
-            c.drawPath(b, skia.Paint(**AA, Color=th.color("accent")))
-            c.drawCircle(0, r * 0.8, r * 0.25, skia.Paint(**AA, Color=th.color("accent")))
+        # shine sweep
+        q = (t * 0.7 + i * 0.35) % 1.6
+        if q < 1 and not done:
+            c.save(); c.clipRRect(rr, True)
+            sx = -bw / 2 + q * (bw + bh)
+            sp = skia.Path(); sp.moveTo(sx, -bh / 2); sp.lineTo(sx + bh * 0.35, -bh / 2)
+            sp.lineTo(sx - bh * 0.15, bh / 2); sp.lineTo(sx - bh * 0.5, bh / 2); sp.close()
+            c.drawPath(sp, skia.Paint(**AA, Color=skia.Color(255, 255, 255, 60)))
             c.restore()
+        lx = -bw / 2 + bh * 0.58
+        ib = 1 + 0.18 * math.exp(-((t - tp - 0.1) / 0.12) ** 2)       # icon bounce on tap
+        c.save(); c.translate(lx, 0); c.scale(ib, ib)
+        c.drawCircle(0, 0, bh * 0.36, skia.Paint(**AA, Color=skia.ColorWHITE))
+        if i == 0:
+            _yt_logo(c, 0, 0, bh * 0.4)
+        else:
+            _fb_logo(c, th, 0, 0, bh * 0.6)
         c.restore()
+        label = (k["youtube_done"] if i == 0 else k["facebook_done"]) if done else (k["youtube"] if i == 0 else k["facebook"])
+        tx = lx + bh * 0.42 + (bw / 2 - lx - bh * 0.42) / 2
+        fs = gfx.fit_size(th, "title", label, bw - bh * 1.25 - (50 * u if done else 0), f.getSize())
+        lf = th.font("title", fs)
+        gfx.text(c, th, label, tx - (22 * u if done else 0), 0, lf, fill="#FFFFFF")
+        if done:
+            _check(c, tx + lf.measureText(label) / 2 + 12 * u, 0, bh * 0.28)
         c.restore()
-        # sparkles on tap
-        q = t - tp
-        if 0 < q < 0.5:
-            for j in range(8):
-                ang = j * math.tau / 8
-                r = bw * 0.35 + q * 260 * u
-                c.drawCircle(x + math.cos(ang) * r, cy + math.sin(ang) * r * 0.5, 9 * u * (1 - q * 2),
-                             skia.Paint(**AA, Color=th.color("accent")))
-    # the hand moves from button 1 to button 2
-    if t > 0.45:
-        p = ease("easeInOutCubic", clamp((t - 1.2) / 0.5))
-        hx = xs[0] + (xs[1] - xs[0]) * p + bw * 0.18
-        hy = cy + bh * 0.55 + 40 * u * (1 - clamp((t - 0.45) / 0.3))
-        press = max(math.exp(-((t - tap1) / 0.08) ** 2), math.exp(-((t - tap2) / 0.08) ** 2))
-        c.saveLayerAlpha(None, int(255 * a))
-        _hand(c, hx, hy, 140 * u, press)
-        c.restore()
+        qq = t - tp
+        if 0 < qq < 0.6:                                   # confetti burst on tap
+            cols = [th.color("accent"), skia.Color(255, 176, 0), red if i == 0 else blue, skia.Color(40, 200, 120)]
+            for j in range(12):
+                a2 = j * math.tau / 12 + i
+                r = bw * (0.2 if port else 0.3) + qq * 420 * u
+                c.drawCircle(x + math.cos(a2) * r, y + math.sin(a2) * r * 0.55, 10 * u * (1 - qq / 0.6),
+                             skia.Paint(**AA, Color=cols[j % 4]))
+    if handle_y and k.get("handle"):
+        gfx.text(c, th, k["handle"], cx, handle_y, th.font("title", 40 * u), fill=skia.Color(90, 90, 105))
+    c.restore()
+    # hand cursor: slides in, taps Subscribe, moves to Follow, taps
+    if t > 0.7:
+        p = ease("easeInOutCubic", clamp((t - 1.55) / 0.6))
+        hx = btn[0][0] + (btn[1][0] - btn[0][0]) * p + bw * (0.3 if port else 0.22)
+        hy = btn[0][1] + (btn[1][1] - btn[0][1]) * p + bh * 0.42 + 60 * u * (1 - clamp((t - 0.7) / 0.35)) + bob
+        press = max(math.exp(-((t - tap1) / 0.09) ** 2), math.exp(-((t - tap2) / 0.09) ** 2))
+        _hand(c, hx, hy, (150 if port else 120) * u, press)
+    c.restore()
+
+
+def cta_windows(settings: dict, mode: str, duration: float, last_scene_start: float) -> list[tuple[float, float]]:
+    """When the CTA shows. Defaults: Shorts once (end), long videos twice (mid-video + end). settings['cta']:
+    enabled, seconds, short_positions, long_positions (each 'end', 'mid', a 0-1 fraction or seconds > 1)."""
+    cc = settings.get("cta", {}) or {}
+    if not cc.get("enabled", True) or duration < 8:
+        return []
+    d = float(cc.get("seconds", CTA_DEFAULTS["seconds"]))
+    pos = cc.get("short_positions", ["end"]) if mode == "short" else cc.get("long_positions", ["mid", "end"])
+    out = []
+    for p in pos:
+        if p == "end":
+            t0 = max(last_scene_start + 0.3, duration - d - 0.25)
+        elif p == "mid":
+            t0 = duration * 0.5
+        else:
+            v = float(p)
+            t0 = duration * v if v <= 1 else v
+        t0 = max(1.0, min(t0, duration - d - 0.1))
+        if all(abs(t0 - a) > d + 1 for a, _ in out):
+            out.append((round(t0, 2), d))
+    return sorted(out)

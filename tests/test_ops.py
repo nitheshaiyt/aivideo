@@ -122,9 +122,29 @@ def test_mock_upload_all_and_quota(sandbox, tmp_path):
     meta = {"title": "Hello #Shorts", "plain_title": "Hello", "description": "d", "tags": [], "social_caption": "c"}
     at = (datetime.now(timezone.utc) + timedelta(hours=2)).isoformat()
     r = U.upload_all(v, meta, 50, "short", {"youtube": {}}, publish_at=at, thumbnail=th, comment="Q?")
-    assert r["youtube"]["id"].startswith("MOCK") and r["youtube"]["comment_id"] and r["youtube"]["thumbnail"] == "set"
+    assert r["youtube"]["id"].startswith("MOCK") and r["youtube"]["thumbnail"] == "set"
+    assert r["youtube"]["comment_pending"] is True and "comment_id" not in r["youtube"]   # private+scheduled: wait
+    assert [c["video_id"] for c in U.pending_comments()] == [r["youtube"]["id"]]
     assert r["facebook"]["scheduled"] is True
-    assert Q.used() == 1600 + 50 + 50
+    assert Q.used() == 1600 + 50
+
+
+def test_pending_comment_posted_when_public(sandbox, monkeypatch):
+    U, O, Q = sandbox["uploaders"], sandbox["ops"], sandbox["quota"]
+    U.queue_comment("VIDC", "Which fact surprised you?", None)
+    state = {"p": "private"}
+    monkeypatch.setattr(O, "video_status", lambda ids: {"VIDC": {"privacyStatus": state["p"]}})
+    assert O.post_pending_comments({"quota": {}}) == [] and U.pending_comments()      # still private: keep waiting
+    state["p"] = "public"
+    out = O.post_pending_comments({"quota": {}})
+    assert out[0]["comment_id"] and U.pending_comments() == [] and Q.used() == 50
+
+
+def test_notify_once(sandbox):
+    N = sandbox["notify"]
+    assert N.once("k1", "hello") is True
+    assert N.once("k1", "hello") is False
+    assert len([m for m in N.SENT if m.get("text") == "hello"]) == 1
 
 
 def test_verify_flow_store_approve(sandbox, tmp_path):

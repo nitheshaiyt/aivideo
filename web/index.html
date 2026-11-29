@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>NidhiVerse Simplified · Control Panel</title>
+  <title>NS Control Panel · NidhiVerse Simplified</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>🎬 NidhiVerse Simplified <span>control panel</span></h1>
+    <h1>🎬 NidhiVerse Simplified <span>NS Control Panel</span></h1>
     <nav id="nav" hidden>
       <a href="#overview">Overview</a><a href="#manual">Manual</a><a href="#approvals">Approvals</a>
       <a href="#niches">Niches</a><a href="#calendar">Calendar</a><a href="#runs">Runs</a>
@@ -18,7 +18,7 @@
   </header>
 
   <section id="login" class="card narrow">
-    <h2>Log in</h2>
+    <h2>Log in to NS Control Panel</h2>
     <form id="loginForm">
       <input id="password" type="password" placeholder="Admin password" autocomplete="current-password" required>
       <button type="submit">Log in</button>
@@ -65,7 +65,7 @@
         </div>
         <label>Topic (optional) <input id="mTopic" maxlength="200" placeholder="Empty = AI picks a unique, catchy topic"></label>
         <div class="row">
-          <label>Length <input id="mSeconds" type="number" min="15" max="1800" placeholder="seconds (empty = default)"></label>
+          <label>Length <input id="mSeconds" type="number" min="60" max="480" placeholder="Short 60-110 s · Long 300-480 s (empty = default)"></label>
           <label>Style / theme
             <select id="mStyle">
               <option value="">Auto (best pick)</option>
@@ -77,7 +77,7 @@
           <label>Format
             <select id="mVFormat">
               <option value="">Auto (rotation)</option>
-              <option value="standard">Facts</option><option value="quiz">Quiz (Shorts)</option>
+              <option value="standard">Facts</option><option value="quiz">Quiz (Shorts, manual only)</option>
               <option value="myth_fact">Myth vs fact</option><option value="top_list">Top 5 / Top N</option>
               <option value="what_if">What if</option><option value="versus">Versus (Shorts)</option>
             </select></label>

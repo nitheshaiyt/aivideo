@@ -19,6 +19,18 @@ def sh(*a, check=True):
     return subprocess.run(a, check=check, capture_output=True, text=True)
 
 
+def existing(paths):
+    """Only pathspecs git can match: paths that exist now or are tracked (a deleted tracked file must still be
+    staged). A missing pathspec makes `git add` exit 128 and would fail the job after a successful upload."""
+    keep = []
+    for p in paths:
+        if Path(p).exists() or sh("git", "ls-files", "--", p, check=False).stdout.strip():
+            keep.append(p)
+        else:
+            print("skip (not present):", p)
+    return keep
+
+
 def changed(paths):
     out = sh("git", "status", "--porcelain", "--", *paths).stdout.splitlines()
     files = []
@@ -65,18 +77,34 @@ def merge_calendar(theirs: dict, ours: dict) -> dict:
 
 
 def main():
-    msg, paths = sys.argv[1], sys.argv[2:]
-    files = [f for f in changed(paths) if Path(f).exists()]
-    if not files:
+    if len([a for a in sys.argv[1:] if a != "--strict"]) < 1:
+        print("usage: commit_data.py message path [path ...]", file=sys.stderr)
+        return 0
+    argv = [a for a in sys.argv[1:] if a != "--strict"]
+    msg, paths = argv[0], existing(argv[1:])
+    if not paths:
+        print("nothing to commit (no data paths present)")
+        return 0
+    allc = changed(paths)
+    files = [f for f in allc if Path(f).exists()]
+    deleted = [f for f in allc if not Path(f).exists()]     # e.g. a posted pending comment: keep it deleted
+    if not files and not deleted:
         print("nothing to commit")
         return 0
     for attempt in range(5):
-        sh("git", "add", "-A", "--", *paths)
+        r = sh("git", "add", "-A", "--", *existing(paths), check=False)
+        if r.returncode != 0:
+            print("git add failed:", r.stderr.strip()[:300])
+            for p in existing(paths):                   # stage what we can, one path at a time
+                sh("git", "add", "-A", "--", p, check=False)
         if sh("git", "diff", "--cached", "--quiet", check=False).returncode == 0:
             print("nothing to commit")
             return 0
         # bot data never changes the dashboard: skip the Netlify build (each production deploy costs credits)
-        sh("git", "commit", "-m", msg if "[skip netlify]" in msg else msg + " [skip netlify]")
+        c = sh("git", "commit", "-m", msg if "[skip netlify]" in msg else msg + " [skip netlify]", check=False)
+        if c.returncode != 0:
+            print("commit failed:", (c.stderr or c.stdout).strip()[:300])
+            return 0
         if sh("git", "push", check=False).returncode == 0:
             print(f"pushed ({len(files)} files)")
             return 0
@@ -85,8 +113,9 @@ def main():
         for f in files:
             (tmp / f).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(f, tmp / f)
-        sh("git", "fetch", "origin")
         branch = sh("git", "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+        if sh("git", "fetch", "origin", branch, check=False).returncode != 0:
+            continue
         sh("git", "reset", "--hard", f"origin/{branch}")
         for f in files:
             ours_p, dst = tmp / f, Path(f)
@@ -100,10 +129,18 @@ def main():
                 except Exception as e:     # noqa: BLE001
                     print("merge failed, keeping ours:", f, e)
             shutil.copy(ours_p, dst)
+        for f in deleted:
+            Path(f).unlink(missing_ok=True)
         time.sleep(2 + attempt * 3)
     print("could not push after 5 attempts", file=sys.stderr)
     return 1
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        rc = main()
+    except subprocess.CalledProcessError as e:      # never turn a successful upload into a red job
+        print("data commit error:", e, (e.stderr or "")[:300], file=sys.stderr)
+        rc = 1
+    # exit 0 unless asked to be strict: the video is already published; the next run re-commits the data
+    sys.exit(rc if "--strict" in sys.argv else 0)

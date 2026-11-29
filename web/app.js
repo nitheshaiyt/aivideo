@@ -206,3 +206,14 @@ async function loadRuns() {
 $("#refreshRuns").addEventListener("click", loadRuns);
 
 fetch("/api/login").then((r) => r.json()).then((d) => (d.authed ? showApp() : showLogin())).catch(showLogin);
+
+// Length limits follow the chosen format: Shorts 60-110 s, long videos 300-480 s (5-8 min)
+function lengthLimits() {
+  const f = document.querySelector("input[name=format]:checked");
+  const long = f && f.value === "long";
+  const el = $("#mSeconds");
+  el.min = long ? 300 : 60; el.max = long ? 480 : 110;
+  el.placeholder = long ? "300-480 s (empty = 5-8 min auto)" : "60-110 s (empty = auto)";
+}
+document.querySelectorAll("input[name=format]").forEach((r) => r.addEventListener("change", lengthLimits));
+lengthLimits();

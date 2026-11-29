@@ -85,7 +85,51 @@ def voice_scenes(scenes: list[dict], workdir: Path, settings: dict, rate: str) -
             res = synthesize(sc["text"], workdir / f"tts_{i:03d}.mp3", settings.get("voice", "en-US-AndrewNeural"), rate,
                              settings.get("voice_pitch", "+0Hz"))
         sc["audio"], sc["audio_duration"], sc["words_rel"], sc["voice"] = res["path"], res["duration"], res["words"], voice
+        sc["tts_engine"] = res.get("voice", voice)
         total += res["duration"] + settings.get("scene_gap_seconds", 0.12)
+    offline = [":" in str(sc.get("tts_engine")) for sc in scenes]
+    if any(offline) and not all(offline):
+        # edge-tts died part-way: re-voice everything offline so the whole video has one consistent voice
+        from .tts import offline_synthesize
+        log.warning("Mixed TTS engines - re-voicing all %d scenes with the offline voice for consistency", len(scenes))
+        total = 0.0
+        for i, sc in enumerate(scenes):
+            res = offline_synthesize(sc["text"], workdir / f"tts_{i:03d}.mp3", sc.get("voice") or settings.get("voice", ""), rate)
+            sc["audio"], sc["audio_duration"], sc["words_rel"], sc["tts_engine"] = res["path"], res["duration"], res["words"], res["voice"]
+            total += res["duration"] + settings.get("scene_gap_seconds", 0.12)
+    return total
+
+
+def clamp_seconds(seconds: float, mode: str, settings: dict) -> float:
+    cfg = settings["short" if mode == "short" else "long"]
+    lo, hi = (cfg.get("min_seconds", 60), cfg.get("max_seconds", 110)) if mode == "short" else \
+             (cfg.get("min_seconds", 300), cfg.get("max_seconds", 480))
+    return float(max(lo, min(hi, float(seconds))))
+
+
+def duration_window(mode: str, settings: dict, seconds: float | None = None) -> tuple[float, float]:
+    """Narration window. Shorts 60-110 s, long 5-8 min (config). The end card adds ~0.5 s, so Shorts aim a bit lower."""
+    cfg = settings["short" if mode == "short" else "long"]
+    lo, hi = (cfg.get("min_seconds", 60), cfg.get("max_seconds", 110)) if mode == "short" else \
+             (cfg.get("min_seconds", 300), cfg.get("max_seconds", 480))
+    if mode == "short":
+        hi -= 1.5
+    if seconds:
+        return max(lo, seconds * 0.9), min(hi, seconds * 1.1)
+    return float(lo), float(hi)
+
+
+def trim_scenes(scenes: list[dict], total: float, hi: float) -> float:
+    """Drop middle 'fact' scenes (never the hook, the last/CTA scene or format beats) until total <= hi."""
+    gap = 0.12
+    while total > hi and len(scenes) > 6:
+        cands = [i for i in range(len(scenes) - 2, 1, -1) if not scenes[i].get("beat")]
+        if not cands:
+            break
+        i = max(cands[:4], key=lambda j: scenes[j].get("audio_duration", 0))   # one of the later middle scenes
+        total -= scenes[i].get("audio_duration", 0) + gap
+        log.info("Trimming scene %d to fit the %.0fs cap: %r", i, hi, scenes[i]["text"][:60])
+        scenes.pop(i)
     return total
 
 
@@ -164,6 +208,8 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
     t = writer.pick_topic(niche, history, settings, mode, forced_topic=forced, fmt=fmt)
     from .factcheck import FactCheckError, check
     for attempt in range(2):
+        if seconds:                               # manual length is kept inside the channel's window
+            seconds = clamp_seconds(seconds, mode, settings)
         script = writer.write_short(t, niche, settings, fmt, seconds) if mode == "short" else \
             writer.write_long(t, niche, settings, max_sections, fmt, seconds)
         try:
@@ -192,12 +238,16 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
     scenes = script["scenes"]
     rate = settings.get("voice_rate", "+8%")
     total = voice_scenes(scenes, workdir, settings, rate)
-    lo, hi = (seconds * 0.85, seconds * 1.15) if seconds else (cfg.get("min_seconds", 60), cfg.get("max_seconds", 120))
+    lo, hi = duration_window(mode, settings, seconds)
     if not max_sections and (total < lo or total > hi):
         target = (lo + 3) if total < lo else (hi - 3)
         new_pct = max(-15, min(30, _parse_rate(rate) + int(round((total / target - 1) * 100))))
         log.info("Duration %.1fs outside %.0f-%.0fs; re-voicing at rate %s", total, lo, hi, _rate_str(new_pct))
         total = voice_scenes(scenes, workdir, settings, _rate_str(new_pct))
+    if not max_sections and mode == "short" and total > hi:
+        total = trim_scenes(scenes, total, hi)       # hard cap (Shorts window), drop least important middle scenes
+    if not max_sections and (total < lo - 2 or total > hi + 2):
+        log.warning("Narration %.1fs is outside the %.0f-%.0fs window after re-voicing", total, lo, hi)
     log.info("Narration length: %.1fs", total)
 
     # 3) visuals
@@ -221,7 +271,7 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
             from .anim.subjects import resolve_subjects
             t_a = time.time()
             asset_report = resolve_subjects(specs, script["topic"], [sc["text"] for sc in scenes], anim_theme,
-                                            max_subjects=settings.get("assets", {}).get("max_subjects", 4))
+                                            max_subjects=settings.get("assets", {}).get("max_subjects", 6))
             asset_report["seconds"] = round(time.time() - t_a, 1)
         for sc, spec in zip(scenes, specs):
             sc["anim"] = spec
@@ -256,12 +306,10 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
                      "outline_width": c.get("outline_width"), "y_ratio": c.get("y_ratio_short"),
                      "uppercase": c.get("uppercase", True)}
     # CTA windows + poster known before captions so captions avoid them
-    ccfg = settings.get("cta", {})
     cta_w = []
-    if anim_theme is not None and ccfg.get("enabled", True):
-        cta_w.append((max(1.0, scenes[-1]["start"] + 0.3), float(ccfg.get("seconds", 3.2))))
-        if mode == "long" and duration > 90:
-            cta_w.insert(0, (float(ccfg.get("long_first_at", 45)), float(ccfg.get("seconds", 3.2))))
+    if anim_theme is not None:
+        from .anim.thumbnail import cta_windows      # Shorts: once (end); long: twice (mid + end) by default
+        cta_w = cta_windows(settings, mode, duration, scenes[-1]["start"])
     use_poster_flag = anim_theme is not None and mode == "short" and settings.get("poster", {}).get("enabled", True)
     ass = build_ass(scenes, workdir / "captions.ass", w, h, mode, settings,
                     hook_text="" if anim_theme is not None else script["hook_text"],
@@ -325,23 +373,20 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
             log.warning("thumbnail failed: %s", e)
 
     # 7) metadata
-    meta = build_metadata(script, scenes, mode, niche=niche, links=links)
     extra = []
     if script.get("sources"):
         extra.append("Sources:\n" + "\n".join(f"- {s}" for s in script["sources"][:5]))
     fc = script.get("factcheck") or {}
     if fc.get("sources"):
         extra.append("Fact-checked against:\n" + "\n".join(f"- {s}" for s in fc["sources"][:4]))
-    if asset_report.get("credits"):
+    if asset_report.get("credits"):      # CC BY / BY-SA photos legally need their credit line
         extra.append("Image credits:\n" + "\n".join(f"- {c}" for c in asset_report["credits"]))
-    if anim_theme is not None and settings.get("credit_line", True):
+    # Optional text lines (both OFF by default; the YouTube "altered or synthetic content" API flag is still set).
+    if anim_theme is not None and settings.get("credit_line", False):
         extra.append("Emoji graphics: Twemoji (CC-BY 4.0). Music & sound effects: original, generated for this channel.")
-    ai_images = visual_mode != "animated" or any(a.get("source") == "pollinations" for a in asset_report.get("assets", {}).values())
-    if settings.get("ai_disclosure", True):
-        extra.append("Made with AI assistance: AI-written and AI-fact-checked script" +
-                     (" grounded in the sources above" if script.get("sources") else "") +
-                     ", AI narration voices" + (", AI-generated images" if ai_images else "") + ", computer animation.")
-    meta["description"] = (meta["description"] + "\n\n" + "\n\n".join(extra))[:4990] if extra else meta["description"]
+    if settings.get("ai_disclosure", False):
+        extra.append("Made with AI assistance: AI-written and AI-fact-checked script, AI narration voices, computer animation.")
+    meta = build_metadata(script, scenes, mode, niche=niche, links=links, extra=extra, settings=settings)
     meta["synthetic"] = True
     meta["first_comment"] = first_comment(script, mode)
     save_json(workdir / "metadata.json", meta)
@@ -361,7 +406,7 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         results = {"pending_approval": rec["id"]}
         link = os.getenv("DASHBOARD_URL", "").rstrip("/")
         cap = (f"\U0001F440 <b>Review before posting</b> ({mode}, {duration:.0f}s)\n<b>{notify.esc(script['title'])}</b>\n"
-               f"Approve & post on the dashboard" + (f": {link}/#approvals" if link else "."))
+               f"Approve & post in the NS Control Panel" + (f": {link}/#approvals" if link else "."))
         notify.send_video(final_out, cap, fallback_link=(f"{link}/#approvals" if link else notify.run_url()))
     else:
         results = upload_all(final_out, meta, duration, mode, settings, publish_at=publish_at, thumbnail=thumb,
@@ -474,7 +519,6 @@ def _clip_meta(c, script, long_meta, long_id, niche) -> dict:
     link = f"\u25B6 Full video: {script['title']} - https://youtu.be/{long_id}" if long_id else \
         f"\u25B6 Full video on the channel: {script['title']}"
     m = build_metadata(s2, [{"text": "Watch the full video on the channel!"}], "clip", niche=niche, links=[link])
-    m["description"] += "\n\nMade with AI assistance: AI-written script, AI narration voice, computer animation."
     m["synthetic"] = True
     m["first_comment"] = f"\U0001F3AC The full story: https://youtu.be/{long_id}" if long_id else "\U0001F3AC Full video on the channel!"
     m["parent_youtube_id"] = long_id
@@ -506,6 +550,17 @@ def _alert(summary: dict) -> None:
     if (up.get("facebook") or {}).get("id"):
         lines.append(f"Facebook: {up['facebook']['type']} {up['facebook']['id']}" +
                      (" (scheduled)" if up["facebook"].get("scheduled") else ""))
+    if yt.get("comment_pending"):
+        lines.append("\U0001F4AC First comment queued - posted automatically once the video is public")
+    te = str(yt.get("thumbnail_error") or "")
+    if te and ("403" in te or "permission" in te.lower()):
+        # channel not phone-verified: warn ONCE instead of on every upload
+        notify.once("yt_thumbnail_verify",
+                    "\u26A0\uFE0F YouTube won't accept custom thumbnails yet (403): the channel isn't verified. "
+                    "Verify it once at https://www.youtube.com/verify (phone code), then thumbnails work "
+                    "automatically. Until then YouTube picks a frame (Shorts start with a thumbnail-style frame).")
+    elif te and not te.startswith("skipped"):
+        lines.append(f"\u26A0\uFE0F thumbnail: {notify.esc(te[:200])}")
     for k, v in up.items():
         if k.endswith("_error"):
             lines.append(f"\u26A0\uFE0F {k}: {notify.esc(str(v)[:300])}")

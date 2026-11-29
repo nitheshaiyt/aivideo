@@ -4,7 +4,12 @@ After the storyboard is planned, one LLM call reviews every emoji in it: what re
 generic symbol or a specific thing (species, landmark, person, artifact), and does the emoji truly depict it
 (🐻‍❄️ is NOT a tardigrade, 🏛️ is NOT the Colosseum, 🦐 is NOT a mantis shrimp). Specific subjects whose emoji is
 wrong get a real picture from assets.resolve(); if none is found the object is dropped (story shots) or shown as a
-neutral sparkle badge (data shots) rather than as a misleading emoji. Generic subjects keep their emoji.
+neutral sparkle badge (data shots) rather than as a misleading emoji.
+
+Real pictures are preferred (settings.assets.prefer_real_pictures, default on): every specific subject gets a real
+picture even when its emoji is acceptable (🌍 -> a NASA photo of Earth), and concrete generic things that a photo
+shows well ("picturable": an ocean, a volcano, a desert, lightning) get a framed photo card. Only symbols and ideas
+(sparkles, arrows, money, a light bulb as "idea") stay emojis, and an acceptable emoji stays when no picture is found.
 """
 from __future__ import annotations
 
@@ -50,11 +55,15 @@ Below are the emoji pictures planned for an explainer video. For EACH one decide
   thermometer, water drop, heart, rocket as a generic idea, light bulb, globe).
 - "emoji_ok": true ONLY if the emoji literally depicts that exact subject (🦈 for a shark = true; 🐻‍❄️ for a
   tardigrade/"water bear" = false; 🏛️ for the Colosseum = false; 🦐 for a mantis shrimp = false; 🐙 for an octopus = true).
-- "look": 4-10 words describing what the subject looks like (only when specific).
+- "look": 4-10 words describing what the subject looks like (only when specific or picturable).
+- "picturable": true if a real PHOTO would show it better than an emoji: a concrete physical thing, place, landscape,
+  material or natural phenomenon (Earth, the ocean, a volcano, a desert, lightning, ice, a rainforest, a coral
+  reef). false for symbols, ideas, emotions, numbers, UI marks or tiny props (sparkles, arrows, check marks, money,
+  a light bulb meaning "idea", a clock meaning "time", hearts, fire as an effect).
 
 {chr(10).join(lines)}
 
-Return JSON: {{"items": [{{"i": 0, "subject": "...", "specific": true, "emoji_ok": false, "look": "..."}}, ...]}}"""
+Return JSON: {{"items": [{{"i": 0, "subject": "...", "specific": true, "emoji_ok": false, "picturable": true, "look": "..."}}, ...]}}"""
 
     def _v(d):
         return None if isinstance(d.get("items"), list) and d["items"] else "missing 'items'"
@@ -69,8 +78,26 @@ Return JSON: {{"items": [{{"i": 0, "subject": "...", "specific": true, "emoji_ok
     return out
 
 
-def resolve_subjects(specs: list[dict], topic: str, narration: list[str], theme, max_subjects: int = 4) -> dict:
+def _want(v: dict, prefer_real: bool) -> str | None:
+    """'cutout' | 'scenic' | None for one reviewed emoji."""
+    if not v.get("subject"):
+        return None
+    if v.get("specific") and (prefer_real or not v.get("emoji_ok")):
+        return "cutout"
+    if prefer_real and v.get("picturable"):
+        return "scenic"
+    return None
+
+
+def resolve_subjects(specs: list[dict], topic: str, narration: list[str], theme, max_subjects: int | None = None,
+                     prefer_real: bool | None = None) -> dict:
     """Rewrite emoji fields in-place. Returns a report with resolved assets and credit lines."""
+    import os
+    from ..config import load_settings
+    cfg = (load_settings().get("assets") or {})
+    if prefer_real is None:
+        prefer_real = os.getenv("ASSET_PREFER_REAL", str(cfg.get("prefer_real_pictures", True))).lower() not in ("0", "false", "no")
+    max_subjects = max_subjects or int(cfg.get("max_subjects", 6))
     entries = []
     for i, sp in enumerate(specs):
         _walk(sp, i, "", entries)
@@ -88,15 +115,23 @@ def resolve_subjects(specs: list[dict], topic: str, narration: list[str], theme,
     for i, e in enumerate(entries):
         v = verdicts.get(i) or {}
         e["v"] = v
-        if v.get("specific") and not v.get("emoji_ok") and v.get("subject"):
+        kind = _want(v, prefer_real)
+        if kind:
             slug = assets.slugify(v["subject"])
-            w = wanted.setdefault(slug, {"subject": v["subject"], "look": v.get("look", ""), "n": 0, "aliases": set()})
+            w = wanted.setdefault(slug, {"subject": v["subject"], "look": v.get("look", ""), "n": 0, "aliases": set(),
+                                         "scenic": kind == "scenic", "must": False})
             w["n"] += 1
+            w["must"] |= bool(v.get("specific") and not v.get("emoji_ok"))     # wrong emoji: needs a picture most
             if e["ref"].get("subject") and assets.slugify(e["ref"]["subject"]) != slug:
                 w["aliases"].add(e["ref"]["subject"])
     # most used subjects first, bounded so a video never spends minutes on pictures
-    for slug, w in sorted(wanted.items(), key=lambda kv: -kv[1]["n"])[:max_subjects]:
-        meta = assets.resolve(w["subject"], w["look"], style=style, style_hint=hint, aliases=sorted(w["aliases"]))
+    for slug, w in sorted(wanted.items(), key=lambda kv: (not kv[1]["must"], kv[1]["scenic"], -kv[1]["n"]))[:max_subjects]:
+        try:
+            meta = assets.resolve(w["subject"], w["look"], style=style, style_hint=hint, aliases=sorted(w["aliases"]),
+                                  scenic=w["scenic"])
+        except Exception as e:      # a picture problem must never stop the video
+            log.warning("picture lookup failed for '%s': %s", w["subject"], e)
+            meta = None
         if meta:
             report["assets"][slug] = {k: meta.get(k) for k in ("file", "source", "title", "license", "author", "page", "cutout", "quality")}
             cl = assets.credit_line(meta)
@@ -104,14 +139,13 @@ def resolve_subjects(specs: list[dict], topic: str, narration: list[str], theme,
                 report["credits"].append(cl)
     for e in entries:
         v, ref = e["v"], e["ref"]
-        if not (v.get("specific") and not v.get("emoji_ok") and v.get("subject")):
-            report["kept"] += 1
-            continue
-        a = report["assets"].get(assets.slugify(v["subject"]))
+        a = report["assets"].get(assets.slugify(v["subject"])) if _want(v, prefer_real) else None
         if a:
             ref["emoji"] = IMG_PREFIX + a["file"]
             ref["subject"] = v["subject"]
             report["replaced"] += 1
+        elif not (v.get("specific") and not v.get("emoji_ok") and v.get("subject")):
+            report["kept"] += 1          # symbol, or an acceptable emoji with no picture found
         else:
             ref["emoji"] = NEUTRAL
             ref["_drop"] = True

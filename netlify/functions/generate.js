@@ -14,8 +14,9 @@ exports.handler = async (event) => {
     const b = JSON.parse(event.body || "{}");
     const mode = b.format === "long" ? "long" : "short";
     const seconds = Math.round(Number(b.seconds || 0));
-    if (seconds && (mode === "short" ? seconds < 15 || seconds > 180 : seconds < 120 || seconds > 1800))
-      return json(400, { error: mode === "short" ? "Short length must be 15-180 s" : "Long length must be 2-30 min" });
+    // channel window: Shorts 60-110 s (YouTube itself allows up to 3 min), long videos 5-8 min
+    if (seconds && (mode === "short" ? seconds < 60 || seconds > 110 : seconds < 300 || seconds > 480))
+      return json(400, { error: mode === "short" ? "Short length must be 60-110 s" : "Long length must be 300-480 s (5-8 min)" });
     const style = STYLES.includes(String(b.style || "")) ? String(b.style || "") : "";
     const vf = VFORMATS.includes(String(b.video_format || "")) ? String(b.video_format || "") : "";
     const nicheMode = ["default", "custom", "preset", "trend"].includes(b.niche_mode) ? b.niche_mode : "default";

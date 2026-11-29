@@ -10,9 +10,9 @@
     "height": 1920,
     "fps": 30,
     "min_seconds": 60,
-    "max_seconds": 120,
-    "min_words": 175,
-    "max_words": 260,
+    "max_seconds": 110,
+    "min_words": 165,
+    "max_words": 265,
     "scenes": [
       12,
       18
@@ -24,11 +24,11 @@
     "fps": 30,
     "sections": [
       5,
-      7
+      6
     ],
     "words_per_section": [
       150,
-      200
+      175
     ],
     "min_seconds": 300,
     "max_seconds": 480
@@ -74,10 +74,16 @@
   "instagram": {
     "enabled": true
   },
-  "ai_disclosure": true,
+  "ai_disclosure": false,
+  "credit_line": false,
+  "description_footer": [
+    "Subscribe us on Youtube :- https://www.youtube.com/@NidhiVerseSimplified",
+    "Follow us on Facebook :- https://www.facebook.com/NidhiVerseSimplified/"
+  ],
   "assets": {
     "enabled": true,
-    "max_subjects": 4
+    "max_subjects": 6,
+    "prefer_real_pictures": true
   },
   "topics": {
     "candidates": 12,
@@ -167,7 +173,7 @@
   "formats": {
     "short": {
       "standard": 3,
-      "quiz": 2,
+      "quiz": 0,
       "myth_fact": 2,
       "top_list": 2,
       "what_if": 1,
@@ -192,8 +198,20 @@
   },
   "cta": {
     "enabled": true,
-    "seconds": 3.2,
-    "long_first_at": 45
+    "seconds": 4.2,
+    "short_positions": [
+      "end"
+    ],
+    "long_positions": [
+      "mid",
+      "end"
+    ],
+    "headline": "ENJOYED THIS?",
+    "youtube": "SUBSCRIBE ON YOUTUBE",
+    "facebook": "FOLLOW ON FACEBOOK",
+    "youtube_done": "SUBSCRIBED",
+    "facebook_done": "FOLLOWING",
+    "handle": "@NidhiVerseSimplified"
   },
   "poster": {
     "enabled": true,

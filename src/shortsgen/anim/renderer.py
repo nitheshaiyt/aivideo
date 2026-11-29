@@ -64,6 +64,7 @@ class FrameDrawer:
         self.wseed = job.get("seed", 7)
         # animated Subscribe/Follow call-to-action windows [(start, dur)], and an optional thumbnail-style poster
         self.cta = [tuple(x) for x in job.get("cta", [])]
+        self.cta_cfg = job.get("cta_cfg") or {}
         self.poster, self.poster_hold = None, float(job.get("poster_hold", 0.55))
         if job.get("poster") and job.get("f0", 0) < int((self.poster_hold + 0.3) * self.fps):
             from .thumbnail import poster_image
@@ -126,7 +127,7 @@ class FrameDrawer:
             from .thumbnail import draw_cta
             for (t0, d) in self.cta:
                 if t0 <= T <= t0 + d:
-                    draw_cta(c, self.th, self.W, self.H, T - t0, d)
+                    draw_cta(c, self.th, self.W, self.H, T - t0, d, cfg=self.cta_cfg)
         if self.poster is not None and T < self.poster_hold + 0.3:
             # thumbnail-style first frame, then a quick zoom-out + white flash into the video
             q = clamp((T - self.poster_hold) / 0.14)
@@ -158,7 +159,7 @@ class FrameDrawer:
                     if o.get("st") is not None and o["st"] < sc.dur:
                         ev.append((t0 + o["st"], "pop"))
         for (t0, d) in self.cta:
-            ev += [(t0 + 0.1, "pop"), (t0 + 0.9, "ding"), (t0 + 1.9, "pop")]
+            ev += [(t0 + 0.1, "pop"), (t0 + 1.25, "ding"), (t0 + 2.35, "pop")]
         if self.poster is not None:
             ev.append((self.poster_hold, "whoosh"))
         return sorted(ev)
@@ -289,12 +290,17 @@ def render_animation(timeline: list[dict], theme: Theme, W: int, H: int, fps: in
     nseg = max(1, workers * 2)
     bounds = [round(total * k / nseg) for k in range(nseg + 1)]
     scenes = [{"spec": s["spec"], "start": s["start"], "end": s["end"], "words": s["words"], "text": s["text"]} for s in timeline]
+    try:
+        from ..config import load_settings
+        cta_cfg = {k: v for k, v in (load_settings().get("cta") or {}).items() if isinstance(v, str)}
+    except Exception:
+        cta_cfg = {}
     jobs = []
     for k in range(nseg):
         if bounds[k + 1] <= bounds[k]:
             continue
         jobs.append({"W": W, "H": H, "fps": fps, "theme": theme.d, "scenes": scenes, "ambient": ambient or [], "world": world,
-                     "cta": cta or [], "poster": poster,
+                     "cta": cta or [], "cta_cfg": cta_cfg, "poster": poster,
                      "f0": bounds[k], "f1": bounds[k + 1], "out": str(segdir / f"seg_{k:03d}.mp4"),
                      "ff_threads": 1 if workers > 1 else 4})
     t0 = time.time()

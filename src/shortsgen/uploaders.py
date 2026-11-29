@@ -23,6 +23,7 @@ from pathlib import Path
 import requests
 
 from . import quota
+from .config import DATA_DIR, load_json, save_json
 
 log = logging.getLogger("shortsgen.upload")
 GRAPH = f"https://graph.facebook.com/{os.getenv('FB_GRAPH_VERSION', 'v23.0')}"
@@ -141,16 +142,45 @@ def upload_youtube(video: Path, meta: dict, settings: dict, publish_at: str | No
         else:
             out["thumbnail_error"] = "skipped: quota budget"
     if comment:
-        if quota.can(settings, "commentThreads.insert", priority="normal"):
+        if body["status"]["privacyStatus"] != "public":
+            # YouTube refuses comments on private/scheduled videos (403) -> post it once the video is public
+            queue_comment(vid, comment, publish_at)
+            out["comment_pending"] = True
+        elif quota.can(settings, "commentThreads.insert", priority="normal"):
             try:
                 out["comment_id"] = post_comment(vid, comment)
                 out["comment_note"] = "posted as the channel; pin it manually (the API cannot pin comments)"
             except Exception as e:
-                log.warning("first comment failed: %s", e)
-                out["comment_error"] = str(e)[:300]
+                log.warning("first comment failed (%s) - queued for the maintenance job", str(e)[:200])
+                queue_comment(vid, comment, publish_at)
+                out["comment_pending"] = True
         else:
-            out["comment_error"] = "skipped: quota budget"
+            queue_comment(vid, comment, publish_at)
+            out["comment_pending"] = True
     return out
+
+
+COMMENTS_DIR = DATA_DIR / "schedule" / "comments"     # one small file per video (no git conflicts)
+
+
+def queue_comment(video_id: str, text: str, publish_at: str | None = None) -> None:
+    COMMENTS_DIR.mkdir(parents=True, exist_ok=True)
+    save_json(COMMENTS_DIR / f"{video_id}.json", {"video_id": video_id, "text": text, "publish_at": publish_at,
+                                                  "tries": 0})
+
+
+def pending_comments() -> list[dict]:
+    out = []
+    for p in sorted(COMMENTS_DIR.glob("*.json")) if COMMENTS_DIR.exists() else []:
+        d = load_json(p, None)
+        if d:
+            out.append({**d, "_path": str(p)})
+    return out
+
+
+def is_permission_error(e) -> bool:
+    t = str(e).lower()
+    return "403" in t or "insufficient" in t or "forbidden" in t or "permission" in t
 
 
 def set_thumbnail(video_id: str, path: Path) -> str:

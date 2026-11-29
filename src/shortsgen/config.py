@@ -19,6 +19,19 @@ SETTINGS_FILE = CONFIG_DIR / "settings.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
+def user_agent(purpose: str = "bot") -> str:
+    """Wikimedia's User-Agent policy wants a descriptive agent with a way to contact the operator; generic agents
+    (python-requests) and agents without contact info get 403 or are throttled from cloud IPs such as GitHub runners.
+    Set WIKI_CONTACT (an email or URL) to add your own contact; the repo URL is used by default."""
+    repo = os.getenv("GITHUB_REPOSITORY")
+    contact = os.getenv("WIKI_CONTACT") or (f"https://github.com/{repo}" if repo else "https://github.com/nidhiverse")
+    return f"NidhiVerseShortsBot/2.0 ({contact}; educational facts videos; {purpose}) python-requests"
+
+
+def wiki_headers(purpose: str = "bot") -> dict:
+    return {"User-Agent": user_agent(purpose), "Accept": "application/json", "Api-User-Agent": user_agent(purpose)}
+
+
 def now_ist() -> datetime:
     return datetime.now(IST)
 

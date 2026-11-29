@@ -16,7 +16,9 @@ import requests
 from . import llm
 
 log = logging.getLogger("shortsgen.factcheck")
-UA = {"User-Agent": "ai-shorts-generator/1.0 (fact-check; https://github.com/)"}
+from .config import wiki_headers  # noqa: E402
+
+UA = wiki_headers("fact-check")
 
 
 class FactCheckError(RuntimeError):
@@ -27,9 +29,12 @@ def wiki_search(q: str, n: int = 3) -> list[str]:
     try:
         r = requests.get("https://en.wikipedia.org/w/api.php", headers=UA, timeout=20, params={
             "action": "query", "list": "search", "srsearch": q, "srlimit": n, "format": "json", "srprop": ""})
+        if not r.ok:
+            log.warning("Wikipedia search HTTP %s for %r: %s", r.status_code, q, r.text[:160])
+            return []
         return [x["title"] for x in r.json().get("query", {}).get("search", [])]
     except Exception as e:
-        log.debug("wiki search failed: %s", e)
+        log.warning("wiki search failed: %s", e)
         return []
 
 
@@ -45,7 +50,7 @@ def wiki_extract(title: str, chars: int = 3500) -> dict | None:
                 return {"title": t, "text": re.sub(r"\n{2,}", "\n", p["extract"]),
                         "url": "https://en.wikipedia.org/wiki/" + quote(t.replace(" ", "_"))}
     except Exception as e:
-        log.debug("wiki extract failed: %s", e)
+        log.warning("wiki extract failed: %s", e)
     return None
 
 

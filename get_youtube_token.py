@@ -5,7 +5,7 @@
    as client_secret.json  (it is git-ignored).
 2. pip install google-auth-oauthlib
 3. python get_youtube_token.py
-4. A browser opens -> pick the Google account / SamsonFlix channel -> Allow.
+4. A browser opens -> pick the Google account that owns your channel (NidhiVerse Simplified) -> Allow.
 5. Copy the three printed values into GitHub > Settings > Secrets and variables > Actions.
 """
 import json

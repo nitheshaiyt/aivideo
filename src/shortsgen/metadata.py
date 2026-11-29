@@ -85,8 +85,24 @@ def first_comment(script: dict, mode: str) -> str:
     return f"\U0001F447 {q}{extra}{tail}"
 
 
+DEFAULT_FOOTER = ["Subscribe us on Youtube :- https://www.youtube.com/@NidhiVerseSimplified",
+                  "Follow us on Facebook :- https://www.facebook.com/NidhiVerseSimplified/"]
+
+
+def description_footer(settings: dict | None = None) -> list[str]:
+    """settings.json "description_footer": lines added near the end of every YouTube/Facebook description
+    (before the hashtags). [] switches it off."""
+    if settings is None:
+        from .config import load_settings
+        settings = load_settings()
+    v = settings.get("description_footer", DEFAULT_FOOTER)
+    return [str(x) for x in (v if isinstance(v, list) else [v]) if str(x).strip()]
+
+
 def build_metadata(script: dict, scenes: list[dict], mode: str, channel: str = CHANNEL, niche: dict | None = None,
-                   links: list[str] | None = None) -> dict:
+                   links: list[str] | None = None, extra: list[str] | None = None,
+                   settings: dict | None = None) -> dict:
+    """extra: sections (sources, image credits) placed after the text, before the footer links and hashtags."""
     title = script["title"].strip()
     tag_list, hashtags = smart_tags({**script, "mode": mode}, niche)
     script = {**script, "tags": tag_list}
@@ -106,8 +122,11 @@ def build_metadata(script: dict, scenes: list[dict], mode: str, channel: str = C
     if cta:
         parts.append(cta)
     parts.append(f"Subscribe to {channel} for daily mind-blowing facts!")
-    parts.append(" ".join(hashtags))
-    description = "\n\n".join(p for p in parts if p)[:4900]
+    parts += [x for x in (extra or []) if x]
+    footer = "\n".join(description_footer(settings))
+    tail = "\n\n".join(x for x in (footer, " ".join(hashtags)) if x)
+    body = "\n\n".join(p for p in parts if p)
+    description = (body[:4900 - len(tail) - 2] + "\n\n" + tail) if tail else body[:4900]   # footer is never cut off
 
     tags, total = [], 0
     for t in (script.get("tags") or []) + [h.lstrip("#") for h in hashtags]:
@@ -118,7 +137,7 @@ def build_metadata(script: dict, scenes: list[dict], mode: str, channel: str = C
             break
         tags.append(t)
         total += len(t) + 2
-    caption = f"{title}\n\n{script.get('description', '').strip()}\n\n{cta}\n\n{' '.join(hashtags)}".strip()
+    caption = "\n\n".join(x for x in (title, script.get("description", "").strip(), cta, footer, " ".join(hashtags)) if x)
     return {
         "title": title_yt,
         "plain_title": title,

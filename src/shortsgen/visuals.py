@@ -43,9 +43,8 @@ def _pollinations(prompt: str, w: int, h: int, seed: int) -> Image.Image:
     model = os.getenv("POLLINATIONS_IMAGE_MODEL")
     if model:
         params["model"] = model
-    headers = {}
-    if os.getenv("POLLINATIONS_TOKEN"):
-        headers["Authorization"] = f"Bearer {os.environ['POLLINATIONS_TOKEN']}"
+    # anonymous on purpose: POLLINATIONS_TOKEN is reserved for the manual "AI cartoon subjects" style
+    headers = {"User-Agent": "NidhiVerseShorts/1.0 (https://github.com/; educational video tool)"}
     url = "https://image.pollinations.ai/prompt/" + quote(prompt[:900])
     wait = MIN_INTERVAL - (time.time() - _last_request[0])
     if wait > 0:

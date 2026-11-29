@@ -317,14 +317,14 @@ def length_words(seconds: float) -> tuple[int, int]:
 def write_short(topic: dict, niche: dict, settings: dict, fmt: str = "standard", seconds: float | None = None) -> dict:
     cfg = settings["short"]
     lo_s, hi_s = cfg.get("scenes", [12, 18])
-    lo_w, hi_w = cfg.get("min_words", 175), cfg.get("max_words", 260)
+    lo_w, hi_w = cfg.get("min_words", 165), cfg.get("max_words", 265)     # ~62-102 s of narration (60-110 s Short)
     if seconds:                                   # manual trigger "length"
         lo_w, hi_w = length_words(seconds)
         lo_s, hi_s = max(4, int(seconds / 6.5)), max(6, int(seconds / 3.6))
     if fmt == "quiz":
         hi_s += 4
     target = f"{lo_w + (lo_w // 12)}-{hi_w - (hi_w // 14)}"
-    secs_txt = f"about {int(seconds)} seconds" if seconds else "about 70-90 seconds"
+    secs_txt = f"about {int(seconds)} seconds" if seconds else "about 65-100 seconds"
     prompt = f"""Write a YouTube Short script.
 Topic: {topic['topic']}
 Angle: {topic.get('angle') or 'the most surprising angle'}
@@ -373,8 +373,8 @@ Return JSON exactly in this shape (scenes may carry the extra format fields desc
 def write_long(topic: dict, niche: dict, settings: dict, max_sections: int | None = None, fmt: str = "standard",
                seconds: float | None = None) -> dict:
     cfg = settings["long"]
-    lo_sec, hi_sec = cfg.get("sections", [5, 7])
-    lo_w, hi_w = cfg.get("words_per_section", [150, 200])
+    lo_sec, hi_sec = cfg.get("sections", [5, 6])
+    lo_w, hi_w = cfg.get("words_per_section", [150, 175])
     if seconds and not max_sections:              # manual trigger "length": ~1 section per 70 s
         n = max(2, min(14, round((seconds - 50) / 70)))
         lo_sec = hi_sec = n

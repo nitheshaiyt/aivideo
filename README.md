@@ -6,12 +6,12 @@ voiceover, **animates the whole video as motion graphics in a theme you choose**
 
 | | Shorts | Long-form |
 |---|---|---|
-| Format | 1080×1920 vertical, ~60–90 s (hard limit 120 s) | 1920×1080, 5–8 min, chapters |
+| Format | 1080×1920 vertical, 60–110 s (YouTube allows up to 3 min) | 1920×1080, 5–8 min, chapters |
 | Schedule | 4/day, random time in 9–12, 12–15, 15–18, 18–21 IST | Sun / Wed / Fri 8 PM IST |
 | Workflow | `.github/workflows/shorts.yml` | `.github/workflows/longform.yml` |
-| Extras | quiz / myth-vs-fact / Top N / what-if / versus formats | auto-thumbnail, 2–3 Shorts clips per video |
+| Extras | myth-vs-fact / Top N / what-if / versus formats (quiz: manual only) | auto-thumbnail, 2–3 Shorts clips per video |
 
-**Everything is free:** GitHub Actions (runner), Pollinations.ai (LLM + images, no key), Microsoft Edge neural
+**Everything is free:** GitHub Actions (runner), Google Gemini + Groq free tiers (script LLM), Pollinations.ai (anonymous LLM fallback), Microsoft Edge neural
 TTS (`edge-tts`, no key), skia-python (animation renderer), Twemoji icons (CC-BY 4.0), FFmpeg + libass (render/captions), faster-whisper (fallback timings), YouTube Data API,
 Meta Graph API, Telegram Bot API (alerts), Wikipedia (fact-check), Netlify free tier (control panel). Optional free keys: Google Gemini, Groq, Pexels.
 
@@ -92,7 +92,8 @@ Everything below is free. Each feature lists where it lives and what it can or c
   earlier parts, and the maintenance job edits older parts to link the new one (`videos.update`, 50 units).
 
 ### Formats (auto-rotated, never the same twice in a row)
-`standard`, `quiz` (question card, 3 options, 3-2-1 countdown ring with ticks, reveal with confetti),
+`quiz` is **off in the automatic rotation** (`settings.formats.short.quiz = 0`); pick it in a manual trigger or set a
+weight > 0 to bring it back. `standard`, `quiz` (question card, 3 options, 3-2-1 countdown ring with ticks, reveal with confetti),
 `myth_fact` (claim card + MYTH/FACT stamp synced to the spoken word, buzz/ding), `top_list` (Top 5/10 with "#N"
 slams), `what_if`, `versus`. Weights: `settings.formats`. Long videos use `standard`, `myth_fact`, `top_list`,
 `what_if`.
@@ -106,11 +107,19 @@ slams), `what_if`, `versus`. Weights: `settings.formats`. Long videos use `stand
   view velocity is used).
 - **Smart hashtags/SEO**: hashtags and tags from the subject, niche, format and trend terms, deduplicated and ordered by
   specificity (YouTube shows the first 3 hashtags above the title), chapters
-  on long videos, sources and the AI disclosure in the description.
-- **First comment** with a question (posted with `commentThreads.insert`). ⚠️ The API **cannot pin** comments, so
-  pin it in YouTube Studio if you want it pinned.
-- **Animated Subscribe/Follow CTA** (YouTube button → SUBSCRIBED + bell, Facebook Follow → FOLLOWING, hand
-  cursor taps), in 9:16 and 16:9, at the end (and at 45 s on long videos).
+  on long videos, sources, image credits and the footer lines from `settings.description_footer` (YouTube +
+  Facebook links) just before the hashtags. The old Twemoji/music credit line and the "Made with AI assistance"
+  line are off (`settings.credit_line` / `settings.ai_disclosure` = false); the API flag `containsSyntheticMedia`
+  is still sent.
+- **First comment** with a question. YouTube refuses comments on private/scheduled videos (403), so the text is
+  queued in `data/schedule/comments/<video id>.json` and the hourly maintenance job posts it as soon as the video is
+  public. ⚠️ The API **cannot pin** comments, so pin it in YouTube Studio if you want it pinned.
+- **Animated "Subscribe on YouTube + Follow on Facebook" card**: pops in with a bounce, ringing bell, shining
+  buttons, a hand taps SUBSCRIBE (→ SUBSCRIBED ✓) then FOLLOW (→ FOLLOWING ✓), confetti and pop/ding sounds. The
+  icons are original vector drawings in the platforms' colours, not logo files. 9:16 = centred card with stacked
+  buttons and the @handle; 16:9 = compact top banner. **Once per Short (end), twice per long video (mid-video +
+  end).** Configure it under `settings.cta`: `seconds`, `short_positions`, `long_positions` (`"end"`, `"mid"`, a
+  0–1 fraction or seconds), `headline`, `youtube`, `facebook`, `youtube_done`, `facebook_done`, `handle`.
 - **Free music + SFX**: original procedural music (mood picked from the script) **ducked under the narration**
   (sidechain compression), plus pops/whooshes/ticks/dings/buzzes synced to the animation. No copyrighted audio.
 - **Character voices**: each character role gets its own Edge-TTS voice (`settings.character_voices`).
@@ -388,9 +397,19 @@ Monthly totals:
 
 Icons are [Twemoji](https://github.com/jdecked/twemoji) SVGs (graphics CC-BY 4.0). They are downloaded from the
 jsDelivr CDN the first time and cached in `data/icon-cache` (the workflow caches that folder). The required
-credit line, "Emoji graphics: Twemoji (CC-BY 4.0)", is added to every video description automatically.
+credit line in descriptions is now **off** (`settings.credit_line: false`, at your request). CC-BY 4.0 asks for
+attribution, so add one line such as "Emoji graphics: Twemoji (CC-BY 4.0)" to the channel's About section, or set
+`credit_line` back to `true`.
 
 ### Truthful subject pictures (asset resolver)
+**Default (keyless): real pictures first.** With `settings.assets.prefer_real_pictures: true` (env
+`ASSET_PREFER_REAL`), up to `assets.max_subjects` (6) subjects per video are swapped from emoji to a real
+Wikimedia Commons / Wikipedia picture: specific subjects (the Moon, a tardigrade, the Colosseum) as a cut-out,
+or as a rounded **photo card** when no clean cut-out exists (`ASSET_CARD_FALLBACK=1`). "Picturable" generic
+subjects (ocean, volcano, forest) become photo cards. Round subjects such as planets are allowed to be discs. An
+emoji stays only where no suitable openly licensed picture exists. Requests use a descriptive Wikimedia
+User-Agent; set the `WIKI_CONTACT` variable to your email/URL to follow Wikimedia's policy fully.
+
 Emojis are fine for generic ideas (🔥 fire, ⏰ clock), but there is no emoji for a tardigrade, a mantis shrimp or
 the Colosseum. Showing 🐻‍❄️ for a "water bear" looks wrong, so every storyboard goes through a picture check:
 1. The planner tags each object with a `subject` and `specific: true|false`. After planning, one LLM review checks
@@ -504,10 +523,17 @@ are procedural, Twemoji or openly licensed, and music is your own file or none.
    (lets the workflow commit `data/history`).
 
 ### 2. (Optional but recommended) free AI keys
-Pollinations works with no key, but adding a backup LLM makes runs more reliable:
+Script LLM order: **Gemini → Groq → Pollinations (anonymous)**. Each provider tries a chain of current models and
+moves on if one is retired, busy (429/503) or unauthorised:
+Gemini `gemini-3.5-flash`, `gemini-3.5-flash-lite`, `gemini-3.8-flash`, `gemini-flash-latest` (the 2.5 models are
+closed to new users) · Groq `openai/gpt-oss-120b`, `qwen/qwen3.8-27b`, `openai/gpt-oss-20b` (Llama 3.3 70B was
+retired) · Pollinations `openai`, `openai-fast` with **no token** (dropped automatically if it starts asking for one).
+Pin your own with the variables `GEMINI_MODEL` / `GROQ_MODEL` (comma lists), reorder with `LLM_PROVIDER`.
 - **Gemini**: https://aistudio.google.com/apikey → *Create API key* → secret `GEMINI_API_KEY`
 - **Groq**: https://console.groq.com/keys → secret `GROQ_API_KEY`
-- **Pollinations token** (higher limits/better models): https://auth.pollinations.ai → secret `POLLINATIONS_TOKEN`
+- **Pollinations token** (`sk_…`, from https://enter.pollinations.ai): used **only** by the manual "AI cartoon
+  subjects" style (images on gen.pollinations.ai), never by normal runs or text calls. It needs pollen balance:
+  a "Quest balance only" key answers 402. Secret `POLLINATIONS_TOKEN`.
 - **Pexels** (stock-photo fallback): https://www.pexels.com/api/ → secret `PEXELS_API_KEY`
 
 To make Gemini the *first* choice, add a repo **variable** (not secret) `LLM_PROVIDER=gemini`.
@@ -566,9 +592,10 @@ Repo → **Settings → Secrets and variables → Actions**:
 |---|---|
 | `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` | `YOUTUBE_PRIVACY` = `public` / `unlisted` / `private` |
 | `FB_PAGE_ID`, `FB_PAGE_TOKEN` | `TTS_VOICE` (default `en-US-AndrewNeural`) |
-| `IG_USER_ID`, `PUBLIC_VIDEO_BASE_URL` | `LLM_PROVIDER` = `pollinations` / `gemini` / `groq` |
+| `IG_USER_ID`, `PUBLIC_VIDEO_BASE_URL` | `LLM_PROVIDER` = `gemini` / `groq` / `pollinations` (first choice) |
 | `GEMINI_API_KEY`, `GROQ_API_KEY`, `POLLINATIONS_TOKEN`, `PEXELS_API_KEY` | `FB_POST_LONGFORM` = `true` |
 | `FB_APP_ID`, `FB_APP_SECRET` (token health check) | `DASHBOARD_URL` (links in Telegram) |
+| | `GEMINI_MODEL`, `GROQ_MODEL` (optional model pins), `WIKI_CONTACT` (email/URL in the Wikimedia User-Agent) |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | |
 | | `THEME` (e.g. `neon-space`), `VISUAL_MODE` = `animated` / `images`, `RENDER_WORKERS` |
 
@@ -581,7 +608,7 @@ Any uploader whose secrets are missing is simply skipped.
 3. Try **Long-form videos** the same way (20–40 min).
 From now on the cron schedule runs by itself.
 
-### 7. Netlify control panel (set niche / generate now)
+### 7. NS Control Panel on Netlify (set niche / generate now)
 1. GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**:
    Repository access **Only select repositories → ai-shorts-generator**; Permissions: **Contents: Read and write**,
    **Actions: Read and write**. Copy the token.
@@ -674,7 +701,21 @@ Same applies on Meta (unoriginal content rules).
 - The neon theme's glow costs ~30 % more CPU.
 
 ## Troubleshooting
-- **`All LLM providers failed`** — Pollinations was down; add `GEMINI_API_KEY` or `GROQ_API_KEY`.
+- **`All LLM providers failed`** — the message lists each provider/model error. 404 = model retired (set
+  `GEMINI_MODEL`/`GROQ_MODEL`), 401/403 = wrong key, 429/503 = busy. Check `python ops.py health`.
+- **Thumbnail 403 "doesn't have permissions"** — the channel isn't phone-verified: open https://www.youtube.com/verify
+  once. Telegram tells you this one time only (state in `data/analytics/alerts_sent.json`).
+- **First comment 403 on a public video** — the refresh token lacks the `youtube.force-ssl` scope: rerun
+  `python get_youtube_token.py` and update `YOUTUBE_REFRESH_TOKEN`.
+- **edge-tts "No audio was received"** (common on GitHub runners) — the video no longer fails on TTS. Order:
+  edge-tts (kept ≥ 7.2.3) with exponential backoff + jitter and a rate/pitch reset → 2 similar Edge voices
+  (`TTS_FALLBACK_VOICES`) → **Piper** offline neural voice (`en_US-ryan-medium` / `en_US-amy-medium`, ~63 MB, downloaded
+  once and cached by the workflow; `PIPER_VOICE_MALE` / `PIPER_VOICE_FEMALE` to change) → **espeak-ng** (robotic, last
+  resort). If Edge dies part-way, the whole video is re-voiced offline so the voice stays consistent. Word timings for
+  offline voices come from faster-whisper. `TTS_OFFLINE_FALLBACK=0` turns the offline fallback off.
+- **LLM keys** — every run logs `LLM keys in this job: GEMINI_API_KEY=set|MISSING ...`, and the health check fails if a
+  key is missing. (Before fix-1, Gemini/Groq *were* tried, but their old default models — `gemini-2.5-flash`,
+  `llama-3.3-70b-versatile` — now return 404, and the error text started with the Pollinations entry.)
 - **YouTube `invalid_grant`** — refresh token expired/revoked (app left in Testing mode?) → publish the app, rerun `get_youtube_token.py`.
 - **YouTube `quotaExceeded`** — more than ~6 uploads that day; check `python ops.py quota`. The budgeter normally prevents this.
 - **Uploaded but Private** — API project not audited yet (see step 3).

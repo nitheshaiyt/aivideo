@@ -24,7 +24,9 @@ import requests
 from . import llm
 
 log = logging.getLogger("shortsgen.trends")
-UA = {"User-Agent": "SamsonFlixShortsGenerator/1.0 (open-source educational video tool; github.com)"}
+from .config import wiki_headers  # noqa: E402
+
+UA = wiki_headers("trends")
 
 # Hard pre-filter before the LLM ever sees a trend (YouTube / Facebook advertiser + community guidelines).
 UNSAFE = re.compile(

@@ -1,5 +1,6 @@
 # Core (all free / open source)
-edge-tts>=7.0          # Microsoft Edge neural voices, no key
+edge-tts>=7.2.3        # Microsoft Edge neural voices, no key (older versions get "No audio was received")
+piper-tts>=1.3         # offline neural TTS fallback when edge-tts is down (voice model cached, ~63 MB)
 requests>=2.31
 rapidfuzz>=3.6         # fuzzy topic de-duplication
 pillow>=10

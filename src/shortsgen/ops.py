@@ -11,13 +11,15 @@
 from __future__ import annotations
 
 import logging
+import os
 import statistics
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import requests
 
 from . import notify, quota, store
-from .config import DATA_DIR, IST, OUTPUT_DIR, load_json, load_settings, now_ist, save_json
+from .config import DATA_DIR, IST, OUTPUT_DIR, load_json, load_settings, now_ist, save_json, wiki_headers
 from .history import load_history, load_index, record, save_history, save_index
 from .uploaders import (facebook_enabled, facebook_keepalive, facebook_source_url, instagram_enabled, mock, update_video,
                         upload_all, upload_facebook, upload_instagram, video_status, youtube_enabled, youtube_keepalive)
@@ -65,14 +67,30 @@ def health(send: bool = True) -> dict:
             return r["ok"], (r.get("page") or "") + " " + note + (f" {r.get('error')}" if r.get("error") else "")
         checks.append(_ping("Facebook Page token", fb))
     if not mock():
-        checks.append(_ping("Pollinations text", lambda: (lambda r: (r.ok, r.status_code))(
-            requests.get("https://text.pollinations.ai/ping?model=openai", timeout=60))))
+        def llm_chain():
+            from . import llm
+            out = llm.complete('Reply with the word OK.', system="Answer briefly.", retries_per_provider=1)
+            miss = llm.missing_keys()
+            note = f"order {llm.provider_order()}; skipped: {dict(llm._DISABLED) or 'none'}"
+            if miss:      # a missing key is a real problem: Pollinations alone is not reliable
+                return False, note + "; MISSING secrets: " + ", ".join(f"{p.upper()}_API_KEY" for p in miss)
+            return bool(out.strip()), note
+        checks.append(_ping("LLM chain (Gemini -> Groq -> Pollinations)", llm_chain))
+        if os.getenv("POLLINATIONS_TOKEN"):
+            def poll_balance():      # read-only, costs nothing; the token is only used by the cartoon style
+                r = requests.get("https://gen.pollinations.ai/account/balance", timeout=30,
+                                 headers={"Authorization": f"Bearer {os.environ['POLLINATIONS_TOKEN']}"})
+                if not r.ok:
+                    return False, f"HTTP {r.status_code} {r.text[:120]}"
+                bal = r.json().get("balance")
+                return (bal or 0) > 0, f"balance {bal} (used only by the 'AI cartoon subjects' style)"
+            checks.append(_ping("Pollinations key (cartoon style)", poll_balance))
         checks.append(_ping("Wikipedia", lambda: (lambda r: (r.ok, r.status_code))(
             requests.get("https://en.wikipedia.org/api/rest_v1/page/summary/Octopus", timeout=30,
-                         headers={"User-Agent": "ai-shorts-generator health"}))))
+                         headers=wiki_headers("health")))))
         checks.append(_ping("Wikimedia Commons", lambda: (lambda r: (r.ok, r.status_code))(
             requests.get("https://commons.wikimedia.org/w/api.php?action=query&meta=siteinfo&format=json", timeout=30,
-                         headers={"User-Agent": "ai-shorts-generator health"}))))
+                         headers=wiki_headers("health")))))
         checks.append(_ping("Google Trends RSS", lambda: (lambda r: (r.ok, r.status_code))(
             requests.get("https://trends.google.com/trending/rss?geo=US", timeout=30))))
 
@@ -215,6 +233,45 @@ def verify_public(settings) -> list[dict]:
         notify.send(f"{'\U0001F527' if fixed else '\u274C'} <b>Visibility check</b>: {notify.esc(v.get('title'))}\n"
                     f"https://youtu.be/{v['youtube_id']} {notify.esc(msg)}")
     save_index(idx)
+    return out
+
+
+def post_pending_comments(settings) -> list[dict]:
+    """First comments of scheduled/private uploads (YouTube answers 403 on private videos): post them once the video
+    is public. A 403 on a PUBLIC video means the refresh token lacks the youtube.force-ssl scope -> one alert."""
+    from .uploaders import is_permission_error, pending_comments, post_comment
+    items = pending_comments()
+    if not items or not youtube_enabled():
+        return []
+    st = video_status([it["video_id"] for it in items])
+    out = []
+    for it in items:
+        path = Path(it.pop("_path"))
+        s = st.get(it["video_id"])
+        if s is None:                                   # deleted / rejected video: nothing to comment on
+            path.unlink(missing_ok=True)
+            continue
+        if s.get("privacyStatus") != "public":
+            continue
+        if not quota.can(settings, "commentThreads.insert", priority="low"):
+            break
+        try:
+            cid = post_comment(it["video_id"], it["text"])
+            path.unlink(missing_ok=True)
+            out.append({"id": it["video_id"], "comment_id": cid})
+        except Exception as e:
+            it["tries"] = int(it.get("tries", 0)) + 1
+            out.append({"id": it["video_id"], "error": str(e)[:200]})
+            if is_permission_error(e):
+                notify.once("yt_comment_scope",
+                            "⚠️ YouTube refused the first comment on a PUBLIC video (403). The refresh token "
+                            "is missing the <b>youtube.force-ssl</b> permission: run <code>python get_youtube_token.py</code> "
+                            "again (it asks for upload + force-ssl + analytics) and update the YOUTUBE_REFRESH_TOKEN "
+                            "secret. Comments keep waiting until then.", every_days=7)
+            if it["tries"] >= 24 * 7:                   # a week of hourly tries: give up on this one
+                path.unlink(missing_ok=True)
+            else:
+                save_json(path, it)
     return out
 
 
@@ -417,7 +474,8 @@ def crosslink_series(settings) -> list[dict]:
 def maintain() -> dict:
     s = load_settings()
     rep = {}
-    for name, fn in (("verify_public", verify_public), ("ab_titles", ab_titles), ("followups", followups),
+    for name, fn in (("verify_public", verify_public), ("comments", post_pending_comments), ("ab_titles", ab_titles),
+                     ("followups", followups),
                      ("clips", post_clips), ("series", crosslink_series)):
         try:
             rep[name] = fn(s)
