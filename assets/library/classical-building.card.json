@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Classical style building - geograph.org.uk - 7940654.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Classical_style_building_-_geograph.org.uk_-_7940654.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Philip Halling",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "classical building",
+  "slug": "classical-building",
+  "style": "card",
+  "file": "classical-building.card.webp",
+  "aliases": [],
+  "created": "2026-11-29",
+  "size": [
+    512,
+    384
+  ]
+}

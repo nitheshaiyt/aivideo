@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Oil drum at Lahälla.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oil_drum_at_Lah%C3%A4lla.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "W.carter",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "oil barrel",
+  "slug": "oil-barrel",
+  "style": "card",
+  "file": "oil-barrel.card.webp",
+  "aliases": [],
+  "created": "2026-11-29",
+  "size": [
+    512,
+    384
+  ]
+}

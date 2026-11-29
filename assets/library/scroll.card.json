@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Entire Tanakh scroll set.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Entire_Tanakh_scroll_set.png",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Pete unseth",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "scroll",
+  "slug": "scroll",
+  "style": "card",
+  "file": "scroll.card.webp",
+  "aliases": [],
+  "created": "2026-11-29",
+  "size": [
+    512,
+    384
+  ]
+}

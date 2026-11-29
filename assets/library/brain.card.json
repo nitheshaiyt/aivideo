@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Attention deficit hyperactivity disorder - Attention deficit hyperactivity disorder - Reduced brain volume on the left side from ADHD.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Attention_deficit_hyperactivity_disorder_-_Attention_deficit_hyperactivity_disorder_-_Reduced_brain_volume_on_the_left_side_from_ADHD.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "https://www.scientificanimations.com/",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "brain",
+  "slug": "brain",
+  "style": "card",
+  "file": "brain.card.webp",
+  "aliases": [],
+  "created": "2026-11-29",
+  "size": [
+    512,
+    384
+  ]
+}
