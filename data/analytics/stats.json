@@ -1,0 +1,39 @@
+{
+  "at": "2026-11-29T22:44+05:30",
+  "videos": [
+    {
+      "id": null,
+      "title": "What If Texas Secrets Really Controlled History?",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "Hunting Wives Season 2",
+      "published": "2026-11-29T22:28:52+05:30",
+      "privacy": null,
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    }
+  ],
+  "by_niche": {
+    "Interesting Facts Mix": {
+      "videos": 1,
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    }
+  },
+  "top": [],
+  "totals": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+  },
+  "count": 1,
+  "by_format": {
+    "what_if": {
+      "videos": 1,
+      "views": 0
+    }
+  }
+}
