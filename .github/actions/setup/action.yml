@@ -7,7 +7,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-python@v5
+    - uses: actions/setup-python@v7
       with:
         python-version: "3.12"
         cache: pip
@@ -16,30 +16,36 @@ runs:
       shell: bash
       run: |
         sudo apt-get update -qq
-        sudo apt-get install -y -qq ffmpeg libgl1 libegl1 libfontconfig1   # libGL/EGL: needed by the skia-python wheel
+        sudo apt-get install -y -qq ffmpeg libgl1 libegl1 libfontconfig1 espeak-ng   # libGL/EGL: skia-python; espeak-ng: last-resort TTS
         ffmpeg -version | head -1
     - name: Install Python deps
       shell: bash
       run: pip install -r requirements.txt
     - name: Cache emoji icons
       if: inputs.render == 'true'
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: data/icon-cache
         key: icons-${{ github.run_id }}
         restore-keys: icons-
     - name: Cache background-removal model (u2netp, 4.6 MB)
       if: inputs.render == 'true'
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: data/models
         key: models-u2netp-v1
     - name: Cache Whisper model (fallback timings)
       if: inputs.render == 'true'
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ~/.cache/huggingface
         key: whisper-base-en-v1
+    - name: Cache offline TTS voice (Piper, used only if edge-tts fails)
+      if: inputs.render == 'true'
+      uses: actions/cache@v6
+      with:
+        path: data/tts-models
+        key: piper-voices-v1
     - name: Git identity
       shell: bash
       run: |
