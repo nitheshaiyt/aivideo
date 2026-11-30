@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "DART spacecraft model 2.png",
+  "page": "https://commons.wikimedia.org/wiki/File:DART_spacecraft_model_2.png",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA/Johns Hopkins APL",
+  "cutout": "alpha",
+  "quality": 0.76,
+  "subject": "DART spacecraft",
+  "slug": "dart-spacecraft",
+  "style": "photo",
+  "file": "dart-spacecraft.photo.webp",
+  "aliases": [
+    "spacecraft"
+  ],
+  "created": "2026-11-30",
+  "size": [
+    512,
+    393
+  ]
+}

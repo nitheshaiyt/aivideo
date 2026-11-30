@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Dimorphos high res image.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dimorphos_high_res_image.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "National Aeronautics and Space Administration",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Dimorphos",
+  "slug": "dimorphos",
+  "style": "photo",
+  "file": "dimorphos.photo.webp",
+  "aliases": [],
+  "created": "2026-11-30",
+  "size": [
+    475,
+    512
+  ]
+}
