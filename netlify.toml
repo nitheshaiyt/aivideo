@@ -2,11 +2,18 @@
   publish = "web"
   functions = "netlify/functions"
   command = "echo 'static site - no build needed'"
+
   # Credit savers (Netlify credit plans: 15 credits per production deploy, Free = 300 credits/month):
   #  - no build step at all (static files + functions bundled by Netlify)
   #  - bot/data commits carry "[skip netlify]", and this ignore rule cancels any build that doesn't touch the
   #    dashboard itself (exit 0 = skip). Cancelled/ignored builds don't consume credits.
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- web/ netlify/ netlify.toml"
+
+[build.environment]
+  # The repo name (GITHUB_REPO) is not a secret but appears in data/store/index.json run links; without this,
+  # Netlify's secret scanner fails every deploy (and new env vars never reach the functions).
+  SECRETS_SCAN_OMIT_KEYS = "GITHUB_REPO,GITHUB_BRANCH"
+  SECRETS_SCAN_OMIT_PATHS = "data/**,output/**,assets/**"
 
 [functions]
   node_bundler = "esbuild"
