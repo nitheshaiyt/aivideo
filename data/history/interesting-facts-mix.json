@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 3,
+  "category_index": 4,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -88,6 +88,30 @@
         "Why NASA Flattened Half Of This Space Rock"
       ],
       "date": "2026-11-30T11:22:49+05:30"
+    },
+    {
+      "topic": "Netflix Hunting Wives Season 2",
+      "title": "How Netflix's The Hunting Wives Evolved into a Hit",
+      "category": "technology and invention origins",
+      "hook": "THE HUNTING WIVES TRANSFORMED",
+      "format": "standard",
+      "story": "changed_over_time",
+      "kind": "media",
+      "mode": "short",
+      "duration": 105.7,
+      "keywords": [
+        "The Hunting Wives",
+        "The Hunting Wives Season 2",
+        "Netflix",
+        "Brittany Snow",
+        "Malin Akerman",
+        "Cam Gigandet",
+        "Karen Rodriguez",
+        "TV series facts"
+      ],
+      "niche": "Interesting Facts Mix",
+      "pending": "20261130-145538-short",
+      "date": "2026-11-30T15:09:45+05:30"
     }
   ]
 }
