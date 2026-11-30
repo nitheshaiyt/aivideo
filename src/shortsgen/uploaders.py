@@ -133,14 +133,18 @@ def upload_youtube(video: Path, meta: dict, settings: dict, publish_at: str | No
     log.info("YouTube upload OK: %s (%s%s)", out["url"], out["privacy"], f", publishAt {publish_at}" if publish_at else "")
     # custom thumbnail (needs a verified channel; Shorts: API accepts it but the Shorts feed shows a video frame)
     if thumbnail and Path(thumbnail).exists():
-        if quota.can(settings, "thumbnails.set", priority="normal"):
+        if quota.can(settings, "thumbnails.set", priority="critical"):   # thumbnail matters more than reserve
             try:
                 out["thumbnail"] = set_thumbnail(vid, Path(thumbnail))
+                log.info("Thumbnail set OK for %s (%s)", vid, Path(thumbnail).name)
             except Exception as e:
                 log.warning("thumbnails.set failed: %s", e)
                 out["thumbnail_error"] = str(e)[:300]
         else:
+            log.warning("Thumbnail skipped for %s: daily API quota budget too low", vid)
             out["thumbnail_error"] = "skipped: quota budget"
+    else:
+        log.warning("Thumbnail skipped for %s: no thumbnail file (%s)", vid, thumbnail)
     if comment:
         if body["status"]["privacyStatus"] != "public":
             # YouTube refuses comments on private/scheduled videos (403) -> post it once the video is public

@@ -453,6 +453,8 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
 
     # 6) thumbnail: long = 16:9 auto-thumbnail; short = the poster frame as 9:16 image
     thumb = None
+    if anim_theme is None or not poster:
+        log.warning("Thumbnail not rendered: theme=%s poster=%s", anim_theme is not None, bool(poster))
     if anim_theme is not None and poster:
         from .anim.thumbnail import render_png
         tw, th_ = (1280, 720) if mode == "long" else (1080, 1920)
