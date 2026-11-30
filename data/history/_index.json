@@ -87,12 +87,11 @@
       "item_id": "20261130-154146-short",
       "story": "what_would_happen",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "verified": true,
       "public_at": "2026-11-30T18:13+05:30",
       "playlists": [
-        "Shorts"
+        "Shorts",
+        "ocean and deep-sea mysteries"
       ]
     },
     {
@@ -127,8 +126,12 @@
       "item_id": "20261130-180648-short",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-11-30T20:55+05:30",
+      "playlists": [
+        "Shorts",
+        "psychology and brain facts"
+      ]
     },
     {
       "date": "2026-11-30T18:25:41+05:30",
@@ -157,8 +160,12 @@
       "item_id": "20261130-181530-short",
       "story": "what_would_happen",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-11-30T20:55+05:30",
+      "playlists": [
+        "Shorts",
+        "general mind-blowing facts"
+      ]
     }
   ]
 }
