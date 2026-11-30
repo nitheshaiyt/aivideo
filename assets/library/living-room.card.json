@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "IKEA store, Interior design, Living room, Rostov-on-Don, Russia.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:IKEA_store,_Interior_design,_Living_room,_Rostov-on-Don,_Russia.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Vyacheslav Argenberg",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "living room",
+  "slug": "living-room",
+  "style": "card",
+  "file": "living-room.card.webp",
+  "aliases": [],
+  "created": "2026-11-30",
+  "size": [
+    512,
+    384
+  ]
+}
