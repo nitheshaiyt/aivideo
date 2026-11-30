@@ -1,0 +1,50 @@
+{
+  "day": "2026-11-30",
+  "run": "46397499452-1",
+  "used": 103,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-11-30T10:18:15+00:00",
+      "note": "What If You Could See Through Your Own Forehead? #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-11-30T10:18:19+00:00",
+      "note": "Wgv-3QZYr-Q"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-11-30T10:18:28+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-11-30T10:18:29+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-11-30T10:18:29+00:00",
+      "note": "Wwnhanck0O0"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-11-30T10:18:30+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

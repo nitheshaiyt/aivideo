@@ -1,6 +1,7 @@
 {
  "used": [
-  "a575786f09a1"
+  "a575786f09a1",
+  "aa97103e35c5"
  ],
  "recent": [
   {
@@ -14,6 +15,18 @@
     "accessory": "mustache"
    },
    "seed": "Netflix Hunting Wives Season 2|2026-11-30T14:59:30.242754+05"
+  },
+  {
+   "fp": "aa97103e35c5",
+   "look": {
+    "skin": "#FFDCC2",
+    "hair": "#7A4A24",
+    "hair_style": "bob",
+    "shirt": "#6D4C41",
+    "pants": "#311B92",
+    "accessory": "scarf"
+   },
+   "seed": "The deep-sea creature that essentially has a transparent hea"
   }
  ]
 }

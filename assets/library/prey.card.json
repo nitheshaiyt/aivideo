@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Hawk eating prey.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hawk_eating_prey.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Steve Jurvetson",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "prey",
+  "slug": "prey",
+  "style": "card",
+  "file": "prey.card.webp",
+  "aliases": [],
+  "created": "2026-11-30",
+  "size": [
+    512,
+    384
+  ]
+}

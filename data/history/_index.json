@@ -26,7 +26,9 @@
       "ab_titles": [
         "3 Deadly Things If Earth Paused for One Second"
       ],
-      "duration": 87.1
+      "duration": 87.1,
+      "verified": true,
+      "public_at": "2026-11-30T15:48+05:30"
     },
     {
       "date": "2026-11-30T11:22:49+05:30",
@@ -49,7 +51,9 @@
         "source": "Google News SCIENCE",
         "traffic": "",
         "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQSHZlV2JKTWkwOGMzRnliNXdOZ2laN3RQRTNRSFBsNGRBZXktTkxPRVNiM2pyRzFFQUJZcHdhT3BZalE0aWk1NE5lb2Q2RTBKQW56aE5jSFB3eTNibnN5S24yckFHVko4UGFqODJsa050YmRFc1RTVHV4a2VwVDJuZkNtR0huNDBJT2ZUN3lyc3lCUldFdTlKUFJhdkg0T1NmSVR6VTV1WE52Z04za3JTXzBNOE1VMGM0bGNGOVdUdjdPeEhCd1AxSEUzamtzZVg0OVNIUGFTMFY0eXJOSzBrZS1kNnRmSGdXZjQtSWlxNEZ5M2NaWFA3U1phOUZkdw?oc=5"
-      }
+      },
+      "verified": true,
+      "public_at": "2026-11-30T15:48+05:30"
     },
     {
       "date": "2026-11-30T15:09:45+05:30",
@@ -63,6 +67,28 @@
       "pending": "20261130-145538-short",
       "story": "changed_over_time",
       "kind": "media"
+    },
+    {
+      "date": "2026-11-30T15:48:27+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "The deep-sea creature that essentially has a transparent head with barrels for eyes",
+      "title": "What If You Could See Through Your Own Forehead?",
+      "subject": "barreleye fish",
+      "category": "ocean and deep-sea mysteries",
+      "youtube_id": "Wgv-3QZYr-Q",
+      "facebook_id": "1145663007871003",
+      "publish_at": "2026-11-30T16:11:00+05:30",
+      "ab_titles": [
+        "Meet the Fish with a Transparent Head"
+      ],
+      "duration": 78.2,
+      "item_id": "20261130-154146-short",
+      "story": "what_would_happen",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }
