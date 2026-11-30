@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Lightning 14.07.2009 20-42-33.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Lightning_14.07.2009_20-42-33.JPG",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Hansueli Krapf",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "lightning bolt",
+  "slug": "lightning-bolt",
+  "style": "card",
+  "file": "lightning-bolt.card.webp",
+  "aliases": [],
+  "created": "2026-11-30",
+  "size": [
+    512,
+    384
+  ]
+}

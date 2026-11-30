@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 1,
+  "category_index": 2,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -23,6 +23,34 @@
       "niche": "Interesting Facts Mix",
       "pending": "20261129-221902-short",
       "date": "2026-11-29T22:28:52+05:30"
+    },
+    {
+      "topic": "3 Things That Would Happen If Earth Stopped Spinning for 1 Second",
+      "title": "What If Earth Stopped Spinning for Just 1 Second?",
+      "category": "'what if' scenarios",
+      "hook": "ONE SECOND WITHOUT EARTH SPINNING",
+      "subject": "Earth rotation stop",
+      "score": 9.6,
+      "format": "top_list",
+      "mode": "short",
+      "duration": 87.1,
+      "keywords": [
+        "earth stops spinning",
+        "what if earth stopped",
+        "science facts",
+        "space facts",
+        "physics facts",
+        "top 5 facts",
+        "mind blowing facts"
+      ],
+      "publish_at": "2026-11-30T10:50:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "Wodl4V7pc24",
+      "facebook_id": "1197553352599640",
+      "ab_titles": [
+        "3 Deadly Things If Earth Paused for One Second"
+      ],
+      "date": "2026-11-30T08:14:40+05:30"
     }
   ]
 }

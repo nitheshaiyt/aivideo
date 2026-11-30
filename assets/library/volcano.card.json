@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Arenal volcano (70785p).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Arenal_volcano_(70785p).jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Rhododendrites",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "volcano",
+  "slug": "volcano",
+  "style": "card",
+  "file": "volcano.card.webp",
+  "aliases": [],
+  "created": "2026-11-30",
+  "size": [
+    512,
+    384
+  ]
+}
