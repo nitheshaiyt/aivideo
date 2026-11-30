@@ -14,6 +14,7 @@ shows well ("picturable": an ocean, a volcano, a desert, lightning) get a framed
 from __future__ import annotations
 
 import logging
+import re
 
 from .. import llm
 from . import assets
@@ -35,6 +36,13 @@ def _walk(obj, scene: int, parent_ctx: str, out: list):
     elif isinstance(obj, list):
         for x in obj:
             _walk(x, scene, parent_ctx, out)
+
+
+# never photographed, whatever the reviewer says (abstract ideas / people / creative works)
+ABSTRACT = re.compile(r"\b(standard|standards|moral|morals|record|records|history|secret|secrets|power|scandal|"
+                      r"wealth|idea|ideas|concept|society|culture|tradition|rumou?r|truth|lie|love|fear|danger|"
+                      r"success|failure|people|person|man|woman|men|women|crowd|family|elite|celebrity|actor|"
+                      r"actress|show|series|season|episode|film|movie|poster|logo|brand|book|novel|game)\b", re.I)
 
 
 def review(entries: list, topic: str, narration: list[str]) -> dict:
@@ -60,10 +68,20 @@ Below are the emoji pictures planned for an explainer video. For EACH one decide
   material or natural phenomenon (Earth, the ocean, a volcano, a desert, lightning, ice, a rainforest, a coral
   reef). false for symbols, ideas, emotions, numbers, UI marks or tiny props (sparkles, arrows, check marks, money,
   a light bulb meaning "idea", a clock meaning "time", hearts, fire as an effect).
+- "concrete": true ONLY for a concrete, depictable noun: an animal, plant, place, landscape, landmark/building (without
+  people), object, machine, vehicle, food, material, celestial body or natural phenomenon. false for abstract ideas
+  (morals, standards, records, history, secrets, power, scandal, wealth, love, danger, time), people or groups,
+  organisations, brands, logos, and creative works (TV shows, films, books, games - their posters/stills are
+  copyrighted and must never be used).
+- "literal": true if the narration really talks about this physical thing; false if the emoji is a metaphor/symbol for
+  an idea (a piano for "harmony", a scroll for "records", a crown for "power").
+- "era": "modern" if the line is about the present day (a streaming show, smartphones, today's cities), "historical"
+  if about the past, else "timeless". A modern topic must get a modern-looking picture (a flat-screen TV, not a CRT).
 
 {chr(10).join(lines)}
 
-Return JSON: {{"items": [{{"i": 0, "subject": "...", "specific": true, "emoji_ok": false, "picturable": true, "look": "..."}}, ...]}}"""
+Return JSON: {{"items": [{{"i": 0, "subject": "...", "specific": true, "emoji_ok": false, "picturable": true, "concrete": true,
+"literal": true, "era": "timeless", "look": "..."}}, ...]}}"""
 
     def _v(d):
         return None if isinstance(d.get("items"), list) and d["items"] else "missing 'items'"
@@ -79,8 +97,13 @@ Return JSON: {{"items": [{{"i": 0, "subject": "...", "specific": true, "emoji_ok
 
 
 def _want(v: dict, prefer_real: bool) -> str | None:
-    """'cutout' | 'scenic' | None for one reviewed emoji."""
+    """'cutout' | 'scenic' | None for one reviewed emoji. Photos only for concrete, literally meant, depictable
+    things; abstract ideas, people, brands and creative works stay emoji/icons."""
     if not v.get("subject"):
+        return None
+    if v.get("concrete") is False or v.get("literal") is False:
+        return None
+    if ABSTRACT.search(str(v.get("subject"))):
         return None
     if v.get("specific") and (prefer_real or not v.get("emoji_ok")):
         return "cutout"
@@ -119,20 +142,30 @@ def resolve_subjects(specs: list[dict], topic: str, narration: list[str], theme,
         if kind:
             slug = assets.slugify(v["subject"])
             w = wanted.setdefault(slug, {"subject": v["subject"], "look": v.get("look", ""), "n": 0, "aliases": set(),
-                                         "scenic": kind == "scenic", "must": False})
+                                         "scenic": kind == "scenic", "must": False, "era": v.get("era") or "timeless",
+                                         "line": narration[e["scene"]][:160] if e["scene"] < len(narration) else ""})
             w["n"] += 1
             w["must"] |= bool(v.get("specific") and not v.get("emoji_ok"))     # wrong emoji: needs a picture most
             if e["ref"].get("subject") and assets.slugify(e["ref"]["subject"]) != slug:
                 w["aliases"].add(e["ref"]["subject"])
+    used_files: set = set()        # one photo = one subject per video (never the same picture for two things)
+    used_pages: set = set()
     # most used subjects first, bounded so a video never spends minutes on pictures
     for slug, w in sorted(wanted.items(), key=lambda kv: (not kv[1]["must"], kv[1]["scenic"], -kv[1]["n"]))[:max_subjects]:
         try:
             meta = assets.resolve(w["subject"], w["look"], style=style, style_hint=hint, aliases=sorted(w["aliases"]),
-                                  scenic=w["scenic"])
+                                  scenic=w["scenic"], context=f"{topic} | {w['line']}", era=w["era"],
+                                  exclude=used_files)
         except Exception as e:      # a picture problem must never stop the video
             log.warning("picture lookup failed for '%s': %s", w["subject"], e)
             meta = None
+        if meta and (meta.get("file") in used_files or (meta.get("page") and meta.get("page") in used_pages)):
+            log.info("picture for '%s' is already used for another subject in this video - keeping the emoji", w["subject"])
+            meta = None
         if meta:
+            used_files.add(meta.get("file"))
+            if meta.get("page"):
+                used_pages.add(meta["page"])
             report["assets"][slug] = {k: meta.get(k) for k in ("file", "source", "title", "license", "author", "page", "cutout", "quality")}
             cl = assets.credit_line(meta)
             if cl and cl not in report["credits"]:

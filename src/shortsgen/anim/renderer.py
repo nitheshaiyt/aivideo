@@ -309,8 +309,14 @@ def render_animation(timeline: list[dict], theme: Theme, W: int, H: int, fps: in
         outs = [_render_range(j) for j in jobs]
     else:
         ctx = mp.get_context("spawn")
-        with ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as ex:
-            outs = list(ex.map(_render_range, jobs))
+        try:
+            with ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as ex:
+                outs = list(ex.map(_render_range, jobs))
+        except Exception as e:                    # a worker died (OOM, killed): finish in-process instead of failing
+            log.warning("parallel render failed (%s: %s); rendering serially", type(e).__name__, e)
+            for j in jobs:
+                j["ff_threads"] = 2
+            outs = [_render_range(j) for j in jobs]
     (workdir / "segments.txt").write_text("".join(f"file 'segments/{Path(o).name}'\n" for o in outs))
     raw = workdir / "video_raw.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "segments.txt",

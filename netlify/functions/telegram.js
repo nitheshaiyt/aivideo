@@ -1,0 +1,102 @@
+// Telegram approve/reject without opening the dashboard (zero GitHub Actions minutes until you approve).
+//  POST /api/telegram            <- Telegram webhook (inline buttons "Approve & post" / "Reject", or the commands
+//                                   /approve <id>, /reject <id>, /pending). Only accepted when Telegram sends our
+//                                   secret header AND the update comes from TELEGRAM_CHAT_ID.
+//  POST /api/telegram {setup:1}  <- dashboard button (logged in): registers this URL as the bot's webhook.
+// Netlify env vars: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (same values as the GitHub secrets).
+// Optional: TELEGRAM_WEBHOOK_SECRET (else derived from SESSION_SECRET / ADMIN_PASSWORD).
+const crypto = require("crypto");
+const { json, guard, dispatch, getJson } = require("../lib/github");
+
+const BOT = process.env.TELEGRAM_BOT_TOKEN;
+const CHAT = String(process.env.TELEGRAM_CHAT_ID || "");
+
+function hookSecret() {
+  return process.env.TELEGRAM_WEBHOOK_SECRET || crypto.createHash("sha256")
+    .update("tg-hook|" + (process.env.SESSION_SECRET || process.env.ADMIN_PASSWORD || "")).digest("hex").slice(0, 48);
+}
+
+async function tg(method, body) {
+  const r = await fetch(`https://api.telegram.org/bot${BOT}/${method}`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  return r.json().catch(() => ({}));
+}
+
+const cleanId = (s) => String(s || "").trim().replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80);
+
+async function act(id, action) {
+  await dispatch("approve.yml", { id, action, publish_at: "" });
+  return action === "approve" ? `✅ Approved - posting ${id} now (takes a few minutes).` : `🗑 Rejecting ${id}…`;
+}
+
+exports.handler = async (event) => {
+  if (event.httpMethod !== "POST") return json(405, { error: "Method not allowed" });
+  let b = {};
+  try { b = JSON.parse(event.body || "{}"); } catch { return json(400, { error: "bad json" }); }
+
+  // --- dashboard: register the webhook
+  if (b.setup) {
+    const denied = guard(event);
+    if (denied) return denied;
+    if (!BOT || !CHAT) return json(500, { error: "Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Netlify env vars" });
+    const host = event.headers.host || event.headers.Host;
+    const r = await tg("setWebhook", { url: `https://${host}/api/telegram`, secret_token: hookSecret(),
+      allowed_updates: ["message", "callback_query"], drop_pending_updates: true });
+    await tg("setMyCommands", { commands: [{ command: "pending", description: "Videos waiting for approval" },
+      { command: "approve", description: "/approve <id> - post it" }, { command: "reject", description: "/reject <id> - delete it" }] });
+    return json(r.ok ? 200 : 502, { ok: !!r.ok, telegram: r.description || r });
+  }
+
+  // --- Telegram webhook
+  const sent = event.headers["x-telegram-bot-api-secret-token"] || event.headers["X-Telegram-Bot-Api-Secret-Token"] || "";
+  const want = hookSecret();
+  if (!BOT || !CHAT || sent.length !== want.length || !crypto.timingSafeEqual(Buffer.from(sent), Buffer.from(want))) {
+    return json(403, { error: "forbidden" });
+  }
+  try {
+    const cq = b.callback_query;
+    if (cq) {
+      const chat = String(cq.message && cq.message.chat && cq.message.chat.id);
+      if (chat !== CHAT) { await tg("answerCallbackQuery", { callback_query_id: cq.id, text: "Not allowed here" }); return json(200, {}); }
+      const [op, ...rest] = String(cq.data || "").split(":");
+      const id = cleanId(rest.join(":"));
+      const mid = { chat_id: cq.message.chat.id, message_id: cq.message.message_id };
+      if (op === "rj") {           // two-step reject: a stray tap can't delete a video
+        await tg("editMessageReplyMarkup", { ...mid, reply_markup: { inline_keyboard: [[
+          { text: "Yes, delete it", callback_data: `rjy:${id}`.slice(0, 64) }, { text: "Cancel", callback_data: `cx:${id}`.slice(0, 64) }]] } });
+        await tg("answerCallbackQuery", { callback_query_id: cq.id, text: "Tap again to confirm" });
+      } else if (op === "cx") {
+        await tg("editMessageReplyMarkup", { ...mid, reply_markup: { inline_keyboard: [[
+          { text: "✅ Approve & post", callback_data: `ap:${id}`.slice(0, 64) }, { text: "🗑 Reject", callback_data: `rj:${id}`.slice(0, 64) }]] } });
+        await tg("answerCallbackQuery", { callback_query_id: cq.id, text: "Cancelled" });
+      } else if (op === "ap" || op === "rjy") {
+        const text = await act(id, op === "ap" ? "approve" : "reject");
+        await tg("editMessageReplyMarkup", { ...mid, reply_markup: { inline_keyboard: [[
+          { text: op === "ap" ? "✅ Approved - posting…" : "🗑 Rejected", callback_data: "noop" }]] } });
+        await tg("answerCallbackQuery", { callback_query_id: cq.id, text: text.slice(0, 190) });
+      } else {
+        await tg("answerCallbackQuery", { callback_query_id: cq.id });
+      }
+      return json(200, {});
+    }
+    const m = b.message || b.channel_post;
+    if (m && m.text && String(m.chat && m.chat.id) === CHAT) {
+      const [cmd, arg] = m.text.trim().split(/\s+/, 2);
+      const c = cmd.split("@")[0].toLowerCase();
+      let reply = null;
+      if (c === "/approve" || c === "/reject") {
+        const id = cleanId(arg);
+        reply = id ? await act(id, c === "/approve" ? "approve" : "reject") : `Usage: ${c} <id> (see /pending)`;
+      } else if (c === "/pending") {
+        const idx = await getJson("data/store/index.json", { items: [] });
+        const items = ((idx && idx.items) || []).filter((x) => x.kind === "approval");
+        reply = items.length ? "Waiting for approval:\n" + items.map((x) => `• ${x.title} (${x.mode || "video"}) - /approve ${x.id}`).join("\n")
+          : "Nothing waiting for approval.";
+      }
+      if (reply) await tg("sendMessage", { chat_id: m.chat.id, text: reply.slice(0, 4000) });
+    }
+    return json(200, {});
+  } catch (e) {
+    return json(200, { error: e.message });   // 200 so Telegram doesn't retry forever
+  }
+};

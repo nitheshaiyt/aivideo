@@ -30,6 +30,13 @@ def scheduled(mode: str, upload: bool = True, dry: bool = False) -> dict:
     """Cron entry: find the slot this run is for, honour the calendar + clip replacement, render, schedule publish."""
     from . import niches
     settings = load_settings()
+    try:
+        from .control import automation_enabled
+        if not automation_enabled():
+            log.info("Video automation is switched OFF in the NS Control Panel - skipping this %s slot", mode)
+            return {"skipped": "automation off"}
+    except Exception as e:                    # unreadable control state -> behave as before (automation on)
+        log.warning("automation switch unreadable: %s", e)
     slot = schedule.next_slot(mode, settings)
     if not slot:
         log.info("No %s slot due now (%s IST) - nothing to do", mode, now_ist().strftime("%a %H:%M"))

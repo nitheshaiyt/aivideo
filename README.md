@@ -64,7 +64,7 @@ retheme.py                # re-render an existing animated run in another theme 
 assets/fonts/             # Anton, Archivo Black, Lilita One, Poppins, Russo One, Chakra Petch, Abril Fatface,
                           # Courier Prime (all SIL Open Font License, OFL files included)
 assets/geo/               # Natural Earth 110m land polygons (public domain) for the globe/map scene
-.github/workflows/        # shorts, longform, manual, approve, maintenance (hourly), health (daily)
+.github/workflows/        # shorts, longform, manual, approve, maintenance (2x/day + in every Shorts job), health (daily)
 web/ + netlify/functions/ # Netlify control panel (set niche, generate now, see runs)
 ```
 
@@ -77,11 +77,22 @@ Everything below is free. Each feature lists where it lives and what it can or c
 ### Posting schedule (IST)
 | What | When | How it is posted |
 |---|---|---|
-| 4 Shorts/day | one random minute inside **09–12, 12–15, 15–18, 18–21** | rendered ~2 h early by cron (07:00/10:00/13:00/16:00 IST), uploaded **private + `status.publishAt`** so YouTube publishes it on time |
-| 3 long videos/week | **Sun, Wed, Fri 20:00** | rendered from 17:00 IST, uploaded with `publishAt` 20:00 |
-| Long-to-Shorts clips | 2–3 clips cut from every long video, with a link to the long video | stored in the private store; **1 clip per day** at 08:00 or 21:30 IST when quota allows (see quota) |
-| Facebook | same time | Reels are uploaded with `video_state=SCHEDULED` + `scheduled_publish_time` (10 min–30 days ahead); otherwise the hourly maintenance job posts it at the right time |
-| Instagram | same time | the Graph API has no scheduling, so the hourly maintenance job publishes it from the Facebook copy |
+| 4 Shorts/day (default) | one random minute inside **09–12, 12–15, 15–18, 18–21** | rendered ~2 h early by cron (07:00 / 09:30 / 12:00 / 14:30 / 17:00 IST), uploaded **private + `status.publishAt`** so YouTube publishes it on time |
+| 3 or 5 Shorts/day (dashboard preset) | 3 = 09–13, 13–17, 17–21 · 5 = 09–11:30, 11:30–14, 14–16:30, 16:30–19, 19–21:30 | same crons; idle crons stop at a stdlib gate in seconds |
+| 3 long videos/week (default) | **Sun, Wed, Fri 20:00** (2 = Wed + Sun, 4 = Tue, Thu, Sat, Sun) | rendered from 17:00 IST, uploaded with `publishAt` 20:00 |
+| 2 heads-up Shorts per long video | **#1 uploaded Day 2 → public Day 4, #2 uploaded Day 3 → public Day 7** (21:30 IST; Day 1 = the long video's publish day) | rendered together with the long video, parked in the private store, uploaded by the maintenance pass with `publishAt` |
+| Facebook | same time | Reels are uploaded with `video_state=SCHEDULED` + `scheduled_publish_time` (10 min–30 days ahead); otherwise the maintenance pass posts it |
+| Instagram | same time | the Graph API has no scheduling, so the maintenance pass publishes it from the Facebook copy |
+
+**Heads-up Shorts** (promote every long video, also manual ones): a 45–80 s teaser cut from the long video's best
+section, ending with *"Want the whole story? Check out the link in the description for the full video!"* and an
+on-screen "FULL VIDEO: LINK BELOW!" card. The description starts with `👉 FULL VIDEO: https://youtu.be/<id>`, and the
+first comment repeats the link. If the long video waits for approval, its heads-ups wait too and are timed from the
+day it goes live; rejecting the long video deletes them.
+*What the YouTube Data API can and cannot do here (checked 2026-11-30):* it can set the description link and the
+first comment. It **cannot** pin a comment, add info cards or end screens, or set the Shorts **"Related video"**
+link. That field is only in YouTube Studio / the mobile app (open the Short → Edit → Related video). The bot sends
+the long video URL in Telegram so you can add it in 10 seconds if you want.
 
 - **Best posting times are learned**: `ops.py stats` (daily) measures views per hour since publishing, by IST hour,
   and writes `data/analytics/best_times.json`. The random minute inside each window is then weighted toward the
@@ -112,7 +123,7 @@ slams), `what_if`, `versus`. Weights: `settings.formats`. Long videos use `stand
   line are off (`settings.credit_line` / `settings.ai_disclosure` = false); the API flag `containsSyntheticMedia`
   is still sent.
 - **First comment** with a question. YouTube refuses comments on private/scheduled videos (403), so the text is
-  queued in `data/schedule/comments/<video id>.json` and the hourly maintenance job posts it as soon as the video is
+  queued in `data/schedule/comments/<video id>.json` and the maintenance pass (end of every Shorts job + 19:45/22:45 IST) posts it as soon as the video is
   public. ⚠️ The API **cannot pin** comments, so pin it in YouTube Studio if you want it pinned.
 - **Animated "Subscribe on YouTube + Follow on Facebook" card**: pops in with a bounce, ringing bell, shining
   buttons, a hand taps SUBSCRIBE (→ SUBSCRIBED ✓) then FOLLOW (→ FOLLOWING ✓), confetti and pop/ding sounds. The
@@ -154,10 +165,50 @@ openly licensed Commons/Openverse images. AI drawings saved in the library are i
 ### Manual trigger (dashboard)
 Short or Long → niche (default pool, preset, type any niche, or **viral news / trending**) → optional topic →
 optional length → optional style (blank = auto-picked) → optional format → **Direct post** or **Verify before post**.
-- *Verify before post*: the video is rendered, sent to your **Telegram** (bots can send files up to 50 MB; bigger
-  files get a link), and stored privately on GitHub as a **draft release** (draft releases are visible only to
-  people with push access, even in a public repo). Open the dashboard → **Waiting for approval** → download it →
-  **Approve & post** (or Reject, which frees the topic).
+- *Verify before post*: the video is rendered, sent to your **Telegram** with **✅ Approve & post / 🗑 Reject**
+  buttons, and stored privately on GitHub as a **draft release**. Approve from Telegram (tap the button, or send
+  `/approve <id>`, `/reject <id>`, `/pending`) or from the dashboard → **Waiting for approval** (refreshes itself
+  every minute). Reject asks for a second tap.
+  - **Telegram size limit**: the cloud Bot API takes uploads up to 50 MB. A self-hosted Bot API server (2 GB) would
+    require logging the bot out of the cloud API, which breaks the buttons and the dashboard, so it is not used.
+    Videos over 50 MB (typically long videos) are sent as a **compressed 720p preview copy** (2-pass H.264 sized to
+    fit). The full-quality original is what gets posted.
+  - **"Waiting for approval" was empty, root cause:** GitHub lists **draft** releases only to tokens with *push*
+    access. A Netlify `GITHUB_TOKEN` without **Contents: Read and write** silently gets an empty list, and the old
+    page also loaded only once at login. Now every parked video is also written to `data/store/index.json`
+    (committed by the run), the page merges both sources, warns when the token cannot see drafts, and auto-refreshes.
+  - One-time setup for the buttons: Netlify env vars `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` (same values as
+    the GitHub secrets), then dashboard → Approvals → **Enable Telegram Approve / Reject buttons**.
+
+### Dashboard controls (NS Control Panel): automation switch, schedule presets, sheets
+- **Video automation ON/OFF**: pauses scheduled Shorts, long videos and heads-up Shorts (manual runs, approvals
+  and maintenance keep working), with an optional auto-resume date. Asks for confirmation.
+- **Schedule presets**: pick 3/4/5 Shorts a day and 2/3/4 long videos a week, save as named presets, apply for
+  1 week, 2 weeks, 3 weeks, 1 month or 2 months from today. It switches back to the default (4 + 3) by itself on the
+  end date.
+- **Character & style sheets**: paste text or JSON plus up to 4 reference images. Pick them for Shorts, long or both
+  for a period. JSON keys that change the look directly are listed below; any text also goes to the script writer
+  as a creative brief.
+  - Character sheet keys: `skin`, `hair`, `hair_style` (short/spiky/bob/curly/bun/bald), `shirt`, `pants`, `shoes`,
+    `hat` (cap/safari/hardhat/crown/...), `coat`, `beard` (mustache/full), `collar`, `backpack`, `sash`, `palette`.
+  - Style sheet keys: `palette` {primary, secondary, accent} or [3 hex colours], `caption` {primary, keyword, outline}.
+- Everything is stored in the repo (`data/control/control.json`, images in `data/control/sheets/`) through the
+  GitHub API with `[skip netlify]`. Redeploys never reset it, workflows only read it, and a broken file falls back
+  to the defaults instead of stopping videos.
+- **New look every video**: the presenter's skin, hair, hair style, shirt, trousers and accessory are drawn from
+  > 400,000 combinations, and a combination is never used twice (`data/history/cast.json`). Other roles keep their
+  costume with fresh colours.
+- **Private log channel** (`TELEGRAM_LOG_CHAT_ID`): when a video is confirmed public, the bot posts its type
+  (Short / Long / Heads-up), title, URL, go-live date and time (IST), niche, category, format, length and playlists.
+  Create a private channel, add the bot as admin, and use the channel id (`-100…`).
+- **Playlists**: auto-created and kept up to date. *Shorts* / *Full Videos* by type, one per discovery category,
+  and one per series (`settings.playlists`). Needs the `youtube.force-ssl` scope, the same one the first comment
+  needs.
+- **Voice**: `en-US-BrianMultilingualNeural` (narrator) / `en-US-AvaMultilingualNeural`. `settings.pace` =
+  slow / relaxed (default) / normal / brisk / fast. Every scene's mood sets the delivery: dramatic, mysterious and
+  suspense lines are slower and lower with a beat of silence after them; excited and playful lines are a bit
+  faster. (`en-US-AndrewMultilingualNeural` returns no audio for any slower rate or lower pitch, so the bot sends it
+  neutral prosody and applies the pace by time-stretching.)
 
 ### Alerts, health and the dashboard
 - **Telegram** (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`): every upload, every error (with the run link), daily
@@ -175,27 +226,21 @@ optional length → optional style (blank = auto-picked) → optional format →
 
   ![Dashboard](docs/dashboard.png)
 
-### 📊 YouTube quota budgeter (10,000 units/day)
-Costs: upload `videos.insert` 1,600 · `thumbnails.set` 50 · `commentThreads.insert` 50 · `videos.update` 50 ·
-`videos.list`/`channels.list` 1. The day resets at **midnight Pacific** (13:30 IST in winter, 12:30 IST in
-summer). Each run writes its spend to `data/quota/<pacific-day>/<run>.json` (no git conflicts) and checks the total
-before every call.
+### 📊 YouTube quota budgeter
+Since **1 June 2026** `videos.insert` has its **own bucket of 100 uploads/day (1 unit each)**. Everything else
+shares the 10,000-unit pool: `thumbnails.set` 50 · `commentThreads.insert` 50 · `videos.update` 50 ·
+`playlistItems.insert` 50 · `playlists.insert` 50 · `videos.list`/`channels.list`/`playlists.list` 1 (Google's
+[quota table](https://developers.google.com/youtube/v3/determine_quota_cost), checked 2026-11-30). The day resets at
+**midnight Pacific** (13:30 IST in winter, 12:30 IST in summer). Each run writes its spend to
+`data/quota/<pacific-day>/<run>.json` and checks both buckets before every call.
 
-| Day | Plan | Units |
+| Day | Uploads (of 100) | Pool units (of 10,000) |
 |---|---|---|
-| Sun/Wed/Fri | 4 Shorts (4×1,700 with thumbnail + comment) + 1 long (1,700) + upkeep (A/B, verify, stats ≈400) | ≈8,900 |
-| Mon/Tue/Thu/Sat | 4 Shorts + upkeep + **1 clip** (1,650) from the backlog when there is one | ≈8,850 |
+| busiest: 5 Shorts + 1 long + 2 heads-up | 8 | ≈ 8 × (comment 50 + thumbnail 50 + 2–3 playlist adds × 50) + upkeep ≈ 2,400 |
+| default: 4 Shorts (+1 long on Sun/Wed/Fri) (+heads-ups) | 4–7 | ≈ 1,500–2,200 |
 
-`python ops.py plan-week` simulates the week: each long adds 3 clips (9/week), and up to ~11 clips/week can be
-posted, so the backlog stays small.
-
-Priority when quota is tight: scheduled Shorts > long > manual > clips > A/B swaps/comments/cross-links.
-If the clip backlog grows beyond 3, the 09–12 slot posts a clip instead of a fresh Short (max once a day).
-`python ops.py quota` shows today's usage and `python ops.py plan-week` shows the weekly plan.
-**To post more**, request a quota increase (free): Google Cloud console → *IAM & Admin → Quotas* (YouTube Data API
-v3, "Queries per day") → or the [YouTube API Services audit & quota extension form](https://support.google.com/youtube/contact/yt_api_form).
-Describe it as an uploader for your own channel and list the daily calls above. The same form also completes the
-**audit that lifts the private-only lock** on new API projects.
+Quota is no longer the bottleneck; GitHub Actions minutes are (see the minute budget below).
+Priority when the pool is tight: scheduled uploads > comments > playlists / A/B swaps / cross-links.
 
 ### API limitations (honest list)
 - **Pinning comments**: not possible via the YouTube API; the bot only posts the first comment.
@@ -257,7 +302,7 @@ uses only a few credits a month:
    optional `GITHUB_BRANCH` → redeploy. Then apply the credit-saving settings above (turn AI features off).
 8. **Test**: Actions → *Manual video* → post `verify` → check Telegram + dashboard approval → *Approve & post*.
    Then Actions → *Health check* → all green on Telegram.
-9. Leave it: Shorts (4/day), long videos (Sun/Wed/Fri), maintenance (hourly), health + stats (daily) run by
+9. Leave it: Shorts (4/day), long videos (Sun/Wed/Fri), maintenance (inside Shorts jobs + 2 gated runs a day), health + stats (daily) run by
    themselves.
 
 ---
@@ -377,23 +422,50 @@ python retheme.py output/runs/<run> --theme neon-space --seconds 20   # same vid
 4. Commit the file. The theme then appears in the Netlify panel's theme dropdown automatically.
 
 ### Render time vs free Actions minutes
-Measured with the rich 2D cartoon mode (`RENDER_WORKERS=4`): a 72 s Short (2,147 frames, 1080×1920) renders its
-animation in ~28 s (~75–80 fps). The full render with captions and audio takes ~44 s, and the whole pipeline (LLM,
-TTS, render) ~1.7 min. In CPU terms that is ~55–80 ms per frame (worlds ~15–30 ms, ~4 ms per character, plus
-effects). The neon theme's glow costs ~30 % more. A 94 s landscape test in vintage-history took 2.4 min, because its
-grain and flicker overlays are heavier; a 6 min long video takes ~10–12 min locally. Expected on GitHub runners:
+Measured locally on 2026-11-30 (8-core box, `RENDER_WORKERS=4`): the "Hunting Wives Season 2" Short (80.5 s,
+2,416 frames, 1080×1920) took **148 s for the whole pipeline**: research + LLM ≈ 20 s, TTS ≈ 56 s, animation 38 s
+(63 fps), captions/mix/encode 25 s. GitHub runners: **private repos get 2 vCPU**, public repos 4 vCPU.
 
-| | Public repo (4 vCPU) | Private repo (2 vCPU) |
+| Job (private repo, 2 vCPU) | Billed minutes (setup + run) |
+|---|---|
+| Scheduled Short | ~6–8 |
+| Long video (5–8 min) + 2 heads-up Shorts rendered in the same job | ~20–30 |
+| Cron with nothing due (stops at the stdlib gate before installing) | 1 |
+| Maintenance pass inside a Shorts job | +0.5–1 |
+| Standalone maintenance (2 a day, gated) | 1 (idle) – 2 |
+| Health + stats (2 a day) | ~2 each |
+| Manual video / Approve | ~7 / ~3 |
+
+**Is hourly maintenance needed? No.** It used to run 24×/day. GitHub rounds **every job up to a whole minute**, so
+it cost ≥ 720 and in practice ~1,400 billed minutes/month, which is most of the 2,000 free private-repo minutes.
+Its work (public checks after `publishAt`, deferred first comments, playlists, log channel, heads-up uploads,
+A/B swaps, follow-ups) is now done at the end of every Shorts job (07:00–17:00 IST). A standalone run happens only
+at **19:45 and 22:45 IST** for the evening publishes, and it exits at the gate when nothing is due.
+Trade-off: an evening Facebook fallback post or visibility fix can happen up to ~3 h later than before.
+
+**Monthly minute budget (private repo, default schedule, 30 days):**
+
+| Item | Minutes |
+|---|---|
+| 120 Shorts × ~7 | ~840 |
+| ~13 long videos (+26 heads-ups rendered inside) × ~25 | ~325 |
+| idle gated crons (Shorts 17:00 slot + 4 non-long days a week) | ~50 |
+| standalone maintenance 60 runs | ~90 |
+| health + stats 60 runs | ~120 |
+| ~20 manual videos + approvals | ~150 |
+| **Total** | **≈ 1,575 of 2,000** |
+
+The 5-a-day preset adds ~210 min/month and 4 long a week adds ~110, so both together come close to the limit for a
+month. A **public** repo has unlimited minutes (4 vCPU, faster). `RENDER_WORKERS` sets parallelism.
+
+### Free AI / open-source tools: what helps on CPU runners (honest assessment)
+| Tool | Verdict | Why |
 |---|---|---|
-| Short, animated | ~4–6 min per job including setup | ~6–8 min |
-| Long (5–8 min), animated | ~15–25 min | ~25–40 min |
-| Short, images mode | ~8–12 min (waits on the image API) | same |
-
-Monthly totals:
-- 4 Shorts/day plus 3 long/week ≈ **1,200–1,500 min/month** on a private repo, which fits the free 2,000 minutes
-  but leaves little room for manual runs.
-- On a public repo, minutes are unlimited.
-- Set the `RENDER_WORKERS` variable to change parallelism (default: number of CPUs).
+| **LTX-Video / LTX-2.x** (AI video) | ❌ not feasible | Needs a CUDA GPU. On a 2-vCPU / 8 GB runner the 2B model does not fit comfortably in RAM and a few seconds of 512p video would take tens of minutes to hours, so one Short would use most of a day's minutes. |
+| **ComfyUI + SD / Flux** (AI images) | ❌ on runners | CPU SDXL takes minutes per image plus a 2–7 GB model download per run (cache limit 10 GB). The free **Pollinations** API (already used for the *AI cartoon subjects* style) is the practical route. |
+| **Blender** | ❌ | Eevee needs a GPU. Cycles on CPU takes minutes per frame, and a Short has ~2,400 frames. |
+| **Remotion** | ➖ no gain | It is a React/headless-Chrome renderer, slower on CPU than the skia renderer here, and needs a company licence above 3 people. |
+| **Done instead (free, cheap):** | ✅ | expressive Multilingual neural voices + mood-based pace/pitch + dramatic pauses, broadcast voice mastering (EQ, de-esser, compressor, −14 LUFS), scene-mood-driven music, finishing grade + sharpen, a new character look every video, photo cards with Ken Burns, parallax worlds, 5 transition styles, particles, camera moves (all CPU, +~3 s per Short) |
 
 Icons are [Twemoji](https://github.com/jdecked/twemoji) SVGs (graphics CC-BY 4.0). They are downloaded from the
 jsDelivr CDN the first time and cached in `data/icon-cache` (the workflow caches that folder). The required
@@ -591,12 +663,13 @@ Repo → **Settings → Secrets and variables → Actions**:
 | Secrets (only add what you use) | Variables (optional) |
 |---|---|
 | `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` | `YOUTUBE_PRIVACY` = `public` / `unlisted` / `private` |
-| `FB_PAGE_ID`, `FB_PAGE_TOKEN` | `TTS_VOICE` (default `en-US-AndrewNeural`) |
+| `FB_PAGE_ID`, `FB_PAGE_TOKEN` | `TTS_VOICE` (default `en-US-BrianMultilingualNeural`) |
 | `IG_USER_ID`, `PUBLIC_VIDEO_BASE_URL` | `LLM_PROVIDER` = `gemini` / `groq` / `pollinations` (first choice) |
 | `GEMINI_API_KEY`, `GROQ_API_KEY`, `POLLINATIONS_TOKEN`, `PEXELS_API_KEY` | `FB_POST_LONGFORM` = `true` |
 | `FB_APP_ID`, `FB_APP_SECRET` (token health check) | `DASHBOARD_URL` (links in Telegram) |
 | | `GEMINI_MODEL`, `GROQ_MODEL` (optional model pins), `WIKI_CONTACT` (email/URL in the Wikimedia User-Agent) |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | |
+| `TELEGRAM_LOG_CHAT_ID` (private log channel: one post per video when it goes public; secret or variable) | |
 | | `THEME` (e.g. `neon-space`), `VISUAL_MODE` = `animated` / `images`, `RENDER_WORKERS` |
 
 Any uploader whose secrets are missing is simply skipped.
@@ -662,7 +735,7 @@ Flags: `--visual-mode animated|images`, `--theme NAME|path.json`, `--niche` (one
 ---
 
 ## Free-tier limits (know these)
-- **YouTube Data API**: 10,000 quota units/day; one upload ≈ 1,600 units → **~6 uploads/day**. See the quota budgeter above.
+- **YouTube Data API**: 100 uploads/day (own bucket since June 2026) + 10,000 units/day for everything else. See the quota budgeter above.
   Quota resets at midnight Pacific time (~1:30 PM IST).
 - **GitHub Actions**: public repo = **unlimited** minutes. Private = **2,000 min/month**.
   - Animated mode (default): a Short costs ≈ 4–8 min and a long video ≈ 15–40 min, so the schedule fits in a

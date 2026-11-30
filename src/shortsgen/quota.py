@@ -2,7 +2,7 @@
 
 The default quota is 10,000 units per project per day, reset at midnight PACIFIC time. Costs we use
 (developers.google.com/youtube/v3/determine_quota_cost):
-  videos.insert 1600 (counted as ~1600; Google lists 100 for the call + upload, but quota dashboards bill 1600)
+  videos.insert: own bucket since 1 June 2026 (100 uploads/day, 1 unit each) - not part of the 10,000-unit pool
   thumbnails.set 50, videos.update 50, commentThreads.insert 50, videos.list 1, channels.list 1,
   playlistItems.insert 50, search.list 100 (never used).
 Every call is logged to data/quota/<pacific-date>.json (committed by the workflows) so all jobs of one Pacific day
@@ -16,8 +16,13 @@ from datetime import datetime, timedelta, timezone
 from .config import DATA_DIR, load_json, save_json
 
 log = logging.getLogger("shortsgen.quota")
-COST = {"videos.insert": 1600, "thumbnails.set": 50, "videos.update": 50, "commentThreads.insert": 50,
-        "videos.list": 1, "channels.list": 1, "playlistItems.insert": 50, "playlists.insert": 50}
+# Since 1 June 2026 videos.insert is charged to its OWN bucket (100 uploads/day, 1 unit each) and no longer to the
+# shared 10,000-unit pool (developers.google.com/youtube/v3/determine_quota_cost, checked 2026-11-30).
+# Its pool cost is therefore 0 here; uploads are counted separately against UPLOADS_DAILY.
+UPLOADS_DAILY = 100
+COST = {"videos.insert": 0, "thumbnails.set": 50, "videos.update": 50, "commentThreads.insert": 50,
+        "videos.list": 1, "channels.list": 1, "playlistItems.insert": 50, "playlists.insert": 50,
+        "playlists.list": 1}
 DAILY = 10000
 QUOTA_DIR = DATA_DIR / "quota"
 
@@ -81,9 +86,16 @@ def remaining(settings: dict) -> int:
     return limit(settings) - used()
 
 
+def uploads_today(day: str | None = None) -> int:
+    d = QUOTA_DIR / _day(day)
+    return sum(int((load_json(f, {}) or {}).get("uploads", 0)) for f in (d.glob("*.json") if d.exists() else []))
+
+
 def spend(op: str, n: int = 1, note: str = "") -> None:
     led = ledger()
     cost = COST.get(op, 1) * n
+    if op == "videos.insert":
+        led["uploads"] = int(led.get("uploads", 0)) + n
     led["used"] = int(led.get("used", 0)) + cost
     led["calls"].append({"op": op, "n": n, "cost": cost, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                          "note": note[:80]})
@@ -97,6 +109,9 @@ def can(settings: dict, *ops: str, priority: str = "normal") -> bool:
     reserve = {"critical": 0, "scheduled": int(q.get("reserve_units", 300)),
                "normal": int(q.get("reserve_units", 300)),
                "low": int(q.get("reserve_units", 300)) + int(q.get("low_priority_reserve", 1700))}.get(priority, 300)
+    if "videos.insert" in ops and uploads_today() + ops.count("videos.insert") > int(
+            settings.get("quota", {}).get("uploads_daily", UPLOADS_DAILY)):
+        return False
     return remaining(settings) - need >= reserve
 
 

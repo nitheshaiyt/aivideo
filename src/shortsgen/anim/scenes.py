@@ -164,14 +164,8 @@ class TitleScene(Scene):
         # title words pop one by one
         maxw = self.bw * (0.96 if port else 0.9)
         fs = 150 * u if port else 120 * u
-        f = th.font("title", fs)
-        lines = gfx.wrap(f, title, maxw, 3)
-        while len(lines) > 3 or any(f.measureText(l) > maxw for l in lines):
-            fs *= 0.9
-            f = th.font("title", fs)
-            lines = gfx.wrap(f, title, maxw, 3)
-            if fs < 50 * u:
-                break
+        # shrink to fit 3 lines instead of cutting words off ("VOLCANOES CREATE GIANT...")
+        f, lines, fs = gfx.fit_lines(lambda z: th.font("title", z), title, maxw, 3, fs, 56 * u, 0.92)
         lh = fs * 1.08
         ty0 = self.cy + self.bh * (0.2 if port else 0.24) - (len(lines) - 1) * lh / 2
         k = 0
@@ -683,11 +677,7 @@ class CharacterScene(Scene):
         if say:
             be = gfx.entrance(th, t, 0.3, "pop")
             bw = self.bw * (0.58 if port else 0.42)
-            f = th.font("title", 84 * u)
-            lines = gfx.wrap(f, say, bw * 0.84, 3)
-            while any(f.measureText(l) > bw * 0.84 for l in lines) and f.getSize() > 40 * u:
-                f = th.font("title", f.getSize() * 0.9)
-                lines = gfx.wrap(f, say, bw * 0.84, 3)
+            f, lines, _ = gfx.fit_lines(lambda z: th.font("title", z), say, bw * 0.84, 3, 84 * u, 40 * u)
             bh = len(lines) * f.getSize() * 1.1 + 70 * u
             bx = self.cx + self.bw * (0.18 if port else 0.12)
             by = self.cy - self.bh * (0.24 if port else 0.2)

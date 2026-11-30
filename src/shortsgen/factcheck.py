@@ -68,23 +68,56 @@ def _query_terms(script: dict) -> list[str]:
     return [k for k, _ in sorted(freq.items(), key=lambda x: -x[1]) if freq[k] > 0] or sorted(base)
 
 
-def gather(script: dict, max_pages: int = 4) -> list[dict]:
+def relevance(page: dict, script: dict) -> float:
+    """How much a page is about the video's subject: share of the subject's core words found in the page TITLE
+    (full weight) or its first 300 characters (half weight)."""
+    from .research import core_tokens, overlap
+    r = script.get("research") or {}
+    subj = ((r.get("name") if r.get("strict") else None) or script.get("subject") or r.get("name")
+            or script.get("topic") or "")
+    if not core_tokens(subj):
+        return 1.0
+    t = overlap(subj, page.get("title", ""))
+    lead = overlap(subj, page.get("text", "")[:300])
+    return max(t, 0.5 * lead + 0.5 * t, 0.6 * lead)
+
+
+def gather(script: dict, max_pages: int = 4, min_rel: float = 0.75) -> list[dict]:
+    """Wikipedia pages that are ABOUT the subject. The researched article comes first; search hits must pass the
+    relevance threshold (entity match), so 'Hunting season' can never check a script about 'The Hunting Wives'."""
+    pages: list[dict] = []
+    wiki = (script.get("research") or {}).get("wiki")
+    if wiki:
+        p = wiki_extract(wiki, 6000)
+        if p:
+            p["relevance"] = 1.0
+            pages.append(p)
     terms = _query_terms(script)
-    queries = [q for q in (script.get("subject"), " ".join(terms[:3]), terms[0] if terms else None) if q]
+    queries = [q for q in (script.get("subject_name"), script.get("subject"), " ".join(terms[:3]),
+                           terms[0] if terms else None) if q]
     titles: list[str] = []
     for q in dict.fromkeys(queries):
         for t in wiki_search(q, 4):
             low = t.lower()
             if low.startswith("list of") or "(disambiguation)" in low or "episode" in low:
                 continue
-            if terms and not any(k[:5] in low for k in terms[:4]):     # page must be about our subject
-                continue
-            if t not in titles:
+            if t not in titles and all(t != p["title"] for p in pages):
                 titles.append(t)
-        if len(titles) >= max_pages:
+        if len(titles) >= max_pages * 2:
             break
-    pages = [p for p in (wiki_extract(t) for t in titles[:max_pages + 2]) if p]
-    return [p for p in pages if not _off_topic(p, script)][:max_pages]
+    for t in titles:
+        if len(pages) >= max_pages:
+            break
+        p = wiki_extract(t)
+        if not p or _off_topic(p, script):
+            continue
+        rel = relevance(p, script)
+        if rel < min_rel:
+            log.info("fact-check: skip %r (relevance %.2f < %.2f)", p["title"], rel, min_rel)
+            continue
+        p["relevance"] = round(rel, 2)
+        pages.append(p)
+    return pages
 
 
 # A page whose lead says it is a team / band / film / fictional character is about a namesake, not the subject
@@ -109,7 +142,7 @@ def check(script: dict, settings: dict | None = None) -> dict:
         rep["skipped"] = "disabled"
         script["factcheck"] = rep
         return rep
-    pages = gather(script, int(cfg.get("max_pages", 4)))
+    pages = gather(script, int(cfg.get("max_pages", 4)), float(cfg.get("min_relevance", 0.75)))
     if not pages:
         rep.update(ok=True, skipped="no Wikipedia pages found")
         script["factcheck"] = rep
@@ -128,10 +161,12 @@ NARRATION:
 {listing}
 
 For every line that contains a factual error, an exaggeration presented as fact, a wrong number/name/date, or a claim
-that contradicts the sources, return a fix. Do NOT touch lines that are correct, opinions, questions, jokes or calls to
+that CLEARLY contradicts the sources, return a fix. Only use a source that is about the SAME subject as the line - a
+page about a different thing with a similar name is never evidence. If no source covers a line, leave it alone unless
+it is certainly false. Give the number of the source you used ("source": n, or 0 for well-established knowledge). Do NOT touch lines that are correct, opinions, questions, jokes or calls to
 action. A fix must keep the same meaning, tone and roughly the same length (+-20% words), stay punchy, and must keep any
 quiz/myth/fact wording ("Myth or fact", "Three, two, one", "Number 3") intact.
-Return JSON: {{"issues": [{{"n": <line number>, "problem": "...", "fixed": "corrected line", "severity": "minor|major"}}],
+Return JSON: {{"issues": [{{"n": <line number>, "problem": "...", "fixed": "corrected line", "source": 1, "severity": "minor|major"}}],
 "verdict": "pass|fixed|fail"}}"""
     try:
         data = llm.complete_json(prompt, "You are a meticulous fact-checker. Reply with strict JSON only.",
@@ -144,7 +179,9 @@ Return JSON: {{"issues": [{{"n": <line number>, "problem": "...", "fixed": "corr
         return rep
     rep["checked"] = len(scenes)
     unfixable = 0
-    for it in data.get("issues") or []:
+    cap = int(cfg.get("max_rewrites", max(2, len(scenes) // 4)))
+    issues = sorted(data.get("issues") or [], key=lambda it: 0 if str(it.get("severity", "")).lower() == "major" else 1)
+    for it in issues:
         try:
             n = int(it.get("n")) - 1
         except (TypeError, ValueError):
@@ -154,10 +191,24 @@ Return JSON: {{"issues": [{{"n": <line number>, "problem": "...", "fixed": "corr
         new = re.sub(r"\s+", " ", str(it.get("fixed") or "")).strip()
         old = scenes[n]["text"]
         ow, nw = len(old.split()), len(new.split())
+        try:
+            src_i = int(it.get("source") or 0)
+        except (TypeError, ValueError):
+            src_i = 0
+        page = pages[src_i - 1]["title"] if 1 <= src_i <= len(pages) else None
+        major = str(it.get("severity", "")).lower() == "major"
+        if not page and not major:                     # minor nit without a source: never rewrite on a hunch
+            rep["flagged"].append({"n": n + 1, "text": old, "problem": "unsourced minor: " + str(it.get("problem", ""))[:180]})
+            continue
+        if len(rep["fixed"]) >= cap:
+            rep["flagged"].append({"n": n + 1, "text": old, "problem": "rewrite cap reached: " + str(it.get("problem", ""))[:180]})
+            continue
         if new and new != old and 0.6 * ow <= nw <= 1.5 * ow + 3:
+            log.info("fact-check line %d fixed via %s: %r -> %r", n + 1, page or "general knowledge (major)", old[:80], new[:80])
             scenes[n]["text"] = new
             scenes[n]["keywords"] = [k for k in scenes[n].get("keywords", []) if k.lower() in new.lower()]
-            rep["fixed"].append({"n": n + 1, "old": old, "new": new, "problem": str(it.get("problem", ""))[:200]})
+            rep["fixed"].append({"n": n + 1, "old": old, "new": new, "problem": str(it.get("problem", ""))[:200],
+                                 "source": page})
         else:
             rep["flagged"].append({"n": n + 1, "text": old, "problem": str(it.get("problem", ""))[:200]})
             if str(it.get("severity", "")).lower() == "major":
@@ -166,7 +217,7 @@ Return JSON: {{"issues": [{{"n": <line number>, "problem": "...", "fixed": "corr
     rep["ok"] = unfixable <= int(cfg.get("max_unfixable", 1))
     script["factcheck"] = rep
     log.info("Fact-check: %d lines checked, %d fixed, %d flagged (%s)", rep["checked"], len(rep["fixed"]),
-             len(rep["flagged"]), ", ".join(p["title"] for p in pages))
+             len(rep["flagged"]), ", ".join(f"{p['title']} ({p.get('relevance', 1)})" for p in pages))
     if not rep["ok"]:
         raise FactCheckError(f"{unfixable} major unfixable claims: {rep['flagged'][:3]}")
     return rep

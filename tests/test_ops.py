@@ -57,13 +57,19 @@ def test_quota_ledger_and_budget(sandbox):
     Q = sandbox["quota"]
     s = {"quota": {"daily_limit": 10000, "reserve_units": 300}}
     assert Q.can(s, "videos.insert")
-    for _ in range(5):
+    for _ in range(5):                                          # uploads: own bucket (100/day), not the 10k pool
         Q.spend("videos.insert")
+    assert Q.used() == 0 and Q.uploads_today() == 5
+    for _ in range(160):
+        Q.spend("thumbnails.set")                               # 8000 units of the shared pool
     assert Q.used() == 8000
-    assert Q.can(s, "videos.insert", priority="critical") and not Q.can(s, "videos.insert", "videos.insert")
-    assert not Q.can(s, "videos.insert", priority="low")       # low priority keeps a bigger reserve
+    assert Q.can(s, "thumbnails.set", priority="critical") and Q.can(s, "videos.insert")
+    assert not Q.can(s, "thumbnails.set", priority="low")       # low priority keeps a bigger reserve
+    for _ in range(95):
+        Q.spend("videos.insert")
+    assert not Q.can(s, "videos.insert", priority="critical")   # 100 uploads a day max
     plan = Q.plan_day({"quota": {}, "schedule": {}}, 2, 5)    # Wednesday = long day
-    assert plan["long"] == 1 and plan["clips"] == 0 and plan["units_planned"] <= 10000
+    assert plan["long"] == 1 and plan["clips"] <= 1 and plan["units_planned"] <= 10000
 
 
 def test_niche_providers(sandbox):
@@ -126,7 +132,7 @@ def test_mock_upload_all_and_quota(sandbox, tmp_path):
     assert r["youtube"]["comment_pending"] is True and "comment_id" not in r["youtube"]   # private+scheduled: wait
     assert [c["video_id"] for c in U.pending_comments()] == [r["youtube"]["id"]]
     assert r["facebook"]["scheduled"] is True
-    assert Q.used() == 1600 + 50
+    assert Q.used() == 50 and Q.uploads_today() == 1                 # thumbnail; upload in its own bucket
 
 
 def test_pending_comment_posted_when_public(sandbox, monkeypatch):
@@ -245,3 +251,101 @@ def test_plan_week_bounded(sandbox):
         backlog = w["Sun"]["clip_backlog_after"]
         assert all(p["units_planned"] <= 10000 - 300 for p in w.values())
     assert backlog <= 8
+
+
+def test_headsup_day2_day4_day3_day7(sandbox, tmp_path):
+    St, O, H = sandbox["store"], sandbox["ops"], sandbox["history"]
+    IST = timezone(timedelta(hours=5, minutes=30))
+    vid = tmp_path / "h.mp4"
+    vid.write_bytes(b"0" * 2000)
+    H.add_index({"title": "Long one", "youtube_id": "LONG1", "item_id": "L1", "publish_at": "2026-12-06T20:00:00+05:30",
+                 "mode": "long", "niche": "Interesting Facts Mix"})
+    for n, (u, p) in enumerate(((1, 3), (2, 6)), 1):
+        St.put("headsup", f"L1-h{n}", {"mode": "clip", "title": f"Teaser {n}", "n": n, "parent_item": "L1",
+                                         "parent_title": "Long one", "parent_youtube_id": None, "base_date": None,
+                                         "upload_after_days": u, "publish_after_days": p, "duration": 55,
+                                         "niche": "Interesting Facts Mix",
+                                         "meta": {"title": f"Teaser {n}", "description": "FULL VIDEO: on the channel (link added when it is live)",
+                                                  "tags": [], "plain_title": f"Teaser {n}"}}, [vid])
+    s = {"quota": {}, "headsup": {"publish_time": "21:30"}}
+    assert O.post_headsups(s, now=datetime(2026, 12, 6, 22, 0, tzinfo=IST)) == []          # Day 1: nothing yet
+    r = O.post_headsups(s, now=datetime(2026, 12, 7, 10, 0, tzinfo=IST))                   # Day 2: #1 -> Day 4
+    assert len(r) == 1 and r[0]["result"]["youtube"]["publish_at"].startswith("2026-12-09T21:30")
+    r = O.post_headsups(s, now=datetime(2026, 12, 8, 10, 0, tzinfo=IST))                   # Day 3: #2 -> Day 7
+    assert len(r) == 1 and r[0]["result"]["youtube"]["publish_at"].startswith("2026-12-12T21:30")
+    assert St.list_items("headsup") == []
+
+
+def test_control_presets_expire_and_automation(sandbox, tmp_path):
+    import shortsgen.config as C
+    import shortsgen.control as K
+    S = sandbox["schedule"]
+    IST = timezone(timedelta(hours=5, minutes=30))
+    (C.DATA_DIR / "control").mkdir(parents=True, exist_ok=True)
+    K.path().write_text(json.dumps({"automation": {"enabled": False},
+                                    "schedule": {"active": {"name": "Busy", "shorts_per_day": 5, "long_per_week": 4,
+                                                            "from": "2026-12-01", "until": "2026-12-08"}}}))
+    assert not K.automation_enabled()
+    inside, after = datetime(2026, 12, 3, 7, 0, tzinfo=IST), datetime(2026, 12, 8, 7, 0, tzinfo=IST)
+    assert K.counts(inside)["shorts_per_day"] == 5 and K.counts(after)["source"] == "default"
+    assert len(S.cfg({}, inside)["short_windows"]) == 5 and S.cfg({}, inside)["long_days"] == [6, 1, 3, 5]
+    assert len(S.cfg({}, after)["short_windows"]) == 4
+    # 5-a-day: once slots 1-4 are done, the 17:00 IST cron finds slot 5 (19:00-21:30)
+    for i in range(1, 5):
+        S.mark_slot({"date": "2026-12-03", "slot": i}, {"ok": True})
+    slot = S.next_slot("short", {}, datetime(2026, 12, 3, 17, 0, tzinfo=IST))
+    assert slot and slot["slot"] == 5
+    K.path().write_text("{broken")
+    assert K.automation_enabled() and K.counts()["source"] == "default"      # broken file -> safe defaults
+
+
+def test_rescene_fixes_scene_count():
+    from shortsgen.writer import _rescene
+    mid = ("The show is set in East Texas, where a newcomer joins a circle of wealthy wives. "
+           "Their friendship hides guns, secrets and a murder that shakes the whole town.")
+    sc = [{"text": "This show hides a darker secret than you think."}] + \
+         [{"text": mid, "image_prompt": "p", "keywords": ["Texas"], "mood": "dramatic"} for _ in range(5)] + \
+         [{"text": "Which twist got you? Tell me in the comments!"}]
+    out = _rescene(sc, 12, 18)
+    assert 12 <= len(out) <= 18 and out[0] == sc[0] and out[-1] == sc[-1]
+    assert " ".join(x["text"] for x in out).split() == " ".join(x["text"] for x in sc).split()   # no words lost
+    many = [{"text": f"Scene number {i} has a few words here."} for i in range(22)]
+    assert len(_rescene(many, 12, 18)) == 18
+
+
+def test_timeline_needs_real_dates():
+    from shortsgen.anim import planner as P
+    assert not P._is_when("Defense Test") and P._is_when("1912") and P._is_when("66 Mya") and P._is_when("Today")
+
+
+def test_headsup_description_says_link_once():
+    from shortsgen import pipeline, config
+    m = pipeline._headsup_meta({"title": "T", "hook": "H"}, {"title": "Long", "scenes": [], "description": "D.",
+                               "hashtags": [], "tags": []}, "ABC", {"niche": "x"}, config.load_settings(), 1)
+    assert m["description"].startswith("\U0001F449 FULL VIDEO: https://youtu.be/ABC")
+    assert m["description"].count("Check out the link in the description") == 1
+
+
+def test_rescene_keeps_format_beats_whole():
+    from shortsgen.writer import _rescene
+    sc = ([{"text": "Hook."}] + [{"text": "Rank fact is long here. And a second sentence too.", "rank": i} for i in range(5)]
+          + [{"text": "Plain scene with a sentence here. And another sentence follows here."}] * 3 + [{"text": "Comment!"}])
+    out = _rescene(sc, 12, 18)
+    assert len(out) == 12 and sum("rank" in s for s in out) == 5
+
+
+def test_index_keeps_maintenance_flags(tmp_path, monkeypatch):
+    from shortsgen import history as Hm
+    monkeypatch.setattr(Hm, "INDEX", tmp_path / "index.json")
+    Hm.add_index({"title": "T", "youtube_id": "X", "item_id": "i1", "log_pending": True, "playlist_pending": True,
+                  "headsup": 1})
+    v = Hm.load_index()[-1]
+    assert v["item_id"] == "i1" and v["log_pending"] and v["playlist_pending"] and v["headsup"] == 1
+
+
+def test_title_shrinks_instead_of_cutting():
+    from shortsgen.anim import gfx
+    from shortsgen.anim.theme import Theme
+    th = Theme("flat-cartoon")
+    _f, lines, size = gfx.fit_lines(lambda z: th.font("title", z), "VOLCANOES CREATE GIANT LIGHTNING STORMS", 1036, 3, 150, 56, 0.92)
+    assert len(lines) <= 3 and "\u2026" not in "".join(lines) and size < 150

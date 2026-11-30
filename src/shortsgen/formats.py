@@ -100,7 +100,8 @@ def validate_short(fmt: str, scenes: list) -> str | None:
     return None
 
 
-BEAT_KEYS = ("beat", "question", "options", "answer", "explain", "claim", "truth", "rank", "of", "title", "speaker")
+BEAT_KEYS = ("beat", "question", "options", "answer", "explain", "claim", "truth", "rank", "of", "title", "speaker",
+             "mood")
 
 
 def beat_spec(scene: dict, prev_question: dict | None = None) -> dict | None:
@@ -117,3 +118,81 @@ def beat_spec(scene: dict, prev_question: dict | None = None) -> dict | None:
     if b == "rank":
         return {"type": "rank", "rank": scene.get("rank"), "of": scene.get("of"), "title": scene.get("title")}
     return None
+
+
+# ------------------------------------------------------------------ storytelling angles (item 15)
+# The visual FORMAT (standard / top_list / myth_fact / what_if / versus) decides special animated scenes; the STORY
+# angle decides the narrative shape. Both rotate; neither repeats back-to-back (history keeps "story").
+STORY_FORMATS = {
+    "what_would_happen": ("What would happen if...?", "Pose a vivid hypothetical, then walk through what science says happens step by step."),
+    "hidden_truth": ("The hidden truth behind...", "Start from what everyone believes, then reveal the lesser-known real explanation."),
+    "nobody_expected": ("Nobody expected this...", "Set up a normal situation, then the unexpected turn, then why it happened."),
+    "before_after": ("Before and after...", "Contrast how something was before with how it is after a key change."),
+    "most_extraordinary": ("The world's most extraordinary...", "Showcase one record-level example and make its scale tangible with comparisons."),
+    "how_it_works": ("How does it actually work?", "Explain the mechanism in clear steps with a simple analogy, ending with the 'aha'."),
+    "fact_vs_fiction": ("Fact vs fiction", "Separate popular claims from evidence, ending with the most surprising true fact."),
+    "mystery_of": ("The mystery of...", "Present the puzzle, the clues and leading explanations; be clear what is still unknown."),
+    "surprising_reason": ("The surprising reason why...", "Ask an everyday 'why', tease wrong guesses, then reveal the real reason."),
+    "what_happens_next": ("What happens next?", "Follow a process forward in time with clear stages and a payoff at the end."),
+    "untold_story": ("The untold story of...", "Tell the little-known human/historical story behind something familiar."),
+    "science_behind": ("The science behind...", "Unpack the science of a striking phenomenon with concrete numbers."),
+    "biggest_mistake": ("The biggest mistake in...", "Tell the story of a famous error, its consequences and the lesson."),
+    "discovery_changed": ("The discovery that changed...", "Who found it, how, and what changed because of it."),
+    "five_things": ("Five things you probably didn't know", "Five escalating surprising facts about one subject, best last."),
+    "changed_over_time": ("How something changed over time", "A short timeline of transformations with one memorable detail each."),
+    "real_story": ("The real story behind...", "Correct the popular version of a story with what actually happened."),
+    "could_it_happen": ("Could this actually happen?", "Test a dramatic idea against real science and give an honest verdict."),
+    "extreme_comparison": ("Extreme comparisons", "Make huge/tiny numbers tangible by comparing them with familiar things."),
+}
+
+# Discovery categories (item 15): used only when they genuinely fit the channel niche
+DISCOVERY_CATEGORIES = [
+    "Unsolved Mysteries", "What If Scenarios", "Mind-Blowing Facts", "Hidden History", "Space and the Universe",
+    "Extreme Nature and the Unknown", "Future Technology and Innovation", "Psychology and Human Perception",
+    "Engineering and Mega Structures", "Strange Places and Discoveries", "Extreme Comparisons",
+    "Origins and Hidden Explanations", "Forgotten Inventions", "Extraordinary Discoveries", "Myth vs Reality",
+    "Rare Events and Phenomena", "Unexpected Connections", "Historical Turning Points",
+    "Survival and Extreme Environments", "Unusual Scientific Experiments", "Record-Breaking Achievements",
+    "Everyday Things Explained", "Future Possibilities", "Unusual Animal Abilities", "Unexplained Historical Events",
+]
+
+# formats that fit a named subject (a TV show, a person, a news event) - no what-if/myth/quiz/versus forced on them
+NAMED_KINDS = ("media", "person", "news")
+NAMED_FORMATS = ("standard", "top_list")
+NAMED_STORIES = ("five_things", "untold_story", "real_story", "how_it_works", "before_after", "changed_over_time",
+                 "nobody_expected", "hidden_truth")
+
+
+def fit_format(fmt: str, kind: str, explicit: bool, mode: str) -> str:
+    """A topic that is a named work/person/event gets a factual explainer or a list of facts, unless the user
+    explicitly asked for a format."""
+    if explicit or kind not in NAMED_KINDS or fmt in NAMED_FORMATS:
+        return fmt
+    return "standard"
+
+
+def pick_story(history: dict, kind: str = "general", seed=None, fmt: str = "standard") -> str:
+    """Least-recently-used storytelling angle, never the same as the last one. Named topics only get angles that suit
+    real subjects; some formats imply an angle."""
+    implied = {"top_list": "five_things", "myth_fact": "fact_vs_fiction", "what_if": "what_would_happen",
+               "versus": "extreme_comparison"}
+    if fmt in implied:
+        return implied[fmt]
+    keys = list(NAMED_STORIES if kind in NAMED_KINDS else STORY_FORMATS)
+    past = [v.get("story") for v in history.get("videos", []) if v.get("story")]
+    last = past[-1] if past else None
+    keys = [k for k in keys if k != last] or keys
+    age = {k: (len(past) - 1 - max(i for i, p in enumerate(past) if p == k)) if k in past else 10**6 for k in keys}
+    oldest = max(age.values())
+    pool = [k for k in keys if age[k] >= oldest * 0.6] or keys
+    rng = random.Random(seed)
+    return rng.choice(pool)
+
+
+def story_rules(story: str | None) -> str:
+    if not story or story not in STORY_FORMATS:
+        return ""
+    name, how = STORY_FORMATS[story]
+    return (f"\nSTORYTELLING ANGLE: \"{name}\" - {how} Build tension toward a clear, satisfying payoff (the answer/"
+            f"reveal lands near the end, before the closing question). Do not literally start every video with the "
+            f"angle's wording.\n")

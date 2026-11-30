@@ -35,6 +35,12 @@ Objects: "subject" names the real thing (e.g. "tardigrade", "mantis shrimp", "Co
 accurately (a real picture will be found for it), false for generic symbols (fire, clock, money, water drop).
 The video's main subject should appear as an object in several scenes."""
 
+def _is_when(y) -> bool:
+    """A timeline stop must be a real point in time ("1912", "66 Mya", "1800s", "Today"), not a phrase."""
+    y = str(y or "").strip().lower()
+    return bool(y) and (bool(re.search(r"\d", y)) or y in {"today", "now", "future", "tomorrow", "ancient", "past"})
+
+
 # square "landscape picture" emojis look like stray tiles when floating in the background
 SCENERY = {0x1F30C, 0x1F303, 0x1F304, 0x1F305, 0x1F306, 0x1F307, 0x1F309, 0x1F391, 0x1F3DE, 0x1F5FE, 0x1F301, 0x1F3D9, 0x1F3DC, 0x1F3DD}
 ALLOWED = {"title", "counter", "bars", "globe", "timeline", "icon", "process", "scale", "fact_card", "character", "versus", "story"}
@@ -195,6 +201,15 @@ def sanitize(spec: dict, scene: dict, idx: int, n: int, world: str = "sky") -> d
                                   "emoji": _emoji(it.get("emoji"), "\u2b50"), **({"display": _short(it["display"], 14)} if it.get("display") else {})})
             if len(items) < 2:
                 return fb
+            labels = {it["label"].lower() for it in items}
+            for it in items:                 # a bar's display must be its own number, not another item's name
+                d = str(it.get("display") or "")
+                if d and (not re.search(r"\d", d) or d.lower() in labels - {it["label"].lower()}):
+                    it.pop("display", None)
+            if len({it["value"] for it in items}) == 1:     # identical values = no data: show a versus card instead
+                a, b = items[0], items[1]
+                return {**{k: v for k, v in s.items() if k not in ("items", "title")}, "type": "versus",
+                        "left": {"label": a["label"], "emoji": a["emoji"]}, "right": {"label": b["label"], "emoji": b["emoji"]}}
             s["items"] = items
         elif t == "globe":
             places = []
@@ -209,7 +224,7 @@ def sanitize(spec: dict, scene: dict, idx: int, n: int, world: str = "sky") -> d
                 s["traveler"] = _emoji(s["traveler"], "\u2708\ufe0f")
         elif t == "timeline":
             evs = [{"year": _short(e.get("year", ""), 12, year=True), "label": _short(e.get("label", ""), 26), "emoji": _emoji(e.get("emoji"), "\u23f3")}
-                   for e in (s.get("events") or [])[:4] if isinstance(e, dict) and e.get("year")]
+                   for e in (s.get("events") or [])[:4] if isinstance(e, dict) and _is_when(e.get("year"))]
             if len(evs) < 2:
                 return fb
             s["events"] = evs

@@ -96,7 +96,7 @@ def health(send: bool = True) -> dict:
 
         def tts():
             from .tts import synthesize
-            r = synthesize("Health check.", OUTPUT_DIR / "health_tts.mp3", "en-US-AndrewNeural", retries=2)
+            r = synthesize("Health check.", OUTPUT_DIR / "health_tts.mp3", load_settings().get("voice", "en-US-BrianMultilingualNeural"), retries=2)
             return r["duration"] > 0.3, f"{r['duration']:.1f}s"
         checks.append(_ping("Edge TTS", tts))
     checks.append({"name": "YouTube quota today", "ok": quota.remaining(load_settings()) > 2000,
@@ -213,6 +213,7 @@ def verify_public(settings) -> list[dict]:
             continue
         if s.get("privacyStatus") == "public" and s.get("uploadStatus") in ("processed", "uploaded", None):
             v["verified"] = True
+            v.setdefault("public_at", now_ist().isoformat(timespec="minutes"))
             continue
         fixed = False
         if s.get("uploadStatus") in ("rejected", "failed") or s.get("rejectionReason"):
@@ -229,9 +230,160 @@ def verify_public(settings) -> list[dict]:
             msg += (" (an unverified API project's uploads stay private until Google's API audit is approved - "
                     "see README 'YouTube API audit')")
         v["verified"] = True if fixed else "failed"
+        if fixed:
+            v.setdefault("public_at", now_ist().isoformat(timespec="minutes"))
         out.append({"id": v["youtube_id"], "title": v.get("title"), "result": msg})
         notify.send(f"{'\U0001F527' if fixed else '\u274C'} <b>Visibility check</b>: {notify.esc(v.get('title'))}\n"
                     f"https://youtu.be/{v['youtube_id']} {notify.esc(msg)}")
+    save_index(idx)
+    return out
+
+
+# ------------------------------------------------------------------ after a video is public: log channel + playlists
+def _kind_label(v: dict) -> str:
+    if v.get("headsup") or v.get("mode") == "clip":
+        return "Heads-up Short" if v.get("headsup") else "Short (clip)"
+    return "Long video" if v.get("mode") == "long" else "Short"
+
+
+def _ist_label(ts: str | None) -> str:
+    try:
+        t = datetime.fromisoformat(str(ts))
+        t = (t if t.tzinfo else t.replace(tzinfo=timezone(timedelta(hours=5, minutes=30)))).astimezone(
+            timezone(timedelta(hours=5, minutes=30)))
+        return t.strftime("%a %d %b %Y, %I:%M %p IST")
+    except Exception:
+        return str(ts or "?")
+
+
+def log_public(settings) -> list[dict]:
+    """Item 6: one message per video in the PRIVATE log channel (TELEGRAM_LOG_CHAT_ID) once it is public."""
+    chat = os.getenv("TELEGRAM_LOG_CHAT_ID", "").strip()
+    idx = load_index()
+    todo = [v for v in idx if v.get("log_pending") and v.get("verified") is True and v.get("youtube_id")]
+    if not todo:
+        return []
+    out = []
+    for v in todo:
+        if chat:
+            pl = ", ".join(v.get("playlists") or []) or "-"
+            text = (f"\U0001F7E2 <b>{_kind_label(v)} is public</b>\n<b>{notify.esc(v.get('title'))}</b>\n"
+                    f"https://youtu.be/{v['youtube_id']}\n"
+                    f"\U0001F552 Went public: {_ist_label(v.get('publish_at') or v.get('public_at'))}\n"
+                    f"\U0001F4C2 {notify.esc(v.get('niche') or '')}"
+                    + (f" \u00B7 {notify.esc(v.get('category'))}" if v.get("category") else "")
+                    + (f" \u00B7 {notify.esc(v.get('format'))}" if v.get("format") else "")
+                    + (f" \u00B7 {float(v.get('duration')):.0f}s" if v.get("duration") else "")
+                    + (f"\n\U0001F517 Full video: https://youtu.be/{v['parent']}" if v.get("parent") else "")
+                    + (f"\n\U0001F4FA Facebook: {v['facebook_id']}" if v.get("facebook_id") else "")
+                    + f"\n\U0001F4CB Playlists: {notify.esc(pl)}")
+            try:
+                r = notify._api("sendMessage", {"chat_id": chat, "text": text[:4000], "parse_mode": "HTML",
+                                                "disable_web_page_preview": "false"})
+                if not (r and r.get("ok")):
+                    continue                         # retry next run
+            except Exception as e:
+                log.warning("log channel post failed: %s", e)
+                continue
+        v.pop("log_pending", None)
+        out.append({"id": v["youtube_id"]})
+    save_index(idx)
+    return out
+
+
+PLAYLISTS = AN / "playlists.json"
+
+
+def _playlist_titles(v: dict, settings) -> list[str]:
+    cfg = settings.get("playlists", {}) or {}
+    names = []
+    if cfg.get("by_type", True):
+        names.append(cfg.get("long_title", "Full Videos") if v.get("mode") == "long" else cfg.get("shorts_title", "Shorts"))
+    if cfg.get("by_category", True) and v.get("category"):
+        names.append(str(v["category"])[:140])
+    if cfg.get("by_series", True) and v.get("series"):
+        names.append(f"Series: {v['series']}"[:140])
+    return names
+
+
+def _playlist_id(title: str, settings, cache: dict) -> str | None:
+    if title in cache:
+        return cache[title]
+    from .uploaders import mock, yt_client
+    if mock():
+        cache[title] = "PLMOCK" + str(abs(hash(title)) % 10 ** 8)
+        return cache[title]
+    yt = yt_client()
+    if not cache.get("_listed") and quota.can(settings, "playlists.list", priority="low"):
+        tok = None
+        for _ in range(4):                           # adopt playlists that already exist (no duplicates)
+            r = yt.playlists().list(part="snippet", mine=True, maxResults=50, pageToken=tok).execute()
+            quota.spend("playlists.list")
+            for p in r.get("items", []):
+                cache.setdefault(p["snippet"]["title"], p["id"])
+            tok = r.get("nextPageToken")
+            if not tok:
+                break
+        cache["_listed"] = True
+        if title in cache:
+            return cache[title]
+    if not quota.can(settings, "playlists.insert", priority="low"):
+        return None
+    cfg = settings.get("playlists", {}) or {}
+    r = yt.playlists().insert(part="snippet,status", body={
+        "snippet": {"title": title, "description": cfg.get("description", "Auto-updated: every new video lands here.")},
+        "status": {"privacyStatus": cfg.get("privacy", "public")}}).execute()
+    quota.spend("playlists.insert", note=title)
+    cache[title] = r["id"]
+    return r["id"]
+
+
+def playlists_add(settings) -> list[dict]:
+    """Item 7: auto-create playlists (by type, discovery category, series) and add each video once it is public.
+    Needs the youtube.force-ssl scope (same as comments). 50 units per add, low priority (never blocks uploads)."""
+    cfg = settings.get("playlists", {}) or {}
+    idx = load_index()
+    todo = [v for v in idx if v.get("playlist_pending") and v.get("verified") is True and v.get("youtube_id")]
+    if not todo:
+        return []
+    if not cfg.get("enabled", True) or not youtube_enabled():
+        for v in todo:
+            v.pop("playlist_pending", None)
+        save_index(idx)
+        return []
+    cache = load_json(PLAYLISTS, {}) or {}
+    out = []
+    from .uploaders import mock, yt_client
+    for v in todo:
+        done = set(v.get("playlists") or [])
+        ok = True
+        for title in _playlist_titles(v, settings):
+            if title in done:
+                continue
+            try:
+                pid = _playlist_id(title, settings, cache)
+                if not pid or not quota.can(settings, "playlistItems.insert", priority="low"):
+                    ok = False
+                    break
+                if not mock():
+                    yt_client().playlistItems().insert(part="snippet", body={"snippet": {
+                        "playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": v["youtube_id"]}}}).execute()
+                quota.spend("playlistItems.insert", note=title)
+                done.add(title)
+            except Exception as e:
+                from .uploaders import is_permission_error
+                if is_permission_error(e):
+                    notify.once("yt_playlist_scope", "\u26A0\uFE0F YouTube refused a playlist change (403). Re-run "
+                                "<code>python get_youtube_token.py</code> (youtube.force-ssl scope) and update "
+                                "YOUTUBE_REFRESH_TOKEN. Videos keep waiting for their playlists.", every_days=7)
+                log.warning("playlist %r for %s failed: %s", title, v["youtube_id"], e)
+                ok = False
+                break
+        v["playlists"] = sorted(done)
+        if ok:
+            v.pop("playlist_pending", None)
+            out.append({"id": v["youtube_id"], "playlists": v["playlists"]})
+    save_json(PLAYLISTS, cache)
     save_index(idx)
     return out
 
@@ -362,6 +514,67 @@ def followups(settings) -> list[dict]:
     return out
 
 
+def _parent_video(it: dict) -> dict | None:
+    """The long video a clip/heads-up belongs to, once it has a YouTube id (direct, scheduled or approved later)."""
+    for v in reversed(load_index()):
+        if not v.get("youtube_id"):
+            continue
+        if (it.get("parent_item") and v.get("item_id") == it.get("parent_item")) or v.get("title") == it.get("parent_title"):
+            return v
+    return None
+
+
+def post_headsups(settings, now: datetime | None = None) -> list[dict]:
+    """Item 1: heads-up Short #1 is uploaded on Day 2 and goes public on Day 4; #2 is uploaded on Day 3 and goes
+    public on Day 7 (Day 1 = the long video's publish day). Uploaded PRIVATE with publishAt like every Short."""
+    hcfg = settings.get("headsup", {}) or {}
+    if not hcfg.get("enabled", True):
+        return []
+    try:
+        from .control import automation_enabled
+        if not automation_enabled(now):
+            log.info("automation OFF - heads-up Shorts wait")
+            return []
+    except Exception:
+        pass
+    try:
+        items = sorted(store.list_items("headsup"), key=lambda x: (x.get("created", ""), x.get("n", 0)))
+    except Exception as e:
+        log.warning("store unavailable: %s", e)
+        return []
+    now = now or now_ist()
+    hh, mm = (hcfg.get("publish_time") or "21:30").split(":")
+    out = []
+    for it in items:
+        pv = _parent_video(it) if not it.get("parent_youtube_id") else {"youtube_id": it["parent_youtube_id"],
+                                                                        "publish_at": None}
+        if not pv:
+            continue                                        # long video not posted/approved yet
+        base = it.get("base_date") or str(pv.get("publish_at") or pv.get("date") or now.date().isoformat())[:10]
+        try:
+            d1 = datetime.fromisoformat(base).date()
+        except ValueError:
+            d1 = now.date()
+        upload_day = d1 + timedelta(days=int(it.get("upload_after_days", 1)))
+        if now.date() < upload_day:
+            continue
+        pub = datetime.combine(d1 + timedelta(days=int(it.get("publish_after_days", 3))),
+                               datetime.min.time(), now.tzinfo).replace(hour=int(hh), minute=int(mm))
+        if pub < now + timedelta(minutes=45):                   # late upload (job missed): publish soon instead
+            pub = (now + timedelta(minutes=60)).replace(second=0, microsecond=0)
+        need = quota.COST["videos.insert"] + quota.COST["commentThreads.insert"]
+        if quota.remaining(settings) - need < int(settings.get("quota", {}).get("reserve_units", 300)):
+            log.info("heads-up: not enough quota now, retrying next run")
+            break
+        try:
+            out.append(_post_stored(it, "headsup", settings, publish_at=pub.isoformat(timespec="minutes"),
+                                    priority="scheduled"))
+        except Exception as e:
+            log.error("heads-up %s failed: %s", it.get("id"), e)
+            notify.error("heads-up Short", e)
+    return out
+
+
 def post_clips(settings, force: bool = False) -> list[dict]:
     """Post backlog clips while the quota allows, keeping the units the remaining scheduled slots of this Pacific
     day still need. Clips go public at the next free clip time (settings.schedule.clip_times, IST)."""
@@ -410,13 +623,15 @@ def _post_stored(it: dict, kind: str, settings, publish_at: str | None = None, p
     thumb = next((f for f in files if f.suffix == ".png"), None)
     meta = it["meta"]
     pid = meta.get("parent_youtube_id") or it.get("parent_youtube_id")
-    if kind == "clip" and not pid:     # long video id may only be known now (approved later) - look it up
-        pv = next((v for v in reversed(load_index()) if v.get("title") == it.get("parent_title") and v.get("youtube_id")), None)
+    if kind in ("clip", "headsup") and not pid:     # long video id may only be known now (approved later)
+        pv = _parent_video(it)
         if pv:
             pid = pv["youtube_id"]
             meta["description"] = meta["description"].replace("Full video on the channel:",
-                                                              f"Full video: https://youtu.be/{pid} -")
-            meta["first_comment"] = f"\U0001F3AC The full story: https://youtu.be/{pid}"
+                                                              f"Full video: https://youtu.be/{pid} -").replace(
+                "FULL VIDEO: on the channel (link added when it is live)", f"FULL VIDEO: https://youtu.be/{pid}")
+            meta["first_comment"] = f"\U0001F3AC Full video: https://youtu.be/{pid}"
+            meta["parent_youtube_id"] = pid
     mode = it.get("mode", "short")
     res = upload_all(video, meta, it.get("duration", 60), mode, settings, publish_at=publish_at or it.get("publish_at"),
                      thumbnail=thumb if mode != "clip" else None, comment=meta.get("first_comment"), priority=priority)
@@ -428,6 +643,10 @@ def _post_stored(it: dict, kind: str, settings, publish_at: str | None = None, p
         for p in ("youtube", "facebook"):
             if isinstance(res.get(p), dict) and res[p].get("id"):
                 entry[f"{p}_id"] = res[p]["id"]
+        if entry.get("youtube_id"):
+            entry["log_pending"] = entry["playlist_pending"] = True
+            if kind == "headsup":
+                entry["headsup"] = it.get("n") or True
         h = load_history(it.get("niche") or "Interesting Facts Mix")
         h["videos"] = [v for v in h["videos"] if v.get("pending") != it["id"]]
         save_history(it.get("niche") or "Interesting Facts Mix", h)
@@ -474,7 +693,9 @@ def crosslink_series(settings) -> list[dict]:
 def maintain() -> dict:
     s = load_settings()
     rep = {}
-    for name, fn in (("verify_public", verify_public), ("comments", post_pending_comments), ("ab_titles", ab_titles),
+    for name, fn in (("verify_public", verify_public), ("playlists", playlists_add), ("log_channel", log_public),
+                     ("comments", post_pending_comments), ("headsup", post_headsups),
+                     ("ab_titles", ab_titles),
                      ("followups", followups),
                      ("clips", post_clips), ("series", crosslink_series)):
         try:
@@ -508,3 +729,9 @@ def reject(item_id: str) -> None:
         h["videos"] = [v for v in h["videos"] if v.get("pending") != item_id]   # free the topic again
         save_history(n, h)
         notify.send(f"\U0001F5D1 Rejected: {notify.esc(it.get('title'))}")
+        try:                                        # its heads-up Shorts go too
+            for hu in store.list_items("headsup"):
+                if hu.get("parent_item") == item_id:
+                    store.delete(hu)
+        except Exception as e:
+            log.warning("could not remove heads-up Shorts of %s: %s", item_id, e)

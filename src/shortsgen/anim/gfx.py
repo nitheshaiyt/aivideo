@@ -100,6 +100,18 @@ def wrap(font, s: str, max_w: float, max_lines: int = 4) -> list[str]:
     return lines
 
 
+def fit_lines(make_font, s: str, max_w: float, max_lines: int, size: float, min_size: float, step: float = 0.9):
+    """Shrink the font until s fits in max_lines lines of max_w (the ellipsis is only a last resort at min_size).
+    Returns (font, lines, size)."""
+    f = make_font(size)
+    lines = wrap(f, s, max_w, 99)
+    while (len(lines) > max_lines or any(f.measureText(ln) > max_w for ln in lines)) and size * step >= min_size:
+        size *= step
+        f = make_font(size)
+        lines = wrap(f, s, max_w, 99)
+    return f, wrap(f, s, max_w, max_lines), size
+
+
 def text(canvas, theme, s: str, x: float, y: float, font: skia.Font, fill=None, align: str = "center",
          stroke=None, stroke_w: float = 0.0, glow: float = 0.0, glow_color=None, shadow: float = 0.0):
     """Draw text vertically centred on y. fill/stroke are theme colour refs or skia colours."""

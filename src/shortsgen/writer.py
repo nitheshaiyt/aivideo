@@ -24,7 +24,11 @@ def words(text: str) -> int:
 
 
 # --------------------------------------------------------------------------- topics
-RUBRIC = ("curiosity", "wow", "hook", "appeal", "visual")
+RUBRIC = ("curiosity", "wow", "hook", "visual", "educational", "story", "originality", "relevance")
+# item 16 weights (sum = 1.0) -> final topic score out of 10
+WEIGHTS = {"curiosity": 0.20, "wow": 0.15, "hook": 0.20, "visual": 0.15, "educational": 0.10, "story": 0.10,
+           "originality": 0.05, "relevance": 0.05}
+MOODS = ("calm", "curious", "excited", "dramatic", "mysterious", "serious", "playful", "suspense", "awe")
 
 
 def next_category(niche: dict, history: dict) -> str | None:
@@ -92,50 +96,80 @@ def trend_quota_left(history: dict, settings: dict, mode: str) -> int:
     return max(0, cap - n)
 
 
-def _generate(niche, allowed, avoid, n, length_hint) -> list[dict]:
+def _generate(niche, allowed, avoid, n, length_hint, recent_stories: list[str] | None = None) -> list[dict]:
+    """Item 16: n genuinely different topics across several eligible sub-categories and storytelling angles."""
     avoid_txt = "\n".join(f"- {t}" for t in avoid[-120:]) or "- (none yet)"
     cats = ", ".join(allowed) if allowed else niche["niche"]
-    prompt = f"""Channel niche: {niche['niche']}
+    stories = "\n".join(f"  {k}: {v[0]}" for k, v in F.STORY_FORMATS.items())
+    recent_s = ", ".join((recent_stories or [])[-6:]) or "none"
+    prompt = f"""Channel niche (GLOBAL_NICHE): {niche['niche']}
 Niche description: {niche.get('description') or 'n/a'}
 Language: {niche.get('language', 'English')}
-Categories to choose from (spread the ideas across them, favour the first ones): {cats}
+Channel categories (favour the first ones): {cats}
+Extra discovery categories - use ONLY those that genuinely fit the niche: {", ".join(F.DISCOVERY_CATEGORIES)}
 
 Brainstorm {n} fresh, SPECIFIC, scroll-stopping topics for {length_hint}.
-Each must have a strong curiosity gap or a "wait, WHAT?" fact that is TRUE (or a scientifically grounded what-if),
-be easy to show visually, and appeal to a broad audience. Good: "The animal that survived space without a suit",
-"Why octopuses have three hearts and blue blood". Bad (vague): "Animal facts".
-All ideas must be different from each other and from these already-covered topics:
+Diversity rules:
+- {n} genuinely different subjects across at least 5 different sub-categories; never several ideas about one subject.
+- Vary the sentence shape: at most 2 ideas may start with "Why", at most 2 with "How", at most 1 with "What if".
+- Do not re-word a covered topic. Unusual but factually supportable subjects are welcome.
+- Prefer strong visual storytelling (things that can be SHOWN) and a clear, satisfying payoff (a reveal/answer at the end).
+- Assign each idea the storytelling angle that suits it best (use many different ones; avoid the recently used: {recent_s}):
+{stories}
+Good: "The animal that survived space without a suit", "Why octopuses have three hearts and blue blood".
+Bad (vague): "Animal facts". Everything must be TRUE or clearly framed as a scientifically grounded what-if.
+Already covered (avoid these and close variants):
 {avoid_txt}
 
-Return JSON: {{"topics": [{{"topic": "...", "angle": "the surprising angle in one sentence",
-  "category": "one of the categories", "subject": "core subject in 1-3 words (e.g. 'tardigrade')"}}]}}"""
+Return JSON: {{"topics": [{{"topic": "...", "angle": "the surprising angle in one sentence", "payoff": "the satisfying
+  answer/reveal at the end in one sentence", "category": "one category", "story": "one storytelling angle key",
+  "subject": "core subject in 1-3 words (e.g. 'tardigrade')"}}]}}"""
 
     def _v(d):
         t = d.get("topics") or d.get("items")
-        return None if isinstance(t, list) and len(t) >= 3 else "need a 'topics' list with at least 3 items"
+        return None if isinstance(t, list) and len(t) >= min(6, n) else f"need a 'topics' list with at least {min(6, n)} items"
     data = llm.complete_json(prompt, SYSTEM, _v, temperature=1.0)
-    out = []
+    out, openers, subjects = [], {}, set()
     for t in data.get("topics") or data.get("items"):
         if isinstance(t, str):
             t = {"topic": t}
-        if isinstance(t, dict) and str(t.get("topic") or "").strip():
-            t["topic"] = str(t["topic"]).strip()
-            out.append(t)
+        if not (isinstance(t, dict) and str(t.get("topic") or "").strip()):
+            continue
+        t["topic"] = str(t["topic"]).strip()
+        op = " ".join(re.findall(r"[a-z']+", t["topic"].lower())[:2])
+        subj = str(t.get("subject") or "").strip().lower()
+        if openers.get(op, 0) >= 2 or (subj and subj in subjects):     # repetitive structure / same subject twice
+            log.info("Dropped repetitive idea %r", t["topic"])
+            continue
+        openers[op] = openers.get(op, 0) + 1
+        if subj:
+            subjects.add(subj)
+        if t.get("story") not in F.STORY_FORMATS:
+            t["story"] = None
+        out.append(t)
     return out
 
 
 def score_candidates(cands: list[dict], niche: dict) -> None:
-    """LLM rubric: curiosity gap, surprise/wow, hook strength, broad appeal, visual potential (0-10 each)."""
-    listing = "\n".join(f"{i}. {c['topic']} - {c.get('angle', '')}" for i, c in enumerate(cands))
-    prompt = f"""Rate each video topic for a YouTube Shorts / Facebook Reels facts channel ({niche['niche']}).
-Score 0-10 on: curiosity (curiosity gap - do I NEED to know?), wow (surprise factor), hook (can the first 3 seconds
-stop the scroll?), appeal (broad, global audience), visual (easy to animate clearly). Be harsh: 9-10 is rare.
+    """Item 16 rubric (0-10 each) -> weighted final score out of 10."""
+    listing = "\n".join(f"{i}. {c['topic']} - {c.get('angle', '')} | payoff: {c.get('payoff', '?')}" for i, c in enumerate(cands))
+    prompt = f"""Rate each video topic for a YouTube Shorts / Facebook Reels channel ({niche['niche']}).
+Score 0-10 (be harsh: 9-10 is rare) on:
+- curiosity: curiosity gap - do I NEED to know?
+- wow: surprise factor
+- hook: can the first 3 seconds stop the scroll? Is the premise immediately understandable?
+- visual: can it produce visually rich and varied scenes?
+- educational: will viewers learn something meaningful and reliable (accurate, verifiable facts)?
+- story: does it support a compelling narrative with a clear, satisfying payoff?
+- originality: is the angle fresh?
+- relevance: does it fit the niche and a broad global audience?
 
 {listing}
 
-Return JSON: {{"scores": [{{"i": 0, "curiosity": 0, "wow": 0, "hook": 0, "appeal": 0, "visual": 0}}]}}"""
+Return JSON: {{"scores": [{{"i": 0, "curiosity": 0, "wow": 0, "hook": 0, "visual": 0, "educational": 0, "story": 0,
+"originality": 0, "relevance": 0}}]}}"""
     try:
-        d = llm.complete_json(prompt, "You are a ruthless viral-content strategist. Reply with strict JSON only.",
+        d = llm.complete_json(prompt, "You are a ruthless viral-content strategist who values accuracy. Reply with strict JSON only.",
                               lambda d: None if isinstance(d.get("scores"), list) else "missing 'scores'", temperature=0.2)
         for sc in d["scores"]:
             try:
@@ -144,7 +178,7 @@ Return JSON: {{"scores": [{{"i": 0, "curiosity": 0, "wow": 0, "hook": 0, "appeal
                 continue
             parts = {k: max(0.0, min(10.0, float(sc.get(k, 0) or 0))) for k in RUBRIC}
             c["rubric"] = parts
-            c["score"] = round(sum(parts.values()) / len(parts), 2)
+            c["score"] = round(sum(parts[k] * WEIGHTS[k] for k in RUBRIC), 2)
     except (llm.LLMError, ValueError) as e:
         log.warning("topic scoring failed (%s); using neutral scores", e)
     for c in cands:
@@ -169,7 +203,9 @@ def pick_topic(niche: dict, history: dict, settings: dict, mode: str = "short",
         dup = find_duplicate(forced_topic, history, settings)
         if dup:
             log.warning("Forced topic looks similar to a past video (%s) - using it anyway", dup)
-        return {"topic": forced_topic, "angle": "", "category": category or niche["niche"], "subject": None}
+        from .research import enrich
+        t = enrich({"topic": forced_topic, "angle": "", "category": category or niche["niche"], "subject": None})
+        return t
 
     weeks = tcfg.get("history_weeks_same_subject", 8)
     recent = [v.get("topic", "") for v in history.get("videos", [])][-settings.get("similarity", {}).get("avoid_recent", 80):]
@@ -191,7 +227,8 @@ def pick_topic(niche: dict, history: dict, settings: dict, mode: str = "short",
     for round_ in range(3):
         if round_ or len(pool) < tcfg.get("candidates", 12):
             try:
-                pool += _generate(niche, allowed, recent + rejected, tcfg.get("candidates", 12), length_hint)
+                pool += _generate(niche, allowed, recent + rejected, tcfg.get("candidates", 12), length_hint,
+                                  [v.get("story") for v in history.get("videos", []) if v.get("story")])
             except llm.LLMError as e:
                 if not pool:
                     raise
@@ -229,14 +266,27 @@ def pick_topic(niche: dict, history: dict, settings: dict, mode: str = "short",
     score_candidates(fresh, niche)
     bonus = settings.get("trends", {}).get("timeliness_bonus", 1.5) + (5.0 if force_trend else 0.0)
     rarest = min(used.values()) if used else 0
+    past_stories = [v.get("story") for v in history.get("videos", []) if v.get("story")]
     for c in fresh:
-        c["final"] = c["score"] + (bonus if c.get("trend") else 0) + (0.4 if used.get(c.get("category"), 0) == rarest else 0)
+        story_bonus = 0.0 if not c.get("story") else (-0.8 if past_stories[-1:] == [c["story"]] else
+                                                      0.3 if c["story"] not in past_stories[-6:] else 0.0)
+        c["final"] = (c["score"] + (bonus if c.get("trend") else 0) + story_bonus +
+                      (0.4 if used.get(c.get("category"), 0) == rarest else 0))
     fresh.sort(key=lambda c: c["final"], reverse=True)
     for c in fresh[:6]:
         log.info("  candidate %.2f%s [%s] %s", c["final"], " (trend)" if c.get("trend") else "", c.get("category"), c["topic"])
     best = fresh[0]
     log.info("Picked topic (score %.2f, category %s): %s", best["score"], best.get("category"), best["topic"])
-    return {k: best.get(k) for k in ("topic", "angle", "category", "subject", "score", "rubric", "trend", "context", "sources")} | \
+    if best.get("trend") or settings.get("research", {}).get("auto_topics", True):
+        try:                                     # ground the picked topic in real facts (free Wikipedia/News)
+            from .research import enrich
+            best = enrich(best)
+            if best.get("research") and best["kind"] not in F.NAMED_KINDS:
+                best["research"] = {**best["research"], "strict": False}     # auto idea: grounding, not a name lock
+        except Exception as e:
+            log.warning("research failed: %s", e)
+    return {k: best.get(k) for k in ("topic", "angle", "payoff", "category", "subject", "score", "rubric", "trend",
+                                     "context", "sources", "story", "research", "subject_name", "kind")} | \
         {"category": best.get("category") or category or niche["niche"]}
 
 
@@ -255,12 +305,96 @@ HOOK_RULES = """Title & hook craft (punchy but NEVER a lie - everything promised
 - Scene 1 (spoken hook) must create the curiosity gap within 3 seconds; answer it by the end."""
 
 
-def _grounding(topic: dict) -> str:
-    if not topic.get("context"):
+def _sheet_rules(topic: dict) -> str:
+    n = topic.get("sheet_notes")
+    if not n:
         return ""
-    return ("\nSOURCE FACTS (this topic is trending; base every specific claim - names, numbers, dates - ONLY on these "
-            "sources, keep wording neutral and factual, say 'reportedly' / 'according to' for news details, and never "
-            "speculate about people):\n" + topic["context"][:2500] + "\n")
+    return ("CREATIVE BRIEF from the channel owner (follow it for characters, tone and look; facts still come first):\n"
+            + str(n)[:3000])
+
+
+def _grounding(topic: dict) -> str:
+    parts = []
+    if topic.get("context"):
+        parts.append("\nSOURCE FACTS (base every specific claim - names, numbers, dates - ONLY on these sources or on "
+                     "well-established knowledge; keep wording neutral, say 'reportedly' / 'according to' for news details, "
+                     "never speculate about real people):\n" + topic["context"][:3000] + "\n")
+    r = topic.get("research") or {}
+    name = topic.get("subject_name") or topic.get("topic")
+    if r.get("strict"):
+        parts.append(f"""SUBJECT LOCK: this video is ONLY about "{name}"{f" ({r['description']})" if r.get('description') else ""}.
+- The title MUST contain "{r.get('name') or name}".
+- EVERY scene must be about {name} itself: what it is, who is involved, what happens/happened, why people care, key
+  facts from the sources. No generic filler, no unrelated history, no conspiracy/secret-society tangents.
+- Never invent plot points, cast, dates, numbers or quotes. For a show/film/book: describe the premise and what the
+  sources say; avoid spoilers beyond them. For a person: facts only, no gossip or speculation.""")
+    elif r:
+        parts.append(f'STAY ON TOPIC: every scene must serve the topic "{topic["topic"]}" and lead to its payoff; no tangents.')
+    if r and not r.get("found"):
+        parts.append("NO SOURCES FOUND for this topic: use only widely known, safe facts. If unsure about a detail, leave "
+                     "it out rather than invent it.")
+    return "\n".join(parts)
+
+
+def subject_core(topic: dict) -> str:
+    r = topic.get("research") or {}
+    return (r.get("name") if r.get("strict") else None) or topic.get("topic") or ""
+
+
+def on_topic_error(data: dict, topic: dict) -> str | None:
+    """Cheap heuristic: the title names the subject and enough scenes are about it."""
+    from .research import core_tokens, overlap
+    r = topic.get("research") or {}
+    if not r:
+        return None
+    core = subject_core(topic)
+    title = str(data.get("title") or "")
+    scenes = [str((s or {}).get("text", "") if isinstance(s, dict) else s) for s in (data.get("scenes") or [])]
+    if r.get("strict"):
+        if overlap(core, title) < 0.99:
+            return f'the title must contain the subject\'s name "{core}"'
+        anchors = set(core_tokens(core))
+        for w in re.findall(r"\b[A-Z][a-z]{3,}(?:\s[A-Z][a-z]+)?", r.get("facts", "")[:1500]):
+            if w.lower() not in ("this", "that", "netflix", "american", "season", "series", "recent") and len(w) > 3:
+                anchors.add(w.lower())
+        hits = sum(1 for t in scenes if any(a in t.lower() for a in anchors))
+        need = max(3, round(len(scenes) * 0.35))
+        if scenes and hits < need:
+            return (f"only {hits} of {len(scenes)} scenes mention {core} or its people/places; at least {need} must - "
+                    "remove generic filler and stay on the subject")
+    else:
+        if core_tokens(topic.get("topic", "")) and overlap(topic["topic"], title + " " + " ".join(scenes[:3])) < 0.34:
+            return "the title and opening must clearly be about the requested topic"
+    return None
+
+
+def llm_topic_check(data: dict, topic: dict) -> str | None:
+    """Second opinion (reviewer model): is the script about the requested subject? Returns feedback or None."""
+    r = topic.get("research") or {}
+    if not r:
+        return None
+    name = topic.get("subject_name") or topic["topic"]
+    lines = data.get("scenes") or [{"text": f"{x.get('heading')}: {x.get('points')}"} for x in data.get("sections") or []]
+    listing = "\n".join(f"{i + 1}. {(x.get('text') if isinstance(x, dict) else x)}" for i, x in enumerate(lines))
+    prompt = f"""Requested subject: "{name}" ({r.get('kind')}). Facts: {r.get('facts', '')[:1200]}
+Video title: {data.get('title')}
+Script lines:
+{listing[:5000]}
+
+Is this script genuinely about the requested subject (not a bait-and-switch, not generic filler)? Score 0-10.
+List line numbers that are off-subject or contradict the facts. Return JSON: {{"score": 0, "off_topic": [1], "reason": "..."}}"""
+    try:
+        d = llm.complete_json(prompt, "You are a strict editor checking topic fidelity. Reply with JSON only.",
+                              lambda d: None if "score" in d else "missing score", temperature=0.1, attempts=2, reviewer=True)
+        sc = float(d.get("score", 10))
+    except (llm.LLMError, ValueError, TypeError) as e:
+        log.warning("topic check unavailable (%s)", e)
+        return None
+    log.info("Topic check for %r: %.0f/10 %s", name, sc, d.get("reason", "")[:160])
+    if sc >= 7:
+        return None
+    return (f'The script drifted away from "{name}" (score {sc:.0f}/10: {d.get("reason", "")}). Off-subject lines: '
+            f'{d.get("off_topic")}. Rewrite so every line is about {name}, using the SOURCE FACTS.')
 
 
 def _clean_scene(s) -> dict | None:
@@ -309,15 +443,69 @@ SPEAKER_RULE = (f"- Optional \"speaker\" per scene: who says the line, one of {F
 
 
 def length_words(seconds: float) -> tuple[int, int]:
-    """Words for a target narration length (Edge-TTS at +8% speaks ~2.6 words/s)."""
-    w = int(seconds * 2.6)
+    """Words for a target narration length (Brian Multilingual at the 'relaxed' pace + mood pauses ~2.4 words/s)."""
+    w = int(seconds * 2.4)
     return max(40, int(w * 0.9)), max(60, int(w * 1.08))
+
+
+_STRUCT_KEYS = ("beat", "question", "options", "answer", "explain", "claim", "truth", "rank", "of", "title")
+_SPLIT = re.compile(r"(?<=[.!?;])\s+|(?<=,)\s+(?=(?:and|but|so|which|while|because|then)\b)")
+
+
+def _rescene(scenes: list, lo: int, hi: int) -> list:
+    """The LLM often gets the words right but the scene COUNT wrong (e.g. 'five things' -> 7 scenes). Re-cut at
+    sentence boundaries instead of failing the run: split the longest middle scene until >= lo, merge the two
+    shortest neighbours until <= hi. Hook (first) and call to action (last) are never touched."""
+    if not isinstance(scenes, list) or len(scenes) < 3:
+        return scenes
+    out = [dict(x) if isinstance(x, dict) else {"text": str(x)} for x in scenes]
+    fixed = lambda sc: any(sc.get(k) not in (None, "", []) for k in _STRUCT_KEYS)   # quiz/rank/myth beats stay whole
+    guard = 0
+    while len(out) < lo and guard < 40:
+        guard += 1
+        mids = sorted((i for i in range(1, len(out) - 1) if not fixed(out[i])),
+                      key=lambda i: -len(str(out[i].get("text", "")).split()))
+        done = False
+        for i in mids:
+            txt = str(out[i].get("text", "")).strip()
+            parts = [p for p in _SPLIT.split(txt) if p.strip()]
+            if len(parts) < 2:
+                continue
+            words = len(txt.split())
+            acc, cut = 0, 1
+            for k, p in enumerate(parts[:-1], 1):       # cut nearest the middle
+                acc += len(p.split())
+                if acc >= words / 2:
+                    cut = k
+                    break
+            a, b = " ".join(parts[:cut]).strip(), " ".join(parts[cut:]).strip()
+            if len(a.split()) < 5 or len(b.split()) < 5:
+                continue
+            kw = [k for k in (out[i].get("keywords") or []) if isinstance(k, str)]
+            first = {**out[i], "text": a, "keywords": [k for k in kw if k.lower() in a.lower()] or kw[:1]}
+            second = {"text": b, "image_prompt": out[i].get("image_prompt", ""), "mood": out[i].get("mood"),
+                      "keywords": [k for k in kw if k.lower() in b.lower()][:3], "speaker": out[i].get("speaker")}
+            out[i:i + 1] = [first, {k: v for k, v in second.items() if v is not None}]
+            done = True
+            break
+        if not done:
+            break
+    while len(out) > hi and len(out) > 3:
+        pairs = [i for i in range(1, len(out) - 2) if not fixed(out[i]) and not fixed(out[i + 1])]
+        if not pairs:
+            break
+        j = min(pairs, key=lambda i: len(str(out[i].get("text", "")).split())
+                + len(str(out[i + 1].get("text", "")).split()))
+        a, b = out[j], out[j + 1]
+        out[j:j + 2] = [{**a, "text": f"{a.get('text', '').strip()} {b.get('text', '').strip()}".strip(),
+                         "keywords": list(dict.fromkeys((a.get("keywords") or []) + (b.get("keywords") or [])))[:3]}]
+    return out
 
 
 def write_short(topic: dict, niche: dict, settings: dict, fmt: str = "standard", seconds: float | None = None) -> dict:
     cfg = settings["short"]
     lo_s, hi_s = cfg.get("scenes", [12, 18])
-    lo_w, hi_w = cfg.get("min_words", 165), cfg.get("max_words", 265)     # ~62-102 s of narration (60-110 s Short)
+    lo_w, hi_w = cfg.get("min_words", 150), cfg.get("max_words", 245)     # ~62-102 s of narration (60-110 s Short)
     if seconds:                                   # manual trigger "length"
         lo_w, hi_w = length_words(seconds)
         lo_s, hi_s = max(4, int(seconds / 6.5)), max(6, int(seconds / 3.6))
@@ -330,11 +518,16 @@ Topic: {topic['topic']}
 Angle: {topic.get('angle') or 'the most surprising angle'}
 Category: {topic['category']}   Niche: {niche['niche']}   Language: {niche.get('language', 'English')}
 {_grounding(topic)}
+{F.story_rules(topic.get("story"))}
+{_sheet_rules(topic)}
 {HOOK_RULES}
 
 Rules:
 - Total spoken narration: {target} words ({secs_txt}). This length is mandatory.
-- {lo_s + 1}-{hi_s - 1} scenes. Each scene is ONE short sentence or two (8-20 words) shown over one image.
+- Each scene has "mood": one of {", ".join(MOODS)} (drives the voice: dramatic/mysterious/suspense = slower and lower,
+  excited/playful = a little faster). Vary it with the story; build to the payoff.
+- {lo_s + 1}-{hi_s - 1} scenes (a list item / "thing" spans 2-3 scenes). Each scene is ONE short sentence or two
+  (8-20 words) shown over one image.
 - Scene 1 is the HOOK, max 14 words, spoken in the first 3 seconds; shocking or curiosity-driven (e.g. "Your body glows in the dark, and you can't see it.").
 - Middle scenes: specific, accurate facts with real numbers, names and places; build curiosity; short punchy sentences; no filler like "in this video".
 - The LAST scene is the call to action: ask the viewer a question about the topic and end with "Tell me in the comments!".
@@ -348,13 +541,18 @@ Return JSON exactly in this shape (scenes may carry the extra format fields desc
   "title": "punchy curiosity-gap title following the craft rules, max 70 characters, no hashtags",
   "alt_title": "a DIFFERENT title for an A/B test (another proven pattern, same honesty rules, max 70 chars)",
   "hook_text": "3-6 word on-screen hook title that creates instant curiosity, e.g. 'OCTOPUSES HAVE 3 HEARTS' or 'THIS SPOON WEIGHS A MOUNTAIN'",
-  "scenes": [{{"text": "...", "image_prompt": "...", "keywords": ["..."]}}],
+  "scenes": [{{"text": "...", "image_prompt": "...", "keywords": ["..."], "mood": "curious"}}],
   "description": "2-3 sentence YouTube description summarising the facts",
   "hashtags": ["#Shorts", "#facts", "..."],
   "tags": ["8-15 search keywords"]
 }}"""
 
     def _v(d):
+        if isinstance(d.get("scenes"), list):          # every format; scenes with format beats are never re-cut
+            try:
+                d["scenes"] = _rescene(d["scenes"], lo_s, hi_s)
+            except Exception as e:                    # fail-safe: validation reports the original problem
+                log.warning("scene re-cut skipped: %s", e)
         err = _validate_scenes(d.get("scenes"), lo_s, hi_s, lo_w, hi_w) or F.validate_short(fmt, d.get("scenes") or [])
         if err:
             return err
@@ -363,9 +561,16 @@ Return JSON exactly in this shape (scenes may carry the extra format fields desc
             return "the last scene must ask a question and end with 'Tell me in the comments!'"
         if not d.get("title"):
             return "missing title"
-        return None
+        return on_topic_error(d, topic)
 
     data = llm.complete_json(prompt, SYSTEM, _v, temperature=0.85, attempts=5)
+    fb = llm_topic_check(data, topic)
+    if fb:                                         # one rewrite with the editor's feedback
+        log.warning("Script off-topic - rewriting: %s", fb[:200])
+        try:
+            data = llm.complete_json(prompt + "\n\nREVISION REQUIRED: " + fb, SYSTEM, _v, temperature=0.7, attempts=4)
+        except llm.LLMError as e:
+            log.warning("rewrite failed (%s); keeping the first script", e)
     return _finalize(data, topic, "short", fmt)
 
 
@@ -385,6 +590,8 @@ Topic: {topic['topic']}
 Angle: {topic.get('angle') or 'the most surprising angle'}
 Niche: {niche['niche']}   Language: {niche.get('language', 'English')}
 {_grounding(topic)}
+{F.story_rules(topic.get("story"))}
+{_sheet_rules(topic)}
 {HOOK_RULES}
 {F.rules(fmt, "long")}
 Return JSON:
@@ -409,9 +616,16 @@ image_prompt: vivid concrete visual for an AI image generator, wide cinematic 16
             return f"need {lo_sec}-{hi_sec} sections"
         if not d.get("intro") or not d.get("outro"):
             return "intro and outro scene lists are required"
-        return None
+        return on_topic_error({"title": d.get("title"), "scenes": []}, topic)
 
     outline = llm.complete_json(outline_prompt, SYSTEM, _v_outline, temperature=0.85)
+    fb = llm_topic_check(outline, topic)
+    if fb:
+        log.warning("Outline off-topic - rewriting: %s", fb[:200])
+        try:
+            outline = llm.complete_json(outline_prompt + "\n\nREVISION REQUIRED: " + fb, SYSTEM, _v_outline, temperature=0.7)
+        except llm.LLMError as e:
+            log.warning("outline rewrite failed (%s)", e)
     sections = []
     for i, sec in enumerate(outline["sections"]):
         heading = (sec.get("heading") or f"Part {i + 1}").strip()
@@ -427,11 +641,13 @@ image_prompt: vivid concrete visual for an AI image generator, wide cinematic 16
 Section heading: {heading}
 Cover these points: {points}{beat_rule}
 {SPEAKER_RULE}
+{_grounding(topic) if topic.get("research", {}).get("strict") else ""}
 Rules: {lo_w}-{hi_w} words total, split into 6-12 scenes (1-2 sentences each). Conversational, accurate, specific.
+Each scene has "mood": one of {", ".join(MOODS)}.
 Do NOT greet or say "welcome back". Flow naturally from the previous section.
 image_prompt: vivid concrete visual for an AI image generator, wide cinematic 16:9 shot, no text.
 keywords: 1-3 exact words from each scene to highlight.
-Return JSON: {{"scenes": [{{"text": "...", "image_prompt": "...", "keywords": ["..."]}}]}}"""
+Return JSON: {{"scenes": [{{"text": "...", "image_prompt": "...", "keywords": ["..."], "mood": "curious"}}]}}"""
         sec_data = llm.complete_json(sp, SYSTEM, lambda d: _validate_scenes(d.get("scenes"), 4, 14, int(lo_w * 0.85), int(hi_w * 1.25)),
                                      temperature=0.8)
         sections.append({"heading": heading, "scenes": [c for c in (_clean_scene(s) for s in sec_data["scenes"]) if c]})
@@ -494,6 +710,11 @@ def _finalize(data: dict, topic: dict, mode: str, fmt: str = "standard") -> dict
         "score": topic.get("score"),
         "trend": topic.get("trend"),
         "sources": topic.get("sources") or [],
+        "story": topic.get("story"),
+        "kind": topic.get("kind"),
+        "subject_name": topic.get("subject_name"),
+        "research": {k: (topic.get("research") or {}).get(k) for k in ("wiki", "kind", "name", "label", "strict", "found")}
+        if topic.get("research") else None,
         "title": title[:95],
         "alt_titles": [re.sub(r"\s+", " ", str(data["alt_title"])).strip().strip('"')[:95]]
         if data.get("alt_title") and str(data["alt_title"]).strip().lower() != title.lower() else [],

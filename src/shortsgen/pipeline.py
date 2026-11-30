@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 
 from . import formats as F
-from . import notify, writer
+from . import llm, notify, writer
 from .captions import build_ass
 from .config import OUTPUT_DIR, ROOT, load_niche, load_settings, now_ist, save_json, slugify
 from .history import load_history, load_index, record
@@ -62,7 +62,7 @@ DEFAULT_VOICES = {"narrator": None, "scientist": "en-GB-RyanNeural", "explorer":
 
 
 def voice_for(role: str | None, settings: dict) -> tuple[str, str]:
-    base = settings.get("voice", "en-US-AndrewNeural"), settings.get("voice_pitch", "+0Hz")
+    base = settings.get("voice", "en-US-BrianMultilingualNeural"), settings.get("voice_pitch", "+0Hz")
     if not role or role == "narrator" or not settings.get("character_voices", {}).get("enabled", True):
         return base
     v = {**DEFAULT_VOICES, **(settings.get("character_voices", {}).get("map") or {})}.get(role)
@@ -72,21 +72,49 @@ def voice_for(role: str | None, settings: dict) -> tuple[str, str]:
     return v, pitch
 
 
+# Item 5/8: pace setting + mood-based delivery. (rate %, pitch Hz, pause after the line in seconds)
+PACES = {"slow": -10, "relaxed": -4, "normal": 0, "brisk": 5, "fast": 10}
+MOOD_PROSODY = {"dramatic": (-6, -2, 0.32), "mysterious": (-8, -3, 0.36), "suspense": (-5, -2, 0.40),
+                "serious": (-3, -1, 0.22), "calm": (-4, 0, 0.20), "awe": (-5, 0, 0.30), "curious": (0, 0, 0.14),
+                "excited": (6, 2, 0.10), "playful": (4, 3, 0.12)}
+
+
+def base_rate(settings: dict) -> str:
+    """voice_rate (or TTS_RATE) shifted by the pace preset (settings.pace, default 'relaxed')."""
+    pace = str(settings.get("pace", "relaxed")).lower()
+    return _rate_str(max(-20, min(25, _parse_rate(settings.get("voice_rate", "+0%")) + PACES.get(pace, 0))))
+
+
+def _hz(p: str) -> int:
+    m = re.match(r"([+-]?\d+)Hz", str(p or "+0Hz"))
+    return int(m.group(1)) if m else 0
+
+
+def scene_prosody(sc: dict, rate: str, pitch: str, settings: dict) -> tuple[str, str, float]:
+    gap = float(settings.get("scene_gap_seconds", 0.12))
+    if not settings.get("mood_prosody", True):
+        return rate, pitch, gap
+    dr, dp, pause = MOOD_PROSODY.get(str(sc.get("mood") or "").lower(), (0, 0, gap))
+    return (_rate_str(max(-20, min(25, _parse_rate(rate) + dr))), f"{'+' if _hz(pitch) + dp >= 0 else ''}{_hz(pitch) + dp}Hz",
+            max(gap, pause))
+
+
 def voice_scenes(scenes: list[dict], workdir: Path, settings: dict, rate: str) -> float:
     total = 0.0
     for i, sc in enumerate(scenes):
         voice, pitch = voice_for(sc.get("speaker"), settings)
+        r, pitch, sc["gap"] = scene_prosody(sc, rate, pitch, settings)
         try:
-            res = synthesize(sc["text"], workdir / f"tts_{i:03d}.mp3", voice, rate, pitch)
+            res = synthesize(sc["text"], workdir / f"tts_{i:03d}.mp3", voice, r, pitch)
         except RuntimeError:
-            if voice == settings.get("voice", "en-US-AndrewNeural"):
+            if voice == settings.get("voice", "en-US-BrianMultilingualNeural"):
                 raise
             log.warning("character voice %s failed; using the narrator voice", voice)
-            res = synthesize(sc["text"], workdir / f"tts_{i:03d}.mp3", settings.get("voice", "en-US-AndrewNeural"), rate,
+            res = synthesize(sc["text"], workdir / f"tts_{i:03d}.mp3", settings.get("voice", "en-US-BrianMultilingualNeural"), r,
                              settings.get("voice_pitch", "+0Hz"))
         sc["audio"], sc["audio_duration"], sc["words_rel"], sc["voice"] = res["path"], res["duration"], res["words"], voice
         sc["tts_engine"] = res.get("voice", voice)
-        total += res["duration"] + settings.get("scene_gap_seconds", 0.12)
+        total += res["duration"] + sc["gap"]
     offline = [":" in str(sc.get("tts_engine")) for sc in scenes]
     if any(offline) and not all(offline):
         # edge-tts died part-way: re-voice everything offline so the whole video has one consistent voice
@@ -96,7 +124,7 @@ def voice_scenes(scenes: list[dict], workdir: Path, settings: dict, rate: str) -
         for i, sc in enumerate(scenes):
             res = offline_synthesize(sc["text"], workdir / f"tts_{i:03d}.mp3", sc.get("voice") or settings.get("voice", ""), rate)
             sc["audio"], sc["audio_duration"], sc["words_rel"], sc["tts_engine"] = res["path"], res["duration"], res["words"], res["voice"]
-            total += res["duration"] + settings.get("scene_gap_seconds", 0.12)
+            total += res["duration"] + sc.get("gap", settings.get("scene_gap_seconds", 0.12))
     return total
 
 
@@ -127,7 +155,7 @@ def trim_scenes(scenes: list[dict], total: float, hi: float) -> float:
         if not cands:
             break
         i = max(cands[:4], key=lambda j: scenes[j].get("audio_duration", 0))   # one of the later middle scenes
-        total -= scenes[i].get("audio_duration", 0) + gap
+        total -= scenes[i].get("audio_duration", 0) + scenes[i].get("gap", gap)
         log.info("Trimming scene %d to fit the %.0fs cap: %r", i, hi, scenes[i]["text"][:60])
         scenes.pop(i)
     return total
@@ -196,9 +224,10 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
     history = load_history(niche["niche"])
     cfg = settings[mode]
     w, h, fps = cfg["width"], cfg["height"], cfg.get("fps", 30)
+    fmt_explicit = bool(fmt)
     fmt = F.pick_format(settings, history, mode, fmt)
-    log.info("Mode=%s niche=%r (%s, %d past videos) format=%s", mode, niche["niche"], niche.get("provider", "default"),
-             len(history["videos"]), fmt)
+    log.info("Mode=%s niche=%r (%s, %d past videos) format=%s%s", mode, niche["niche"], niche.get("provider", "default"),
+             len(history["videos"]), fmt, "" if fmt_explicit else " (rotation)")
 
     # 1) topic + script (+ fact-check; a failed check retries once with a fresh script)
     links, prev_part = series_links(series, part)
@@ -206,12 +235,40 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
     if series and part and part > 1 and not forced:
         forced = f"{series} - Part {part}" + (f" (continues '{prev_part['title']}')" if prev_part else "")
     t = writer.pick_topic(niche, history, settings, mode, forced_topic=forced, fmt=fmt)
+    fitted = F.fit_format(fmt, t.get("kind") or "general", fmt_explicit, mode)
+    if fitted != fmt:
+        log.info("Format %s does not suit a %s topic (%r) - using %s", fmt, t.get("kind"), t["topic"], fitted)
+        fmt = fitted
+    t["story"] = F.pick_story(history, t.get("kind") or "general", fmt=fmt) if (
+        not t.get("story") or fmt in ("top_list", "myth_fact", "what_if", "versus")
+        or (t.get("kind") in F.NAMED_KINDS and t["story"] not in F.NAMED_STORIES)) else t["story"]
+    log.info("Story angle: %s (%s)", t["story"], F.STORY_FORMATS.get(t["story"], ("?",))[0])
+    sheets = {"character": None, "style": None}
+    try:                                       # dashboard character / style sheets for a period (fail-safe)
+        from .control import active_sheets
+        from .cast import sheet_notes
+        sheets = active_sheets(mode)
+        if sheets.get("character") or sheets.get("style"):
+            t["sheet_notes"] = sheet_notes(sheets)
+            log.info("Using sheets: character=%s style=%s", (sheets.get("character") or {}).get("name"),
+                     (sheets.get("style") or {}).get("name"))
+    except Exception as e:
+        log.warning("sheets ignored: %s", e)
     from .factcheck import FactCheckError, check
     for attempt in range(2):
         if seconds:                               # manual length is kept inside the channel's window
             seconds = clamp_seconds(seconds, mode, settings)
-        script = writer.write_short(t, niche, settings, fmt, seconds) if mode == "short" else \
-            writer.write_long(t, niche, settings, max_sections, fmt, seconds)
+        try:
+            script = writer.write_short(t, niche, settings, fmt, seconds) if mode == "short" else \
+                writer.write_long(t, niche, settings, max_sections, fmt, seconds)
+        except llm.LLMError as e:
+            if attempt == 1 or "All LLM providers failed" in str(e):
+                raise
+            # the angle/format made the model miss the shape: retry once with the plain explainer shape
+            log.warning("script writer failed (%s) - retrying with a plain explainer angle", str(e)[:160])
+            t["story"] = "real_story" if t.get("kind") in F.NAMED_KINDS else "how_it_works"
+            fmt = "standard" if not fmt_explicit else fmt
+            continue
         try:
             check(script, settings)
             break
@@ -236,7 +293,7 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
 
     # 2) voiceover with character voices (adjust speed to land inside the duration window)
     scenes = script["scenes"]
-    rate = settings.get("voice_rate", "+8%")
+    rate = base_rate(settings)
     total = voice_scenes(scenes, workdir, settings, rate)
     lo, hi = duration_window(mode, settings, seconds)
     if not max_sections and (total < lo or total > hi):
@@ -267,6 +324,20 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
             theme_name = "flat-cartoon"
             anim_theme = Theme(theme_name)
         specs, ambient = plan(script, niche)
+        try:                                   # item 9: new look every video, never a repeated combination
+            from .cast import apply_style_sheet, choose as choose_cast
+            roles = sorted({str(c.get("role") or "narrator") for sp in specs for c in (sp.get("characters") or [])})
+            cast = choose_cast(roles or ["narrator"], f"{script['topic']}|{now_ist().isoformat()}",
+                               sheet=sheets.get("character"), record=record_history)
+            if cast:
+                anim_theme.d["cast"] = {k: v for k, v in cast.items() if not k.startswith("_")}
+                log.info("Cast look %s%s", cast.get("_fingerprint"), f" (sheet {cast['_sheet']})" if cast.get("_sheet") else "")
+            changed = apply_style_sheet(anim_theme.d, sheets.get("style"))
+            if changed:
+                anim_theme = Theme(data=anim_theme.d)
+                log.info("Style sheet applied: %s", ", ".join(changed))
+        except Exception as e:
+            log.warning("cast/style step skipped: %s", e)
         if settings.get("assets", {}).get("enabled", True):
             from .anim.subjects import resolve_subjects
             t_a = time.time()
@@ -291,7 +362,7 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
     gap = settings.get("scene_gap_seconds", 0.12)
     t0 = 0.0
     for sc in scenes:
-        sc["frames"] = max(1, round((sc["audio_duration"] + gap) * fps))
+        sc["frames"] = max(1, round((sc["audio_duration"] + sc.get("gap", gap)) * fps))
         sc["start"], sc["end"] = t0, t0 + sc["frames"] / fps
         sc["words"] = [{"word": x["word"], "start": t0 + x["start"], "end": t0 + x["end"]} for x in sc["words_rel"]]
         t0 = sc["end"]
@@ -400,21 +471,35 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         from . import store
         rec = store.put("approval", item_id, {"mode": mode, "meta": meta, "duration": duration, "title": script["title"],
                                               "niche": niche["niche"], "format": fmt, "publish_at": publish_at,
-                                              "history": _history_entry(script, mode, duration, fmt, niche, None),
+                                              "history": {**_history_entry(script, mode, duration, fmt, niche, None), "item_id": item_id},
                                               "created": now_ist().isoformat(timespec="seconds")},
                         [final_out] + ([thumb] if thumb else []))
         results = {"pending_approval": rec["id"]}
         link = os.getenv("DASHBOARD_URL", "").rstrip("/")
         cap = (f"\U0001F440 <b>Review before posting</b> ({mode}, {duration:.0f}s)\n<b>{notify.esc(script['title'])}</b>\n"
-               f"Approve & post in the NS Control Panel" + (f": {link}/#approvals" if link else "."))
-        notify.send_video(final_out, cap, fallback_link=(f"{link}/#approvals" if link else notify.run_url()))
+               f"Tap a button below, send <code>/approve {rec['id']}</code>, or use the NS Control Panel"
+               + (f": {link}/#approvals" if link else "."))
+        notify.send_video(final_out, cap, fallback_link=(f"{link}/#approvals" if link else notify.run_url()),
+                          buttons=notify.approval_buttons(rec["id"]))
     else:
         results = upload_all(final_out, meta, duration, mode, settings, publish_at=publish_at, thumbnail=thumb,
                              comment=meta["first_comment"] if settings.get("youtube", {}).get("first_comment", True) else None,
                              priority="normal" if manual else "scheduled")
         _queue_followups(results, final_out, meta, duration, mode, publish_at, thumb, item_id)
 
-    # 9) Long-to-Shorts clips -> backlog
+    # 9a) heads-up Shorts for every long video (Day 2 upload -> public Day 4, Day 3 upload -> public Day 7)
+    headsups = []
+    hcfg = settings.get("headsup", {}) or {}
+    if (mode == "long" and anim_theme is not None and hcfg.get("enabled", True) and post != "none" and upload
+            and make_clips is not False):
+        try:
+            headsups = _make_headsups(workdir, scenes, script, settings, anim_theme, world, results, meta, niche,
+                                      item_id, publish_at, post)
+        except Exception as e:                      # never fails the long video itself
+            log.error("heads-up Shorts failed: %s", e)
+            notify.error("Heads-up Shorts", e)
+
+    # 9) Long-to-Shorts clips -> backlog (legacy teaser backlog; off by default now that heads-up Shorts exist)
     clips_out = []
     want_clips = settings.get("clips", {}).get("enabled", True) if make_clips is None else make_clips
     if mode == "long" and anim_theme is not None and want_clips and post != "none" and upload:
@@ -442,7 +527,7 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         log.error("All uploads failed (%s); NOT recording topic in history", failed_uploads)
         record_history = False
     if record_history and post != "verify":
-        entry = _history_entry(script, mode, duration, fmt, niche, results, publish_at)
+        entry = {**_history_entry(script, mode, duration, fmt, niche, results, publish_at), "item_id": item_id}
         writer.advance_category(history, niche)
         record(niche["niche"], history, entry)
         log.info("History updated: %s", entry["title"])
@@ -456,7 +541,7 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
                "workdir": str(workdir), "image_sources": sources, "visual_mode": visual_mode, "theme": theme_name,
                "ai_subjects": ai_subjects, "render_seconds": render_seconds, "uploads": results, "publish_at": publish_at,
                "post": post, "slot": slot, "factcheck": {k: fc.get(k) for k in ("checked", "fixed", "flagged", "sources", "skipped")},
-               "clips": clips_out, "metadata": meta}
+               "clips": clips_out, "headsups": headsups, "metadata": meta}
     save_json(workdir / "summary.json", summary)
     save_json(OUTPUT_DIR / "latest.json", summary)
     _alert(summary)
@@ -503,7 +588,8 @@ def _thumb_title(script) -> str:
 def _history_entry(script, mode, duration, fmt, niche, results, publish_at=None) -> dict:
     e = {"topic": script["topic"], "title": script["title"], "category": script.get("category"),
          "hook": script.get("hook_text"), "subject": script.get("subject"), "score": script.get("score"),
-         "trend": script.get("trend"), "format": fmt, "series": script.get("series"), "part": script.get("part"),
+         "trend": script.get("trend"), "format": fmt, "story": script.get("story"), "kind": script.get("kind"),
+         "series": script.get("series"), "part": script.get("part"),
          "mode": mode, "duration": round(duration, 1), "keywords": script.get("tags", [])[:10], "publish_at": publish_at,
          "niche": niche["niche"]}
     for platform in ("youtube", "facebook", "instagram"):
@@ -511,6 +597,8 @@ def _history_entry(script, mode, duration, fmt, niche, results, publish_at=None)
             e[f"{platform}_id"] = results[platform]["id"]
     if results and isinstance(results.get("youtube"), dict):
         e["ab_titles"] = script.get("alt_titles")
+    if e.get("youtube_id"):                  # done by maintenance once it is public (log channel, playlists)
+        e["log_pending"] = e["playlist_pending"] = True
     return {k: v for k, v in e.items() if v is not None}
 
 
@@ -523,6 +611,52 @@ def _clip_meta(c, script, long_meta, long_id, niche) -> dict:
     m["first_comment"] = f"\U0001F3AC The full story: https://youtu.be/{long_id}" if long_id else "\U0001F3AC Full video on the channel!"
     m["parent_youtube_id"] = long_id
     return m
+
+
+def _headsup_meta(c, script, long_id, niche, settings, n) -> dict:
+    url = f"https://youtu.be/{long_id}" if long_id else None
+    s2 = {**script, "title": c["title"], "hook_text": c["hook"], "mode": "clip", "format": "clip"}
+    lead = (f"\U0001F449 FULL VIDEO: {url}" if url else "\U0001F449 FULL VIDEO: on the channel (link added when it is live)")
+    link = f"\u25B6 Full video: {script['title']} - {url}" if url else f"\u25B6 Full video on the channel: {script['title']}"
+    m = build_metadata(s2, [{"text": "Check out the link in the description for the full video!"}], "clip", niche=niche,
+                       links=[link], settings=settings)
+    cta = "Check out the link in the description for the full video!"
+    body = re.sub(r"\n{3,}", "\n\n", m["description"].replace(cta, "")).strip()      # said once, at the top
+    m["description"] = lead + "\n" + cta + "\n\n" + body
+    m["synthetic"] = True
+    m["first_comment"] = (f"\U0001F3AC Full video: {url}" if url else "\U0001F3AC Full video on the channel!")
+    m["parent_youtube_id"] = long_id
+    m["headsup"] = n
+    return m
+
+
+def _make_headsups(workdir, scenes, script, settings, theme, world, results, meta, niche, item_id, publish_at, post):
+    """Render the 2 heads-up Shorts now (the long video's audio + animation are already here, so this costs a few
+    render minutes instead of a new run) and park them in the private store with their posting plan."""
+    from . import store
+    from .clips import make_clips as _mk
+    hcfg = settings.get("headsup", {}) or {}
+    long_id = (results.get("youtube") or {}).get("id")
+    if post != "verify" and not long_id:
+        log.warning("long video has no YouTube id (upload failed?) - no heads-up Shorts")
+        return []
+    clips = _mk(workdir, scenes, script, settings, theme, world, voice_for, n=int(hcfg.get("count", 2)), headsup=True)
+    up_days = hcfg.get("upload_after_days", [1, 2])
+    pub_days = hcfg.get("publish_after_days", [3, 6])
+    base = (publish_at or now_ist().isoformat())[:10] if long_id else None      # Day 1 (unknown until approved)
+    out = []
+    for k, c in enumerate(clips):
+        hm = _headsup_meta(c, script, long_id, niche, settings, k + 1)
+        rec = store.put("headsup", f"{item_id}-h{k + 1}", {
+            "mode": "clip", "meta": hm, "duration": c["duration"], "title": c["title"], "n": k + 1,
+            "parent_title": script["title"], "parent_item": item_id, "parent_youtube_id": long_id, "base_date": base,
+            "upload_after_days": int(up_days[min(k, len(up_days) - 1)]),
+            "publish_after_days": int(pub_days[min(k, len(pub_days) - 1)]),
+            "niche": niche["niche"], "created": now_ist().isoformat(timespec="seconds")},
+            [Path(c["path"]), Path(c["poster"])])
+        out.append({"id": rec["id"], "title": c["title"], "duration": c["duration"]})
+    log.info("Heads-up Shorts parked: %s", [o["title"] for o in out])
+    return out
 
 
 def _queue_followups(results, video, meta, duration, mode, publish_at, thumb, item_id):
@@ -566,6 +700,8 @@ def _alert(summary: dict) -> None:
             lines.append(f"\u26A0\uFE0F {k}: {notify.esc(str(v)[:300])}")
     if summary.get("clips"):
         lines.append(f"\u2702\uFE0F {len(summary['clips'])} teaser clips queued")
+    if summary.get("headsups"):
+        lines.append(f"\U0001F4E3 {len(summary['headsups'])} heads-up Shorts ready (Day 2 -> live Day 4, Day 3 -> live Day 7)")
     if up.get("pending_approval") or up.get("skipped"):
         return                                     # verify flow sends its own message; dry runs stay quiet
     notify.send("\n".join(lines))

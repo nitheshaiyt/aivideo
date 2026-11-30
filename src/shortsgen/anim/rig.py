@@ -156,6 +156,9 @@ class Character:
         self.facing = 1 if facing >= 0 else -1
         rng = random.Random(seed * 31 + ROLES.index(self.role) * 7 + 3)
         self.o = outfit or outfit_for(self.role, rng, theme.pal)
+        ov = (theme.d.get("cast") or {}).get(self.role)       # per-video look (cast.py), never repeated
+        if outfit is None and isinstance(ov, dict):
+            self.o = {**self.o, **ov}
         cfg = theme.d.get("rig", {})
         self.ink = theme.color(cfg.get("outline", theme.d.get("character", {}).get("outline", "ink")))
         self.ow = 0.011 * float(cfg.get("outline_scale", 1.0))

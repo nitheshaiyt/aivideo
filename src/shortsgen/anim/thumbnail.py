@@ -53,12 +53,7 @@ def draw_poster(c: skia.Canvas, th: Theme, icons: IconBank, W: int, H: int, titl
     title = (title or "").upper()
     maxw = W * (0.92 if port else 0.6)
     fs = (190 if port else 150) * u
-    f = th.font("title", fs)
-    lines = gfx.wrap(f, title, maxw, 3)
-    while (len(lines) > 3 or any(f.measureText(l) > maxw for l in lines)) and fs > 40 * u:
-        fs *= 0.92
-        f = th.font("title", fs)
-        lines = gfx.wrap(f, title, maxw, 3)
+    f, lines, fs = gfx.fit_lines(lambda z: th.font("title", z), title, maxw, 3, fs, 40 * u, 0.92)
     lh = fs * 1.02
     if port:
         x0, y0, align = W / 2, H * 0.64, "center"

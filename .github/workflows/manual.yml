@@ -68,6 +68,7 @@ jobs:
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_LOG_CHAT_ID: ${{ secrets.TELEGRAM_LOG_CHAT_ID || vars.TELEGRAM_LOG_CHAT_ID }}
       IN_MODE: ${{ inputs.mode }}
       IN_NICHE: ${{ inputs.niche }}
       IN_TREND: ${{ inputs.trend }}
@@ -89,8 +90,9 @@ jobs:
           [ -n "$IN_STYLE" ] && args+=(--theme "$IN_STYLE")
           [ -n "$IN_FORMAT" ] && args+=(--format "$IN_FORMAT")
           python generate.py "${args[@]}"
-      - name: Upload video as artifact (7 days)
+      - name: Upload video as artifact (3 days, then auto-deleted)
         if: always()
+        continue-on-error: true   # artifact storage full/unavailable must never fail a posted video
         uses: actions/upload-artifact@v7
         with:
           name: manual-${{ github.run_number }}
@@ -99,10 +101,10 @@ jobs:
             output/runs/**/thumbnail.png
             output/runs/**/metadata.json
             output/runs/**/script.json
-          retention-days: 7
+          retention-days: 3
           if-no-files-found: ignore
       - name: Commit bot data (history, slots, quota ledger, assets)
         if: always()
         run: |
           find assets/library -type f -size +400k -print -delete 2>/dev/null || true
-          python scripts/commit_data.py "chore(data): manual video [skip ci]" data/history data/schedule data/quota data/analytics assets/library config/calendar.json
+          python scripts/commit_data.py "chore(data): manual video [skip ci]" data/history data/schedule data/quota data/analytics data/store data/control assets/library config/calendar.json

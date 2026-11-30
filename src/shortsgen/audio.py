@@ -37,6 +37,19 @@ def pick_mood(script: dict) -> str:
     m = str(script.get("mood") or "").lower()
     if m in MOODS:
         return m
+    # the scenes' own moods (writer) vote first: a drama-heavy script gets dark music, not the bouncy default
+    votes: dict = {}
+    to_music = {"dramatic": "epic", "suspense": "mysterious", "mysterious": "mysterious", "serious": "mysterious",
+                "awe": "epic", "excited": "upbeat", "playful": "playful", "calm": "calm"}
+    for sc in script.get("scenes") or []:
+        mm = to_music.get(str((sc or {}).get("mood") or "").lower())
+        if mm:
+            votes[mm] = votes.get(mm, 0) + 1
+    n = len(script.get("scenes") or [])
+    if votes and n:
+        best = max(votes, key=votes.get)
+        if votes[best] >= max(3, n * 0.3):
+            return best
     t = (script.get("topic", "") + " " + str(script.get("category", ""))).lower()
     for k, words in (("mysterious", "mystery mysteries unsolved ancient deep-sea ocean dark secret ghost"),
                      ("epic", "war empire volcano asteroid black hole universe giant extinction"),

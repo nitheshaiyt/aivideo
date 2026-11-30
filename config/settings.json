@@ -1,8 +1,8 @@
 {
   "visual_mode": "animated",
   "theme": "flat-cartoon",
-  "voice": "en-US-AndrewNeural",
-  "voice_rate": "+8%",
+  "voice": "en-US-BrianMultilingualNeural",
+  "voice_rate": "+0%",
   "voice_pitch": "+0Hz",
   "image_style": "cinematic digital painting, dramatic lighting, rich vivid colors, highly detailed, epic composition, 4k, no text, no watermark, no letters",
   "short": {
@@ -11,8 +11,8 @@
     "fps": 30,
     "min_seconds": 60,
     "max_seconds": 110,
-    "min_words": 165,
-    "max_words": 265,
+    "min_words": 150,
+    "max_words": 245,
     "scenes": [
       12,
       18
@@ -162,10 +162,11 @@
     "clip_replace_slots": [
       1
     ],
-    "max_clip_replacements_per_day": 1
+    "max_clip_replacements_per_day": 1,
+    "uploads_daily": 100
   },
   "clips": {
-    "enabled": true,
+    "enabled": false,
     "per_long": 3,
     "max_seconds": 52,
     "max_per_day": 1
@@ -223,5 +224,41 @@
   },
   "retry": {
     "attempts": 2
+  },
+  "headsup": {
+    "enabled": true,
+    "count": 2,
+    "upload_after_days": [
+      1,
+      2
+    ],
+    "publish_after_days": [
+      3,
+      6
+    ],
+    "publish_time": "21:30",
+    "max_seconds": 80,
+    "end_line": "Want the whole story? Check out the link in the description for the full video!",
+    "_comment": "Day 1 = long video publish day. #1 uploaded Day 2 -> public Day 4; #2 uploaded Day 3 -> public Day 7 (IST)."
+  },
+  "pace": "relaxed",
+  "mood_prosody": true,
+  "voice_female": "en-US-AvaMultilingualNeural",
+  "_voice_comment": "pace: slow|relaxed|normal|brisk|fast (shifts voice_rate). mood_prosody: dramatic/mysterious lines slower+lower with a beat of silence, excited/playful lines faster.",
+  "playlists": {
+    "enabled": true,
+    "by_type": true,
+    "by_category": true,
+    "by_series": true,
+    "privacy": "public",
+    "shorts_title": "Shorts",
+    "long_title": "Full Videos",
+    "description": "Auto-updated: every new video lands here."
+  },
+  "voice_master": true,
+  "grade": {
+    "saturation": 1.07,
+    "contrast": 1.03,
+    "sharpen": 0.35
   }
 }

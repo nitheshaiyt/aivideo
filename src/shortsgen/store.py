@@ -25,6 +25,37 @@ API = "https://api.github.com"
 LOCAL = OUTPUT_DIR / "store"
 
 
+def _index_path() -> Path:
+    from . import config
+    return config.DATA_DIR / "store" / "index.json"
+
+
+def _index_update(kind: str, item_id: str, entry: dict | None) -> None:
+    """Committed mirror of the store (data/store/index.json): the NS Control Panel lists "Waiting for approval" from it
+    even when its token cannot see draft releases (drafts need push access) or GitHub lists them late. Best-effort."""
+    try:
+        p = _index_path()
+        p.parent.mkdir(parents=True, exist_ok=True)
+        d = json.loads(p.read_text()) if p.exists() else {"items": []}
+        d["items"] = [x for x in d.get("items", []) if not (x.get("kind") == kind and x.get("id") == item_id)]
+        if entry is not None:
+            d["items"].append({"kind": kind, "id": item_id, **entry})
+        p.write_text(json.dumps(d, indent=1, ensure_ascii=False))
+    except Exception as e:
+        log.warning("store index not updated: %s", e)
+
+
+def _summary(meta: dict, rel: dict, assets: list[dict]) -> dict:
+    m = meta.get("meta") or {}
+    return {k: v for k, v in {
+        "title": meta.get("title") or m.get("plain_title") or m.get("title"), "mode": meta.get("mode"),
+        "duration": meta.get("duration"), "niche": meta.get("niche"), "created": meta.get("created"),
+        "publish_at": meta.get("publish_at"), "release_id": rel.get("id"), "run_url": meta.get("run_url"),
+        "parent_item": meta.get("parent_item"), "description": (m.get("description") or "")[:600],
+        "assets": [{"name": a["name"], "id": a.get("asset_id"), "size": a.get("size")} for a in assets]}.items()
+        if v is not None}
+
+
 def _local() -> bool:
     return os.getenv("STORE_LOCAL", "").lower() in ("1", "true", "yes") or not (os.getenv("GITHUB_TOKEN") and os.getenv("GITHUB_REPOSITORY"))
 
@@ -38,8 +69,23 @@ def _repo():
     return os.environ["GITHUB_REPOSITORY"]
 
 
+def _body(meta: dict) -> str:
+    """Release body = item JSON. Never truncate mid-JSON (that made items unreadable): shed bulky keys instead."""
+    b = json.dumps(meta, default=str)
+    for k in ("script", "scenes", "research", "history"):
+        if len(b) <= 120000:
+            break
+        meta = {**meta, k: None} if k != "history" else {**meta, "history": {
+            x: (meta.get("history") or {}).get(x) for x in ("title", "topic", "mode", "format", "item_id", "story")}}
+        b = json.dumps(meta, default=str)
+    return b
+
+
 def put(kind: str, item_id: str, meta: dict, files: list[Path]) -> dict:
     name = f"store:{kind}:{item_id}"
+    if os.getenv("GITHUB_RUN_ID") and os.getenv("GITHUB_REPOSITORY"):
+        meta = {**meta, "run_url": f"{os.getenv('GITHUB_SERVER_URL', 'https://github.com')}/"
+                                   f"{os.getenv('GITHUB_REPOSITORY')}/actions/runs/{os.getenv('GITHUB_RUN_ID')}"}
     if _local():
         d = LOCAL / kind / item_id
         d.mkdir(parents=True, exist_ok=True)
@@ -49,10 +95,11 @@ def put(kind: str, item_id: str, meta: dict, files: list[Path]) -> dict:
                 shutil.copy(f, d / Path(f).name)
                 assets.append({"name": Path(f).name, "url": str(d / Path(f).name), "size": Path(f).stat().st_size})
         (d / "item.json").write_text(json.dumps({**meta, "assets": assets}, indent=2, default=str))
+        _index_update(kind, item_id, _summary(meta, {"id": None}, assets))
         return {"id": item_id, "kind": kind, "release": str(d), "assets": assets}
     r = requests.post(f"{API}/repos/{_repo()}/releases", headers=_h(), timeout=60, json={
         "tag_name": f"store-{kind}-{item_id}", "name": name, "draft": True, "prerelease": True,
-        "body": json.dumps(meta, default=str)[:120000]})
+        "body": _body(meta)})
     r.raise_for_status()
     rel = r.json()
     assets = []
@@ -68,6 +115,7 @@ def put(kind: str, item_id: str, meta: dict, files: list[Path]) -> dict:
         a = u.json()
         assets.append({"name": a["name"], "asset_id": a["id"], "size": a["size"]})
     log.info("Stored %s (%d files) in draft release %s", name, len(assets), rel["id"])
+    _index_update(kind, item_id, _summary(meta, rel, assets))
     return {"id": item_id, "kind": kind, "release_id": rel["id"], "assets": assets, "html_url": rel.get("html_url")}
 
 
@@ -136,6 +184,7 @@ def update(item: dict, meta: dict) -> None:
 
 
 def delete(item: dict) -> None:
+    _index_update(item.get("kind", ""), item.get("id", ""), None)
     if _local():
         shutil.rmtree(item["release"], ignore_errors=True)
         return

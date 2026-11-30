@@ -12,7 +12,7 @@
     <h1>🎬 NidhiVerse Simplified <span>NS Control Panel</span></h1>
     <nav id="nav" hidden>
       <a href="#overview">Overview</a><a href="#manual">Manual</a><a href="#approvals">Approvals</a>
-      <a href="#niches">Niches</a><a href="#calendar">Calendar</a><a href="#runs">Runs</a>
+      <a href="#control">Schedule</a><a href="#sheets">Sheets</a><a href="#niches">Niches</a><a href="#calendar">Calendar</a><a href="#runs">Runs</a>
       <button id="logout" class="ghost">Log out</button>
     </nav>
   </header>
@@ -94,13 +94,79 @@
 
     <!-- ======================= APPROVALS ======================= -->
     <section id="approvals" class="card">
-      <h2>Waiting for approval</h2>
+      <h2>Waiting for approval <small class="muted" id="approvalsAt"></small> <button type="button" class="ghost" id="refreshApprovals">↻ Refresh</button></h2>
+      <p id="approvalDiag" class="msg err" hidden></p>
+      <p class="muted"><button type="button" class="ghost" id="tgSetup">Enable Telegram Approve / Reject buttons</button>
+        <small>one-time: lets you approve from the Telegram preview message (needs TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID in Netlify env)</small>
+        <span id="tgMsg" class="msg"></span></p>
       <div id="approvalList" class="items"><p class="muted">Loading…</p></div>
-      <h3>Clip backlog <small class="muted">(Long-to-Shorts teasers waiting for quota)</small></h3>
+      <h3>Heads-up Shorts &amp; clips <small class="muted">(Day 2 → live Day 4, Day 3 → live Day 7 after each long video)</small></h3>
       <div id="clipList" class="items"></div>
     </section>
 
-    <!-- ======================= NICHES ======================= -->
+    <!-- ======================= AUTOMATION + SCHEDULE ======================= -->
+    <section id="control" class="card">
+      <h2>Automation &amp; schedule</h2>
+      <div class="item" id="autoBox">
+        <b>Video automation: <span id="autoState">…</span></b>
+        <p class="muted">Off = no scheduled Shorts, long videos or heads-up Shorts are made or posted (manual runs and
+          maintenance still work). Nothing already scheduled on YouTube is changed.</p>
+        <div class="row"><button type="button" id="autoToggle">…</button>
+          <label>Auto-resume on (optional) <input type="date" id="autoResume"></label></div>
+      </div>
+      <h3>In force now</h3>
+      <p id="schedNow" class="muted">Loading…</p>
+      <form id="presetForm" class="row">
+        <label>Preset <select id="presetPick"><option value="">— custom —</option></select></label>
+        <label>Shorts per day <select id="pSpd"><option>3</option><option selected>4</option><option>5</option></select></label>
+        <label>Long videos per week <select id="pLpw"><option>2</option><option selected>3</option><option>4</option></select></label>
+        <label>For <select id="pDays"><option value="7">1 week</option><option value="14">2 weeks</option><option value="21">3 weeks</option><option value="30">1 month</option><option value="60">2 months</option></select></label>
+        <button type="submit">Apply from today</button>
+      </form>
+      <div class="row">
+        <label>Save these numbers as preset <input id="pName" maxlength="40" placeholder="e.g. Exam week, Festival push"></label>
+        <button type="button" class="ghost" id="presetSave">Save preset</button>
+        <button type="button" class="ghost danger" id="presetDelete">Delete selected preset</button>
+        <button type="button" class="ghost" id="schedClear">Back to default now</button>
+      </div>
+      <p class="muted"><small>Default: 4 Shorts a day (one random time in 9–12, 12–3, 3–6, 6–9 PM IST) and 3 long videos a week
+        (Sun, Wed, Fri 8 PM IST). 3 a day = 9–1, 1–5, 5–9 PM · 5 a day = 9–11:30, 11:30–2, 2–4:30, 4:30–7, 7–9:30 PM.
+        2 long = Wed + Sun · 4 long = Tue, Thu, Sat, Sun. Saved in the repo (data/control/control.json) - redeploys never reset it;
+        it switches back to the default by itself when the period ends.</small></p>
+      <p id="ctlMsg" class="msg"></p>
+    </section>
+
+    <!-- ======================= SHEETS ======================= -->
+    <section id="sheets" class="card">
+      <h2>Character &amp; style sheets</h2>
+      <p class="muted">A <b>character sheet</b> describes who appears (look, outfit, personality, catch-phrases); a <b>style sheet</b>
+        the look of the video (palette, mood, background world, captions, pacing). Text or JSON, plus up to 4 reference images.
+        Pick them for a period - afterwards videos go back to the automatic rotation.</p>
+      <form id="sheetForm">
+        <div class="row">
+          <label>Type <select id="shType"><option value="character">Character sheet</option><option value="style">Style sheet</option></select></label>
+          <label>Name <input id="shName" maxlength="60" required placeholder="e.g. Professor Owl, Neon Noir"></label>
+          <label>Images (optional) <input id="shImgs" type="file" accept=".png,.jpg,.jpeg,.webp" multiple></label>
+        </div>
+        <label>Sheet (text or JSON) <textarea id="shText" rows="6" maxlength="20000" required placeholder='{"name": "Professor Owl", "species": "owl", "outfit": "tweed jacket, round glasses", "palette": ["#7a4b2a", "#f2d7a6"], "voice": "warm, curious", "personality": "nerdy, playful"}'></textarea></label>
+        <button type="submit">Save sheet</button>
+      </form>
+      <div class="grid2">
+        <div><h3>Character sheets</h3><div id="chList" class="items"></div></div>
+        <div><h3>Style sheets</h3><div id="stList" class="items"></div></div>
+      </div>
+      <form id="applySheets" class="row">
+        <label>Character <select id="aCh"><option value="">— automatic —</option></select></label>
+        <label>Style <select id="aSt"><option value="">— automatic —</option></select></label>
+        <label>Use for <select id="aModes"><option value="short,long">Shorts + long</option><option value="short">Shorts only</option><option value="long">Long only</option></select></label>
+        <label>For <select id="aDays"><option value="7">1 week</option><option value="14">2 weeks</option><option value="30">1 month</option></select></label>
+        <button type="submit">Use from today</button>
+        <button type="button" class="ghost" id="sheetsClear">Stop using sheets</button>
+      </form>
+      <p id="sheetsNow" class="muted"></p>
+      <p id="shMsg" class="msg"></p>
+    </section>
+
     <section id="niches" class="card">
       <h2>Niches</h2>
       <h3>Default pool <small class="muted">(always included)</small></h3>

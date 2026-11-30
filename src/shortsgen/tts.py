@@ -61,9 +61,14 @@ def _whisper_words(audio: Path) -> list[dict]:
 
 # similar-sounding fallbacks when a voice keeps failing ("No audio was received" = service hiccup/throttle)
 FALLBACK_VOICES = {
-    "male": ["en-US-AndrewNeural", "en-US-BrianNeural", "en-US-GuyNeural", "en-US-ChristopherNeural", "en-GB-RyanNeural"],
-    "female": ["en-US-AvaNeural", "en-US-EmmaNeural", "en-US-JennyNeural", "en-US-AriaNeural", "en-GB-SoniaNeural"],
+    "male": ["en-US-BrianMultilingualNeural", "en-US-AndrewNeural", "en-US-BrianNeural", "en-US-GuyNeural",
+             "en-US-ChristopherNeural", "en-GB-RyanNeural"],
+    "female": ["en-US-AvaMultilingualNeural", "en-US-EmmaMultilingualNeural", "en-US-AvaNeural", "en-US-EmmaNeural",
+               "en-US-JennyNeural", "en-GB-SoniaNeural"],
 }
+# Probed 2026-11-30: en-US-AndrewMultilingualNeural returns NO audio for any rate < 0 or pitch < 0 (consistently),
+# while Brian/Ava Multilingual accept every prosody. Such voices are learned at run time (_NO_PROSODY) and seeded here.
+_NO_PROSODY: set[str] = {"en-US-AndrewMultilingualNeural"}
 _FEMALE = ("Ava", "Emma", "Jenny", "Aria", "Sonia", "Michelle", "Ana", "Libby", "Natasha", "Neerja")
 _DEAD: set[str] = set()          # voices that failed every try this run -> skip straight to a fallback next time
 
@@ -189,6 +194,28 @@ def voice_chain(voice: str) -> list[str]:
     return [v for v in out if v not in _DEAD] or out
 
 
+def _neutral(rate: str, pitch: str) -> bool:
+    return str(rate).strip() in ("+0%", "0%", "-0%", "") and str(pitch).strip() in ("+0Hz", "0Hz", "-0Hz", "")
+
+
+def _stretch(out_mp3: Path, words: list[dict], rate: str) -> list[dict]:
+    """Apply a speaking-rate change after synthesis (ffmpeg atempo keeps the pitch) for voices that reject SSML
+    prosody; word timings are scaled to match. No-op on failure."""
+    f = max(0.8, min(1.25, _rate_factor(rate)))
+    if abs(f - 1) < 0.01:
+        return words
+    tmp = out_mp3.with_suffix(".tempo.mp3")
+    try:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out_mp3), "-filter:a", f"atempo={f:.3f}",
+                        "-c:a", "libmp3lame", "-q:a", "3", str(tmp)], check=True, timeout=120)
+        tmp.replace(out_mp3)
+        return [{**w, "start": w["start"] / f, "end": w["end"] / f} for w in words]
+    except Exception as e:
+        log.warning("tempo stretch skipped: %s", e)
+        tmp.unlink(missing_ok=True)
+        return words
+
+
 def synthesize(text: str, out_mp3: Path, voice: str, rate: str = "+0%", pitch: str = "+0Hz",
                retries: int = 4) -> dict:
     """Returns {"path", "duration", "words": [{word,start,end}], "voice"}.
@@ -201,13 +228,16 @@ def synthesize(text: str, out_mp3: Path, voice: str, rate: str = "+0%", pitch: s
         return offline_synthesize(text, out_mp3, voice, rate)
     voices = voice_chain(voice)[: max(1, int(os.getenv("TTS_MAX_VOICES", "3")))]
     for vi, v in enumerate(voices):
+        prosody_ok = v not in _NO_PROSODY
         for attempt in range(retries):
-            r, p = (rate, pitch) if attempt < retries - 1 or retries == 1 else ("+0%", "+0Hz")
+            r, p = (rate, pitch) if prosody_ok and (attempt < retries - 1 or retries == 1) else ("+0%", "+0Hz")
             try:
                 out_mp3.unlink(missing_ok=True)
                 words = asyncio.run(_synth(text, v, r, p, out_mp3))
                 if not out_mp3.exists() or out_mp3.stat().st_size < 1000:
                     raise RuntimeError("edge-tts returned no audio")
+                if (r, p) != (rate, pitch):
+                    words = _stretch(out_mp3, words, rate)      # keep the requested pace without SSML prosody
                 dur = ffprobe_duration(out_mp3)
                 if not words:
                     log.warning("No word boundaries from edge-tts; using faster-whisper for timings")
@@ -217,6 +247,13 @@ def synthesize(text: str, out_mp3: Path, voice: str, rate: str = "+0%", pitch: s
                 return {"path": str(out_mp3), "duration": dur, "words": words, "voice": v}
             except Exception as e:
                 last = e
+                if prosody_ok and not _neutral(r, p) and attempt == 0:
+                    # some voices reject certain prosody outright: retry at once without it, remember for the run
+                    prosody_ok = False
+                    _NO_PROSODY.add(v)
+                    log.warning("TTS %s rejected rate=%s pitch=%s (%s); retrying with neutral prosody", v, r, p,
+                                str(e)[:80])
+                    continue
                 wait = min(30.0, 2.0 * 2 ** attempt) + random.uniform(0, 1.5)
                 log.warning("TTS %s attempt %d/%d failed: %s (retry in %.0fs)", v, attempt + 1, retries,
                             str(e)[:160], wait)

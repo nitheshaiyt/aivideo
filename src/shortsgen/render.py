@@ -152,7 +152,13 @@ def _finish(scenes, ass_path, out_path, workdir, fps, settings, music_file, sfx,
         sfx_path = A.write_wav(workdir / "sfx.wav", A.build_sfx(events, total, settings.get("sfx", {}).get("volume", 1.0)))
 
     inputs = ["-i", narration.name]
-    filters = ["[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100,asplit=2[nar][key]"]
+    # voice mastering (free "broadcast" chain): rumble cut, a touch of warmth + presence, de-ess, gentle 3:1
+    # compression, then EBU R128 loudness for YouTube (-14 LUFS). settings.voice_master=false -> plain loudnorm.
+    vm = settings.get("voice_master", True)
+    chain = ("highpass=f=75,equalizer=f=180:t=q:w=1.1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=2.2,"
+             "equalizer=f=7500:t=q:w=1.5:g=-1.2,deesser=i=0.35:m=0.5:f=0.5,"
+             "acompressor=threshold=0.09:ratio=3:attack=8:release=160:makeup=1.6:knee=4,") if vm else ""
+    filters = [f"[0:a]{chain}loudnorm=I=-14:TP=-1.5:LRA=9,aresample=44100,asplit=2[nar][key]"]
     mix = ["[nar]"]
     idx = 1
     if sfx_path:
@@ -172,12 +178,19 @@ def _finish(scenes, ass_path, out_path, workdir, fps, settings, music_file, sfx,
         filters[0] = filters[0].replace(",asplit=2[nar][key]", "[nar]")
     afade = f"afade=t=in:st=0:d={fade},afade=t=out:st={max(0, total - fade):.3f}:d={fade}"
     if len(mix) > 1:
-        filters.append(f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,alimiter=limit=0.95,{afade}[aout]")
+        filters.append(f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,alimiter=limit=0.89:level=false,{afade}[aout]")
     else:
         filters.append(f"[nar]{afade}[aout]")
     audio_mix = workdir / "audio_mix.m4a"
-    run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(filters), "-map", "[aout]",
-         "-t", f"{total:.3f}", "-ac", "2", "-c:a", "aac", "-b:a", "192k", audio_mix.name], cwd=workdir)
+    amix_cmd = lambda fl: ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(fl),  # noqa: E731
+                           "-map", "[aout]", "-t", f"{total:.3f}", "-ac", "2", "-c:a", "aac", "-b:a", "192k", audio_mix.name]
+    try:
+        run(amix_cmd(filters), cwd=workdir)
+    except Exception as e:                       # an ffmpeg build without a mastering filter -> plain chain
+        if not chain:
+            raise
+        log.warning("voice mastering failed (%s) - plain loudness only", str(e)[:120])
+        run(amix_cmd([filters[0].replace(chain, "")] + filters[1:]), cwd=workdir)
 
     # --- final: captions + watermark + fades
     ass_local = workdir / "captions.ass"
@@ -193,10 +206,15 @@ def _finish(scenes, ass_path, out_path, workdir, fps, settings, music_file, sfx,
         port = H > W
         fs = int(min(W, H) * (0.032 if port else 0.028))
         x = f"{W * 0.05:.0f}" if port else f"w-tw-{W * 0.025:.0f}"
-        y = f"{H * 0.07:.0f}" if port else f"h-th-{H * 0.045:.0f}"
+        y = f"{H * 0.112:.0f}" if port else f"h-th-{H * 0.045:.0f}"     # 9:16: below the scene label pill
         op = float(wm.get("opacity", 0.38))
         vf.append(f"drawtext=fontfile=fonts/{wm.get('font', 'Poppins-ExtraBold.ttf')}:text='{_esc(wm.get('text', 'NidhiVerse Simplified'))}'"
                   f":fontsize={fs}:fontcolor=white@{op}:shadowcolor=black@{op * 0.6:.2f}:shadowx=2:shadowy=2:x={x}:y={y}")
+    grade = settings.get("grade", {"saturation": 1.07, "contrast": 1.03, "sharpen": 0.35})
+    if grade:                                    # light finishing grade + crisp lines (cheap: one pass, no LUT files)
+        vf.append(f"eq=saturation={float(grade.get('saturation', 1.07)):.3f}:contrast={float(grade.get('contrast', 1.03)):.3f}")
+        if float(grade.get("sharpen", 0)) > 0:
+            vf.append(f"unsharp=5:5:{float(grade['sharpen']):.2f}:5:5:0")
     vf.append(f"fade=t=in:st=0:d={fade},fade=t=out:st={max(0, total - fade):.3f}:d={fade}")
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video_raw.resolve()), "-i", audio_mix.name,
          "-vf", ",".join(vf), "-map", "0:v", "-map", "1:a",

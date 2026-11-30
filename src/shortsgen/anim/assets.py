@@ -283,10 +283,16 @@ def _small_jpeg_b64(img: Image.Image, px: int = 256) -> str:
     return base64.b64encode(bio.getvalue()).decode()
 
 
-def vision_check(img: Image.Image, subject: str) -> bool | None:
-    """True/False from a free vision model when a key is configured, else None (unknown)."""
-    q = (f"Does this picture clearly show a {subject} (the whole subject, recognisable, not text or a diagram)? "
-         'Reply JSON only: {"match": true or false, "shows": "few words"}')
+def vision_check(img: Image.Image, subject: str, context: str = "", era: str | None = None) -> bool | None:
+    """True/False from a free vision model when a key is configured, else None (unknown). Strict: the picture must
+    clearly show EXACTLY the subject as its main content (not an associated thing), and a modern-era subject must look
+    modern."""
+    q = (f"Video context: {context[:200]}\n" if context else "") + (
+        f"Does this picture clearly and unmistakably show exactly a {subject} as its main subject - the whole thing, "
+        "recognisable, not a related or associated object, not a part, not a symbol, not text, a diagram or a person? "
+        + ("The context is present-day: answer modern=false if it looks clearly outdated (CRT TV, rotary phone, "
+           "old car for a modern topic). " if era == "modern" else "")
+        + 'Reply JSON only: {"match": true or false, "exact": true or false, "modern": true or false, "shows": "few words"}')
     if os.getenv("ASSET_VISION") == "off":
         return None
     try:
@@ -318,8 +324,10 @@ def vision_check(img: Image.Image, subject: str) -> bool | None:
         if not txt:
             return None
         d = llm.parse_json(txt)
-        log.info("vision check '%s': %s (%s)", subject, d.get("match"), d.get("shows"))
-        return bool(d.get("match"))
+        ok = bool(d.get("match")) and d.get("exact", True) is not False and not (era == "modern" and d.get("modern") is False)
+        log.info("vision check '%s': %s (%s%s)", subject, ok, d.get("shows"),
+                 "; outdated for a modern topic" if era == "modern" and d.get("modern") is False else "")
+        return ok
     except Exception as e:
         log.warning("vision check failed (%s); skipping vision checks for this run", e)
         os.environ["ASSET_VISION"] = "off"
@@ -442,7 +450,7 @@ def _saturation(img: Image.Image) -> float:
     return float(hsv[..., 1].mean() / 255.0)
 
 
-def _card_from(ranked: list[dict], subject: str, src: str) -> dict | None:
+def _card_from(ranked: list[dict], subject: str, src: str, vc=None) -> dict | None:
     dull = None
     for k, c in enumerate(ranked[:4]):
         try:
@@ -455,7 +463,7 @@ def _card_from(ranked: list[dict], subject: str, src: str) -> dict | None:
         if _saturation(img) < 0.12 and k < len(ranked[:4]) - 1:       # grey/black-and-white: keep looking
             dull = dull or c
             continue
-        if vision_check(img.convert("RGBA"), subject) is False:
+        if (vc or (lambda im: vision_check(im, subject)))(img.convert("RGBA")) is False:
             continue
         log.info("asset '%s': %s photo card '%s' (%s)", subject, src, c["title"][:60], c["license"])
         meta = {k: c[k] for k in ("source", "title", "page", "license", "license_url", "author")}
@@ -463,7 +471,7 @@ def _card_from(ranked: list[dict], subject: str, src: str) -> dict | None:
     return None
 
 
-def _rank(subject: str, look: str, cands: list[dict], scenic: bool = False) -> list[dict]:
+def _rank(subject: str, look: str, cands: list[dict], scenic: bool = False, era: str | None = None) -> list[dict]:
     """Prefer titles that name the subject and aren't maps/diagrams; let the LLM pick the best few by text."""
     words = [w for w in re.findall(r"[a-z]{3,}", subject.lower())]
 
@@ -487,7 +495,9 @@ def _rank(subject: str, look: str, cands: list[dict], scenic: bool = False) -> l
             (" to show as a framed photo in an animated explainer video. Prefer a beautiful, typical, well-lit photo "
              "of it." if scenic else " to cut out and show in an animated explainer video.") + " From these openly licensed image files, pick up to 4 that most likely show the "
             "whole subject clearly, alone, as a photo, render or illustration (NOT a map, diagram, chart, text, "
-            "skeleton, specimen label, close-up of a part, or a different thing). Best first.\n\n" + listing +
+            "skeleton, specimen label, close-up of a part, or a different thing). Best first." +
+            (" The video is about the PRESENT DAY: prefer a modern, current-looking example (e.g. a flat-screen TV, "
+             "not a CRT)." if era == "modern" else "") + "\n\n" + listing +
             '\n\nReturn JSON: {"best": [index, ...]}',
             "You are a meticulous photo editor. Reply with strict JSON only.",
             lambda d: None if isinstance(d.get("best"), list) else "missing 'best'", temperature=0.1, attempts=2)
@@ -525,14 +535,25 @@ def photo_card(img: Image.Image, aspect: float = 4 / 3, size: int = 640) -> Imag
 # ------------------------------------------------------------------ main entry
 
 def resolve(subject: str, look: str = "", style: str = "cartoon", style_hint: str = "", aliases=(),
-            min_quality: float = 0.55, scenic: bool = False) -> dict | None:
+            min_quality: float = 0.55, scenic: bool = False, context: str = "", era: str | None = None,
+            exclude=()) -> dict | None:
     """Return library metadata for a picture of `subject` (cached, AI cutout or openly licensed photo), or None.
     scenic=True: a place/landscape/phenomenon (ocean, desert, lightning) -> a framed photo card instead of a cutout.
     Specific subjects without a clean cutout also fall back to a photo card of the best verified photo."""
     hit = lookup(subject, style, aliases) or (lookup(subject, "card", aliases) if not ai_run() else None)
+    if hit and hit.get("file") in set(exclude or ()):
+        hit = None
+    if hit and era == "modern" and not hit.get("modern_ok"):
+        try:                                       # cached picture from an older topic: must look modern here
+            if vision_check(Image.open(LIB / hit["file"]).convert("RGBA"), subject, context, era) is False:
+                log.info("asset library hit for '%s' looks outdated for this topic - searching again", subject)
+                hit = None
+        except Exception:
+            pass
     if hit:
         log.info("asset library hit: %s -> %s", subject, hit["file"])
         return hit
+    vc = lambda im: vision_check(im, subject, context, era)       # noqa: E731
     order = [s.strip() for s in (os.getenv("ASSET_SOURCES") or "ai,commons,openverse").split(",") if s.strip()]
     tried = []
     for src in order:
@@ -544,16 +565,16 @@ def resolve(subject: str, look: str = "", style: str = "cartoon", style_hint: st
                 cut, how = cutout(img, prefer_key=True)
                 q, why = quality(cut)
                 tried.append(f"ai:{q:.2f}")
-                if q >= min_quality and vision_check(cut, subject) is not False:
+                if q >= min_quality and vc(cut) is not False:
                     log.info("asset '%s': AI cutout (%s, q=%.2f, %s)", subject, how, q, why)
                     return _save(cut, subject, style, dict(meta, cutout=how, quality=round(float(q), 2)), aliases)
         elif src in ("commons", "openverse"):
-            q_ = subject if not look else subject
-            cands = commons_search(q_) if src == "commons" else openverse_search(q_)
+            search = commons_search if src == "commons" else openverse_search
+            cands = (search(f"modern {subject}") if era == "modern" else []) + search(subject)
             best = None
-            ranked = _rank(subject, look, cands, scenic=scenic)
+            ranked = _rank(subject, look, cands, scenic=scenic, era=era)
             if scenic:
-                card = _card_from(ranked, subject, src)
+                card = _card_from(ranked, subject, src, vc)
                 if card:
                     return card
                 continue
@@ -576,7 +597,7 @@ def resolve(subject: str, look: str = "", style: str = "cartoon", style_hint: st
                 log.info("candidate %s '%s': q=%.2f (%s; %s)", src, c["title"][:50], q, how, why)
                 if q < min_quality or (best and q <= best[0]):
                     continue
-                if vision_check(cut, subject) is False:
+                if vc(cut) is False:
                     continue
                 best = (q, c, cut, how)
                 if q > 0.9:
@@ -588,7 +609,7 @@ def resolve(subject: str, look: str = "", style: str = "cartoon", style_hint: st
                 return _save(cut, subject, "photo", dict(meta, cutout=how, quality=round(float(q), 2)), aliases)
             if fallback and os.getenv("ASSET_CARD_FALLBACK", "1") == "1":
                 img, c = fallback                      # no clean cutout: show the real photo as a framed card instead
-                if vision_check(img.convert("RGBA"), subject) is not False:
+                if vc(img.convert("RGBA")) is not False:
                     log.info("asset '%s': %s photo card '%s' (no clean cutout)", subject, src, c["title"][:60])
                     meta = {k: c[k] for k in ("source", "title", "page", "license", "license_url", "author")}
                     return _save(photo_card(img), subject, "card", dict(meta, cutout="card", quality=0.6), aliases)

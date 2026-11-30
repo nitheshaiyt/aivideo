@@ -25,8 +25,15 @@ DEFAULT = {"short_windows": [["09:00", "12:00"], ["12:00", "15:00"], ["15:00", "
            "long_days": [6, 2, 4], "long_time": "20:00", "min_lead_minutes": 25}
 
 
-def cfg(settings: dict) -> dict:
-    return {**DEFAULT, **(settings.get("schedule") or {})}
+def cfg(settings: dict, now: datetime | None = None) -> dict:
+    """settings.schedule + a live dashboard preset (data/control/control.json: 3/4/5 Shorts a day, 2/3/4 long a week)."""
+    c = {**DEFAULT, **(settings.get("schedule") or {})}
+    try:
+        from .control import schedule_overrides
+        c.update(schedule_overrides(now))
+    except Exception as e:                  # never let a bad preset stop the schedule
+        log.warning("schedule preset ignored: %s", e)
+    return c
 
 
 def _t(s: str) -> time:
@@ -34,8 +41,8 @@ def _t(s: str) -> time:
     return time(int(h), int(m))
 
 
-def windows(settings: dict) -> list[tuple[time, time]]:
-    return [(_t(a), _t(b)) for a, b in cfg(settings)["short_windows"]]
+def windows(settings: dict, now: datetime | None = None) -> list[tuple[time, time]]:
+    return [(_t(a), _t(b)) for a, b in cfg(settings, now)["short_windows"]]
 
 
 def best_hours(mode: str) -> dict[int, float]:
@@ -66,7 +73,7 @@ def next_slot(mode: str, settings: dict, now: datetime | None = None, horizon_h:
     """The slot this run is for: the next window that starts within `horizon_h` hours (or the current one if it still
     has room). None if nothing is due (e.g. a long-video cron on a non-long day)."""
     now = now or now_ist()
-    c = cfg(settings)
+    c = cfg(settings, now)
     lead = timedelta(minutes=int(c["min_lead_minutes"]))
     rng = random.Random(f"{now.date()}-{mode}-{now.hour}")
     if mode == "long":
@@ -79,7 +86,7 @@ def next_slot(mode: str, settings: dict, now: datetime | None = None, horizon_h:
         return None
     for d in range(0, 2):
         day = (now + timedelta(days=d)).date()
-        for i, w in enumerate(windows(settings)):
+        for i, w in enumerate(windows(settings, datetime.combine(day, time(12), IST))):
             start = datetime.combine(day, w[0], IST)
             end = datetime.combine(day, w[1], IST) - timedelta(minutes=10)
             if end < now + lead or start > now + timedelta(hours=horizon_h):

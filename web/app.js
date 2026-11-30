@@ -26,7 +26,7 @@ $("#loginForm").addEventListener("submit", async (e) => {
 });
 $("#logout").addEventListener("click", async () => { await fetch("/api/login", { method: "DELETE" }); showLogin(); });
 
-function loadAll() { loadStats(); loadNiche(); loadGlobal(); loadApprovals(); loadCalendar(); loadRuns(); }
+function loadAll() { loadStats(); loadNiche(); loadGlobal(); loadApprovals(); loadControl(); loadCalendar(); loadRuns(); }
 
 // ---------------- overview
 async function loadStats() {
@@ -46,7 +46,7 @@ async function loadStats() {
     $("#health").innerHTML = (h.checks || []).map((c) => `<li>${c.ok ? "✅" : "❌"} ${esc(c.name)} <small class="muted">${esc(c.info)}</small></li>`).join("") || "<li class=muted>No health check yet</li>";
     const q = d.quota || { used: 0, limit: 10000 };
     $("#quotaBar").style.width = Math.min(100, (q.used / q.limit) * 100) + "%";
-    $("#quotaTxt").textContent = `${fmtN(q.used)} / ${fmtN(q.limit)} units used on ${q.day} (an upload ≈ 1,600)`;
+    $("#quotaTxt").textContent = `${fmtN(q.used)} / ${fmtN(q.limit)} units used on ${q.day} (uploads have their own 100/day bucket; a comment or thumbnail = 50)`;
     const bh = (d.best || {}).short || {};
     const hrs = Object.keys(bh);
     $("#bestHours").innerHTML = hrs.length ? hrs.map((k) => `<span style="opacity:${Math.min(1, 0.35 + bh[k] / 2)}">${k}:00 ×${bh[k]}</span>`).join("") : "<span class=muted>Learning… (needs ≥ 6 Shorts older than 24 h)</span>";
@@ -80,8 +80,10 @@ $("#manualForm").addEventListener("submit", async (e) => {
 function itemCard(x, actions) {
   const mp4 = (x.assets || []).find((a) => a.name.endsWith(".mp4"));
   const png = (x.assets || []).find((a) => a.name.endsWith(".png"));
-  return `<div class="item"><b>${esc(x.title)}</b><br><small class="muted">${esc(x.mode)} · ${Math.round(x.duration || 0)} s · ${esc(x.niche || "")} · ${esc((x.created || "").slice(0, 16).replace("T", " "))}</small>
-    <div class="row">${mp4 ? `<a class="btn ghost" href="/api/approvals?download=${mp4.id}">⬇ Video (${(mp4.size / 1e6).toFixed(1)} MB)</a>` : ""}
+  const when = x.publish_at ? ` · goes live ${esc(String(x.publish_at).slice(0, 16).replace("T", " "))} IST` : "";
+  return `<div class="item"><b>${esc(x.title)}</b><br><small class="muted">${esc(x.mode)} · ${Math.round(x.duration || 0)} s · ${esc(x.niche || "")} · ${esc((x.created || "").slice(0, 16).replace("T", " "))}${when}</small>
+    <div class="row">${mp4 && mp4.id ? `<a class="btn ghost" href="/api/approvals?download=${mp4.id}">⬇ Video (${(mp4.size / 1e6).toFixed(1)} MB)</a>` : ""}
+    ${x.run_url ? `<a class="btn ghost" href="${esc(x.run_url)}" target="_blank" rel="noopener">Run ↗</a>` : ""}
     ${png ? `<a class="btn ghost" href="/api/approvals?download=${png.id}">⬇ Thumbnail</a>` : ""}${actions}</div></div>`;
 }
 async function loadApprovals() {
@@ -90,9 +92,24 @@ async function loadApprovals() {
     $("#approvalList").innerHTML = d.approvals.length ? d.approvals.map((x) => itemCard(x,
       `<button data-id="${esc(x.id)}" data-act="approve">✅ Approve &amp; post</button>
        <button data-id="${esc(x.id)}" data-act="reject" class="danger">Reject</button>`)).join("") : "<p class=muted>Nothing waiting.</p>";
-    $("#clipList").innerHTML = d.clips.length ? d.clips.map((x) => itemCard(x, "")).join("") : "<p class=muted>Backlog empty.</p>";
+    const hc = (d.headsups || []).concat(d.clips || []);
+    $("#clipList").innerHTML = hc.length ? hc.map((x) => itemCard(x, "")).join("") : "<p class=muted>Nothing queued.</p>";
+    const w = (d.diag || {}).warning;
+    $("#approvalDiag").hidden = !w;
+    $("#approvalDiag").textContent = w || "";
+    $("#approvalsAt").textContent = "updated " + new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" }) + " IST";
   } catch (e) { $("#approvalList").innerHTML = `<p class="msg err">${esc(e.message)}</p>`; }
 }
+// a manual "Verify before post" video lands minutes after you start it: keep the list fresh while the tab is open
+setInterval(() => { if (!$("#app").hidden && document.visibilityState === "visible") loadApprovals(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !$("#app").hidden) loadApprovals(); });
+$("#refreshApprovals").addEventListener("click", loadApprovals);
+$("#tgSetup").addEventListener("click", async () => {
+  try {
+    const r = await api("telegram", { method: "POST", body: JSON.stringify({ setup: 1 }) });
+    msg($("#tgMsg"), r.ok ? "Telegram buttons enabled ✔" : String(r.telegram || "failed"), !!r.ok);
+  } catch (err) { msg($("#tgMsg"), err.message, false); }
+});
 $("#approvalList").addEventListener("click", async (e) => {
   const b = e.target.closest("button[data-id]");
   if (!b) return;
@@ -217,3 +234,95 @@ function lengthLimits() {
 }
 document.querySelectorAll("input[name=format]").forEach((r) => r.addEventListener("change", lengthLimits));
 lengthLimits();
+
+
+// ---------------- automation switch + schedule presets + sheets (data/control/control.json)
+let CTL = { control: {}, in_force: {} };
+const DAYN = { 2: "Wed + Sun", 3: "Sun, Wed, Fri", 4: "Tue, Thu, Sat, Sun" };
+async function ctl(body, el) {
+  try {
+    const r = await api("control", { method: "POST", body: JSON.stringify(body) });
+    CTL = r; renderControl(); msg(el, "Saved ✔ (stored in the repo)");
+    return r;
+  } catch (err) { msg(el, err.message, false); return null; }
+}
+async function loadControl() {
+  try { CTL = await api("control"); renderControl(); } catch (e) { msg($("#ctlMsg"), e.message, false); }
+}
+function renderControl() {
+  const c = CTL.control || {}, f = CTL.in_force || {};
+  const on = f.automation !== false;
+  $("#autoState").textContent = on ? "ON ✅" : "OFF ⏸" + ((c.automation || {}).resume_on ? ` (resumes ${c.automation.resume_on})` : "");
+  $("#autoToggle").textContent = on ? "Turn automation OFF" : "Turn automation ON";
+  $("#autoToggle").className = on ? "danger" : "";
+  const s = f.schedule || {};
+  $("#schedNow").innerHTML = `<b>${esc(s.shorts_per_day)} Shorts a day</b> · <b>${esc(s.long_per_week)} long a week</b> (${esc(DAYN[s.long_per_week] || "")}) · ` +
+    (s.source === "default" ? "default" : `preset “${esc(s.source)}” until ${esc(s.until)} (then default)`);
+  const presets = ((c.schedule || {}).presets) || [];
+  const cur = $("#presetPick").value;
+  $("#presetPick").innerHTML = `<option value="">— custom —</option>` + presets.map((p) =>
+    `<option value="${esc(p.name)}">${esc(p.name)} (${p.shorts_per_day}/day, ${p.long_per_week} long/wk)</option>`).join("");
+  if (presets.some((p) => p.name === cur)) $("#presetPick").value = cur;
+  const sh = c.sheets || {}, a = f.sheets;
+  const card = (x, type) => `<div class="item"><b>${esc(x.name)}</b> <small class="muted">${esc((x.saved_at || "").slice(0, 10))} · ${(x.images || []).length} image(s)</small>
+    <pre style="white-space:pre-wrap;max-height:120px;overflow:auto;font-size:12px">${esc(String(x.text).slice(0, 600))}</pre>
+    <button type="button" class="ghost danger" data-del="${esc(x.id)}" data-type="${type}">Delete</button></div>`;
+  $("#chList").innerHTML = (sh.characters || []).map((x) => card(x, "character")).join("") || "<p class=muted>None yet.</p>";
+  $("#stList").innerHTML = (sh.styles || []).map((x) => card(x, "style")).join("") || "<p class=muted>None yet.</p>";
+  $("#aCh").innerHTML = `<option value="">— automatic —</option>` + (sh.characters || []).map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");
+  $("#aSt").innerHTML = `<option value="">— automatic —</option>` + (sh.styles || []).map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");
+  const nm = (lst, id) => ((sh[lst] || []).find((x) => x.id === id) || {}).name;
+  $("#sheetsNow").innerHTML = a ? `In use until ${esc(a.until)} for ${esc((a.modes || []).join(" + "))}: ` +
+    [a.character && `character “${esc(nm("characters", a.character))}”`, a.style && `style “${esc(nm("styles", a.style))}”`].filter(Boolean).join(", ")
+    : "No sheet in use - automatic characters, outfits and styles.";
+}
+$("#autoToggle").addEventListener("click", () => {
+  const on = (CTL.in_force || {}).automation !== false;
+  if (!confirm(on ? "Turn video automation OFF? Scheduled Shorts / long videos stop until you turn it back on." : "Turn video automation back ON?")) return;
+  ctl({ action: "automation", enabled: !on, confirm: true, resume_on: $("#autoResume").value || null }, $("#ctlMsg"));
+});
+$("#presetPick").addEventListener("change", () => {
+  const p = (((CTL.control || {}).schedule || {}).presets || []).find((x) => x.name === $("#presetPick").value);
+  if (p) { $("#pSpd").value = String(p.shorts_per_day); $("#pLpw").value = String(p.long_per_week); $("#pName").value = p.name; }
+});
+$("#presetForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("#presetPick").value, spd = $("#pSpd").value, lpw = $("#pLpw").value, days = $("#pDays").value;
+  if (!confirm(`Use ${spd} Shorts a day and ${lpw} long videos a week for ${days} days from today? It goes back to the default (4 + 3) afterwards.`)) return;
+  ctl({ action: "apply_preset", name: name || null, shorts_per_day: spd, long_per_week: lpw, days }, $("#ctlMsg"));
+});
+$("#presetSave").addEventListener("click", () => {
+  const name = $("#pName").value.trim();
+  if (!name) return msg($("#ctlMsg"), "Give the preset a name", false);
+  ctl({ action: "save_preset", name, shorts_per_day: $("#pSpd").value, long_per_week: $("#pLpw").value }, $("#ctlMsg"));
+});
+$("#presetDelete").addEventListener("click", () => {
+  const name = $("#presetPick").value;
+  if (!name) return msg($("#ctlMsg"), "Pick a saved preset first", false);
+  if (confirm(`Delete preset “${name}”? (A period already running keeps going.)`)) ctl({ action: "delete_preset", name, confirm: true }, $("#ctlMsg"));
+});
+$("#schedClear").addEventListener("click", () => {
+  if (confirm("Go back to the default schedule (4 Shorts a day, 3 long a week) right now?")) ctl({ action: "clear_schedule", confirm: true }, $("#ctlMsg"));
+});
+const toB64 = (file) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = rej; r.readAsDataURL(file); });
+$("#sheetForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const files = [...($("#shImgs").files || [])].slice(0, 4);
+  if (files.some((f) => f.size > 1.4e6)) return msg($("#shMsg"), "Each image must be under 1.4 MB", false);
+  const images = await Promise.all(files.map(async (f) => ({ name: f.name, data: await toB64(f) })));
+  const r = await ctl({ action: "save_sheet", type: $("#shType").value, name: $("#shName").value, text: $("#shText").value, images }, $("#shMsg"));
+  if (r) { $("#sheetForm").reset(); }
+});
+["#chList", "#stList"].forEach((id) => $(id).addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-del]");
+  if (b && confirm("Delete this sheet? (If it is in use, videos go back to automatic.)")) ctl({ action: "delete_sheet", type: b.dataset.type, id: b.dataset.del, confirm: true }, $("#shMsg"));
+}));
+$("#applySheets").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!$("#aCh").value && !$("#aSt").value) return msg($("#shMsg"), "Pick a character and/or a style sheet", false);
+  if (!confirm(`Use the selected sheet(s) for ${$("#aDays").value} days from today?`)) return;
+  ctl({ action: "apply_sheets", character: $("#aCh").value || null, style: $("#aSt").value || null, modes: $("#aModes").value.split(","), days: $("#aDays").value }, $("#shMsg"));
+});
+$("#sheetsClear").addEventListener("click", () => {
+  if (confirm("Stop using sheets now (back to automatic)?")) ctl({ action: "clear_sheets", confirm: true }, $("#shMsg"));
+});

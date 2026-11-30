@@ -1,10 +1,13 @@
-name: Maintenance (hourly)
+name: Maintenance
 
-# verify videos went public after publishAt (fix + alert), A/B title swaps, Facebook/Instagram follow-ups,
-# clip backlog (quota permitting), series cross-links. Cheap: no rendering, ~1-2 min.
+# Public checks after publishAt (fix + alert), deferred first comments, playlists, private log channel, heads-up
+# Shorts, A/B title swaps, Facebook/Instagram follow-ups, series cross-links. Every Shorts run already does this pass
+# (07:00-17:00 IST), so this standalone job only covers the evening publishes. Was hourly (24 jobs/day ~ 1,400
+# billed min/month); now 2 gated runs a day - an idle run stops at the gate in ~1 billed minute.
 on:
   schedule:
-    - cron: "15 * * * *"
+    - cron: "15 14 * * *"   # 19:45 IST
+    - cron: "15 17 * * *"   # 22:45 IST (after the last Short / 20:00 long / 21:30 heads-up go public)
   workflow_dispatch: {}
 
 permissions:
@@ -41,14 +44,20 @@ jobs:
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_LOG_CHAT_ID: ${{ secrets.TELEGRAM_LOG_CHAT_ID || vars.TELEGRAM_LOG_CHAT_ID }}
     steps:
       - uses: actions/checkout@v7
+      - name: Anything due? (stdlib pre-check - an idle cron stops here, before the install)
+        id: gate
+        run: python3 scripts/gate.py maintenance
       - uses: ./.github/actions/setup
+        if: steps.gate.outputs.due == 'true'
         with:
           render: "false"
       - run: python ops.py maintain
+        if: steps.gate.outputs.due == 'true'
       - name: Commit bot data (history, slots, quota ledger, assets)
-        if: always()
+        if: always() && steps.gate.outputs.due == 'true'
         run: |
           find assets/library -type f -size +400k -print -delete 2>/dev/null || true
-          python scripts/commit_data.py "chore(data): maintenance [skip ci]" data/history data/schedule data/quota data/analytics assets/library config/calendar.json
+          python scripts/commit_data.py "chore(data): maintenance [skip ci]" data/history data/schedule data/quota data/analytics data/store data/control assets/library config/calendar.json

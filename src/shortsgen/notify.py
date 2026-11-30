@@ -80,13 +80,61 @@ def esc(s) -> str:
     return html.escape(str(s or ""))
 
 
-def send_video(path: Path, caption: str, fallback_link: str | None = None) -> bool:
-    """Send the MP4 if it fits the 50 MB bot limit, else a message with the download link. Returns True if sent."""
+def preview_copy(path: Path, limit: int = MAX_FILE) -> Path | None:
+    """Telegram bots may upload at most 50 MB (cloud Bot API). A self-hosted Bot API server (2 GB) would need the
+    bot logged out of the cloud API, which breaks the dashboard webhook - so for bigger files we send a smaller
+    PREVIEW copy (2-pass H.264 sized to fit, 720p) - the full-quality original is what gets posted."""
+    import json as _json
+    import subprocess
     path = Path(path)
-    if path.exists() and path.stat().st_size <= MAX_FILE:
-        with open(path, "rb") as f:
-            res = _api("sendVideo", {"caption": caption[:1000], "parse_mode": "HTML", "supports_streaming": "true"},
-                       files={"video": (path.name, f, "video/mp4")}, timeout=300)
+    try:
+        info = _json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=width,height",
+                                           "-of", "json", str(path)], capture_output=True, text=True, timeout=60).stdout)
+        dur = float(info["format"]["duration"])
+        st = next((x for x in info.get("streams", []) if x.get("width")), {"width": 1080, "height": 1920})
+        portrait = st["height"] > st["width"]
+        kbps = int(limit * 8 / 1000 / dur * 0.92) - 96             # leave headroom + 96 kbps audio
+        if kbps < 250:
+            return None
+        out = path.with_name(path.stem + ".preview.mp4")
+        scale = "scale=720:-2" if portrait else "scale=-2:720"
+        base = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-vf", scale, "-c:v", "libx264", "-preset", "veryfast",
+                "-b:v", f"{kbps}k", "-maxrate", f"{int(kbps * 1.3)}k", "-bufsize", f"{kbps * 2}k"]
+        plog = str(path.with_name(path.stem + ".ffpass"))
+        subprocess.run(base + ["-pass", "1", "-passlogfile", plog, "-an", "-f", "mp4", os.devnull], check=True, timeout=1800)
+        subprocess.run(base + ["-pass", "2", "-passlogfile", plog, "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart",
+                               str(out)], check=True, timeout=1800)
+        for f in path.parent.glob(path.stem + ".ffpass*"):
+            f.unlink(missing_ok=True)
+        return out if out.exists() and out.stat().st_size <= limit else None
+    except Exception as e:
+        log.warning("preview copy failed: %s", e)
+        return None
+
+
+def approval_buttons(item_id: str) -> str:
+    """Inline buttons handled by the Netlify /api/telegram webhook (dispatches approve.yml)."""
+    import json as _json
+    return _json.dumps({"inline_keyboard": [[{"text": "\u2705 Approve & post", "callback_data": f"ap:{item_id}"[:64]},
+                                             {"text": "\U0001F5D1 Reject", "callback_data": f"rj:{item_id}"[:64]}]]})
+
+
+def send_video(path: Path, caption: str, fallback_link: str | None = None, buttons: str | None = None) -> bool:
+    """Send the MP4 if it fits the 50 MB bot limit, else a compressed preview copy, else a message with the link.
+    Returns True if a video was sent."""
+    path = Path(path)
+    extra = {"reply_markup": buttons} if buttons else {}
+    send_path, note = path, ""
+    if path.exists() and path.stat().st_size > MAX_FILE:
+        pv = preview_copy(path)
+        if pv:
+            send_path = pv
+            note = f"\n<i>(preview copy, {pv.stat().st_size / 1e6:.0f} MB - the full {path.stat().st_size / 1e6:.0f} MB " \
+                   f"original is what gets posted)</i>"
+    if send_path.exists() and send_path.stat().st_size <= MAX_FILE:
+        with open(send_path, "rb") as f:
+            res = _api("sendVideo", {"caption": (caption + note)[:1020], "parse_mode": "HTML", "supports_streaming": "true",
+                                     **extra}, files={"video": (path.name, f, "video/mp4")}, timeout=300)
         if res and res.get("ok"):
             return True
     if not (DRY or os.getenv("NOTIFY_DRY_RUN") == "1") and not enabled():
@@ -94,7 +142,8 @@ def send_video(path: Path, caption: str, fallback_link: str | None = None) -> bo
     mb = path.stat().st_size / 1e6 if path.exists() else 0
     why = (f"video is {mb:.0f} MB - over Telegram's 50 MB bot limit" if mb * 1e6 > MAX_FILE
            else "the video could not be attached")
-    send(caption + f"\n\n({why})" + (f"\nDownload: {esc(fallback_link)}" if fallback_link else ""))
+    _api("sendMessage", {"text": (caption + f"\n\n({why})" + (f"\nDownload: {esc(fallback_link)}" if fallback_link else ""))[:4000],
+                         "parse_mode": "HTML", "disable_web_page_preview": "true", **extra})
     return False
 
 
