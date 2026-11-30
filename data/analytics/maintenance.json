@@ -1,52 +1,15 @@
 {
-  "at": "2026-11-30T20:55+05:30",
+  "at": "2026-11-30T23:44+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "Wgv-3QZYr-Q",
-      "playlists": [
-        "Shorts",
-        "ocean and deep-sea mysteries"
-      ]
-    },
-    {
-      "id": "JIU7CokmR0w",
-      "playlists": [
-        "Shorts",
-        "psychology and brain facts"
-      ]
-    },
-    {
-      "id": "o-TT1QrJj2U",
-      "playlists": [
-        "Shorts",
-        "general mind-blowing facts"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "Wgv-3QZYr-Q"
-    },
-    {
-      "id": "JIU7CokmR0w"
-    },
-    {
-      "id": "o-TT1QrJj2U"
-    }
-  ],
-  "comments": [
-    {
-      "id": "JIU7CokmR0w",
-      "comment_id": "UgxrcUuYwetPsN_fhqN4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
   "ab_titles": [
     {
-      "id": "Wwnhanck0O0",
+      "id": "Wgv-3QZYr-Q",
       "swap": "A->B",
-      "rate_a": 3.5
+      "rate_a": 0.7
     }
   ],
   "followups": [],
