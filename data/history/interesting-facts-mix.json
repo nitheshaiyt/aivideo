@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 5,
+  "category_index": 6,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -148,6 +148,32 @@
       "playlist_pending": true,
       "item_id": "20261130-154146-short",
       "date": "2026-11-30T15:48:27+05:30"
+    },
+    {
+      "topic": "Role of DevOps Engineer",
+      "title": "Why the Role of DevOps Engineer is Shifting Fast",
+      "category": "ancient civilizations",
+      "hook": "CODE TO PRODUCTION",
+      "format": "standard",
+      "story": "nobody_expected",
+      "kind": "news",
+      "mode": "long",
+      "duration": 360.6,
+      "keywords": [
+        "Role of DevOps Engineer",
+        "DevOps engineer skills",
+        "DevOps salary 2027",
+        "AWS DevOps engineer",
+        "DevOps interview questions",
+        "Tech careers 2026",
+        "Cloud security",
+        "CI CD pipeline",
+        "Spiceworks DevOps",
+        "Built In hiring"
+      ],
+      "niche": "Interesting Facts Mix",
+      "pending": "20261130-171844-long",
+      "date": "2026-11-30T18:04:52+05:30"
     }
   ]
 }

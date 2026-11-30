@@ -23,6 +23,80 @@
      "size": 317448
     }
    ]
+  },
+  {
+   "kind": "approval",
+   "id": "20261130-171844-long",
+   "title": "Why the Role of DevOps Engineer is Shifting Fast",
+   "mode": "long",
+   "duration": 360.6333333333333,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-11-30T17:49:28+05:30",
+   "release_id": 463332479,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/46412300049",
+   "description": "Discover the surprising reality behind the role of a DevOps engineer. We explore recent 2026 industry trends, essential skills, security demands, and hiring landscapes from top tech companies. Find out why this profession is more crucial than ever.\n\nChapters:\n0:00 Intro\n0:31 What is DevOps\n1:45 Skills and Security\n3:04 Hiring and Demand\n4:24 Salary and Outlook\n5:44 Outro\n\nDo you think AI will eventually automate the DevOps role completely, or will humans remain essential? Tell me in the comments!\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nImage credits:\n- \"Laptop and sm",
+   "assets": [
+    {
+     "name": "20261130-171844-long-why-the-role-of-devops-engineer-is-shifting-fast.mp4",
+     "id": 812566672,
+     "size": 111969967
+    },
+    {
+     "name": "thumbnail.png",
+     "id": 812566909,
+     "size": 332531
+    }
+   ]
+  },
+  {
+   "kind": "headsup",
+   "id": "20261130-171844-long-h1",
+   "title": "Why Cloud Security is Rule #1 in DevOps Now",
+   "mode": "clip",
+   "duration": 86.87,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-11-30T18:04:45+05:30",
+   "release_id": 463349839,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/46412300049",
+   "parent_item": "20261130-171844-long",
+   "description": "👉 FULL VIDEO: on the channel (link added when it is live)\nCheck out the link in the description for the full video!\n\nDiscover the surprising reality behind the role of a DevOps engineer. We explore recent 2026 industry trends, essential skills, security demands, and hiring landscapes from top tech companies. Find out why this profession is more crucial than ever.\n\n▶ Full video on the channel: Why the Role of DevOps Engineer is Shifting Fast\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nSubscribe us on Youtube :- https://www.youtube.com/@NidhiVerseSimplified\nFollow us on Fa",
+   "assets": [
+    {
+     "name": "clip1-why-cloud-security-is-rule-1-in-devops-n.mp4",
+     "id": 812618196,
+     "size": 24738024
+    },
+    {
+     "name": "poster.png",
+     "id": 812618263,
+     "size": 289615
+    }
+   ]
+  },
+  {
+   "kind": "headsup",
+   "id": "20261130-171844-long-h2",
+   "title": "How Much Do DevOps Engineers Actually Make?",
+   "mode": "clip",
+   "duration": 87.23,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-11-30T18:04:48+05:30",
+   "release_id": 463349903,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/46412300049",
+   "parent_item": "20261130-171844-long",
+   "description": "👉 FULL VIDEO: on the channel (link added when it is live)\nCheck out the link in the description for the full video!\n\nDiscover the surprising reality behind the role of a DevOps engineer. We explore recent 2026 industry trends, essential skills, security demands, and hiring landscapes from top tech companies. Find out why this profession is more crucial than ever.\n\n▶ Full video on the channel: Why the Role of DevOps Engineer is Shifting Fast\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nSubscribe us on Youtube :- https://www.youtube.com/@NidhiVerseSimplified\nFollow us on Fa",
+   "assets": [
+    {
+     "name": "clip2-how-much-do-devops-engineers-actually-ma.mp4",
+     "id": 812618338,
+     "size": 30974091
+    },
+    {
+     "name": "poster.png",
+     "id": 812618442,
+     "size": 298234
+    }
+   ]
   }
  ]
 }

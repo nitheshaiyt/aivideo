@@ -89,6 +89,19 @@
       "kind": "general",
       "log_pending": true,
       "playlist_pending": true
+    },
+    {
+      "date": "2026-11-30T18:04:52+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "long",
+      "format": "standard",
+      "topic": "Role of DevOps Engineer",
+      "title": "Why the Role of DevOps Engineer is Shifting Fast",
+      "category": "ancient civilizations",
+      "duration": 360.6,
+      "pending": "20261130-171844-long",
+      "story": "nobody_expected",
+      "kind": "news"
     }
   ]
 }
