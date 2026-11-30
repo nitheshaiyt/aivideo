@@ -1,0 +1,92 @@
+{
+  "day": "2026-11-30",
+  "run": "46419598664-1",
+  "used": 305,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-11-30T12:43:10+00:00",
+      "note": "How Playing Tetris Can Stop PTSD #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-11-30T12:43:13+00:00",
+      "note": "JIU7CokmR0w"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-11-30T12:43:27+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlists.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-11-30T12:43:28+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlists.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-11-30T12:43:28+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-11-30T12:43:29+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlists.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-11-30T12:43:30+00:00",
+      "note": "ocean and deep-sea mysteries"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-11-30T12:43:31+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-11-30T12:43:31+00:00",
+      "note": "Wgv-3QZYr-Q"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-11-30T12:43:32+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-11-30T12:43:32+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-11-30T12:43:33+00:00",
+      "note": "Wodl4V7pc24"
+    }
+  ],
+  "uploads": 1
+}
