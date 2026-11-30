@@ -774,6 +774,15 @@ Same applies on Meta (unoriginal content rules).
 - The neon theme's glow costs ~30 % more CPU.
 
 ## Troubleshooting
+
+**"total narration is only N words" / a run used to stop with `LLMError`.** Free models (especially when Gemini is
+busy and a lighter model answers) often write sections a little short. The writer no longer fails over length: it
+gives the model explicit per-scene word targets, keeps the best answer it got, asks once to *expand those lines*
+(second try goes to Groq first), carries any shortfall into the next sections, and the voice step slows the pace
+slightly and adds dramatic pauses so a long video still lands in the 5-8 min window. Gemini models that answer 503/429
+are skipped for ~75 s (Retry-After honoured) instead of being retried on every call. Topics with very little public
+information (e.g. a personal website) still produce a video, but the script is more general - give such topics a
+few facts in the topic text.
 - **`All LLM providers failed`** — the message lists each provider/model error. 404 = model retired (set
   `GEMINI_MODEL`/`GROQ_MODEL`), 401/403 = wrong key, 429/503 = busy. Check `python ops.py health`.
 - **Thumbnail 403 "doesn't have permissions"** — the channel isn't phone-verified: open https://www.youtube.com/verify

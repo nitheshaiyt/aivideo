@@ -436,6 +436,78 @@ def _validate_scenes(scenes, lo_scenes, hi_scenes, lo_words, hi_words):
     return None
 
 
+# --------------------------------------------------------------------------- length safety net
+
+
+def scene_words(scenes) -> int:
+    return sum(words(c["text"]) for c in (_clean_scene(x) for x in (scenes or [])) if c)
+
+
+def scene_plan(total_words: int, lo_scenes: int, hi_scenes: int, per_scene: int = 20) -> tuple[int, int]:
+    """(scene count, words per scene) for an explicit brief: models hit '9 scenes x 18 words' far more reliably
+    than '150-175 words in total'."""
+    n = max(lo_scenes, min(hi_scenes, round(total_words / per_scene)))
+    return n, max(8, round(total_words / max(1, n)))
+
+
+def length_salvage(lo_s: int, hi_s: int, target: int, extra=None):
+    """salvage() for llm.complete_json: a structurally fine script that only misses the word count scores by how
+    close it is to the target; anything malformed (or failing `extra`) is unusable (None)."""
+    def score(d):
+        sc = d.get("scenes") if isinstance(d, dict) else None
+        if _validate_scenes(sc, lo_s, hi_s, 0, 10 ** 6):
+            return None
+        if extra and extra(d):
+            return None
+        w = scene_words(sc)
+        if w < 0.3 * target:                     # too little to build on (expand + pace + pauses fill the rest)
+            return None
+        return -abs(w - target) / max(1, target) * 10
+    return score
+
+
+def expand_scenes(scenes: list, target: int, context: str, lo_s: int, hi_s: int) -> list:
+    """ONE targeted follow-up when narration came in short: 'make these lines longer', keeping every scene and its
+    format fields. Never raises; returns the longer version only if it really is longer and still well-formed."""
+    try:
+        clean = [c for c in (_clean_scene(x) for x in scenes) if c]
+        have = scene_words(clean)
+        if not clean or have >= target:
+            return scenes
+        n = len(clean)
+        per = max(10, round(target / n))
+        listing = "\n".join(f"{k + 1}. ({words(c['text'])} words) {c['text']}" for k, c in enumerate(clean))
+        prompt = (f"These {n} narration lines total {have} words but must total about {target} words "
+                  f"(about {per} words per line).\n{context}\n\n{listing}\n\n"
+                  f"Rewrite them so EACH line is {per - 3}-{per + 4} words: add a concrete detail, number, example, "
+                  "comparison or why-it-matters to the shorter lines. Keep the same order, meaning and facts; never "
+                  "invent statistics; the first line stays a hook and the last keeps its question/call to action. "
+                  f'Return JSON: {{"lines": ["line 1", "... exactly {n} lines"]}}')
+
+        def _v(d):
+            ls = d.get("lines")
+            if not isinstance(ls, list) or len(ls) != n or not all(isinstance(x, str) and x.strip() for x in ls):
+                return f"return exactly {n} non-empty lines"
+            return None if sum(words(x) for x in ls) >= target * 0.9 else "still too short: make every line longer"
+
+        def _sv(d):
+            ls = d.get("lines")
+            if not isinstance(ls, list) or len(ls) != n or not all(isinstance(x, str) and x.strip() for x in ls):
+                return None
+            return float(sum(words(x) for x in ls))
+
+        d = llm.complete_json(prompt, SYSTEM, _v, temperature=0.6, attempts=2, salvage=_sv, rotate_after=1)
+        new = [{**c, "text": re.sub(r"\s+", " ", str(t)).strip()} for c, t in zip(clean, d["lines"])]
+        for c, old in zip(new, clean):                 # keep highlight words that still occur
+            c["keywords"] = [k for k in old.get("keywords", []) if k.lower() in c["text"].lower()] or old.get("keywords", [])[:1]
+        if scene_words(new) > have and not _validate_scenes(new, lo_s, hi_s, 0, 10 ** 6):
+            log.info("Expanded narration %d -> %d words (target %d)", have, scene_words(new), target)
+            return new
+    except Exception as e:                            # fail-safe: keep what we have
+        log.warning("narration expand skipped: %s", str(e)[:200])
+    return scenes
+
+
 # --------------------------------------------------------------------------- short script
 SPEAKER_RULE = (f"- Optional \"speaker\" per scene: who says the line, one of {F.ROLES_SPEAKING[1:]} (default narrator). Use a "
                 "character voice for at most 1 in 4 scenes, only where a character naturally speaks (the scientist explains, the "
@@ -512,6 +584,8 @@ def write_short(topic: dict, niche: dict, settings: dict, fmt: str = "standard",
     if fmt == "quiz":
         hi_s += 4
     target = f"{lo_w + (lo_w // 12)}-{hi_w - (hi_w // 14)}"
+    _mid_w = (lo_w + hi_w) // 2
+    _n_s, _per_s = scene_plan(_mid_w, lo_s + 1, max(lo_s + 1, hi_s - 1), 15)
     secs_txt = f"about {int(seconds)} seconds" if seconds else "about 65-100 seconds"
     prompt = f"""Write a YouTube Short script.
 Topic: {topic['topic']}
@@ -526,8 +600,8 @@ Rules:
 - Total spoken narration: {target} words ({secs_txt}). This length is mandatory.
 - Each scene has "mood": one of {", ".join(MOODS)} (drives the voice: dramatic/mysterious/suspense = slower and lower,
   excited/playful = a little faster). Vary it with the story; build to the payoff.
-- {lo_s + 1}-{hi_s - 1} scenes (a list item / "thing" spans 2-3 scenes). Each scene is ONE short sentence or two
-  (8-20 words) shown over one image.
+- {lo_s + 1}-{hi_s - 1} scenes (a list item / "thing" spans 2-3 scenes); aim for {_n_s} scenes of about {_per_s} words
+  each (one or two short sentences over one image). Count the words: a script under {lo_w} words is rejected.
 - Scene 1 is the HOOK, max 14 words, spoken in the first 3 seconds; shocking or curiosity-driven (e.g. "Your body glows in the dark, and you can't see it.").
 - Middle scenes: specific, accurate facts with real numbers, names and places; build curiosity; short punchy sentences; no filler like "in this video".
 - The LAST scene is the call to action: ask the viewer a question about the topic and end with "Tell me in the comments!".
@@ -553,7 +627,7 @@ Return JSON exactly in this shape (scenes may carry the extra format fields desc
                 d["scenes"] = _rescene(d["scenes"], lo_s, hi_s)
             except Exception as e:                    # fail-safe: validation reports the original problem
                 log.warning("scene re-cut skipped: %s", e)
-        err = _validate_scenes(d.get("scenes"), lo_s, hi_s, lo_w, hi_w) or F.validate_short(fmt, d.get("scenes") or [])
+        err = _validate_scenes(d.get("scenes"), lo_s, hi_s, int(lo_w * 0.9), hi_w) or F.validate_short(fmt, d.get("scenes") or [])
         if err:
             return err
         last = _clean_scene(d["scenes"][-1])["text"].lower()
@@ -563,15 +637,36 @@ Return JSON exactly in this shape (scenes may carry the extra format fields desc
             return "missing title"
         return on_topic_error(d, topic)
 
-    data = llm.complete_json(prompt, SYSTEM, _v, temperature=0.85, attempts=5)
+    def _shape_err(d):                             # everything except the word count must be right to salvage
+        if F.validate_short(fmt, d.get("scenes") or []):
+            return True
+        if not d.get("title"):
+            return True
+        return bool(on_topic_error(d, topic))
+
+    _salv = length_salvage(lo_s, hi_s, _mid_w, _shape_err)
+    data = llm.complete_json(prompt, SYSTEM, _v, temperature=0.85, attempts=4, salvage=_salv, rotate_after=2)
     fb = llm_topic_check(data, topic)
     if fb:                                         # one rewrite with the editor's feedback
         log.warning("Script off-topic - rewriting: %s", fb[:200])
         try:
-            data = llm.complete_json(prompt + "\n\nREVISION REQUIRED: " + fb, SYSTEM, _v, temperature=0.7, attempts=4)
+            data = llm.complete_json(prompt + "\n\nREVISION REQUIRED: " + fb, SYSTEM, _v, temperature=0.7, attempts=3,
+                                     salvage=_salv, rotate_after=1)
         except llm.LLMError as e:
             log.warning("rewrite failed (%s); keeping the first script", e)
+    data["scenes"] = _ensure_cta(data.get("scenes") or [])
+    if scene_words(data["scenes"]) < lo_w:          # near-miss kept: one targeted 'make these lines longer' call
+        data["scenes"] = expand_scenes(data["scenes"], _mid_w, f"Topic: {topic['topic']} (YouTube Short)", lo_s, hi_s)
     return _finalize(data, topic, "short", fmt)
+
+
+def _ensure_cta(scenes: list) -> list:
+    """The last scene must ask for comments (a salvaged script may lack it)."""
+    clean = [c for c in (_clean_scene(x) for x in scenes) if c]
+    if clean and "comment" not in clean[-1]["text"].lower():
+        scenes = list(scenes) + [{"text": "What do you think? Tell me in the comments!", "keywords": ["comments"],
+                                  "image_prompt": "a glowing question mark", "mood": "curious"}]
+    return scenes
 
 
 # --------------------------------------------------------------------------- long-form script
@@ -618,16 +713,31 @@ image_prompt: vivid concrete visual for an AI image generator, wide cinematic 16
             return "intro and outro scene lists are required"
         return on_topic_error({"title": d.get("title"), "scenes": []}, topic)
 
-    outline = llm.complete_json(outline_prompt, SYSTEM, _v_outline, temperature=0.85)
+    def _salv_outline(d):                         # a usable outline with a different section count beats no video
+        secs = d.get("sections")
+        if not isinstance(secs, list) or len(secs) < 2 or not d.get("intro") or not d.get("outro"):
+            return None
+        if on_topic_error({"title": d.get("title"), "scenes": []}, topic):
+            return None
+        d["sections"] = secs[:max(hi_sec, 2)]
+        return -abs(len(d["sections"]) - lo_sec)
+
+    outline = llm.complete_json(outline_prompt, SYSTEM, _v_outline, temperature=0.85, salvage=_salv_outline,
+                                rotate_after=2)
     fb = llm_topic_check(outline, topic)
     if fb:
         log.warning("Outline off-topic - rewriting: %s", fb[:200])
         try:
-            outline = llm.complete_json(outline_prompt + "\n\nREVISION REQUIRED: " + fb, SYSTEM, _v_outline, temperature=0.7)
+            outline = llm.complete_json(outline_prompt + "\n\nREVISION REQUIRED: " + fb, SYSTEM, _v_outline, temperature=0.7,
+                                        attempts=3, salvage=_salv_outline, rotate_after=1)
         except llm.LLMError as e:
             log.warning("outline rewrite failed (%s)", e)
     sections = []
+    base_target = (lo_w + hi_w) // 2
+    deficit = 0                                   # words a short section left behind: later sections carry them
     for i, sec in enumerate(outline["sections"]):
+        sec_target = int(min(hi_w * 1.3, base_target + deficit))
+        n_sc, per_sc = scene_plan(sec_target, 6, 12, 18)
         heading = (sec.get("heading") or f"Part {i + 1}").strip()
         points = sec.get("points") or []
         beat_rule = ""
@@ -642,15 +752,33 @@ Section heading: {heading}
 Cover these points: {points}{beat_rule}
 {SPEAKER_RULE}
 {_grounding(topic) if topic.get("research", {}).get("strict") else ""}
-Rules: {lo_w}-{hi_w} words total, split into 6-12 scenes (1-2 sentences each). Conversational, accurate, specific.
+LENGTH (mandatory): exactly {n_sc} scenes, each scene {per_sc - 3}-{per_sc + 4} words (one or two sentences), so the
+section totals about {sec_target} words. Count them. If the source facts are thin, add context, a comparison, an
+example or why it matters - never invent facts or numbers. Conversational, accurate, specific.
 Each scene has "mood": one of {", ".join(MOODS)}.
 Do NOT greet or say "welcome back". Flow naturally from the previous section.
 image_prompt: vivid concrete visual for an AI image generator, wide cinematic 16:9 shot, no text.
 keywords: 1-3 exact words from each scene to highlight.
 Return JSON: {{"scenes": [{{"text": "...", "image_prompt": "...", "keywords": ["..."], "mood": "curious"}}]}}"""
-        sec_data = llm.complete_json(sp, SYSTEM, lambda d: _validate_scenes(d.get("scenes"), 4, 14, int(lo_w * 0.85), int(hi_w * 1.25)),
-                                     temperature=0.8)
-        sections.append({"heading": heading, "scenes": [c for c in (_clean_scene(s) for s in sec_data["scenes"]) if c]})
+        def _v_sec(d, _t=sec_target):
+            if isinstance(d.get("scenes"), list):
+                d["scenes"] = _rescene(d["scenes"], 4, 14)
+            return _validate_scenes(d.get("scenes"), 4, 14, int(_t * 0.78), int(max(_t, hi_w) * 1.3))
+        try:
+            sec_data = llm.complete_json(sp, SYSTEM, _v_sec, temperature=0.8, attempts=2,   # 2nd try: other provider
+                                         salvage=length_salvage(4, 14, sec_target), rotate_after=1)
+            sc_list = [c for c in (_clean_scene(s) for s in sec_data["scenes"]) if c]
+        except llm.LLMError as e:
+            if not sections or "All LLM providers failed" not in str(e):
+                raise
+            log.warning("section %d could not be written (%s) - the video ends after %d sections", i + 1, str(e)[:120],
+                        len(sections))
+            break
+        if scene_words(sc_list) < sec_target * 0.9:        # one targeted follow-up instead of re-asking everything
+            sc_list = expand_scenes(sc_list, sec_target, f"Video: {outline.get('title')} - section: {heading}", 4, 14)
+        got = scene_words(sc_list)
+        deficit = max(0, sec_target - got)          # sec_target already includes the earlier shortfall
+        sections.append({"heading": heading, "scenes": sc_list})
 
     data = {
         "title": outline.get("title"),

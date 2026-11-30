@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import os
 import random
+import re
 import time
 from pathlib import Path
 
@@ -248,9 +249,11 @@ def synthesize(text: str, out_mp3: Path, voice: str, rate: str = "+0%", pitch: s
             except Exception as e:
                 last = e
                 if prosody_ok and not _neutral(r, p) and attempt == 0:
-                    # some voices reject certain prosody outright: retry at once without it, remember for the run
+                    # some voices reject certain prosody outright (NoAudioReceived): retry at once without it and
+                    # remember for the run; a network error (timeout) only affects this line, not the whole video
                     prosody_ok = False
-                    _NO_PROSODY.add(v)
+                    if re.search(r"no ?audio", f"{type(e).__name__} {e}", re.I):
+                        _NO_PROSODY.add(v)
                     log.warning("TTS %s rejected rate=%s pitch=%s (%s); retrying with neutral prosody", v, r, p,
                                 str(e)[:80])
                     continue

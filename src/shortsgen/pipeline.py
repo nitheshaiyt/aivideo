@@ -147,6 +147,25 @@ def duration_window(mode: str, settings: dict, seconds: float | None = None) -> 
     return float(lo), float(hi)
 
 
+def pad_pauses(scenes: list[dict], total: float, target: float, max_extra: float = 0.7) -> float:
+    """Make up a short narration with longer dramatic beats between lines (<= max_extra s each; section starts and
+    dramatic/suspense moods get the longest pauses). Picture and audio both follow sc['gap'], so A/V stay in sync."""
+    need = target - total
+    idx = list(range(len(scenes) - 1))               # never after the call to action
+    if need <= 0 or not idx:
+        return total
+    weight = {i: (2.0 if scenes[i + 1].get("section_start") else 1.0)
+              * (1.4 if scenes[i].get("mood") in ("dramatic", "suspense", "mysterious", "awe") else 1.0) for i in idx}
+    wsum = sum(weight.values())
+    added = 0.0
+    for i in idx:
+        extra = min(max_extra, need * weight[i] / wsum)
+        scenes[i]["gap"] = scenes[i].get("gap", 0.12) + extra
+        added += extra
+    log.info("Narration %.1fs short of %.0fs: added %.1fs of pauses across %d scene breaks", total, target, added, len(idx))
+    return total + added
+
+
 def trim_scenes(scenes: list[dict], total: float, hi: float) -> float:
     """Drop middle 'fact' scenes (never the hook, the last/CTA scene or format beats) until total <= hi."""
     gap = 0.12
@@ -303,6 +322,8 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         total = voice_scenes(scenes, workdir, settings, _rate_str(new_pct))
     if not max_sections and mode == "short" and total > hi:
         total = trim_scenes(scenes, total, hi)       # hard cap (Shorts window), drop least important middle scenes
+    if not max_sections and total < lo and len(scenes) > 2:
+        total = pad_pauses(scenes, total, lo + 1.0)  # still short after the slower voice: longer beats between lines
     if not max_sections and (total < lo - 2 or total > hi + 2):
         log.warning("Narration %.1fs is outside the %.0f-%.0fs window after re-voicing", total, lo, hi)
     log.info("Narration length: %.1fs", total)

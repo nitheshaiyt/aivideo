@@ -49,6 +49,22 @@ GROQ_MODELS = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "qwen/qwen3.6-27b", "o
 POLLINATIONS_MODELS = ["openai", "openai-fast"]
 
 
+_BUSY: dict[str, float] = {}             # "provider:model" -> monotonic time until which it is skipped (503/429)
+BUSY_COOLDOWN = 75.0
+
+
+def _busy(provider: str, model: str, seconds: float = BUSY_COOLDOWN) -> None:
+    _BUSY[f"{provider}:{model}"] = time.monotonic() + max(5.0, min(300.0, seconds))
+
+
+def _not_busy(provider: str, models: list[str]) -> list[str]:
+    """Skip models that said 'high demand' / 'rate limited' a moment ago (saves 5-30 s per call in a 503 storm);
+    if all are cooling down, try the one that frees up first."""
+    now = time.monotonic()
+    free = [m for m in models if _BUSY.get(f"{provider}:{m}", 0) <= now]
+    return free or sorted(models, key=lambda m: _BUSY.get(f"{provider}:{m}", 0))[:1]
+
+
 def _models(env: str, defaults: list[str], provider: str) -> list[str]:
     pinned = [m.strip() for m in (os.getenv(env) or "").split(",") if m.strip()]
     out = list(dict.fromkeys(pinned + defaults))
@@ -77,6 +93,11 @@ def _check(r: requests.Response, provider: str, model: str) -> None:
         _BAD_MODELS.add(f"{provider}:{model}")       # daily free quota used up: skip this model for the rest of the run
         raise ModelUnavailable(msg)
     if r.status_code in (429, 500, 502, 503, 504):
+        try:
+            wait = float(r.headers.get("retry-after") or 0)
+        except (TypeError, ValueError):
+            wait = 0.0
+        _busy(provider, model, wait or (BUSY_COOLDOWN if r.status_code in (429, 503) else 20))
         raise ModelUnavailable(msg)
     if r.status_code in (401, 402, 403):
         raise ProviderDisabled(msg)
@@ -85,7 +106,7 @@ def _check(r: requests.Response, provider: str, model: str) -> None:
 
 def _try_models(provider: str, models: list[str], call: Callable[[str], str]) -> str:
     errs = []
-    for m in models:
+    for m in _not_busy(provider, models):
         try:
             return call(m)
         except ModelUnavailable as e:
@@ -289,9 +310,14 @@ def reviewer_order() -> list[str]:
 
 
 def complete(prompt: str, system: str = "You are a helpful assistant.", temperature: float = 0.9,
-             want_json: bool = False, retries_per_provider: int = 2, reviewer: bool = False) -> str:
+             want_json: bool = False, retries_per_provider: int = 2, reviewer: bool = False, rotate: int = 0) -> str:
+    """rotate=k starts with the k-th provider (e.g. Groq when Gemini keeps missing the brief); the rest stay as
+    fallbacks in order, so a rotation never removes a provider."""
     errors = []
     order = reviewer_order() if reviewer else provider_order()
+    if rotate and len(order) > 1:
+        k = rotate % len(order)
+        order = order[k:] + order[:k]
     if reviewer and order == ["pollinations"]:
         _MODEL_OVERRIDE["pollinations"] = os.getenv("POLLINATIONS_REVIEW_MODEL", "openai-fast")
     try:
@@ -328,15 +354,24 @@ def _complete(order, prompt, system, temperature, want_json, retries_per_provide
 
 
 def complete_json(prompt: str, system: str, validate: Callable[[dict], str | None] | None = None,
-                  temperature: float = 0.9, attempts: int = 4, reviewer: bool = False) -> dict:
+                  temperature: float = 0.9, attempts: int = 4, reviewer: bool = False,
+                  salvage: Callable[[dict], float | None] | None = None, rotate_after: int | None = None) -> dict:
     """Ask for JSON, parse robustly and validate. validate() returns an error string or None.
-    Validation feedback is fed back to the model on the next attempt."""
+    Validation feedback is fed back to the model on the next attempt.
+
+    salvage(data) -> score (higher = better) or None: rates an answer that failed validation but is still usable
+    (e.g. a script a bit under the word target). The best one is kept and returned instead of raising when every
+    attempt misses, so a near-miss never ends the run. rotate_after=k: from attempt k on, a different provider
+    writes first (a model that keeps returning the same short answer rarely fixes itself)."""
     feedback = ""
     last_err = None
+    best, best_score = None, None
     for i in range(attempts):
         p = prompt + (f"\n\nYour previous answer had a problem: {feedback}\nFix it and return ONLY valid JSON." if feedback else "")
+        rot = 1 if (rotate_after is not None and i >= rotate_after) else 0
         try:
-            raw = complete(p, system=system, temperature=temperature, want_json=True, reviewer=reviewer)
+            raw = complete(p, system=system, temperature=temperature, want_json=True, reviewer=reviewer,
+                           **({"rotate": rot} if rot else {}))
             data = parse_json(raw)
             if isinstance(data, list):
                 data = {"items": data}
@@ -344,9 +379,21 @@ def complete_json(prompt: str, system: str, validate: Callable[[dict], str | Non
             if err:
                 feedback, last_err = err, err
                 log.warning("LLM JSON validation failed (attempt %d): %s", i + 1, err)
+                if salvage:
+                    try:
+                        sc = salvage(data)
+                    except Exception:
+                        sc = None
+                    if sc is not None and (best_score is None or sc > best_score):
+                        best, best_score = data, sc
                 continue
             return data
         except (ValueError, LLMError) as e:
             feedback, last_err = "the output was not valid JSON", str(e)
             log.warning("LLM JSON attempt %d failed: %s", i + 1, e)
+            if "All LLM providers failed" in str(e) and best is not None:
+                break                                 # nobody is answering: use the best answer we already have
+    if best is not None:
+        log.warning("LLM: no attempt passed validation (%s) - using the best attempt (score %.1f)", last_err, best_score)
+        return best
     raise LLMError(f"Could not get valid JSON after {attempts} attempts: {last_err}")

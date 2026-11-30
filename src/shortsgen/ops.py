@@ -263,6 +263,8 @@ def log_public(settings) -> list[dict]:
     todo = [v for v in idx if v.get("log_pending") and v.get("verified") is True and v.get("youtube_id")]
     if not todo:
         return []
+    if not chat:
+        log.info("TELEGRAM_LOG_CHAT_ID is not set - skipping the log channel (harmless; add the secret to enable it)")
     out = []
     for v in todo:
         if chat:
@@ -281,11 +283,14 @@ def log_public(settings) -> list[dict]:
                 r = notify._api("sendMessage", {"chat_id": chat, "text": text[:4000], "parse_mode": "HTML",
                                                 "disable_web_page_preview": "false"})
                 if not (r and r.get("ok")):
-                    continue                         # retry next run
-            except Exception as e:
-                log.warning("log channel post failed: %s", e)
-                continue
+                    raise RuntimeError(str((r or {}).get("description") or "no reply"))
+            except Exception as e:                   # wrong id / bot not admin: retry twice, then give up (no loop)
+                v["log_tries"] = int(v.get("log_tries", 0)) + 1
+                log.warning("log channel post failed (%d/3): %s", v["log_tries"], e)
+                if v["log_tries"] < 3:
+                    continue
         v.pop("log_pending", None)
+        v.pop("log_tries", None)
         out.append({"id": v["youtube_id"]})
     save_index(idx)
     return out
