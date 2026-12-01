@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "C2022 E3 (ZTF)- Alessandro Bianconi.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:C2022_E3_(ZTF)-_Alessandro_Bianconi.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Edu INAF, photographer: Alessandro Bianconi",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "comet",
+  "slug": "comet",
+  "style": "card",
+  "file": "comet.card.webp",
+  "aliases": [],
+  "created": "2026-12-01",
+  "size": [
+    512,
+    384
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Habitat sur pilotis au Bénin",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=116478790",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "author": "Darios Djossè seyram ADOME",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "habitat",
+  "slug": "habitat",
+  "style": "card",
+  "file": "habitat.card.webp",
+  "aliases": [],
+  "created": "2026-12-01",
+  "size": [
+    512,
+    384
+  ]
+}

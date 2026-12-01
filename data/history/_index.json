@@ -207,6 +207,34 @@
       "pending": "20261201-105843-short",
       "story": "what_happens_next",
       "kind": "general"
+    },
+    {
+      "date": "2026-12-01T11:44:40+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The Giant Subterranean Tunnels Hidden Beneath the Lunar Surface",
+      "title": "Hidden Moon Caves: 500‑Metre Lava Tubes That Could House Colonies",
+      "subject": "Lunar lava tubes",
+      "category": "space and astronomy facts",
+      "youtube_id": "4InW3Tamkys",
+      "facebook_id": "1183409990822920",
+      "publish_at": "2026-12-01T12:55:00+05:30",
+      "ab_titles": [
+        "Moon’s Secret Tunnels: Real Underground Caverns for Future Habitats"
+      ],
+      "duration": 82.7,
+      "trend": {
+        "title": "Scientists Find New Evidence of Enormous Tunnels Under Surface of Moon - Futurism",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBLcmw1enZUX3hjeC1FczlTTDJKWFhSQWs0QzFlUGV2QXhtT29VLXBLZWxFeHo4N0dNRVRXZ1M5UW1OV0NVQmtEMS1tdnVIcWhBS0FoR2ZlY21YbXVZWUoxcnJhd2syVkVLek5IcnV2cFpMVy0wMWsw?oc=5"
+      },
+      "item_id": "20261201-113610-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }

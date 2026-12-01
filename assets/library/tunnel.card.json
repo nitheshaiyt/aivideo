@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "London King's Cross rainbow light tunnel - 2023-06-25.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:London_King%27s_Cross_rainbow_light_tunnel_-_2023-06-25.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "The wub",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "tunnel",
+  "slug": "tunnel",
+  "style": "card",
+  "file": "tunnel.card.webp",
+  "aliases": [],
+  "created": "2026-12-01",
+  "size": [
+    512,
+    384
+  ]
+}
