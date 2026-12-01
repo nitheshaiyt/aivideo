@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "South America satellite orthographic.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:South_America_satellite_orthographic.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "South America",
+  "slug": "south-america",
+  "style": "card",
+  "file": "south-america.card.webp",
+  "aliases": [],
+  "created": "2026-12-01",
+  "size": [
+    512,
+    384
+  ]
+}

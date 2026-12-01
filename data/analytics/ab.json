@@ -30,12 +30,14 @@
     "winner": "A"
   },
   "JIU7CokmR0w": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "How Playing Tetris Can Stop PTSD #Shorts",
     "title_b": "Can This Puzzle Game Prevent Traumatic Memories?",
     "views_a": 5,
     "rate_a": 0.8333333333333334,
-    "swapped_at": "2026-12-01T03:41:07.894784+00:00"
+    "swapped_at": "2026-12-01T03:41:07.894784+00:00",
+    "rate_b": 13.5,
+    "winner": "B"
   },
   "sjlsxf1yNiM": {
     "phase": "A",
@@ -46,5 +48,10 @@
     "phase": "A",
     "title_a": "Hidden Moon Caves: 500‑Metre Lava Tubes That Could House Colonies #Shorts",
     "title_b": "Moon’s Secret Tunnels: Real Underground Caverns for Future Habitats"
+  },
+  "fTySQC1G-7M": {
+    "phase": "A",
+    "title_a": "The bizarre fungus that turns ants into brain-controlled zombies #Shorts",
+    "title_b": "How Cordyceps Fungus Hijacks an Ant's Mind"
   }
 }

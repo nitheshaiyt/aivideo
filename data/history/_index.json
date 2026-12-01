@@ -257,11 +257,11 @@
       "item_id": "20261201-105843-short",
       "story": "what_happens_next",
       "kind": "general",
-      "playlist_pending": true,
       "verified": true,
       "public_at": "2026-12-01T14:49+05:30",
       "playlists": [
-        "Shorts"
+        "Shorts",
+        "geography and strange places on Earth"
       ]
     },
     {
@@ -283,8 +283,12 @@
       "item_id": "20261201-143851-short",
       "story": "how_it_works",
       "kind": "news",
-      "log_pending": true,
-      "playlist_pending": true
+      "playlist_pending": true,
+      "verified": true,
+      "public_at": "2026-12-01T16:50+05:30",
+      "playlists": [
+        "Shorts"
+      ]
     },
     {
       "date": "2026-12-01T15:46:32+05:30",
@@ -298,6 +302,27 @@
       "pending": "20261201-153058-short",
       "story": "real_story",
       "kind": "media"
+    },
+    {
+      "date": "2026-12-01T16:50:20+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "Facts About America",
+      "title": "Why South America Defies Geography",
+      "category": "science facts that sound fake",
+      "youtube_id": "6UTcnDLlT_M",
+      "facebook_id": "1396981825656170",
+      "publish_at": "2026-12-01T20:45:00+05:30",
+      "ab_titles": [
+        "5 Mind-Bending Facts About South America"
+      ],
+      "duration": 86.7,
+      "item_id": "20261201-164422-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }

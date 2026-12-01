@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 0,
+  "category_index": 1,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -410,6 +410,40 @@
       "niche": "Interesting Facts Mix",
       "pending": "20261201-153058-short",
       "date": "2026-12-01T15:46:32+05:30"
+    },
+    {
+      "topic": "Facts About America",
+      "title": "Why South America Defies Geography",
+      "category": "science facts that sound fake",
+      "hook": "SOUTH AMERICA DEFIES GEOGRAPHY",
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "short",
+      "duration": 86.7,
+      "keywords": [
+        "South America",
+        "geography facts",
+        "hemisphere facts",
+        "continent facts",
+        "earth science",
+        "educational shorts",
+        "did you know",
+        "world geography",
+        "South America continent",
+        "amazing facts"
+      ],
+      "publish_at": "2026-12-01T20:45:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "6UTcnDLlT_M",
+      "facebook_id": "1396981825656170",
+      "ab_titles": [
+        "5 Mind-Bending Facts About South America"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261201-164422-short",
+      "date": "2026-12-01T16:50:20+05:30"
     }
   ]
 }

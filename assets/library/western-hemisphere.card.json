@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Earth Western Hemisphere 2002.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Earth_Western_Hemisphere_2002.png",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Reto Stöckli (land surface, shallow water, clouds) Robert Simmon (enhancements: ocean color, compositing, 3D globes, ani",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "Western Hemisphere",
+  "slug": "western-hemisphere",
+  "style": "card",
+  "file": "western-hemisphere.card.webp",
+  "aliases": [],
+  "created": "2026-12-01",
+  "size": [
+    512,
+    384
+  ]
+}
