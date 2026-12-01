@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Libya 4985 Tadrart Acacus Luca Galuzzi 2007.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Libya_4985_Tadrart_Acacus_Luca_Galuzzi_2007.jpg",
+  "license": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "author": "Luca Galuzzi (Lucag)",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "desert",
+  "slug": "desert",
+  "style": "card",
+  "file": "desert.card.webp",
+  "aliases": [],
+  "created": "2026-12-01",
+  "size": [
+    512,
+    384
+  ]
+}

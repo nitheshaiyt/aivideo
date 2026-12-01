@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Globe with yellow background 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Globe_with_yellow_background_1.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Wendy Cope",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "globe",
+  "slug": "globe",
+  "style": "card",
+  "file": "globe.card.webp",
+  "aliases": [],
+  "created": "2026-12-01",
+  "size": [
+    512,
+    384
+  ]
+}

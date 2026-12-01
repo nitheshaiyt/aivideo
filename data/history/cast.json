@@ -4,7 +4,8 @@
   "aa97103e35c5",
   "51389383bbfa",
   "4a44d7b12552",
-  "e3317bd38958"
+  "e3317bd38958",
+  "8ea103a2258c"
  ],
  "recent": [
   {
@@ -66,6 +67,18 @@
     "accessory": "plain"
    },
    "seed": "The Loneliest Object Made by Humans Is Now a Light-Day Away|"
+  },
+  {
+   "fp": "8ea103a2258c",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#7A4A24",
+    "hair_style": "curly",
+    "shirt": "#FF3D7F",
+    "pants": "#1B5E20",
+    "accessory": "belt"
+   },
+   "seed": "America|2026-12-01T11:00:32.987229+05:30"
   }
  ],
  "videos": []

@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Cheow Lan Lake, Rainforest, Khao Sok, Thailand.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cheow_Lan_Lake,_Rainforest,_Khao_Sok,_Thailand.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Vyacheslav Argenberg",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "rainforest",
+  "slug": "rainforest",
+  "style": "card",
+  "file": "rainforest.card.webp",
+  "aliases": [],
+  "created": "2026-12-01",
+  "size": [
+    512,
+    384
+  ]
+}
