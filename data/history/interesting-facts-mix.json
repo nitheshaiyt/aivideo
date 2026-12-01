@@ -284,31 +284,6 @@
       "date": "2026-12-01T09:11:06+05:30"
     },
     {
-      "topic": "America",
-      "title": "Why South America Is Not Where You Think",
-      "category": "geography and strange places on Earth",
-      "hook": "MOST OF IT IS SOUTH",
-      "format": "standard",
-      "story": "what_happens_next",
-      "kind": "general",
-      "mode": "short",
-      "duration": 104.9,
-      "keywords": [
-        "South America geography",
-        "Southern Hemisphere",
-        "Northern Hemisphere",
-        "earth facts",
-        "continent facts",
-        "world geography",
-        "equator facts",
-        "interesting facts",
-        "NidhiVerse Simplified"
-      ],
-      "niche": "Interesting Facts Mix",
-      "pending": "20261201-105843-short",
-      "date": "2026-12-01T11:20:14+05:30"
-    },
-    {
       "topic": "The Giant Subterranean Tunnels Hidden Beneath the Lunar Surface",
       "title": "Hidden Moon Caves: 500‑Metre Lava Tubes That Could House Colonies",
       "category": "space and astronomy facts",
@@ -349,6 +324,34 @@
       "playlist_pending": true,
       "item_id": "20261201-113610-short",
       "date": "2026-12-01T11:44:40+05:30"
+    },
+    {
+      "topic": "America",
+      "title": "Why South America Is Not Where You Think",
+      "category": "geography and strange places on Earth",
+      "hook": "MOST OF IT IS SOUTH",
+      "format": "standard",
+      "story": "what_happens_next",
+      "kind": "general",
+      "mode": "short",
+      "duration": 104.9,
+      "keywords": [
+        "South America geography",
+        "Southern Hemisphere",
+        "Northern Hemisphere",
+        "earth facts",
+        "continent facts",
+        "world geography",
+        "equator facts",
+        "interesting facts",
+        "NidhiVerse Simplified"
+      ],
+      "niche": "Interesting Facts Mix",
+      "item_id": "20261201-105843-short",
+      "youtube_id": "fyNXLGDxA88",
+      "log_pending": true,
+      "playlist_pending": true,
+      "date": "2026-12-01T12:24:59+05:30"
     }
   ]
 }

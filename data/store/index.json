@@ -97,30 +97,6 @@
      "size": 298234
     }
    ]
-  },
-  {
-   "kind": "approval",
-   "id": "20261201-105843-short",
-   "title": "Why South America Is Not Where You Think",
-   "mode": "short",
-   "duration": 104.86666666666666,
-   "niche": "Interesting Facts Mix",
-   "created": "2026-12-01T11:17:50+05:30",
-   "release_id": 464335657,
-   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/46583003626",
-   "description": "Discover the surprising geographic reality of South America. While mostly located in the Southern Hemisphere, a considerable portion actually crosses into the north!\n\nDid you know South America crossed both hemispheres? Tell me your thoughts in the comments below!\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nSources:\n- https://en.wikipedia.org/wiki/South_America\n\nFact-checked against:\n- https://en.wikipedia.org/wiki/South_America\n- https://en.wikipedia.org/wiki/South_Park_season_29\n- https://en.wikipedia.org/wiki/Americas\n\nImage credits:\n- \"Globe with yellow background 1.",
-   "assets": [
-    {
-     "name": "20261201-105843-short-why-south-america-is-not-where-you-think.mp4",
-     "id": 815988484,
-     "size": 108015297
-    },
-    {
-     "name": "thumbnail.png",
-     "id": 815988806,
-     "size": 445891
-    }
-   ]
   }
  ]
 }

@@ -235,6 +235,22 @@
       "kind": "general",
       "log_pending": true,
       "playlist_pending": true
+    },
+    {
+      "date": "2026-12-01T12:24:59+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "America",
+      "title": "Why South America Is Not Where You Think",
+      "category": "geography and strange places on Earth",
+      "youtube_id": "fyNXLGDxA88",
+      "duration": 104.9,
+      "item_id": "20261201-105843-short",
+      "story": "what_happens_next",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }
