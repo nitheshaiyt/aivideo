@@ -283,11 +283,11 @@
       "item_id": "20261201-143851-short",
       "story": "how_it_works",
       "kind": "news",
-      "playlist_pending": true,
       "verified": true,
       "public_at": "2026-12-01T16:50+05:30",
       "playlists": [
-        "Shorts"
+        "Shorts",
+        "amazing animal facts"
       ]
     },
     {
@@ -321,8 +321,12 @@
       "item_id": "20261201-164422-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-12-01T21:49+05:30",
+      "playlists": [
+        "Shorts",
+        "science facts that sound fake"
+      ]
     }
   ]
 }

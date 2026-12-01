@@ -1,0 +1,105 @@
+{
+  "day": "2026-12-01",
+  "run": "46689762438-1",
+  "used": 406,
+  "calls": [
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-01T16:19:56+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-01T16:19:57+00:00",
+      "note": "amazing animal facts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-01T16:19:58+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlists.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-01T16:19:58+00:00",
+      "note": "science facts that sound fake"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-01T16:19:59+00:00",
+      "note": "science facts that sound fake"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-01T16:20:00+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-01T16:20:01+00:00",
+      "note": "6UTcnDLlT_M"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-01T16:20:02+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-01T16:20:02+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-01T16:20:03+00:00",
+      "note": "sjlsxf1yNiM"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-01T16:20:03+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-01T16:20:04+00:00",
+      "note": "4InW3Tamkys"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-01T16:20:04+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-01T16:20:04+00:00",
+      "note": "fTySQC1G-7M"
+    }
+  ]
+}

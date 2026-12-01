@@ -40,18 +40,32 @@
     "winner": "B"
   },
   "sjlsxf1yNiM": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "The Loneliest Human Object Is A Light-Day Away #Shorts",
-    "title_b": "How Far Is Voyager 1 Right Now?"
+    "title_b": "How Far Is Voyager 1 Right Now?",
+    "views_a": 18,
+    "rate_a": 3.0,
+    "swapped_at": "2026-12-01T16:20:01.927945+00:00"
   },
   "4InW3Tamkys": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Hidden Moon Caves: 500‑Metre Lava Tubes That Could House Colonies #Shorts",
-    "title_b": "Moon’s Secret Tunnels: Real Underground Caverns for Future Habitats"
+    "title_b": "Moon’s Secret Tunnels: Real Underground Caverns for Future Habitats",
+    "views_a": 4,
+    "rate_a": 0.6666666666666666,
+    "swapped_at": "2026-12-01T16:20:01.927945+00:00"
   },
   "fTySQC1G-7M": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "The bizarre fungus that turns ants into brain-controlled zombies #Shorts",
-    "title_b": "How Cordyceps Fungus Hijacks an Ant's Mind"
+    "title_b": "How Cordyceps Fungus Hijacks an Ant's Mind",
+    "views_a": 92,
+    "rate_a": 15.333333333333334,
+    "swapped_at": "2026-12-01T16:20:01.927945+00:00"
+  },
+  "6UTcnDLlT_M": {
+    "phase": "A",
+    "title_a": "Why South America Defies Geography #Shorts",
+    "title_b": "5 Mind-Bending Facts About South America"
   }
 }
