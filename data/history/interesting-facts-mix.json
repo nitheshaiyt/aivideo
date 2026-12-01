@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 11,
+  "category_index": 0,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -386,6 +386,30 @@
       "playlist_pending": true,
       "item_id": "20261201-143851-short",
       "date": "2026-12-01T14:49:19+05:30"
+    },
+    {
+      "topic": "Malayalam Bigg Boss Season 1",
+      "title": "Bigg Boss season 8: The real story behind Mohanlal’s makeover",
+      "category": "human body facts",
+      "hook": "MOHANLAL’S SHOCKING MAKEOVER",
+      "format": "standard",
+      "story": "real_story",
+      "kind": "media",
+      "mode": "short",
+      "duration": 106.3,
+      "keywords": [
+        "Bigg Boss Malayalam season 8",
+        "Mohanlal makeover",
+        "Asianet",
+        "JioHotstar",
+        "reality TV facts",
+        "Malayalam TV show",
+        "season 8 premiere",
+        "host longevity"
+      ],
+      "niche": "Interesting Facts Mix",
+      "pending": "20261201-153058-short",
+      "date": "2026-12-01T15:46:32+05:30"
     }
   ]
 }

@@ -97,6 +97,30 @@
      "size": 298234
     }
    ]
+  },
+  {
+   "kind": "approval",
+   "id": "20261201-153058-short",
+   "title": "Bigg Boss season 8: The real story behind Mohanlal’s makeover",
+   "mode": "short",
+   "duration": 106.33333333333331,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-12-01T15:44:55+05:30",
+   "release_id": 464587707,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/46621995347",
+   "description": "Discover the real story behind Mohanlal’s stunning makeover and why he isn’t a newcomer on Bigg Boss season 8. This short reveals surprising facts about the show’s launch, host tenure, and fan reactions.\n\nWhich season’s surprise shocked you most? Tell me in the comments!\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nSources:\n- https://en.wikipedia.org/wiki/Bigg_Boss_(Malayalam_TV_series)_season_8\n\nFact-checked against:\n- https://en.wikipedia.org/wiki/Bigg_Boss_%28Malayalam_TV_series%29_season_8\n- https://en.wikipedia.org/wiki/Bigg_Boss_Kannada_season_13\n- https://en.wikipe",
+   "assets": [
+    {
+     "name": "20261201-153058-short-bigg-boss-season-8-the-real-story-behind-mohanlal.mp4",
+     "id": 816851612,
+     "size": 70317024
+    },
+    {
+     "name": "thumbnail.png",
+     "id": 816851841,
+     "size": 659364
+    }
+   ]
   }
  ]
 }

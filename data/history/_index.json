@@ -285,6 +285,19 @@
       "kind": "news",
       "log_pending": true,
       "playlist_pending": true
+    },
+    {
+      "date": "2026-12-01T15:46:32+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Malayalam Bigg Boss Season 1",
+      "title": "Bigg Boss season 8: The real story behind Mohanlal’s makeover",
+      "category": "human body facts",
+      "duration": 106.3,
+      "pending": "20261201-153058-short",
+      "story": "real_story",
+      "kind": "media"
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Security camera 2.webp",
+  "page": "https://commons.wikimedia.org/wiki/File:Security_camera_2.webp",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Wikideas1",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "security camera",
+  "slug": "security-camera",
+  "style": "card",
+  "file": "security-camera.card.webp",
+  "aliases": [],
+  "created": "2026-12-01",
+  "size": [
+    512,
+    384
+  ]
+}
