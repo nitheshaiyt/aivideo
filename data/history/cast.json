@@ -6,7 +6,8 @@
   "4a44d7b12552",
   "e3317bd38958",
   "8ea103a2258c",
-  "da01b104c9a2"
+  "da01b104c9a2",
+  "b604ebe0b80e"
  ],
  "recent": [
   {
@@ -92,6 +93,18 @@
     "accessory": "collar"
    },
    "seed": "The Giant Subterranean Tunnels Hidden Beneath the Lunar Surf"
+  },
+  {
+   "fp": "b604ebe0b80e",
+   "look": {
+    "skin": "#F6C9A7",
+    "hair": "#A23E2B",
+    "hair_style": "curly",
+    "shirt": "#FF9100",
+    "pants": "#311B92",
+    "accessory": "belt"
+   },
+   "seed": "The bizarre fungus that turns ants into brain-controlled zom"
   }
  ],
  "videos": []

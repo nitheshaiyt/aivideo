@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 10,
+  "category_index": 11,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -352,6 +352,40 @@
       "log_pending": true,
       "playlist_pending": true,
       "date": "2026-12-01T12:24:59+05:30"
+    },
+    {
+      "topic": "The bizarre fungus that turns ants into brain-controlled zombies",
+      "title": "The bizarre fungus that turns ants into brain-controlled zombies",
+      "category": "amazing animal facts",
+      "hook": "THIS FUNGUS CONTROLS ANTS",
+      "subject": "cordyceps fungus",
+      "score": 8.85,
+      "format": "standard",
+      "story": "how_it_works",
+      "kind": "news",
+      "mode": "short",
+      "duration": 88.9,
+      "keywords": [
+        "zombie ant fungus",
+        "cordyceps fungus",
+        "nature facts",
+        "amazing animal facts",
+        "insect mind control",
+        "zombie ant",
+        "parasitic fungus",
+        "biology facts"
+      ],
+      "publish_at": "2026-12-01T15:50:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "fTySQC1G-7M",
+      "facebook_id": "1924649955188256",
+      "ab_titles": [
+        "How Cordyceps Fungus Hijacks an Ant's Mind"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261201-143851-short",
+      "date": "2026-12-01T14:49:19+05:30"
     }
   ]
 }

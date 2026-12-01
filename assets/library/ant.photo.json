@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Camponotus herculeanus queen high res.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Camponotus_herculeanus_queen_high_res.jpg",
+  "license": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "author": "Richard Bartz, Munich Makro Freak",
+  "cutout": "u2netp",
+  "quality": 0.99,
+  "subject": "ant",
+  "slug": "ant",
+  "style": "photo",
+  "file": "ant.photo.webp",
+  "aliases": [
+    "zombie ant"
+  ],
+  "created": "2026-12-01",
+  "size": [
+    217,
+    512
+  ]
+}

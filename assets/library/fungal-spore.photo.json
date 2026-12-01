@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Fungal spores in spiders web.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fungal_spores_in_spiders_web.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Philippa Uwins",
+  "cutout": "u2netp",
+  "quality": 0.56,
+  "subject": "fungal spore",
+  "slug": "fungal-spore",
+  "style": "photo",
+  "file": "fungal-spore.photo.webp",
+  "aliases": [
+    "cordyceps fungus spores"
+  ],
+  "created": "2026-12-01",
+  "size": [
+    431,
+    300
+  ]
+}
