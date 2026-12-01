@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Voyager spacecraft model.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Voyager_spacecraft_model.png",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "National Aeronautics and Space Administration (NASA)",
+  "cutout": "alpha",
+  "quality": 0.79,
+  "subject": "Voyager 1",
+  "slug": "voyager-1",
+  "style": "photo",
+  "file": "voyager-1.photo.webp",
+  "aliases": [],
+  "created": "2026-12-01",
+  "size": [
+    256,
+    361
+  ]
+}

@@ -166,6 +166,34 @@
         "Shorts",
         "general mind-blowing facts"
       ]
+    },
+    {
+      "date": "2026-12-01T09:11:06+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The Loneliest Object Made by Humans Is Now a Light-Day Away",
+      "title": "The Loneliest Human Object Is A Light-Day Away",
+      "subject": "Voyager 1",
+      "category": "space and astronomy facts",
+      "youtube_id": "sjlsxf1yNiM",
+      "facebook_id": "1103902759324603",
+      "publish_at": "2026-12-01T11:32:00+05:30",
+      "ab_titles": [
+        "How Far Is Voyager 1 Right Now?"
+      ],
+      "duration": 96.7,
+      "trend": {
+        "title": "NASA’s Voyager 1 Is a Full Light-Day From Earth, but It’s Still Unable to Send Science Data - Gizmodo",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPT29Fb2xfaUU1UFpWalZEQnV3cVNmMXZQaGhsekFQMlRzYThlcC0yLVN5bzJ0NXg4aFpKT3FXU0ktc1BJOHluZlFZMG1meFNpVk01S3hCVkRmRGRFNEJIbnJrT2w3M1lFTVdMUUNiZ0FkeVhrWTl6MFM2Y25EVE9BaWltdjltVHVrTlJ5LUh1Yk8tV2s4cTNWWE51NUJWbzBDMEoxLVFaY05NcWVvM3prM1V3QjdMQ1R3TGRv?oc=5"
+      },
+      "item_id": "20261201-090251-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }

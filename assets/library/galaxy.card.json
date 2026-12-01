@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Messier83 - Heic1403a.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Messier83_-_Heic1403a.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Credit: NASA, ESA, and the Hubble Heritage Team (STScI/AURA) Acknowledgement: William Blair (Johns Hopkins University)",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "galaxy",
+  "slug": "galaxy",
+  "style": "card",
+  "file": "galaxy.card.webp",
+  "aliases": [],
+  "created": "2026-12-01",
+  "size": [
+    512,
+    384
+  ]
+}
