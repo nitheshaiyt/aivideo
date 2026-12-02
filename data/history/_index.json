@@ -423,6 +423,33 @@
       "kind": "general",
       "log_pending": true,
       "playlist_pending": true
+    },
+    {
+      "date": "2026-12-02T19:40:45+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "long",
+      "format": "top_list",
+      "topic": "The 'Eye of Africa' Secretly Recorded Pangea's Breakup",
+      "title": "Why The Eye Of Africa Reveals Pangea's Breakup",
+      "subject": "Eye of Africa",
+      "category": "geography and strange places on Earth",
+      "youtube_id": "b9b2PCS_2oY",
+      "publish_at": "2026-12-02T20:00:00+05:30",
+      "ab_titles": [
+        "How This Sahara Giant Secretly Split Pangea"
+      ],
+      "duration": 418.0,
+      "trend": {
+        "title": "The 'Eye of Africa' Secretly Recorded The Breakup of Pangea, Scientists Find - ScienceAlert",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaldsdVJVbU5udWtSbzFIbGNrWVpFMFhJSXBDelByT1FXYVpheTZkaXctZXJaSDI5TGFGbVk1aGU1eEc5QVJQbWdaM2JxZVJBY3JlcGQyeTBMVl9PSkpMWEQxT3pfdnFvbXVuQktCOGJRTnBIcnJzV1lqTVJHbXd0andsWTZ2RkpaRGJRTUFCWDEtWUR4MDJTWUs2M2pxcWxyeGZKR3R1TDI4SWc?oc=5"
+      },
+      "item_id": "20261202-191035-long",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }

@@ -13,7 +13,8 @@
   "02c6f9fec705",
   "2054678b0353",
   "32a33439bf18",
-  "02556c1ce87e"
+  "02556c1ce87e",
+  "7ab1c9909adf"
  ],
  "recent": [
   {
@@ -183,6 +184,18 @@
     "accessory": "backpack"
    },
    "seed": "What Lies Hidden Beneath the Antarctic Ice Sheet|2026-12-02T"
+  },
+  {
+   "fp": "7ab1c9909adf",
+   "look": {
+    "skin": "#FFDCC2",
+    "hair": "#3B2A20",
+    "hair_style": "bob",
+    "shirt": "#00B0FF",
+    "pants": "#37474F",
+    "accessory": "scarf"
+   },
+   "seed": "The 'Eye of Africa' Secretly Recorded Pangea's Breakup|2026-"
   }
  ],
  "videos": []

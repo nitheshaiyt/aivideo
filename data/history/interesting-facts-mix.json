@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 5,
+  "category_index": 6,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -586,6 +586,47 @@
       "playlist_pending": true,
       "item_id": "20261202-163857-short",
       "date": "2026-12-02T16:50:43+05:30"
+    },
+    {
+      "topic": "The 'Eye of Africa' Secretly Recorded Pangea's Breakup",
+      "title": "Why The Eye Of Africa Reveals Pangea's Breakup",
+      "category": "geography and strange places on Earth",
+      "hook": "SECRET OF THE SAHARA",
+      "subject": "Eye of Africa",
+      "score": 7.5,
+      "trend": {
+        "title": "The 'Eye of Africa' Secretly Recorded The Breakup of Pangea, Scientists Find - ScienceAlert",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaldsdVJVbU5udWtSbzFIbGNrWVpFMFhJSXBDelByT1FXYVpheTZkaXctZXJaSDI5TGFGbVk1aGU1eEc5QVJQbWdaM2JxZVJBY3JlcGQyeTBMVl9PSkpMWEQxT3pfdnFvbXVuQktCOGJRTnBIcnJzV1lqTVJHbXd0andsWTZ2RkpaRGJRTUFCWDEtWUR4MDJTWUs2M2pxcWxyeGZKR3R1TDI4SWc?oc=5"
+      },
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "long",
+      "duration": 418.0,
+      "keywords": [
+        "Eye of Africa",
+        "Richat Structure",
+        "Pangea breakup",
+        "Mauritania geology",
+        "Sahara Desert",
+        "Adrar Plateau",
+        "Taoudeni Basin",
+        "Earth science",
+        "tectonic plates",
+        "science facts"
+      ],
+      "publish_at": "2026-12-02T20:00:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "b9b2PCS_2oY",
+      "ab_titles": [
+        "How This Sahara Giant Secretly Split Pangea"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261202-191035-long",
+      "date": "2026-12-02T19:40:45+05:30"
     }
   ]
 }

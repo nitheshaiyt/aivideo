@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Richat Structure ISS030-E-12516.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Richat_Structure_ISS030-E-12516.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "Richat Structure",
+  "slug": "richat-structure",
+  "style": "card",
+  "file": "richat-structure.card.webp",
+  "aliases": [],
+  "created": "2026-12-02",
+  "size": [
+    512,
+    384
+  ]
+}
