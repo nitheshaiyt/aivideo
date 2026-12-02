@@ -1,46 +1,40 @@
 {
-  "at": "2026-12-02T22:03+05:30",
+  "at": "2026-12-03T00:42+05:30",
   "verify_public": [],
-  "playlists": [
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
+  "headsup": [
     {
-      "id": "FOakzT3NwCY",
-      "playlists": [
-        "Shorts",
-        "ocean and deep-sea mysteries"
-      ]
-    },
-    {
-      "id": "b9b2PCS_2oY",
-      "playlists": [
-        "Full Videos",
-        "geography and strange places on Earth"
-      ]
+      "id": "20261202-191035-long-h1",
+      "result": {
+        "youtube": {
+          "publish_at": "2026-12-05T21:30+05:30",
+          "privacy": "private",
+          "id": "rGtPJZv6LIw",
+          "url": "https://youtu.be/rGtPJZv6LIw",
+          "comment_pending": true
+        },
+        "facebook": {
+          "id": "4690122727940310",
+          "type": "reel",
+          "scheduled": true,
+          "publish_at": "2026-12-05T21:30+05:30"
+        }
+      }
     }
   ],
-  "log_channel": [
-    {
-      "id": "FOakzT3NwCY"
-    },
-    {
-      "id": "b9b2PCS_2oY"
-    }
-  ],
-  "comments": [
-    {
-      "id": "FOakzT3NwCY",
-      "comment_id": "Ugzd9JidvemZOi0rqo94AaABAg"
-    },
-    {
-      "id": "b9b2PCS_2oY",
-      "comment_id": "UgzAY0C9cP5QgCH1bg14AaABAg"
-    }
-  ],
-  "headsup": [],
   "ab_titles": [
     {
-      "id": "84BOrgG1MaM",
+      "id": "qs7clTpsV0M",
+      "winner": "B",
+      "rate_a": 8.5,
+      "rate_b": 123.3
+    },
+    {
+      "id": "FOakzT3NwCY",
       "swap": "A->B",
-      "rate_a": 48.5
+      "rate_a": 12.0
     }
   ],
   "followups": [

@@ -80,12 +80,14 @@
     "winner": "A"
   },
   "qs7clTpsV0M": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "What If Earth Left the Solar System? #Shorts",
     "title_b": "Can We Survive Without the Solar System?",
     "views_a": 51,
     "rate_a": 8.5,
-    "swapped_at": "2026-12-02T11:20:45.660478+00:00"
+    "swapped_at": "2026-12-02T11:20:45.660478+00:00",
+    "rate_b": 123.33333333333333,
+    "winner": "B"
   },
   "84BOrgG1MaM": {
     "phase": "B",
@@ -96,9 +98,12 @@
     "swapped_at": "2026-12-02T16:33:08.462744+00:00"
   },
   "FOakzT3NwCY": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "What's Really Buried Beneath Antarctica's Ice? #Shorts",
-    "title_b": "Uncovering the Hidden World Beneath Antarctica's Ice Sheet"
+    "title_b": "Uncovering the Hidden World Beneath Antarctica's Ice Sheet",
+    "views_a": 72,
+    "rate_a": 12.0,
+    "swapped_at": "2026-12-02T19:11:47.339997+00:00"
   },
   "b9b2PCS_2oY": {
     "phase": "A",
