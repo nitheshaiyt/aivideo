@@ -1,58 +1,58 @@
 {
-  "at": "2026-12-01T08:05:50+05:30",
+  "at": "2026-12-02T08:25:21+05:30",
   "checks": [
     {
       "name": "YouTube OAuth",
       "ok": true,
-      "info": "channel NidhiVerse Simplified, 7 subs",
-      "ms": 3225
+      "info": "channel NidhiVerse Simplified, 11 subs",
+      "ms": 2008
     },
     {
       "name": "Facebook Page token",
       "ok": true,
       "info": " never expires",
-      "ms": 355
+      "ms": 832
     },
     {
       "name": "LLM chain (Gemini -> Groq -> Pollinations)",
       "ok": true,
       "info": "order ['gemini', 'groq', 'pollinations']; skipped: none",
-      "ms": 1866
+      "ms": 608
     },
     {
       "name": "Pollinations key (cartoon style)",
       "ok": false,
       "info": "HTTP 403 {\"success\":false,\"error\":{\"message\":\"API key does not have 'account:usage' permission and no budget of its own to show i",
-      "ms": 289
+      "ms": 502
     },
     {
       "name": "Wikipedia",
       "ok": true,
       "info": 200,
-      "ms": 67
+      "ms": 236
     },
     {
       "name": "Wikimedia Commons",
       "ok": true,
       "info": 200,
-      "ms": 115
+      "ms": 103
     },
     {
       "name": "Google Trends RSS",
       "ok": true,
       "info": 200,
-      "ms": 271
+      "ms": 259
     },
     {
       "name": "Edge TTS",
       "ok": false,
       "info": "offline TTS failed: _piper: [Errno 2] No such file or directory: '/home/runner/work/aivideo/aivideo/output/health_tts.piper.wav' | _espeak: espeak-ng not installed",
-      "ms": 19812
+      "ms": 18907
     },
     {
       "name": "YouTube quota today",
       "ok": true,
-      "info": "1016 / 10000 units used (Pacific day 2026-11-30)"
+      "info": "1115 / 10000 units used (Pacific day 2026-12-01)"
     }
   ],
   "ok": false
