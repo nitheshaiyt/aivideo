@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-01",
+  "run": "46820672107-1",
+  "used": 203,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-02T06:04:06+00:00",
+      "note": "Why Bulls Reacting To The Color Red Is A Myth #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T06:04:09+00:00",
+      "note": "84BOrgG1MaM"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-02T06:04:15+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T06:04:15+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T06:04:16+00:00",
+      "note": "space and astronomy facts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-02T06:04:17+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T06:04:17+00:00",
+      "note": "qs7clTpsV0M"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-02T06:04:18+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

@@ -347,6 +347,32 @@
       "item_id": "20261202-091919-short",
       "story": "untold_story",
       "kind": "media",
+      "verified": true,
+      "public_at": "2026-12-02T11:34+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
+    },
+    {
+      "date": "2026-12-02T11:34:14+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Bulls reacting to the color red",
+      "title": "Why Bulls Reacting To The Color Red Is A Myth",
+      "subject": "Bullfighting",
+      "category": "'what if' scenarios",
+      "youtube_id": "84BOrgG1MaM",
+      "facebook_id": "2189676925254495",
+      "publish_at": "2026-12-02T13:50:00+05:30",
+      "ab_titles": [
+        "The Real Reason Bulls Charge Capes"
+      ],
+      "duration": 93.3,
+      "item_id": "20261202-112644-short",
+      "story": "nobody_expected",
+      "kind": "news",
       "log_pending": true,
       "playlist_pending": true
     }

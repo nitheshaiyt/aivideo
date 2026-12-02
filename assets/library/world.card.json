@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "City Lights of Asia and Middle East 2016.png",
+  "page": "https://commons.wikimedia.org/wiki/File:City_Lights_of_Asia_and_Middle_East_2016.png",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA Earth Observatory",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "world",
+  "slug": "world",
+  "style": "card",
+  "file": "world.card.webp",
+  "aliases": [],
+  "created": "2026-12-02",
+  "size": [
+    512,
+    384
+  ]
+}
