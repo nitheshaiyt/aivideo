@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-01T23:52+05:30",
+  "at": "2026-12-02T23:52+05:30",
   "videos": [
     {
       "id": null,
@@ -62,7 +62,7 @@
       "topic": "The deep-sea creature that essentially has a transparent head with barrels for eyes",
       "published": "2026-11-30T16:11:00+05:30",
       "privacy": "public",
-      "views": 899,
+      "views": 908,
       "likes": 13,
       "comments": 1
     },
@@ -88,8 +88,8 @@
       "topic": "The strange psychological phenomenon where playing Tetris prevents PTSD after trauma",
       "published": "2026-11-30T18:43:00+05:30",
       "privacy": "public",
-      "views": 435,
-      "likes": 6,
+      "views": 496,
+      "likes": 5,
       "comments": 1
     },
     {
@@ -114,21 +114,21 @@
       "topic": "Origin of LinkedIn",
       "published": "2026-11-30T18:56:02+05:30",
       "privacy": "public",
-      "views": 128,
+      "views": 136,
       "likes": 7,
       "comments": 1
     },
     {
       "id": "sjlsxf1yNiM",
-      "title": "How Far Is Voyager 1 Right Now? #Shorts",
+      "title": "The Loneliest Human Object Is A Light-Day Away #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "myth_fact",
       "topic": "The Loneliest Object Made by Humans Is Now a Light-Day Away",
       "published": "2026-12-01T11:32:00+05:30",
       "privacy": "public",
-      "views": 20,
-      "likes": 0,
+      "views": 37,
+      "likes": 1,
       "comments": 1
     },
     {
@@ -153,7 +153,7 @@
       "topic": "The Giant Subterranean Tunnels Hidden Beneath the Lunar Surface",
       "published": "2026-12-01T12:55:00+05:30",
       "privacy": "public",
-      "views": 11,
+      "views": 23,
       "likes": 0,
       "comments": 1
     },
@@ -166,20 +166,20 @@
       "topic": "America",
       "published": "2026-12-01T12:24:59+05:30",
       "privacy": "public",
-      "views": 972,
+      "views": 987,
       "likes": 21,
       "comments": 1
     },
     {
       "id": "fTySQC1G-7M",
-      "title": "How Cordyceps Fungus Hijacks an Ant's Mind #Shorts",
+      "title": "The bizarre fungus that turns ants into brain-controlled zombies #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "standard",
       "topic": "The bizarre fungus that turns ants into brain-controlled zombies",
       "published": "2026-12-01T15:50:00+05:30",
       "privacy": "public",
-      "views": 113,
+      "views": 154,
       "likes": 3,
       "comments": 1
     },
@@ -205,17 +205,82 @@
       "topic": "Facts About America",
       "published": "2026-12-01T20:45:00+05:30",
       "privacy": "public",
-      "views": 21,
-      "likes": 1,
+      "views": 43,
+      "likes": 2,
+      "comments": 1
+    },
+    {
+      "id": "qs7clTpsV0M",
+      "title": "Can We Survive Without the Solar System? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Could Humanity Survive if Earth Was Ejected from the Solar System?",
+      "published": "2026-12-02T10:27:00+05:30",
+      "privacy": "public",
+      "views": 705,
+      "likes": 17,
+      "comments": 2
+    },
+    {
+      "id": "84BOrgG1MaM",
+      "title": "The Real Reason Bulls Charge Capes #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Bulls reacting to the color red",
+      "published": "2026-12-02T13:50:00+05:30",
+      "privacy": "public",
+      "views": 295,
+      "likes": 3,
+      "comments": 1
+    },
+    {
+      "id": null,
+      "title": "Mantis Shrimp vs Boxer: Who Strikes Harder?",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Mantis Shrimp vs. Professional Boxer: Who Packs the Deadlier Punch?",
+      "published": "2026-12-02T16:20:00+05:30",
+      "privacy": null,
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "FOakzT3NwCY",
+      "title": "What's Really Buried Beneath Antarctica's Ice? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "What Lies Hidden Beneath the Antarctic Ice Sheet",
+      "published": "2026-12-02T18:15:00+05:30",
+      "privacy": "public",
+      "views": 72,
+      "likes": 3,
+      "comments": 1
+    },
+    {
+      "id": "b9b2PCS_2oY",
+      "title": "Why The Eye Of Africa Reveals Pangea's Breakup",
+      "niche": "Interesting Facts Mix",
+      "mode": "long",
+      "format": "top_list",
+      "topic": "The 'Eye of Africa' Secretly Recorded Pangea's Breakup",
+      "published": "2026-12-02T20:00:00+05:30",
+      "privacy": "public",
+      "views": 2,
+      "likes": 0,
       "comments": 1
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 16,
-      "views": 2906,
-      "likes": 61,
-      "comments": 10
+      "videos": 21,
+      "views": 4165,
+      "likes": 85,
+      "comments": 15
     }
   },
   "top": [
@@ -228,7 +293,7 @@
       "topic": "America",
       "published": "2026-12-01T12:24:59+05:30",
       "privacy": "public",
-      "views": 972,
+      "views": 987,
       "likes": 21,
       "comments": 1
     },
@@ -241,9 +306,22 @@
       "topic": "The deep-sea creature that essentially has a transparent head with barrels for eyes",
       "published": "2026-11-30T16:11:00+05:30",
       "privacy": "public",
-      "views": 899,
+      "views": 908,
       "likes": 13,
       "comments": 1
+    },
+    {
+      "id": "qs7clTpsV0M",
+      "title": "Can We Survive Without the Solar System? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Could Humanity Survive if Earth Was Ejected from the Solar System?",
+      "published": "2026-12-02T10:27:00+05:30",
+      "privacy": "public",
+      "views": 705,
+      "likes": 17,
+      "comments": 2
     },
     {
       "id": "JIU7CokmR0w",
@@ -254,8 +332,21 @@
       "topic": "The strange psychological phenomenon where playing Tetris prevents PTSD after trauma",
       "published": "2026-11-30T18:43:00+05:30",
       "privacy": "public",
-      "views": 435,
-      "likes": 6,
+      "views": 496,
+      "likes": 5,
+      "comments": 1
+    },
+    {
+      "id": "84BOrgG1MaM",
+      "title": "The Real Reason Bulls Charge Capes #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Bulls reacting to the color red",
+      "published": "2026-12-02T13:50:00+05:30",
+      "privacy": "public",
+      "views": 295,
+      "likes": 3,
       "comments": 1
     },
     {
@@ -272,6 +363,19 @@
       "comments": 1
     },
     {
+      "id": "fTySQC1G-7M",
+      "title": "The bizarre fungus that turns ants into brain-controlled zombies #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The bizarre fungus that turns ants into brain-controlled zombies",
+      "published": "2026-12-01T15:50:00+05:30",
+      "privacy": "public",
+      "views": 154,
+      "likes": 3,
+      "comments": 1
+    },
+    {
       "id": "o-TT1QrJj2U",
       "title": "What If You Built LinkedIn in 2002? #Shorts",
       "niche": "Interesting Facts Mix",
@@ -280,20 +384,20 @@
       "topic": "Origin of LinkedIn",
       "published": "2026-11-30T18:56:02+05:30",
       "privacy": "public",
-      "views": 128,
+      "views": 136,
       "likes": 7,
       "comments": 1
     },
     {
-      "id": "fTySQC1G-7M",
-      "title": "How Cordyceps Fungus Hijacks an Ant's Mind #Shorts",
+      "id": "FOakzT3NwCY",
+      "title": "What's Really Buried Beneath Antarctica's Ice? #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
-      "format": "standard",
-      "topic": "The bizarre fungus that turns ants into brain-controlled zombies",
-      "published": "2026-12-01T15:50:00+05:30",
+      "format": "myth_fact",
+      "topic": "What Lies Hidden Beneath the Antarctic Ice Sheet",
+      "published": "2026-12-02T18:15:00+05:30",
       "privacy": "public",
-      "views": 113,
+      "views": 72,
       "likes": 3,
       "comments": 1
     },
@@ -319,21 +423,21 @@
       "topic": "Facts About America",
       "published": "2026-12-01T20:45:00+05:30",
       "privacy": "public",
-      "views": 21,
-      "likes": 1,
+      "views": 43,
+      "likes": 2,
       "comments": 1
     },
     {
       "id": "sjlsxf1yNiM",
-      "title": "How Far Is Voyager 1 Right Now? #Shorts",
+      "title": "The Loneliest Human Object Is A Light-Day Away #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "myth_fact",
       "topic": "The Loneliest Object Made by Humans Is Now a Light-Day Away",
       "published": "2026-12-01T11:32:00+05:30",
       "privacy": "public",
-      "views": 20,
-      "likes": 0,
+      "views": 37,
+      "likes": 1,
       "comments": 1
     },
     {
@@ -345,33 +449,50 @@
       "topic": "The Giant Subterranean Tunnels Hidden Beneath the Lunar Surface",
       "published": "2026-12-01T12:55:00+05:30",
       "privacy": "public",
-      "views": 11,
+      "views": 23,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "b9b2PCS_2oY",
+      "title": "Why The Eye Of Africa Reveals Pangea's Breakup",
+      "niche": "Interesting Facts Mix",
+      "mode": "long",
+      "format": "top_list",
+      "topic": "The 'Eye of Africa' Secretly Recorded Pangea's Breakup",
+      "published": "2026-12-02T20:00:00+05:30",
+      "privacy": "public",
+      "views": 2,
       "likes": 0,
       "comments": 1
     }
   ],
   "totals": {
-    "views": 2906,
-    "likes": 61,
-    "comments": 10
+    "views": 4165,
+    "likes": 85,
+    "comments": 15
   },
-  "count": 16,
+  "count": 21,
   "by_format": {
     "what_if": {
       "videos": 5,
-      "views": 1090
+      "views": 1107
     },
     "top_list": {
-      "videos": 2,
-      "views": 265
+      "videos": 3,
+      "views": 289
     },
     "standard": {
-      "videos": 7,
-      "views": 1520
+      "videos": 9,
+      "views": 2637
     },
     "myth_fact": {
-      "videos": 2,
-      "views": 31
+      "videos": 3,
+      "views": 132
+    },
+    "versus": {
+      "videos": 1,
+      "views": 0
     }
   }
 }
