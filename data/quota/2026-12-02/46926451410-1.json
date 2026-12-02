@@ -1,0 +1,91 @@
+{
+  "day": "2026-12-02",
+  "run": "46926451410-1",
+  "used": 404,
+  "calls": [
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-02T16:33:02+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T16:33:03+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T16:33:03+00:00",
+      "note": "ocean and deep-sea mysteries"
+    },
+    {
+      "op": "playlists.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T16:33:04+00:00",
+      "note": "Full Videos"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T16:33:04+00:00",
+      "note": "Full Videos"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T16:33:05+00:00",
+      "note": "geography and strange places on Earth"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-02T16:33:06+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T16:33:07+00:00",
+      "note": "FOakzT3NwCY"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T16:33:07+00:00",
+      "note": "b9b2PCS_2oY"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-02T16:33:08+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-02T16:33:08+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T16:33:09+00:00",
+      "note": "84BOrgG1MaM"
+    }
+  ]
+}

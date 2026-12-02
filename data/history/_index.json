@@ -421,8 +421,12 @@
       "item_id": "20261202-163857-short",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-12-02T22:03+05:30",
+      "playlists": [
+        "Shorts",
+        "ocean and deep-sea mysteries"
+      ]
     },
     {
       "date": "2026-12-02T19:40:45+05:30",
@@ -448,8 +452,12 @@
       "item_id": "20261202-191035-long",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-12-02T22:03+05:30",
+      "playlists": [
+        "Full Videos",
+        "geography and strange places on Earth"
+      ]
     }
   ]
 }
