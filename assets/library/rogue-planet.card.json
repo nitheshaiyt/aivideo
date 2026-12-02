@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Icy Earth-mass Rogue Planet (SVS14380).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Icy_Earth-mass_Rogue_Planet_(SVS14380).jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA's Scientific Visualization Studio - Chris Meaney, Scott Wiessinger, Ashley Balzer",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "rogue planet",
+  "slug": "rogue-planet",
+  "style": "card",
+  "file": "rogue-planet.card.webp",
+  "aliases": [],
+  "created": "2026-12-02",
+  "size": [
+    512,
+    384
+  ]
+}

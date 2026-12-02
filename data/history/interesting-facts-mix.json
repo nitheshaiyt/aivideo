@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 1,
+  "category_index": 2,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -444,6 +444,42 @@
       "playlist_pending": true,
       "item_id": "20261201-164422-short",
       "date": "2026-12-01T16:50:20+05:30"
+    },
+    {
+      "topic": "Could Humanity Survive if Earth Was Ejected from the Solar System?",
+      "title": "What If Earth Left the Solar System?",
+      "category": "space and astronomy facts",
+      "hook": "EARTH LEAVING THE SOLAR SYSTEM",
+      "subject": "rogue planet Earth",
+      "score": 8.15,
+      "format": "standard",
+      "story": "untold_story",
+      "kind": "media",
+      "mode": "short",
+      "duration": 80.6,
+      "keywords": [
+        "Solar System",
+        "Earth leaving solar system",
+        "rogue planet",
+        "can humanity survive",
+        "space facts",
+        "astronomy facts",
+        "what if Earth",
+        "geothermal energy",
+        "science facts",
+        "interstellar space"
+      ],
+      "publish_at": "2026-12-02T10:27:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "qs7clTpsV0M",
+      "facebook_id": "1490552709699826",
+      "ab_titles": [
+        "Can We Survive Without the Solar System?"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261202-091919-short",
+      "date": "2026-12-02T09:25:02+05:30"
     }
   ]
 }

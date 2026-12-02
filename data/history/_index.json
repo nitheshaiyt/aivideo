@@ -327,6 +327,28 @@
         "Shorts",
         "science facts that sound fake"
       ]
+    },
+    {
+      "date": "2026-12-02T09:25:02+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Could Humanity Survive if Earth Was Ejected from the Solar System?",
+      "title": "What If Earth Left the Solar System?",
+      "subject": "rogue planet Earth",
+      "category": "space and astronomy facts",
+      "youtube_id": "qs7clTpsV0M",
+      "facebook_id": "1490552709699826",
+      "publish_at": "2026-12-02T10:27:00+05:30",
+      "ab_titles": [
+        "Can We Survive Without the Solar System?"
+      ],
+      "duration": 80.6,
+      "item_id": "20261202-091919-short",
+      "story": "untold_story",
+      "kind": "media",
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }
