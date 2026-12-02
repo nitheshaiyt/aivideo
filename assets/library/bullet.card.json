@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "<div class='fn'> Modern Bullets</div>",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=76717767",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "North Lincolnshire Museum, Martin Foreman, 2015-09-14 12:51:54",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "bullet",
+  "slug": "bullet",
+  "style": "card",
+  "file": "bullet.card.webp",
+  "aliases": [],
+  "created": "2026-12-02",
+  "size": [
+    512,
+    384
+  ]
+}

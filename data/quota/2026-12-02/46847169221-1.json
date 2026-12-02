@@ -1,0 +1,49 @@
+{
+  "day": "2026-12-02",
+  "run": "46847169221-1",
+  "used": 153,
+  "calls": [
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-02T09:18:28+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T09:18:28+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlists.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T09:18:29+00:00",
+      "note": "'what if' scenarios"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-02T09:18:30+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T09:18:31+00:00",
+      "note": "84BOrgG1MaM"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-02T09:18:31+00:00",
+      "note": ""
+    }
+  ]
+}

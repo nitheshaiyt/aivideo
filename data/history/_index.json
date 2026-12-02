@@ -373,8 +373,28 @@
       "item_id": "20261202-112644-short",
       "story": "nobody_expected",
       "kind": "news",
-      "log_pending": true,
-      "playlist_pending": true
+      "playlist_pending": true,
+      "verified": true,
+      "public_at": "2026-12-02T14:48+05:30",
+      "playlists": [
+        "Shorts"
+      ]
+    },
+    {
+      "date": "2026-12-02T14:48:26+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Mantis Shrimp vs. Professional Boxer: Who Packs the Deadlier Punch?",
+      "title": "Mantis Shrimp vs Boxer: Who Strikes Harder?",
+      "subject": "mantis shrimp punch",
+      "category": "amazing animal facts",
+      "facebook_id": "1770347110728581",
+      "publish_at": "2026-12-02T16:20:00+05:30",
+      "duration": 93.0,
+      "item_id": "20261202-143713-short",
+      "story": "extreme_comparison",
+      "kind": "general"
     }
   ]
 }

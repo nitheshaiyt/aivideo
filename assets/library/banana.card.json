@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Banana on whitebackground.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Banana_on_whitebackground.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Filo gèn'",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "banana",
+  "slug": "banana",
+  "style": "card",
+  "file": "banana.card.webp",
+  "aliases": [],
+  "created": "2026-12-02",
+  "size": [
+    512,
+    384
+  ]
+}

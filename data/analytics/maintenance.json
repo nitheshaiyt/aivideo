@@ -1,24 +1,16 @@
 {
-  "at": "2026-12-02T11:34+05:30",
+  "at": "2026-12-02T14:48+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "qs7clTpsV0M",
-      "playlists": [
-        "Shorts",
-        "space and astronomy facts"
-      ]
-    }
-  ],
+  "playlists": [],
   "log_channel": [
     {
-      "id": "qs7clTpsV0M"
+      "id": "84BOrgG1MaM"
     }
   ],
   "comments": [
     {
-      "id": "qs7clTpsV0M",
-      "comment_id": "UgxN8Zj1r3S72UPhSMJ4AaABAg"
+      "id": "84BOrgG1MaM",
+      "comment_id": "UgyL3EnT09KovCZiINt4AaABAg"
     }
   ],
   "headsup": [],
