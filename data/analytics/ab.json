@@ -70,17 +70,22 @@
     "winner": "A"
   },
   "6UTcnDLlT_M": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Why South America Defies Geography #Shorts",
     "title_b": "5 Mind-Bending Facts About South America",
     "views_a": 31,
     "rate_a": 5.166666666666667,
-    "swapped_at": "2026-12-02T03:55:03.750861+00:00"
+    "swapped_at": "2026-12-02T03:55:03.750861+00:00",
+    "rate_b": 0.16666666666666666,
+    "winner": "A"
   },
   "qs7clTpsV0M": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "What If Earth Left the Solar System? #Shorts",
-    "title_b": "Can We Survive Without the Solar System?"
+    "title_b": "Can We Survive Without the Solar System?",
+    "views_a": 51,
+    "rate_a": 8.5,
+    "swapped_at": "2026-12-02T11:20:45.660478+00:00"
   },
   "84BOrgG1MaM": {
     "phase": "A",

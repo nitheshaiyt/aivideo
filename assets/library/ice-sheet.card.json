@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "The Greenland Ice Sheet.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Greenland_Ice_Sheet.jpg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "Jeremy Harbeck, NASA, 2024",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "ice sheet",
+  "slug": "ice-sheet",
+  "style": "card",
+  "file": "ice-sheet.card.webp",
+  "aliases": [],
+  "created": "2026-12-02",
+  "size": [
+    512,
+    384
+  ]
+}

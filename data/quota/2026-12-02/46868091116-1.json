@@ -1,0 +1,71 @@
+{
+  "day": "2026-12-02",
+  "run": "46868091116-1",
+  "used": 204,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-02T11:20:29+00:00",
+      "note": "What's Really Buried Beneath Antarctica's Ice? #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T11:20:32+00:00",
+      "note": "FOakzT3NwCY"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T11:20:45+00:00",
+      "note": "'what if' scenarios"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-02T11:20:45+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-02T11:20:45+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-02T11:20:45+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T11:20:46+00:00",
+      "note": "6UTcnDLlT_M"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-02T11:20:47+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-02T11:20:48+00:00",
+      "note": "qs7clTpsV0M"
+    }
+  ],
+  "uploads": 1
+}

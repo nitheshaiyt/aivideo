@@ -373,10 +373,10 @@
       "item_id": "20261202-112644-short",
       "story": "nobody_expected",
       "kind": "news",
-      "playlist_pending": true,
       "verified": true,
       "public_at": "2026-12-02T14:48+05:30",
       "playlists": [
+        "'what if' scenarios",
         "Shorts"
       ]
     },
@@ -395,6 +395,34 @@
       "item_id": "20261202-143713-short",
       "story": "extreme_comparison",
       "kind": "general"
+    },
+    {
+      "date": "2026-12-02T16:50:43+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "What Lies Hidden Beneath the Antarctic Ice Sheet",
+      "title": "What's Really Buried Beneath Antarctica's Ice?",
+      "subject": "Antarctic Subglacial Valleys",
+      "category": "ocean and deep-sea mysteries",
+      "youtube_id": "FOakzT3NwCY",
+      "facebook_id": "4515526008591523",
+      "publish_at": "2026-12-02T18:15:00+05:30",
+      "ab_titles": [
+        "Uncovering the Hidden World Beneath Antarctica's Ice Sheet"
+      ],
+      "duration": 80.2,
+      "trend": {
+        "title": "Researchers Map Underwater Valleys, Ridges Beneath Antarctica - Gizmodo",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMS1xM0UtcDUxMkEydUlvTk9IWmpQVElvUzdXemdUNmJET1padW5RUjRTdzhiZFhybjRxbGYwMVJrY1ltNXI0di1TbTlsTGRpaC1WX3NNaUlkSVpVMVRLcXFyTmlwVl95Tlo2bk9HTVlVeTZSellTLUlHdVlWMUZETERiblFPdUVrN256Zm9FcXFNeUdoWDdCQWw3andhMC1EZmJmVGtiVTRUUEQyTW55eHJiLWhQUQ?oc=5"
+      },
+      "item_id": "20261202-163857-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }
