@@ -120,12 +120,14 @@
     "winner": "A"
   },
   "7RGYX19WaIg": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Why You Are Literally Living in the Past Every Second #Shorts",
     "title_b": "Your Brain Hallucinates Your Entire Reality in the Past",
     "views_a": 77,
     "rate_a": 12.833333333333334,
-    "swapped_at": "2026-12-03T11:25:46.508800+00:00"
+    "swapped_at": "2026-12-03T11:25:46.508800+00:00",
+    "rate_b": 156.16666666666666,
+    "winner": "B"
   },
   "PDVpgg2szcg": {
     "phase": "B",
@@ -136,9 +138,12 @@
     "swapped_at": "2026-12-03T16:38:59.634298+00:00"
   },
   "eJ6qpVuyNkI": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Water Bears Turn Into Glass – Survival Hack Revealed #Shorts",
-    "title_b": "Tiny Tardigrades, Giant Survival Trick"
+    "title_b": "Tiny Tardigrades, Giant Survival Trick",
+    "views_a": 103,
+    "rate_a": 17.166666666666668,
+    "swapped_at": "2026-12-03T19:10:45.574841+00:00"
   },
   "TO6hsWqSC0U": {
     "phase": "A",

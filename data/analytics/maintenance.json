@@ -1,42 +1,40 @@
 {
-  "at": "2026-12-03T22:09+05:30",
+  "at": "2026-12-04T00:40+05:30",
   "verify_public": [],
-  "playlists": [
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
+  "headsup": [
     {
-      "id": "TO6hsWqSC0U",
-      "playlists": [
-        "Shorts",
-        "unsolved history mysteries"
-      ]
-    },
-    {
-      "id": "blnPQEaMywc",
-      "playlists": [
-        "Shorts",
-        "space and astronomy facts"
-      ]
+      "id": "20261202-191035-long-h2",
+      "result": {
+        "youtube": {
+          "publish_at": "2026-12-08T21:30+05:30",
+          "privacy": "private",
+          "id": "JmBEr41x690",
+          "url": "https://youtu.be/JmBEr41x690",
+          "comment_pending": true
+        },
+        "facebook": {
+          "id": "1152236774064660",
+          "type": "reel",
+          "scheduled": true,
+          "publish_at": "2026-12-08T21:30+05:30"
+        }
+      }
     }
   ],
-  "log_channel": [
-    {
-      "id": "TO6hsWqSC0U"
-    },
-    {
-      "id": "blnPQEaMywc"
-    }
-  ],
-  "comments": [
-    {
-      "id": "TO6hsWqSC0U",
-      "comment_id": "Ugwo_hkbbhH6xZaLvip4AaABAg"
-    }
-  ],
-  "headsup": [],
   "ab_titles": [
     {
-      "id": "PDVpgg2szcg",
+      "id": "7RGYX19WaIg",
+      "winner": "B",
+      "rate_a": 12.8,
+      "rate_b": 156.2
+    },
+    {
+      "id": "eJ6qpVuyNkI",
       "swap": "A->B",
-      "rate_a": 4.3
+      "rate_a": 17.2
     }
   ],
   "followups": [
