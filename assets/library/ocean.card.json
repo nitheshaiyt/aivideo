@@ -1,0 +1,20 @@
+{
+  "source": "openverse/flickr",
+  "title": "Ocean",
+  "page": "https://www.flickr.com/photos/59660606@N07/5632991881",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "author": "Chris.L.Dodds",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "ocean",
+  "slug": "ocean",
+  "style": "card",
+  "file": "ocean.card.webp",
+  "aliases": [],
+  "created": "2026-12-03",
+  "size": [
+    512,
+    384
+  ]
+}

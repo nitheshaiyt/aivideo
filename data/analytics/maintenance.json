@@ -1,29 +1,28 @@
 {
-  "at": "2026-12-03T09:39+05:30",
+  "at": "2026-12-03T11:42+05:30",
   "verify_public": [],
-  "playlists": [],
-  "log_channel": [],
-  "comments": [],
-  "headsup": [],
-  "ab_titles": [
+  "playlists": [
     {
-      "id": "84BOrgG1MaM",
-      "winner": "A",
-      "rate_a": 48.5,
-      "rate_b": 13.5
-    },
-    {
-      "id": "FOakzT3NwCY",
-      "winner": "A",
-      "rate_a": 12.0,
-      "rate_b": 5.0
-    },
-    {
-      "id": "b9b2PCS_2oY",
-      "swap": "A->B",
-      "rate_a": 0.3
+      "id": "7RGYX19WaIg",
+      "playlists": [
+        "Shorts",
+        "psychology and brain facts"
+      ]
     }
   ],
+  "log_channel": [
+    {
+      "id": "7RGYX19WaIg"
+    }
+  ],
+  "comments": [
+    {
+      "id": "7RGYX19WaIg",
+      "comment_id": "Ugyh8pJWbizuVelziX94AaABAg"
+    }
+  ],
+  "headsup": [],
+  "ab_titles": [],
   "followups": [
     {
       "id": "20261202-191035-long",

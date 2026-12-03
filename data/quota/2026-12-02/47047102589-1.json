@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-02",
+  "run": "47047102589-1",
+  "used": 203,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-03T06:11:41+00:00",
+      "note": "Why Roman Concrete Gets Stronger Underwater #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-03T06:11:44+00:00",
+      "note": "PDVpgg2szcg"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-03T06:11:55+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-03T06:11:55+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-03T06:11:56+00:00",
+      "note": "psychology and brain facts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-03T06:11:57+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-03T06:11:57+00:00",
+      "note": "7RGYX19WaIg"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-03T06:11:58+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

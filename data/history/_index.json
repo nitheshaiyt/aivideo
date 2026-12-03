@@ -492,6 +492,32 @@
       "item_id": "20261203-093342-short",
       "story": "what_would_happen",
       "kind": "general",
+      "verified": true,
+      "public_at": "2026-12-03T11:41+05:30",
+      "playlists": [
+        "Shorts",
+        "psychology and brain facts"
+      ]
+    },
+    {
+      "date": "2026-12-03T11:41:54+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The ancient Roman concrete that actually gets stronger the longer it sits in seawater",
+      "title": "Why Roman Concrete Gets Stronger Underwater",
+      "subject": "Roman concrete",
+      "category": "ancient civilizations",
+      "youtube_id": "PDVpgg2szcg",
+      "facebook_id": "1638112564664437",
+      "publish_at": "2026-12-03T14:20:00+05:30",
+      "ab_titles": [
+        "The 2,000-Year-Old Concrete Secret That Defies Science"
+      ],
+      "duration": 84.5,
+      "item_id": "20261203-113423-short",
+      "story": "hidden_truth",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true
     }

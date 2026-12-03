@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 7,
+  "category_index": 8,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -676,6 +676,42 @@
       "playlist_pending": true,
       "item_id": "20261203-093342-short",
       "date": "2026-12-03T09:38:58+05:30"
+    },
+    {
+      "topic": "The ancient Roman concrete that actually gets stronger the longer it sits in seawater",
+      "title": "Why Roman Concrete Gets Stronger Underwater",
+      "category": "ancient civilizations",
+      "hook": "ROME'S 2,000-YEAR CONCRETE SECRET",
+      "subject": "Roman concrete",
+      "score": 8.7,
+      "format": "standard",
+      "story": "hidden_truth",
+      "kind": "general",
+      "mode": "short",
+      "duration": 84.5,
+      "keywords": [
+        "roman concrete",
+        "ancient rome",
+        "concrete in seawater",
+        "volcanic ash",
+        "ancient technology",
+        "engineering secrets",
+        "roman architecture",
+        "historical facts",
+        "science shorts",
+        "mind blowing facts"
+      ],
+      "publish_at": "2026-12-03T14:20:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "PDVpgg2szcg",
+      "facebook_id": "1638112564664437",
+      "ab_titles": [
+        "The 2,000-Year-Old Concrete Secret That Defies Science"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261203-113423-short",
+      "date": "2026-12-03T11:41:54+05:30"
     }
   ]
 }
