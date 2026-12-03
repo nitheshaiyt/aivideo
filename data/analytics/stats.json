@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-02T23:52+05:30",
+  "at": "2026-12-03T23:57+05:30",
   "videos": [
     {
       "id": null,
@@ -62,7 +62,7 @@
       "topic": "The deep-sea creature that essentially has a transparent head with barrels for eyes",
       "published": "2026-11-30T16:11:00+05:30",
       "privacy": "public",
-      "views": 908,
+      "views": 907,
       "likes": 13,
       "comments": 1
     },
@@ -88,7 +88,7 @@
       "topic": "The strange psychological phenomenon where playing Tetris prevents PTSD after trauma",
       "published": "2026-11-30T18:43:00+05:30",
       "privacy": "public",
-      "views": 496,
+      "views": 494,
       "likes": 5,
       "comments": 1
     },
@@ -114,7 +114,7 @@
       "topic": "Origin of LinkedIn",
       "published": "2026-11-30T18:56:02+05:30",
       "privacy": "public",
-      "views": 136,
+      "views": 135,
       "likes": 7,
       "comments": 1
     },
@@ -153,8 +153,8 @@
       "topic": "The Giant Subterranean Tunnels Hidden Beneath the Lunar Surface",
       "published": "2026-12-01T12:55:00+05:30",
       "privacy": "public",
-      "views": 23,
-      "likes": 0,
+      "views": 24,
+      "likes": 1,
       "comments": 1
     },
     {
@@ -166,7 +166,7 @@
       "topic": "America",
       "published": "2026-12-01T12:24:59+05:30",
       "privacy": "public",
-      "views": 987,
+      "views": 979,
       "likes": 21,
       "comments": 1
     },
@@ -179,7 +179,7 @@
       "topic": "The bizarre fungus that turns ants into brain-controlled zombies",
       "published": "2026-12-01T15:50:00+05:30",
       "privacy": "public",
-      "views": 154,
+      "views": 158,
       "likes": 3,
       "comments": 1
     },
@@ -205,8 +205,8 @@
       "topic": "Facts About America",
       "published": "2026-12-01T20:45:00+05:30",
       "privacy": "public",
-      "views": 43,
-      "likes": 2,
+      "views": 57,
+      "likes": 3,
       "comments": 1
     },
     {
@@ -218,21 +218,21 @@
       "topic": "Could Humanity Survive if Earth Was Ejected from the Solar System?",
       "published": "2026-12-02T10:27:00+05:30",
       "privacy": "public",
-      "views": 705,
-      "likes": 17,
+      "views": 826,
+      "likes": 18,
       "comments": 2
     },
     {
       "id": "84BOrgG1MaM",
-      "title": "The Real Reason Bulls Charge Capes #Shorts",
+      "title": "Why Bulls Reacting To The Color Red Is A Myth #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "standard",
       "topic": "Bulls reacting to the color red",
       "published": "2026-12-02T13:50:00+05:30",
       "privacy": "public",
-      "views": 295,
-      "likes": 3,
+      "views": 592,
+      "likes": 5,
       "comments": 1
     },
     {
@@ -257,8 +257,8 @@
       "topic": "What Lies Hidden Beneath the Antarctic Ice Sheet",
       "published": "2026-12-02T18:15:00+05:30",
       "privacy": "public",
-      "views": 72,
-      "likes": 3,
+      "views": 126,
+      "likes": 4,
       "comments": 1
     },
     {
@@ -270,17 +270,121 @@
       "topic": "The 'Eye of Africa' Secretly Recorded Pangea's Breakup",
       "published": "2026-12-02T20:00:00+05:30",
       "privacy": "public",
+      "views": 6,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "rGtPJZv6LIw",
+      "title": "Was The Eye Of Africa Made By A Meteorite? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "format": null,
+      "topic": "Was The Eye Of Africa Made By A Meteorite?",
+      "published": "2026-12-05T21:30+05:30",
+      "privacy": "private",
       "views": 2,
       "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "7RGYX19WaIg",
+      "title": "Your Brain Hallucinates Your Entire Reality in the Past #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "Your brain actually hallucinates your entire conscious reality a fraction of a second in the past",
+      "published": "2026-12-03T10:13:00+05:30",
+      "privacy": "public",
+      "views": 783,
+      "likes": 34,
+      "comments": 1
+    },
+    {
+      "id": "PDVpgg2szcg",
+      "title": "The 2,000-Year-Old Concrete Secret That Defies Science #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The ancient Roman concrete that actually gets stronger the longer it sits in seawater",
+      "published": "2026-12-03T14:20:00+05:30",
+      "privacy": "public",
+      "views": 26,
+      "likes": 2,
+      "comments": 1
+    },
+    {
+      "id": "eJ6qpVuyNkI",
+      "title": "Water Bears Turn Into Glass – Survival Hack Revealed #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "The Ultimate Survival Hack of Tardigrades",
+      "published": "2026-12-03T16:19:00+05:30",
+      "privacy": "public",
+      "views": 103,
+      "likes": 6,
+      "comments": 1
+    },
+    {
+      "id": null,
+      "title": "Madagascar and Kerala: The Met Gala's Secret",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Madagascar and Kerala",
+      "published": "2026-12-03T15:09:54+05:30",
+      "privacy": null,
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "TO6hsWqSC0U",
+      "title": "What If a Living Parasite Replaced Your Tongue? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
+      "published": "2026-12-03T19:05:00+05:30",
+      "privacy": "public",
+      "views": 107,
+      "likes": 4,
+      "comments": 1
+    },
+    {
+      "id": null,
+      "title": "How Warren Buffett Became the Richest Man",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Warren Buffett",
+      "published": "2026-12-03T18:54:50+05:30",
+      "privacy": null,
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "blnPQEaMywc",
+      "title": "How Warren Buffett Became the Richest Man #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Warren Buffett",
+      "published": "2026-12-03T19:24:31+05:30",
+      "privacy": "public",
+      "views": 130,
+      "likes": 2,
       "comments": 1
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 21,
-      "views": 4165,
-      "likes": 85,
-      "comments": 15
+      "videos": 29,
+      "views": 5799,
+      "likes": 139,
+      "comments": 20
     }
   },
   "top": [
@@ -293,7 +397,7 @@
       "topic": "America",
       "published": "2026-12-01T12:24:59+05:30",
       "privacy": "public",
-      "views": 987,
+      "views": 979,
       "likes": 21,
       "comments": 1
     },
@@ -306,7 +410,7 @@
       "topic": "The deep-sea creature that essentially has a transparent head with barrels for eyes",
       "published": "2026-11-30T16:11:00+05:30",
       "privacy": "public",
-      "views": 908,
+      "views": 907,
       "likes": 13,
       "comments": 1
     },
@@ -319,9 +423,35 @@
       "topic": "Could Humanity Survive if Earth Was Ejected from the Solar System?",
       "published": "2026-12-02T10:27:00+05:30",
       "privacy": "public",
-      "views": 705,
-      "likes": 17,
+      "views": 826,
+      "likes": 18,
       "comments": 2
+    },
+    {
+      "id": "7RGYX19WaIg",
+      "title": "Your Brain Hallucinates Your Entire Reality in the Past #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "Your brain actually hallucinates your entire conscious reality a fraction of a second in the past",
+      "published": "2026-12-03T10:13:00+05:30",
+      "privacy": "public",
+      "views": 783,
+      "likes": 34,
+      "comments": 1
+    },
+    {
+      "id": "84BOrgG1MaM",
+      "title": "Why Bulls Reacting To The Color Red Is A Myth #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Bulls reacting to the color red",
+      "published": "2026-12-02T13:50:00+05:30",
+      "privacy": "public",
+      "views": 592,
+      "likes": 5,
+      "comments": 1
     },
     {
       "id": "JIU7CokmR0w",
@@ -332,21 +462,8 @@
       "topic": "The strange psychological phenomenon where playing Tetris prevents PTSD after trauma",
       "published": "2026-11-30T18:43:00+05:30",
       "privacy": "public",
-      "views": 496,
+      "views": 494,
       "likes": 5,
-      "comments": 1
-    },
-    {
-      "id": "84BOrgG1MaM",
-      "title": "The Real Reason Bulls Charge Capes #Shorts",
-      "niche": "Interesting Facts Mix",
-      "mode": "short",
-      "format": "standard",
-      "topic": "Bulls reacting to the color red",
-      "published": "2026-12-02T13:50:00+05:30",
-      "privacy": "public",
-      "views": 295,
-      "likes": 3,
       "comments": 1
     },
     {
@@ -371,7 +488,7 @@
       "topic": "The bizarre fungus that turns ants into brain-controlled zombies",
       "published": "2026-12-01T15:50:00+05:30",
       "privacy": "public",
-      "views": 154,
+      "views": 158,
       "likes": 3,
       "comments": 1
     },
@@ -384,8 +501,21 @@
       "topic": "Origin of LinkedIn",
       "published": "2026-11-30T18:56:02+05:30",
       "privacy": "public",
-      "views": 136,
+      "views": 135,
       "likes": 7,
+      "comments": 1
+    },
+    {
+      "id": "blnPQEaMywc",
+      "title": "How Warren Buffett Became the Richest Man #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Warren Buffett",
+      "published": "2026-12-03T19:24:31+05:30",
+      "privacy": "public",
+      "views": 130,
+      "likes": 2,
       "comments": 1
     },
     {
@@ -397,8 +527,34 @@
       "topic": "What Lies Hidden Beneath the Antarctic Ice Sheet",
       "published": "2026-12-02T18:15:00+05:30",
       "privacy": "public",
-      "views": 72,
-      "likes": 3,
+      "views": 126,
+      "likes": 4,
+      "comments": 1
+    },
+    {
+      "id": "TO6hsWqSC0U",
+      "title": "What If a Living Parasite Replaced Your Tongue? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
+      "published": "2026-12-03T19:05:00+05:30",
+      "privacy": "public",
+      "views": 107,
+      "likes": 4,
+      "comments": 1
+    },
+    {
+      "id": "eJ6qpVuyNkI",
+      "title": "Water Bears Turn Into Glass – Survival Hack Revealed #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "The Ultimate Survival Hack of Tardigrades",
+      "published": "2026-12-03T16:19:00+05:30",
+      "privacy": "public",
+      "views": 103,
+      "likes": 6,
       "comments": 1
     },
     {
@@ -423,76 +579,37 @@
       "topic": "Facts About America",
       "published": "2026-12-01T20:45:00+05:30",
       "privacy": "public",
-      "views": 43,
-      "likes": 2,
-      "comments": 1
-    },
-    {
-      "id": "sjlsxf1yNiM",
-      "title": "The Loneliest Human Object Is A Light-Day Away #Shorts",
-      "niche": "Interesting Facts Mix",
-      "mode": "short",
-      "format": "myth_fact",
-      "topic": "The Loneliest Object Made by Humans Is Now a Light-Day Away",
-      "published": "2026-12-01T11:32:00+05:30",
-      "privacy": "public",
-      "views": 37,
-      "likes": 1,
-      "comments": 1
-    },
-    {
-      "id": "4InW3Tamkys",
-      "title": "Moon’s Secret Tunnels: Real Underground Caverns for Future Habitats #Shorts",
-      "niche": "Interesting Facts Mix",
-      "mode": "short",
-      "format": "myth_fact",
-      "topic": "The Giant Subterranean Tunnels Hidden Beneath the Lunar Surface",
-      "published": "2026-12-01T12:55:00+05:30",
-      "privacy": "public",
-      "views": 23,
-      "likes": 0,
-      "comments": 1
-    },
-    {
-      "id": "b9b2PCS_2oY",
-      "title": "Why The Eye Of Africa Reveals Pangea's Breakup",
-      "niche": "Interesting Facts Mix",
-      "mode": "long",
-      "format": "top_list",
-      "topic": "The 'Eye of Africa' Secretly Recorded Pangea's Breakup",
-      "published": "2026-12-02T20:00:00+05:30",
-      "privacy": "public",
-      "views": 2,
-      "likes": 0,
+      "views": 57,
+      "likes": 3,
       "comments": 1
     }
   ],
   "totals": {
-    "views": 4165,
-    "likes": 85,
-    "comments": 15
+    "views": 5799,
+    "likes": 139,
+    "comments": 20
   },
-  "count": 21,
+  "count": 29,
   "by_format": {
     "what_if": {
-      "videos": 5,
-      "views": 1107
+      "videos": 7,
+      "views": 1995
     },
     "top_list": {
-      "videos": 3,
-      "views": 289
+      "videos": 4,
+      "views": 410
     },
     "standard": {
-      "videos": 9,
-      "views": 2637
+      "videos": 12,
+      "views": 3077
     },
     "myth_fact": {
       "videos": 3,
-      "views": 132
+      "views": 187
     },
     "versus": {
-      "videos": 1,
-      "views": 0
+      "videos": 3,
+      "views": 130
     }
   }
 }
