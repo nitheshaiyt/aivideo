@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 11,
+  "category_index": 0,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -814,6 +814,32 @@
       "playlist_pending": true,
       "item_id": "20261203-164819-short",
       "date": "2026-12-03T16:55:41+05:30"
+    },
+    {
+      "topic": "Warren Buffett",
+      "title": "How Warren Buffett Became the Richest Man",
+      "category": "space and astronomy facts",
+      "hook": "THE GREATEST INVESTOR EVER",
+      "format": "versus",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "mode": "short",
+      "duration": 84.4,
+      "keywords": [
+        "Warren Buffett",
+        "Berkshire Hathaway",
+        "richest person",
+        "Forbes",
+        "greatest investor",
+        "net worth",
+        "finance facts",
+        "philanthropist",
+        "billionaire",
+        "stock market"
+      ],
+      "niche": "Interesting Facts Mix",
+      "pending": "20261203-184939-short",
+      "date": "2026-12-03T18:54:50+05:30"
     }
   ]
 }

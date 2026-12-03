@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Modern Office Building in Brussels.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Modern_Office_Building_in_Brussels.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Ahmed Abouaiana",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "office building",
+  "slug": "office-building",
+  "style": "card",
+  "file": "office-building.card.webp",
+  "aliases": [],
+  "created": "2026-12-03",
+  "size": [
+    512,
+    384
+  ]
+}

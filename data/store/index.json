@@ -193,6 +193,30 @@
      "size": 320828
     }
    ]
+  },
+  {
+   "kind": "approval",
+   "id": "20261203-184939-short",
+   "title": "How Warren Buffett Became the Richest Man",
+   "mode": "short",
+   "duration": 84.36666666666666,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-12-03T18:54:41+05:30",
+   "release_id": 467780497,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/47114320902",
+   "description": "Discover the incredible life and financial legacy of Warren Buffett, dubbed the greatest investor of all time and once the richest person in the world.\n\nWould you want to manage a company like Berkshire Hathaway? Tell me in the comments!\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nSources:\n- https://en.wikipedia.org/wiki/Warren_Buffett\n\nFact-checked against:\n- https://en.wikipedia.org/wiki/Warren_Buffett\n- https://en.wikipedia.org/wiki/Howard_Warren_Buffett\n- https://en.wikipedia.org/wiki/Howard_Buffett\n- https://en.wikipedia.org/wiki/Susan_Buffett\n\nImage credits:\n- \"Mod",
+   "assets": [
+    {
+     "name": "20261203-184939-short-how-warren-buffett-became-the-richest-man.mp4",
+     "id": 827302978,
+     "size": 33616383
+    },
+    {
+     "name": "thumbnail.png",
+     "id": 827303092,
+     "size": 656273
+    }
+   ]
   }
  ]
 }
