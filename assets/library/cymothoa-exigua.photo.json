@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Cymothoa exigua (capovolta).JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Cymothoa_exigua_(capovolta).JPG",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Marco Vinci",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Cymothoa exigua",
+  "slug": "cymothoa-exigua",
+  "style": "photo",
+  "file": "cymothoa-exigua.photo.webp",
+  "aliases": [
+    "parasite"
+  ],
+  "created": "2026-12-03",
+  "size": [
+    512,
+    275
+  ]
+}

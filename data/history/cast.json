@@ -18,7 +18,8 @@
   "95ab60626650",
   "ce65e0c31510",
   "7facd6508736",
-  "183de4769297"
+  "183de4769297",
+  "67767e193cfc"
  ],
  "recent": [
   {
@@ -248,6 +249,18 @@
     "accessory": "beard"
    },
    "seed": "Madagascar and Kerala|2026-12-03T15:06:22.315317+05:30"
+  },
+  {
+   "fp": "67767e193cfc",
+   "look": {
+    "skin": "#C68A62",
+    "hair": "#3B2A20",
+    "hair_style": "bun",
+    "shirt": "#5C6BC0",
+    "pants": "#2E3A59",
+    "accessory": "stripes"
+   },
+   "seed": "The terrifying parasite that replaces a fish's tongue and li"
   }
  ],
  "videos": []

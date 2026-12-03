@@ -1,20 +1,47 @@
 {
-  "at": "2026-12-03T14:52+05:30",
+  "at": "2026-12-03T16:55+05:30",
   "verify_public": [],
-  "playlists": [],
+  "playlists": [
+    {
+      "id": "PDVpgg2szcg",
+      "playlists": [
+        "Shorts",
+        "ancient civilizations"
+      ]
+    },
+    {
+      "id": "eJ6qpVuyNkI",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
+    }
+  ],
   "log_channel": [
     {
-      "id": "PDVpgg2szcg"
+      "id": "eJ6qpVuyNkI"
     }
   ],
   "comments": [
     {
-      "id": "PDVpgg2szcg",
-      "comment_id": "UgzqWgwHt14KY8eiGWJ4AaABAg"
+      "id": "eJ6qpVuyNkI",
+      "comment_id": "Ugw7EYFCkE00889kprd4AaABAg"
     }
   ],
   "headsup": [],
-  "ab_titles": [],
+  "ab_titles": [
+    {
+      "id": "b9b2PCS_2oY",
+      "winner": "A",
+      "rate_a": 0.3,
+      "rate_b": 0.0
+    },
+    {
+      "id": "7RGYX19WaIg",
+      "swap": "A->B",
+      "rate_a": 12.8
+    }
+  ],
   "followups": [
     {
       "id": "20261202-191035-long",

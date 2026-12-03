@@ -110,21 +110,31 @@
     "winner": "A"
   },
   "b9b2PCS_2oY": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Why The Eye Of Africa Reveals Pangea's Breakup",
     "title_b": "How This Sahara Giant Secretly Split Pangea",
     "views_a": 2,
     "rate_a": 0.3333333333333333,
-    "swapped_at": "2026-12-03T04:08:59.827832+00:00"
+    "swapped_at": "2026-12-03T04:08:59.827832+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "7RGYX19WaIg": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Why You Are Literally Living in the Past Every Second #Shorts",
-    "title_b": "Your Brain Hallucinates Your Entire Reality in the Past"
+    "title_b": "Your Brain Hallucinates Your Entire Reality in the Past",
+    "views_a": 77,
+    "rate_a": 12.833333333333334,
+    "swapped_at": "2026-12-03T11:25:46.508800+00:00"
   },
   "PDVpgg2szcg": {
     "phase": "A",
     "title_a": "Why Roman Concrete Gets Stronger Underwater #Shorts",
     "title_b": "The 2,000-Year-Old Concrete Secret That Defies Science"
+  },
+  "eJ6qpVuyNkI": {
+    "phase": "A",
+    "title_a": "Water Bears Turn Into Glass – Survival Hack Revealed #Shorts",
+    "title_b": "Tiny Tardigrades, Giant Survival Trick"
   }
 }

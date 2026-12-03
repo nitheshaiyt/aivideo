@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Pterois volitans Manado-e.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pterois_volitans_Manado-e.jpg",
+  "license": "CC BY 2.5",
+  "license_url": "https://creativecommons.org/licenses/by/2.5",
+  "author": "Jens Petersen (Edit by Olegiwit)",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "fish",
+  "slug": "fish",
+  "style": "card",
+  "file": "fish.card.webp",
+  "aliases": [],
+  "created": "2026-12-03",
+  "size": [
+    512,
+    384
+  ]
+}

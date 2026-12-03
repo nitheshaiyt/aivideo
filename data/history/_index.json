@@ -518,11 +518,11 @@
       "item_id": "20261203-113423-short",
       "story": "hidden_truth",
       "kind": "general",
-      "playlist_pending": true,
       "verified": true,
       "public_at": "2026-12-03T14:52+05:30",
       "playlists": [
-        "Shorts"
+        "Shorts",
+        "ancient civilizations"
       ]
     },
     {
@@ -550,8 +550,12 @@
       "item_id": "20261203-144609-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-12-03T16:55+05:30",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
     },
     {
       "date": "2026-12-03T15:09:54+05:30",
@@ -565,6 +569,28 @@
       "pending": "20261203-150522-short",
       "story": "before_after",
       "kind": "news"
+    },
+    {
+      "date": "2026-12-03T16:55:41+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
+      "title": "What If a Living Parasite Replaced Your Tongue?",
+      "subject": "tongue-eating louse",
+      "category": "unsolved history mysteries",
+      "youtube_id": "TO6hsWqSC0U",
+      "facebook_id": "3179221505756727",
+      "publish_at": "2026-12-03T19:05:00+05:30",
+      "ab_titles": [
+        "The Horror Movie Parasite That Steals a Fish's Tongue"
+      ],
+      "duration": 83.0,
+      "item_id": "20261203-164819-short",
+      "story": "what_would_happen",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }

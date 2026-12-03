@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 10,
+  "category_index": 11,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -778,6 +778,42 @@
       "niche": "Interesting Facts Mix",
       "pending": "20261203-150522-short",
       "date": "2026-12-03T15:09:54+05:30"
+    },
+    {
+      "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
+      "title": "What If a Living Parasite Replaced Your Tongue?",
+      "category": "unsolved history mysteries",
+      "hook": "A PARASITE ATE ITS TONGUE",
+      "subject": "tongue-eating louse",
+      "score": 8.85,
+      "format": "what_if",
+      "story": "what_would_happen",
+      "kind": "general",
+      "mode": "short",
+      "duration": 83.0,
+      "keywords": [
+        "parasite tongue replacement",
+        "Cymothoa exigua",
+        "ocean facts",
+        "scary nature facts",
+        "deep sea mysteries",
+        "weird animals",
+        "marine biology",
+        "bizarre creatures",
+        "horror of nature",
+        "fish parasite"
+      ],
+      "publish_at": "2026-12-03T19:05:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "TO6hsWqSC0U",
+      "facebook_id": "3179221505756727",
+      "ab_titles": [
+        "The Horror Movie Parasite That Steals a Fish's Tongue"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261203-164819-short",
+      "date": "2026-12-03T16:55:41+05:30"
     }
   ]
 }
