@@ -552,6 +552,19 @@
       "kind": "general",
       "log_pending": true,
       "playlist_pending": true
+    },
+    {
+      "date": "2026-12-03T15:09:54+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Madagascar and Kerala",
+      "title": "Madagascar and Kerala: The Met Gala's Secret",
+      "category": "human body facts",
+      "duration": 82.3,
+      "pending": "20261203-150522-short",
+      "story": "before_after",
+      "kind": "news"
     }
   ]
 }
