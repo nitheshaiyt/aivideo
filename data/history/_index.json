@@ -589,8 +589,12 @@
       "item_id": "20261203-164819-short",
       "story": "what_would_happen",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-12-03T22:08+05:30",
+      "playlists": [
+        "Shorts",
+        "unsolved history mysteries"
+      ]
     },
     {
       "date": "2026-12-03T18:54:50+05:30",
@@ -619,8 +623,12 @@
       "item_id": "20261203-184939-short",
       "story": "extreme_comparison",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-12-03T22:08+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
     }
   ]
 }
