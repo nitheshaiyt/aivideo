@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Wasteful Food Packaging, Japan",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=112348353",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "author": "Sgroey",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "food package",
+  "slug": "food-package",
+  "style": "card",
+  "file": "food-package.card.webp",
+  "aliases": [],
+  "created": "2026-12-03",
+  "size": [
+    512,
+    384
+  ]
+}

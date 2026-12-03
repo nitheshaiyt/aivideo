@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-03",
+  "run": "47073979480-1",
+  "used": 203,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-03T09:22:06+00:00",
+      "note": "Water Bears Turn Into Glass – Survival Hack Revealed #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-03T09:22:09+00:00",
+      "note": "eJ6qpVuyNkI"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-03T09:22:19+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-03T09:22:20+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlists.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-03T09:22:20+00:00",
+      "note": "ancient civilizations"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-03T09:22:22+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-03T09:22:23+00:00",
+      "note": "PDVpgg2szcg"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-03T09:22:23+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

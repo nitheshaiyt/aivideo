@@ -518,6 +518,38 @@
       "item_id": "20261203-113423-short",
       "story": "hidden_truth",
       "kind": "general",
+      "playlist_pending": true,
+      "verified": true,
+      "public_at": "2026-12-03T14:52+05:30",
+      "playlists": [
+        "Shorts"
+      ]
+    },
+    {
+      "date": "2026-12-03T14:52:18+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "The Ultimate Survival Hack of Tardigrades",
+      "title": "Water Bears Turn Into Glass – Survival Hack Revealed",
+      "subject": "Tardigrades",
+      "category": "amazing animal facts",
+      "youtube_id": "eJ6qpVuyNkI",
+      "facebook_id": "1019146853962991",
+      "publish_at": "2026-12-03T16:19:00+05:30",
+      "ab_titles": [
+        "Tiny Tardigrades, Giant Survival Trick"
+      ],
+      "duration": 93.7,
+      "trend": {
+        "title": "The hack that super-tough tardigrades use to survive total dehydration - Nature",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9pTldpbE5WSGVqR2o1N3pEdlNvSWJFYVRBZUlJMFY5cFJXMzkyX052bEhLM2YwYnFScDZPT2NHU3pRZUszUm15OVMwV3drYzF5SkwyT1l5RFpFaEZtSDBr?oc=5"
+      },
+      "item_id": "20261203-144609-short",
+      "story": "five_things",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true
     }
