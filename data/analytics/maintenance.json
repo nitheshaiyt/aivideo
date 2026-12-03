@@ -1,40 +1,27 @@
 {
-  "at": "2026-12-03T00:42+05:30",
+  "at": "2026-12-03T09:39+05:30",
   "verify_public": [],
   "playlists": [],
   "log_channel": [],
   "comments": [],
-  "headsup": [
-    {
-      "id": "20261202-191035-long-h1",
-      "result": {
-        "youtube": {
-          "publish_at": "2026-12-05T21:30+05:30",
-          "privacy": "private",
-          "id": "rGtPJZv6LIw",
-          "url": "https://youtu.be/rGtPJZv6LIw",
-          "comment_pending": true
-        },
-        "facebook": {
-          "id": "4690122727940310",
-          "type": "reel",
-          "scheduled": true,
-          "publish_at": "2026-12-05T21:30+05:30"
-        }
-      }
-    }
-  ],
+  "headsup": [],
   "ab_titles": [
     {
-      "id": "qs7clTpsV0M",
-      "winner": "B",
-      "rate_a": 8.5,
-      "rate_b": 123.3
+      "id": "84BOrgG1MaM",
+      "winner": "A",
+      "rate_a": 48.5,
+      "rate_b": 13.5
     },
     {
       "id": "FOakzT3NwCY",
+      "winner": "A",
+      "rate_a": 12.0,
+      "rate_b": 5.0
+    },
+    {
+      "id": "b9b2PCS_2oY",
       "swap": "A->B",
-      "rate_a": 12.0
+      "rate_a": 0.3
     }
   ],
   "followups": [

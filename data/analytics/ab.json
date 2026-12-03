@@ -90,24 +90,31 @@
     "winner": "B"
   },
   "84BOrgG1MaM": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Why Bulls Reacting To The Color Red Is A Myth #Shorts",
     "title_b": "The Real Reason Bulls Charge Capes",
     "views_a": 291,
     "rate_a": 48.5,
-    "swapped_at": "2026-12-02T16:33:08.462744+00:00"
+    "swapped_at": "2026-12-02T16:33:08.462744+00:00",
+    "rate_b": 13.5,
+    "winner": "A"
   },
   "FOakzT3NwCY": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "What's Really Buried Beneath Antarctica's Ice? #Shorts",
     "title_b": "Uncovering the Hidden World Beneath Antarctica's Ice Sheet",
     "views_a": 72,
     "rate_a": 12.0,
-    "swapped_at": "2026-12-02T19:11:47.339997+00:00"
+    "swapped_at": "2026-12-02T19:11:47.339997+00:00",
+    "rate_b": 5.0,
+    "winner": "A"
   },
   "b9b2PCS_2oY": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Why The Eye Of Africa Reveals Pangea's Breakup",
-    "title_b": "How This Sahara Giant Secretly Split Pangea"
+    "title_b": "How This Sahara Giant Secretly Split Pangea",
+    "views_a": 2,
+    "rate_a": 0.3333333333333333,
+    "swapped_at": "2026-12-03T04:08:59.827832+00:00"
   }
 }

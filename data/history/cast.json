@@ -14,7 +14,8 @@
   "2054678b0353",
   "32a33439bf18",
   "02556c1ce87e",
-  "7ab1c9909adf"
+  "7ab1c9909adf",
+  "95ab60626650"
  ],
  "recent": [
   {
@@ -196,6 +197,18 @@
     "accessory": "scarf"
    },
    "seed": "The 'Eye of Africa' Secretly Recorded Pangea's Breakup|2026-"
+  },
+  {
+   "fp": "95ab60626650",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#5C3A6E",
+    "hair_style": "curly",
+    "shirt": "#7C4DFF",
+    "pants": "#283149",
+    "accessory": "backpack"
+   },
+   "seed": "Your brain actually hallucinates your entire conscious reali"
   }
  ],
  "videos": []
