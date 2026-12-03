@@ -1,0 +1,29 @@
+{
+  "day": "2026-12-03",
+  "run": "47120548002-1",
+  "used": 100,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-03T13:54:16+00:00",
+      "note": "How Warren Buffett Became the Richest Man #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-03T13:54:22+00:00",
+      "note": "blnPQEaMywc"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-03T13:54:23+00:00",
+      "note": "blnPQEaMywc"
+    }
+  ],
+  "uploads": 1
+}

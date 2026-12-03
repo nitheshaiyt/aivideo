@@ -604,6 +604,23 @@
       "pending": "20261203-184939-short",
       "story": "extreme_comparison",
       "kind": "general"
+    },
+    {
+      "date": "2026-12-03T19:24:31+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Warren Buffett",
+      "title": "How Warren Buffett Became the Richest Man",
+      "category": "space and astronomy facts",
+      "youtube_id": "blnPQEaMywc",
+      "facebook_id": "1799272077812661",
+      "duration": 84.4,
+      "item_id": "20261203-184939-short",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }

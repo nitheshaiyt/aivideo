@@ -838,8 +838,12 @@
         "stock market"
       ],
       "niche": "Interesting Facts Mix",
-      "pending": "20261203-184939-short",
-      "date": "2026-12-03T18:54:50+05:30"
+      "item_id": "20261203-184939-short",
+      "youtube_id": "blnPQEaMywc",
+      "facebook_id": "1799272077812661",
+      "log_pending": true,
+      "playlist_pending": true,
+      "date": "2026-12-03T19:24:31+05:30"
     }
   ]
 }
