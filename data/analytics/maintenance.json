@@ -1,24 +1,12 @@
 {
-  "at": "2026-12-04T10:42+05:30",
+  "at": "2026-12-04T13:37+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "7z1dRa-RVSA",
-      "playlists": [
-        "Shorts",
-        "science facts that sound fake"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "7z1dRa-RVSA"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
   "comments": [
     {
-      "id": "7z1dRa-RVSA",
-      "comment_id": "UgzhaVgmkqqZLlximWd4AaABAg"
+      "id": "ohmsCv9gjQg",
+      "comment_id": "Ugy7-2XfALCufoeRyA54AaABAg"
     }
   ],
   "headsup": [],

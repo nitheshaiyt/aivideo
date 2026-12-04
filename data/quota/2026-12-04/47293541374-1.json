@@ -1,0 +1,43 @@
+{
+  "day": "2026-12-04",
+  "run": "47293541374-1",
+  "used": 102,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-04T08:07:07+00:00",
+      "note": "Why Is This 40-Kilometer Eye Visible From Space? #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-04T08:07:13+00:00",
+      "note": "bVznLwEWwPk"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-04T08:07:21+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-04T08:07:22+00:00",
+      "note": "ohmsCv9gjQg"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-04T08:07:23+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

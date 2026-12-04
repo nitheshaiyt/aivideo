@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Sahara satellite hires.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sahara_satellite_hires.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA",
+  "cutout": "u2netp",
+  "quality": 0.78,
+  "subject": "Sahara Desert",
+  "slug": "sahara-desert",
+  "style": "photo",
+  "file": "sahara-desert.photo.webp",
+  "aliases": [],
+  "created": "2026-12-04",
+  "size": [
+    512,
+    283
+  ]
+}

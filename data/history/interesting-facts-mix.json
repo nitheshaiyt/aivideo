@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 2,
+  "category_index": 3,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -927,6 +927,48 @@
       "playlist_pending": true,
       "item_id": "20261204-103333-short",
       "date": "2026-12-04T10:42:08+05:30"
+    },
+    {
+      "topic": "The Mind-Blowing Geology of the Eye of Africa",
+      "title": "Why Is This 40-Kilometer Eye Visible From Space?",
+      "category": "geography and strange places on Earth",
+      "hook": "VISIBLE FROM SPACE",
+      "subject": "Richat Structure",
+      "score": 6.7,
+      "trend": {
+        "title": "Eye of Africa gives up some of the secrets of its ancient rocks - Phys.org",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBMWmEtTlY5Q1NmQlNhaFJUQlpvVDJ0VEhFRDdSNVdidnlVZkdZYTlYNW0tNmlPUW54cFp6c212dVVfRnJCSUF5aWlfQU5sMVNiRzhUd1JlZG5IUmtSX1FuR3JWZGFvbjlVNjNESVF3?oc=5"
+      },
+      "format": "standard",
+      "story": "science_behind",
+      "kind": "general",
+      "mode": "short",
+      "duration": 91.8,
+      "keywords": [
+        "Eye of Africa",
+        "Richat Structure",
+        "Sahara Desert",
+        "geology facts",
+        "Mauritania",
+        "Earth science",
+        "natural wonders",
+        "ancient rocks",
+        "Pangea",
+        "science facts"
+      ],
+      "publish_at": "2026-12-04T15:55:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "bVznLwEWwPk",
+      "facebook_id": "1688263106417741",
+      "ab_titles": [
+        "The Strange 131-Million-Year-Old Secret of the Eye of Africa"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261204-133011-short",
+      "date": "2026-12-04T13:37:20+05:30"
     }
   ]
 }
