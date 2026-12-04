@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Compact disc 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Compact_disc_1.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "gausanchennai",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "compact disc",
+  "slug": "compact-disc",
+  "style": "card",
+  "file": "compact-disc.card.webp",
+  "aliases": [],
+  "created": "2026-12-04",
+  "size": [
+    512,
+    384
+  ]
+}

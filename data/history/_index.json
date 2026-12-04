@@ -643,6 +643,28 @@
       "headsup": 2,
       "log_pending": true,
       "playlist_pending": true
+    },
+    {
+      "date": "2026-12-04T08:53:26+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The true sound of dinosaur roars",
+      "title": "Why Dinosaur Sounds Is Catch 22's Boldest Album",
+      "subject": "Dinosaur sounds",
+      "category": "science facts that sound fake",
+      "youtube_id": "7z1dRa-RVSA",
+      "facebook_id": "1520972389935300",
+      "publish_at": "2026-12-04T09:50:00+05:30",
+      "ab_titles": [
+        "The Surprising History of Catch 22's Dinosaur Sounds"
+      ],
+      "duration": 90.1,
+      "item_id": "20261204-084624-short",
+      "story": "nobody_expected",
+      "kind": "media",
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }

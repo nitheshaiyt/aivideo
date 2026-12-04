@@ -20,7 +20,8 @@
   "7facd6508736",
   "183de4769297",
   "67767e193cfc",
-  "a7d67368440f"
+  "a7d67368440f",
+  "267de6fc35b5"
  ],
  "recent": [
   {
@@ -274,6 +275,18 @@
     "accessory": "scarf"
    },
    "seed": "Warren Buffett|2026-12-03T18:50:41.926795+05:30"
+  },
+  {
+   "fp": "267de6fc35b5",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#5C3A6E",
+    "hair_style": "curly",
+    "shirt": "#FF9100",
+    "pants": "#5D4037",
+    "accessory": "stripes"
+   },
+   "seed": "The true sound of dinosaur roars|2026-12-04T08:47:16.094331+"
   }
  ],
  "videos": []

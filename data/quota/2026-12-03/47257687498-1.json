@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-03",
+  "run": "47257687498-1",
+  "used": 154,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-04T03:23:17+00:00",
+      "note": "Why Dinosaur Sounds Is Catch 22's Boldest Album #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-04T03:23:20+00:00",
+      "note": "7z1dRa-RVSA"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-04T03:23:27+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-04T03:23:27+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-04T03:23:28+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-04T03:23:29+00:00",
+      "note": "eJ6qpVuyNkI"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-04T03:23:30+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-04T03:23:31+00:00",
+      "note": "TO6hsWqSC0U"
+    }
+  ],
+  "uploads": 1
+}
