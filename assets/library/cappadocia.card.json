@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Cappadocia Aerial View Landscape.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cappadocia_Aerial_View_Landscape.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Benh LIEU SONG (Flickr)",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "Cappadocia",
+  "slug": "cappadocia",
+  "style": "card",
+  "file": "cappadocia.card.webp",
+  "aliases": [
+    "cappadocia map"
+  ],
+  "created": "2026-12-04",
+  "size": [
+    512,
+    384
+  ]
+}

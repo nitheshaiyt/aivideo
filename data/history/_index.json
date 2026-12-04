@@ -745,6 +745,27 @@
       "kind": "general",
       "log_pending": true,
       "playlist_pending": true
+    },
+    {
+      "date": "2026-12-04T18:50:13+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "long",
+      "format": "standard",
+      "topic": "The Ancient Underground City of Derinkuyu Built to House 20,000 People",
+      "title": "The Ancient Underground City Built 85 Meters Deep",
+      "subject": "Derinkuyu",
+      "category": "ancient civilizations",
+      "youtube_id": "0jJ9hiTnqIM",
+      "publish_at": "2026-12-04T20:00:00+05:30",
+      "ab_titles": [
+        "How 20,000 Ancient People Lived Under Concrete Rock"
+      ],
+      "duration": 439.3,
+      "item_id": "20261204-180343-long",
+      "story": "real_story",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }

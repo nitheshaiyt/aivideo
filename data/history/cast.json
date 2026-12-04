@@ -24,7 +24,8 @@
   "267de6fc35b5",
   "2ba579601316",
   "ccb2d4429d7d",
-  "6a40688bc28f"
+  "6a40688bc28f",
+  "4d8854b9a330"
  ],
  "recent": [
   {
@@ -326,6 +327,18 @@
     "accessory": "scarf"
    },
    "seed": "4 Bizarre Weather Phenomena That Look Like CGI|2026-12-04T15"
+  },
+  {
+   "fp": "4d8854b9a330",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#D9A441",
+    "hair_style": "curly",
+    "shirt": "#8D6E63",
+    "pants": "#1B5E20",
+    "accessory": "stripes"
+   },
+   "seed": "The Ancient Underground City of Derinkuyu Built to House 20,"
   }
  ],
  "videos": []

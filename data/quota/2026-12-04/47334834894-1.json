@@ -1,0 +1,22 @@
+{
+  "day": "2026-12-04",
+  "run": "47334834894-1",
+  "used": 50,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-04T13:07:51+00:00",
+      "note": "The Ancient Underground City Built 85 Meters Deep"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-04T13:07:54+00:00",
+      "note": "0jJ9hiTnqIM"
+    }
+  ],
+  "uploads": 1
+}

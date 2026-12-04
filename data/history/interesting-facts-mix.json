@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 4,
+  "category_index": 5,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1005,6 +1005,41 @@
       "playlist_pending": true,
       "item_id": "20261204-153051-short",
       "date": "2026-12-04T15:38:38+05:30"
+    },
+    {
+      "topic": "The Ancient Underground City of Derinkuyu Built to House 20,000 People",
+      "title": "The Ancient Underground City Built 85 Meters Deep",
+      "category": "ancient civilizations",
+      "hook": "20,000 PEOPLE UNDERGROUND",
+      "subject": "Derinkuyu",
+      "score": 8.5,
+      "format": "standard",
+      "story": "real_story",
+      "kind": "general",
+      "mode": "long",
+      "duration": 439.3,
+      "keywords": [
+        "derinkuyu underground city",
+        "derinkuyu turkey",
+        "ancient underground city",
+        "cappadocia underground city",
+        "malakopi",
+        "derinkuyu depth",
+        "ancient history facts",
+        "underground city 20000 people",
+        "nevsehir province turkey",
+        "ancient engineering marvels"
+      ],
+      "publish_at": "2026-12-04T20:00:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "0jJ9hiTnqIM",
+      "ab_titles": [
+        "How 20,000 Ancient People Lived Under Concrete Rock"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261204-180343-long",
+      "date": "2026-12-04T18:50:13+05:30"
     }
   ]
 }
