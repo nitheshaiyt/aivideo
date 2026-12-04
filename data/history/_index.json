@@ -721,8 +721,12 @@
       "item_id": "20261204-133011-short",
       "story": "science_behind",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-12-04T20:54+05:30",
+      "playlists": [
+        "Shorts",
+        "geography and strange places on Earth"
+      ]
     },
     {
       "date": "2026-12-04T15:38:38+05:30",
@@ -743,8 +747,12 @@
       "item_id": "20261204-153051-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-12-04T20:54+05:30",
+      "playlists": [
+        "Shorts",
+        "general mind-blowing facts"
+      ]
     },
     {
       "date": "2026-12-04T18:50:13+05:30",
@@ -764,8 +772,12 @@
       "item_id": "20261204-180343-long",
       "story": "real_story",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-12-04T20:54+05:30",
+      "playlists": [
+        "Full Videos",
+        "ancient civilizations"
+      ]
     }
   ]
 }
