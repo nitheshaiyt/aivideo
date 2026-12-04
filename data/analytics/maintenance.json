@@ -1,65 +1,15 @@
 {
-  "at": "2026-12-04T20:55+05:30",
+  "at": "2026-12-04T23:39+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "bVznLwEWwPk",
-      "playlists": [
-        "Shorts",
-        "geography and strange places on Earth"
-      ]
-    },
-    {
-      "id": "TpD-BGSYPK4",
-      "playlists": [
-        "Shorts",
-        "general mind-blowing facts"
-      ]
-    },
-    {
-      "id": "0jJ9hiTnqIM",
-      "playlists": [
-        "Full Videos",
-        "ancient civilizations"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "bVznLwEWwPk"
-    },
-    {
-      "id": "TpD-BGSYPK4"
-    },
-    {
-      "id": "0jJ9hiTnqIM"
-    }
-  ],
-  "comments": [
-    {
-      "id": "0jJ9hiTnqIM",
-      "comment_id": "Ugz20WClJ6d0yGl2Ufl4AaABAg"
-    },
-    {
-      "id": "TpD-BGSYPK4",
-      "comment_id": "UgxzRxHXa1VPIXgFssh4AaABAg"
-    },
-    {
-      "id": "bVznLwEWwPk",
-      "comment_id": "UgzkcKn3P0-c8A0bcg14AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
   "ab_titles": [
     {
-      "id": "7z1dRa-RVSA",
+      "id": "bVznLwEWwPk",
       "swap": "A->B",
-      "rate_a": 4.7
-    },
-    {
-      "id": "ohmsCv9gjQg",
-      "swap": "A->B",
-      "rate_a": 0.5
+      "rate_a": 0.3
     }
   ],
   "followups": [
