@@ -1,0 +1,20 @@
+{
+  "source": "openverse/flickr",
+  "title": "Water",
+  "page": "https://www.flickr.com/photos/149280648@N03/33458975670",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "author": "The-World-According-To-Pleiades",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "water",
+  "slug": "water",
+  "style": "card",
+  "file": "water.card.webp",
+  "aliases": [],
+  "created": "2026-12-04",
+  "size": [
+    512,
+    384
+  ]
+}

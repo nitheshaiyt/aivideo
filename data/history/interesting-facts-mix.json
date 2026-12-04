@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 1,
+  "category_index": 2,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -892,6 +892,41 @@
       "playlist_pending": true,
       "item_id": "20261204-084624-short",
       "date": "2026-12-04T08:53:26+05:30"
+    },
+    {
+      "topic": "Sperm Whale Click vs. Saturn V Rocket: Which Sound Can Literally Vibrate You to Death?",
+      "title": "Can a Sperm Whale Click Kill You Faster Than a Rocket?",
+      "category": "ocean and deep-sea mysteries",
+      "hook": "SOUND CAN VIBRATE YOU TO DEATH",
+      "subject": "acoustic power",
+      "score": 8.55,
+      "format": "versus",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "mode": "short",
+      "duration": 94.7,
+      "keywords": [
+        "sperm whale click",
+        "saturn v rocket",
+        "loudest sounds",
+        "decibels comparison",
+        "ocean mysteries",
+        "sound vibration death",
+        "marine biology facts",
+        "physics facts",
+        "deep sea animals"
+      ],
+      "publish_at": "2026-12-04T13:25:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "ohmsCv9gjQg",
+      "facebook_id": "2273959543544969",
+      "ab_titles": [
+        "Whale Click vs Saturn V: Which Sound Actually Kills?"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261204-103333-short",
+      "date": "2026-12-04T10:42:08+05:30"
     }
   ]
 }

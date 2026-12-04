@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Physeter macrocephalus 247776553.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Physeter_macrocephalus_247776553.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Zihao Wang",
+  "cutout": "u2netp",
+  "quality": 0.75,
+  "subject": "sperm whale",
+  "slug": "sperm-whale",
+  "style": "photo",
+  "file": "sperm-whale.photo.webp",
+  "aliases": [],
+  "created": "2026-12-04",
+  "size": [
+    512,
+    153
+  ]
+}

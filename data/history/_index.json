@@ -663,6 +663,32 @@
       "item_id": "20261204-084624-short",
       "story": "nobody_expected",
       "kind": "media",
+      "verified": true,
+      "public_at": "2026-12-04T10:42+05:30",
+      "playlists": [
+        "Shorts",
+        "science facts that sound fake"
+      ]
+    },
+    {
+      "date": "2026-12-04T10:42:08+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Sperm Whale Click vs. Saturn V Rocket: Which Sound Can Literally Vibrate You to Death?",
+      "title": "Can a Sperm Whale Click Kill You Faster Than a Rocket?",
+      "subject": "acoustic power",
+      "category": "ocean and deep-sea mysteries",
+      "youtube_id": "ohmsCv9gjQg",
+      "facebook_id": "2273959543544969",
+      "publish_at": "2026-12-04T13:25:00+05:30",
+      "ab_titles": [
+        "Whale Click vs Saturn V: Which Sound Actually Kills?"
+      ],
+      "duration": 94.7,
+      "item_id": "20261204-103333-short",
+      "story": "extreme_comparison",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true
     }

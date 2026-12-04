@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Apollo 11 Launch - GPN-2000-000630.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Apollo_11_Launch_-_GPN-2000-000630.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA",
+  "cutout": "u2netp",
+  "quality": 0.75,
+  "subject": "Saturn V",
+  "slug": "saturn-v",
+  "style": "photo",
+  "file": "saturn-v.photo.webp",
+  "aliases": [
+    "saturn v rocket"
+  ],
+  "created": "2026-12-04",
+  "size": [
+    203,
+    512
+  ]
+}

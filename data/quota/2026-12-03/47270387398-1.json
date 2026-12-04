@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-03",
+  "run": "47270387398-1",
+  "used": 203,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-04T05:11:57+00:00",
+      "note": "Can a Sperm Whale Click Kill You Faster Than a Rocket? #Shor"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-04T05:12:00+00:00",
+      "note": "ohmsCv9gjQg"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-04T05:12:09+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-04T05:12:10+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-04T05:12:11+00:00",
+      "note": "science facts that sound fake"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-04T05:12:12+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-04T05:12:12+00:00",
+      "note": "7z1dRa-RVSA"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-04T05:12:13+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}
