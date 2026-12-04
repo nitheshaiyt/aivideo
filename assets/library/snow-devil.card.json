@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "File:Small Snow Devil - panoramio.jpg",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=52364803",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "Ron Shawley",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "snow devil",
+  "slug": "snow-devil",
+  "style": "card",
+  "file": "snow-devil.card.webp",
+  "aliases": [],
+  "created": "2026-12-04",
+  "size": [
+    512,
+    384
+  ]
+}

@@ -689,8 +689,12 @@
       "item_id": "20261204-103333-short",
       "story": "extreme_comparison",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-12-04T15:38+05:30",
+      "playlists": [
+        "Shorts",
+        "ocean and deep-sea mysteries"
+      ]
     },
     {
       "date": "2026-12-04T13:37:20+05:30",
@@ -716,6 +720,28 @@
       },
       "item_id": "20261204-133011-short",
       "story": "science_behind",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true
+    },
+    {
+      "date": "2026-12-04T15:38:38+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "4 Bizarre Weather Phenomena That Look Like CGI",
+      "title": "4 Weather Events That Look Like CGI",
+      "subject": "catatumbo lightning",
+      "category": "general mind-blowing facts",
+      "youtube_id": "TpD-BGSYPK4",
+      "facebook_id": "1696910091894889",
+      "publish_at": "2026-12-04T19:20:00+05:30",
+      "ab_titles": [
+        "Nature's Most Unreal Weather Moments"
+      ],
+      "duration": 103.6,
+      "item_id": "20261204-153051-short",
+      "story": "five_things",
       "kind": "general",
       "log_pending": true,
       "playlist_pending": true

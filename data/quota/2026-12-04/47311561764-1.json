@@ -1,0 +1,57 @@
+{
+  "day": "2026-12-04",
+  "run": "47311561764-1",
+  "used": 153,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-04T10:08:27+00:00",
+      "note": "4 Weather Events That Look Like CGI #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-04T10:08:30+00:00",
+      "note": "TpD-BGSYPK4"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-04T10:08:39+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-04T10:08:39+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-04T10:08:40+00:00",
+      "note": "ocean and deep-sea mysteries"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-04T10:08:41+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-04T10:08:41+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

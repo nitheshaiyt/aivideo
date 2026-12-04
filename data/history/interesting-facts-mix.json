@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 3,
+  "category_index": 4,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -969,6 +969,42 @@
       "playlist_pending": true,
       "item_id": "20261204-133011-short",
       "date": "2026-12-04T13:37:20+05:30"
+    },
+    {
+      "topic": "4 Bizarre Weather Phenomena That Look Like CGI",
+      "title": "4 Weather Events That Look Like CGI",
+      "category": "general mind-blowing facts",
+      "hook": "NATURE IS FAKE CGI",
+      "subject": "catatumbo lightning",
+      "score": 8.15,
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "short",
+      "duration": 103.6,
+      "keywords": [
+        "bizarre weather",
+        "weather phenomena",
+        "green thunder",
+        "ball lightning",
+        "fire whirls",
+        "mammatus clouds",
+        "weird nature",
+        "mind blowing facts",
+        "CGI weather",
+        "meteorology"
+      ],
+      "publish_at": "2026-12-04T19:20:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "TpD-BGSYPK4",
+      "facebook_id": "1696910091894889",
+      "ab_titles": [
+        "Nature's Most Unreal Weather Moments"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261204-153051-short",
+      "date": "2026-12-04T15:38:38+05:30"
     }
   ]
 }

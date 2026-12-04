@@ -23,7 +23,8 @@
   "a7d67368440f",
   "267de6fc35b5",
   "2ba579601316",
-  "ccb2d4429d7d"
+  "ccb2d4429d7d",
+  "6a40688bc28f"
  ],
  "recent": [
   {
@@ -313,6 +314,18 @@
     "accessory": "collar"
    },
    "seed": "The Mind-Blowing Geology of the Eye of Africa|2026-12-04T13:"
+  },
+  {
+   "fp": "6a40688bc28f",
+   "look": {
+    "skin": "#F6C9A7",
+    "hair": "#D9A441",
+    "hair_style": "spiky",
+    "shirt": "#00B0FF",
+    "pants": "#283149",
+    "accessory": "scarf"
+   },
+   "seed": "4 Bizarre Weather Phenomena That Look Like CGI|2026-12-04T15"
   }
  ],
  "videos": []

@@ -150,16 +150,23 @@
     "winner": "A"
   },
   "TO6hsWqSC0U": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "What If a Living Parasite Replaced Your Tongue? #Shorts",
     "title_b": "The Horror Movie Parasite That Steals a Fish's Tongue",
     "views_a": 144,
     "rate_a": 24.0,
-    "swapped_at": "2026-12-04T03:23:27.761501+00:00"
+    "swapped_at": "2026-12-04T03:23:27.761501+00:00",
+    "rate_b": 104.66666666666667,
+    "winner": "B"
   },
   "7z1dRa-RVSA": {
     "phase": "A",
     "title_a": "Why Dinosaur Sounds Is Catch 22's Boldest Album #Shorts",
     "title_b": "The Surprising History of Catch 22's Dinosaur Sounds"
+  },
+  "ohmsCv9gjQg": {
+    "phase": "A",
+    "title_a": "Can a Sperm Whale Click Kill You Faster Than a Rocket? #Shorts",
+    "title_b": "Whale Click vs Saturn V: Which Sound Actually Kills?"
   }
 }
