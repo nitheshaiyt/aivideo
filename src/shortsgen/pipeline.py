@@ -41,7 +41,7 @@ def _collect_emojis(obj) -> list[str]:
     elif isinstance(obj, list):
         for x in obj:
             out += _collect_emojis(x)
-    return [e for e in out if not e.startswith(IMG_PREFIX)]
+    return [e for e in out if not e.startswith(IMG_PREFIX) and not e.startswith("draw:")]
 
 
 def _rate_str(pct: int) -> str:
@@ -99,40 +99,80 @@ def scene_prosody(sc: dict, rate: str, pitch: str, settings: dict) -> tuple[str,
             max(gap, pause))
 
 
+def _is_offline(engine) -> bool:
+    return ":" in str(engine or "")
+
+
+def _voice_pass(scenes: list[dict], workdir: Path, settings: dict, rate: str) -> tuple[float, list[int]]:
+    """One pass over all scenes with the narrator voice only (fix-6: one voice for the whole video).
+    Returns (total seconds, indexes of scenes the locked voice could not voice)."""
+    from .tts import VoiceUnavailable
+    narrator = settings.get("voice", "en-US-BrianMultilingualNeural")
+    pitch0 = settings.get("voice_pitch", "+0Hz")
+    total, failed = 0.0, []
+    for i, sc in enumerate(scenes):
+        r, pitch, sc["gap"] = scene_prosody(sc, rate, pitch0, settings)
+        try:
+            res = synthesize(sc["text"], workdir / f"tts_{i:03d}.mp3", narrator, r, pitch)
+        except VoiceUnavailable:
+            failed.append(i)
+            continue
+        sc["audio"], sc["audio_duration"], sc["words_rel"], sc["voice"] = res["path"], res["duration"], res["words"], narrator
+        sc["tts_engine"] = res.get("voice", narrator)
+        total += res["duration"] + sc["gap"]
+    return total, failed
+
+
 def voice_scenes(scenes: list[dict], workdir: Path, settings: dict, rate: str) -> float:
+    """fix-6: ONE consistent narrator voice for the whole video.
+    Character 'speaker' lines keep their speech bubbles, but the audio is always the narrator voice (the old
+    per-character voices made the voice change mid-video). If the narrator voice fails on some line, the WHOLE
+    narration is re-voiced in one fallback voice (next similar edge voice, else the offline voice) - never a mix."""
+    from .tts import lock_voice, locked_voice, voice_chain
+    narrator = settings.get("voice", "en-US-BrianMultilingualNeural")
+    if not locked_voice():
+        lock_voice(narrator)
+    total, failed = _voice_pass(scenes, workdir, settings, rate)
+    engines = {str(sc.get("tts_engine")) for i, sc in enumerate(scenes) if i not in failed}
+    if not failed and len(engines) <= 1:
+        return total
+    # something switched voice (locked voice failed, or edge-tts went offline part-way): redo everything in ONE voice
+    current = locked_voice()
+    candidates = []
+    for v in voice_chain(narrator):
+        if v != current and v not in engines:
+            candidates.append(v)
+    offline_only = any(_is_offline(e) for e in engines) and not failed
+    log.warning("Narration is not in one voice (engines=%s, failed lines=%s) - re-voicing all %d scenes in one voice",
+                sorted(engines), failed, len(scenes))
+    if not offline_only:
+        for v in candidates[:2]:
+            lock_voice(v)
+            total, failed = _voice_pass(scenes, workdir, settings, rate)
+            engines = {str(sc.get("tts_engine")) for i, sc in enumerate(scenes) if i not in failed}
+            if not failed and engines == {v}:
+                log.info("Whole narration re-voiced with fallback voice %s", v)
+                return total
+    # last resort: the offline voice for every scene
+    from .tts import offline_synthesize
+    lock_voice("offline", offline=True)
     total = 0.0
     for i, sc in enumerate(scenes):
-        voice, pitch = voice_for(sc.get("speaker"), settings)
-        r, pitch, sc["gap"] = scene_prosody(sc, rate, pitch, settings)
-        try:
-            res = synthesize(sc["text"], workdir / f"tts_{i:03d}.mp3", voice, r, pitch)
-        except RuntimeError:
-            if voice == settings.get("voice", "en-US-BrianMultilingualNeural"):
-                raise
-            log.warning("character voice %s failed; using the narrator voice", voice)
-            res = synthesize(sc["text"], workdir / f"tts_{i:03d}.mp3", settings.get("voice", "en-US-BrianMultilingualNeural"), r,
-                             settings.get("voice_pitch", "+0Hz"))
-        sc["audio"], sc["audio_duration"], sc["words_rel"], sc["voice"] = res["path"], res["duration"], res["words"], voice
-        sc["tts_engine"] = res.get("voice", voice)
-        total += res["duration"] + sc["gap"]
-    offline = [":" in str(sc.get("tts_engine")) for sc in scenes]
-    if any(offline) and not all(offline):
-        # edge-tts died part-way: re-voice everything offline so the whole video has one consistent voice
-        from .tts import offline_synthesize
-        log.warning("Mixed TTS engines - re-voicing all %d scenes with the offline voice for consistency", len(scenes))
-        total = 0.0
-        for i, sc in enumerate(scenes):
-            res = offline_synthesize(sc["text"], workdir / f"tts_{i:03d}.mp3", sc.get("voice") or settings.get("voice", ""), rate)
-            sc["audio"], sc["audio_duration"], sc["words_rel"], sc["tts_engine"] = res["path"], res["duration"], res["words"], res["voice"]
-            total += res["duration"] + sc.get("gap", settings.get("scene_gap_seconds", 0.12))
+        res = offline_synthesize(sc["text"], workdir / f"tts_{i:03d}.mp3", narrator, rate)
+        sc["audio"], sc["audio_duration"], sc["words_rel"], sc["tts_engine"] = res["path"], res["duration"], res["words"], res["voice"]
+        sc["voice"] = narrator
+        total += res["duration"] + sc.get("gap", settings.get("scene_gap_seconds", 0.12))
+    log.info("Whole narration re-voiced with the offline voice")
     return total
 
 
+MIN_MANUAL_SECONDS = 10.0       # a hook + one line + the call to action; anything shorter cannot be a video
+
+
 def clamp_seconds(seconds: float, mode: str, settings: dict) -> float:
-    cfg = settings["short" if mode == "short" else "long"]
-    lo, hi = (cfg.get("min_seconds", 60), cfg.get("max_seconds", 110)) if mode == "short" else \
-             (cfg.get("min_seconds", 300), cfg.get("max_seconds", 480))
-    return float(max(lo, min(hi, float(seconds))))
+    """fix-6: a manual length is honoured as asked - no channel window (a 20 s Short or a 15 min video are fine).
+    Only a technical floor applies. Scheduled runs never pass `seconds` and keep the 60-110 s / 5-8 min windows."""
+    return float(max(MIN_MANUAL_SECONDS, float(seconds)))
 
 
 def duration_window(mode: str, settings: dict, seconds: float | None = None) -> tuple[float, float]:
@@ -140,10 +180,10 @@ def duration_window(mode: str, settings: dict, seconds: float | None = None) -> 
     cfg = settings["short" if mode == "short" else "long"]
     lo, hi = (cfg.get("min_seconds", 60), cfg.get("max_seconds", 110)) if mode == "short" else \
              (cfg.get("min_seconds", 300), cfg.get("max_seconds", 480))
+    if seconds:                     # manual length: aim at the requested length itself (+/- 8 %)
+        return float(seconds) * 0.92, float(seconds) * 1.08
     if mode == "short":
         hi -= 1.5
-    if seconds:
-        return max(lo, seconds * 0.9), min(hi, seconds * 1.1)
     return float(lo), float(hi)
 
 
@@ -220,7 +260,7 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         visual_mode: str | None = None, theme: str | None = None, fmt: str | None = None,
         seconds: float | None = None, post: str = "direct", publish_at: str | None = None, slot: dict | None = None,
         niche_obj: dict | None = None, series: str | None = None, part: int | None = None, make_clips: bool | None = None,
-        manual: bool = False, calendar_entry: dict | None = None) -> dict:
+        manual: bool = False, calendar_entry: dict | None = None, source_links: list[str] | None = None) -> dict:
     """post: 'direct' (upload now / scheduled), 'verify' (store privately + Telegram + dashboard Approve & post),
     'none' (render only)."""
     settings = load_settings()
@@ -253,7 +293,23 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
     forced = topic
     if series and part and part > 1 and not forced:
         forced = f"{series} - Part {part}" + (f" (continues '{prev_part['title']}')" if prev_part else "")
+    user_sources = None
+    links_in = list(source_links or [])           # fix-6: manual source links (NOT the series links above)
+    if links_in:                                     # fix-6: manual run with source links -> script grounded in them
+        from .sources import fetch_sources
+        user_sources = fetch_sources(links_in)
+        if not forced and user_sources.get("titles"):
+            forced = re.sub(r"\s+[-|–]\s+(Wikipedia|YouTube|Reddit).*$", "", user_sources["titles"][0]).strip() or None
+            log.info("Topic taken from the first readable link: %r", forced)
     t = writer.pick_topic(niche, history, settings, mode, forced_topic=forced, fmt=fmt)
+    if user_sources and user_sources.get("context"):
+        t["user_sources"] = user_sources
+        t["context"] = ("SOURCES PROVIDED BY THE USER (the script must be based on these; do not add facts that "
+                        "contradict them or invent details they do not support):\n" + user_sources["context"]
+                        + ("\n\nOther background:\n" + t["context"] if t.get("context") else ""))
+        t["sources"] = list(dict.fromkeys(links_in + (t.get("sources") or [])))
+        r = t.get("research") or {}
+        t["research"] = {**r, "found": True}
     fitted = F.fit_format(fmt, t.get("kind") or "general", fmt_explicit, mode)
     if fitted != fmt:
         log.info("Format %s does not suit a %s topic (%r) - using %s", fmt, t.get("kind"), t["topic"], fitted)
@@ -275,8 +331,11 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         log.warning("sheets ignored: %s", e)
     from .factcheck import FactCheckError, check
     for attempt in range(2):
-        if seconds:                               # manual length is kept inside the channel's window
+        if seconds:                               # manual length: honoured as asked (no 60-110 s / 5-8 min window)
             seconds = clamp_seconds(seconds, mode, settings)
+            if mode == "short" and seconds > 180:
+                log.warning("Requested %.0fs Short is longer than YouTube's 3-minute Shorts limit - it will be a "
+                            "normal (vertical) video on YouTube", seconds)
         try:
             script = writer.write_short(t, niche, settings, fmt, seconds) if mode == "short" else \
                 writer.write_long(t, niche, settings, max_sections, fmt, seconds)
@@ -348,8 +407,9 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         try:                                   # item 9: new look every video, never a repeated combination
             from .cast import apply_style_sheet, choose as choose_cast
             roles = sorted({str(c.get("role") or "narrator") for sp in specs for c in (sp.get("characters") or [])})
+            main_set = next((s.get("bg") for s in specs if s.get("bg")), None)
             cast = choose_cast(roles or ["narrator"], f"{script['topic']}|{now_ist().isoformat()}",
-                               sheet=sheets.get("character"), record=record_history)
+                               sheet=sheets.get("character"), record=record_history, env=main_set)
             if cast:
                 anim_theme.d["cast"] = {k: v for k, v in cast.items() if not k.startswith("_")}
                 log.info("Cast look %s%s", cast.get("_fingerprint"), f" (sheet {cast['_sheet']})" if cast.get("_sheet") else "")
@@ -488,13 +548,18 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
     # 8) post
     results: dict = {}
     item_id = f"{stamp}-{mode}"
+    preview = None
+    if upload and post != "none":
+        from .previews import make_preview           # fix-6: small JPEG preview for the dashboard
+        preview = make_preview(thumb, item_id)
     if not upload or post == "none":
         results = {"skipped": "no-upload mode"}
     elif post == "verify":
         from . import store
         rec = store.put("approval", item_id, {"mode": mode, "meta": meta, "duration": duration, "title": script["title"],
+                                              "preview": preview, "style": anim_theme.name if anim_theme is not None else None,
                                               "niche": niche["niche"], "format": fmt, "publish_at": publish_at,
-                                              "history": {**_history_entry(script, mode, duration, fmt, niche, None), "item_id": item_id},
+                                              "history": {**_history_entry(script, mode, duration, fmt, niche, None), "item_id": item_id, "preview": preview},
                                               "created": now_ist().isoformat(timespec="seconds")},
                         [final_out] + ([thumb] if thumb else []))
         results = {"pending_approval": rec["id"]}
@@ -550,13 +615,15 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         log.error("All uploads failed (%s); NOT recording topic in history", failed_uploads)
         record_history = False
     if record_history and post != "verify":
-        entry = {**_history_entry(script, mode, duration, fmt, niche, results, publish_at), "item_id": item_id}
+        entry = {**_history_entry(script, mode, duration, fmt, niche, results, publish_at), "item_id": item_id,
+                 "preview": preview, "style": anim_theme.name if anim_theme is not None else None}
         writer.advance_category(history, niche)
         record(niche["niche"], history, entry)
         log.info("History updated: %s", entry["title"])
     elif record_history and post == "verify":   # reserve the topic so nothing else picks it while waiting
         writer.advance_category(history, niche)
-        record(niche["niche"], history, {**_history_entry(script, mode, duration, fmt, niche, None), "pending": item_id})
+        record(niche["niche"], history, {**_history_entry(script, mode, duration, fmt, niche, None), "pending": item_id,
+                                         "preview": preview})
 
     summary = {"mode": mode, "niche": niche["niche"], "niche_provider": niche.get("provider", "default"), "format": fmt,
                "topic": script["topic"], "title": script["title"], "duration": round(duration, 2),
@@ -585,6 +652,11 @@ def _hero(scenes) -> str:
         for o in sp.get("objects") or []:
             e = o.get("emoji") if isinstance(o, dict) else None
             if isinstance(e, str) and e.startswith(IMG_PREFIX):
+                return e
+    for sc in scenes[1:]:                              # a drawn prop of the subject (Tetris pieces) beats an emoji
+        for o in (sc.get("anim") or {}).get("objects") or []:
+            e = o.get("emoji") if isinstance(o, dict) else None
+            if isinstance(e, str) and e.startswith("draw:") and not e.startswith("draw:badge:"):
                 return e
     # otherwise the most frequent *specific* emoji in the video (generic symbols like sparkles make weak thumbnails)
     from collections import Counter

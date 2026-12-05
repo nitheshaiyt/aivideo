@@ -46,6 +46,8 @@ def main() -> int:
     ap.add_argument("--music", help="path to a CC0 music file instead of the original synth")
     ap.add_argument("--clean", action="store_true", help="delete large temp files after rendering")
     ap.add_argument("--visual-mode", choices=["animated", "images"])
+    ap.add_argument("--links", default="", help="manual: one or more source links (articles/posts/videos), separated by "
+                                                "spaces, commas or new lines - the script is written from them")
     ap.add_argument("--theme", help="flat-cartoon | neon-space | vintage-history | auto | ai-cartoon (manual only)")
     args = ap.parse_args()
 
@@ -59,8 +61,10 @@ def main() -> int:
     if args.scheduled:
         summary = runner.scheduled(args.mode, upload=upload, dry=not record)
     elif args.manual:
+        from shortsgen.sources import parse_links
         summary = runner.manual(args.mode, args.niche, args.topic, args.theme, args.format, args.seconds,
-                                args.post if upload else "none", trend=args.trend)
+                                args.post if upload else "none", trend=args.trend,
+                                links=parse_links(args.links or os.getenv("IN_LINKS", "")))
     else:
         summary = pipeline.run(mode=args.mode, niche_override=args.niche, topic=args.topic, upload=upload,
                                record_history=record, out=args.out, max_sections=args.max_sections, sfx=args.sfx,

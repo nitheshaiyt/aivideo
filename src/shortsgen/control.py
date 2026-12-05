@@ -119,3 +119,78 @@ def sheet_images(sheet: dict | None) -> list[Path]:
     return out
 
 
+
+
+# ------------------------------------------------------------------ fix-6: style schedule (per-day styles)
+RENDER_STYLES = {
+    "stickman": "Stickman",
+    "paper-cut": "Paper-cut",
+    "clay": "Claymation",
+}
+STYLE_ALIASES = {"stick": "stickman", "stick-man": "stickman", "papercut": "paper-cut", "paper": "paper-cut",
+                 "claymation": "clay", "clay-mation": "clay"}
+
+
+def norm_style(s) -> str | None:
+    n = str(s or "").strip().lower().replace("_", "-").replace(" ", "-")
+    n = STYLE_ALIASES.get(n, n)
+    return n if n in RENDER_STYLES else None
+
+
+def style_rules(now: datetime | None = None) -> list[dict]:
+    """Live style rules from data/control/control.json ("style_schedule": {"rules": [...]}).
+    A rule: {"id", "style", "dates": ["YYYY-MM-DD", ...], "weekdays": [0-6 Mon-Sun], "shorts": n, "from", "until"}.
+    'until' is exclusive, like schedule presets (the rule expires by itself)."""
+    rules = ((load().get("style_schedule") or {}).get("rules")) or []
+    out = []
+    for r in rules:
+        if not isinstance(r, dict) or not norm_style(r.get("style")):
+            continue
+        if not _live(r, now):
+            continue
+        out.append({**r, "style": norm_style(r.get("style"))})
+    return out
+
+
+def _rule_on(rule: dict, day: date) -> bool:
+    ds = day.isoformat()
+    if rule.get("from") and ds < str(rule["from"])[:10]:
+        return False
+    if rule.get("until") and ds >= str(rule["until"])[:10]:
+        return False
+    dates = [str(d)[:10] for d in rule.get("dates") or []]
+    wds = [int(w) for w in rule.get("weekdays") or [] if str(w).isdigit()]
+    if dates or wds:
+        return ds in dates or day.weekday() in wds
+    return True                                   # no day filter: every day inside from..until
+
+
+def style_slots_for_day(day: date, shorts_per_day: int, now: datetime | None = None) -> dict[int, str]:
+    """{slot number: style} for the Shorts of `day`. Rules are applied in saved order; each rule claims up to its
+    `shorts` slots, starting from slot 1, skipping slots already claimed. Never more than the day's Shorts."""
+    claimed: dict[int, str] = {}
+    for r in style_rules(now):
+        if not _rule_on(r, day):
+            continue
+        n = max(0, int(r.get("shorts", 1) or 0))
+        for slot in range(1, shorts_per_day + 1):
+            if n <= 0:
+                break
+            if slot in claimed:
+                continue
+            claimed[slot] = r["style"]
+            n -= 1
+    return claimed
+
+
+def style_for_slot(slot: dict, mode: str, now: datetime | None = None) -> str | None:
+    """Style scheduled for this scheduled slot (Shorts only), or None for the usual style."""
+    if mode != "short":
+        return None
+    try:
+        day = date.fromisoformat(str(slot["date"])[:10])
+        spd = counts(datetime.combine(day, datetime.min.time(), C.IST))["shorts_per_day"]
+        return style_slots_for_day(day, spd, datetime.combine(day, datetime.min.time(), C.IST)).get(int(slot["slot"]))
+    except Exception as e:                        # never stop a scheduled video over a style rule
+        log.warning("style schedule ignored: %s", e)
+        return None

@@ -60,6 +60,15 @@ def scheduled(mode: str, upload: bool = True, dry: bool = False) -> dict:
                   calendar_entry=entry)
         if kw.get("theme") == pipeline.AI_STYLE:      # never for automated runs
             kw["theme"] = None
+    if mode == "short" and not kw.get("theme"):
+        try:                                   # fix-6: dashboard style schedule (e.g. 1 Stickman Short on selected days)
+            from .control import style_for_slot
+            st = style_for_slot(slot, mode)
+            if st:
+                kw["theme"] = st
+                log.info("Style schedule: slot %s #%s uses the %s style", slot["date"], slot["slot"], st)
+        except Exception as e:
+            log.warning("style schedule ignored: %s", e)
     try:
         summary = _retrying(kw, int(settings.get("retry", {}).get("attempts", 2)))
     except Exception as e:
@@ -91,11 +100,11 @@ def _maybe_clip_slot(slot, settings) -> dict | None:
 
 
 def manual(mode: str, niche: str | None, topic: str | None, theme: str | None, fmt: str | None, seconds: float | None,
-           post: str, trend: bool = False) -> dict:
+           post: str, trend: bool = False, links: list[str] | None = None) -> dict:
     """Dashboard trigger. post = direct | verify. niche '' = default pool; trend=True = pick a viral news topic."""
     settings = load_settings()
     kw = dict(mode=mode, niche_override=niche or None, topic=topic or None, theme=theme or None, fmt=fmt or None,
-              seconds=seconds or None, post=post, manual=True, upload=True, record_history=True)
+              seconds=seconds or None, post=post, manual=True, upload=True, record_history=True, source_links=links or None)
     if trend:
         import os
         os.environ["TREND_FORCE"] = "1"

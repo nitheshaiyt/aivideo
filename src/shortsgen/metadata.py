@@ -80,8 +80,9 @@ def first_comment(script: dict, mode: str) -> str:
         q = m[0].strip() if m else "Which fact surprised you the most?"
     extra = {"quiz": " Drop your score: 0, 1, 2 or 3?", "myth_fact": " Which myth did you believe?",
              "top_list": " What should have been number 1?"}.get(script.get("format"), "")
-    tail = "\n\n\U0001F514 Subscribe for a new mind-blowing fact every few hours!" if mode in ("short", "clip") else \
-        "\n\n\U0001F514 Subscribe - new deep dives every Sunday, Wednesday and Friday!"
+    # no posting-frequency promise (the schedule can change from the dashboard)
+    tail = "\n\n\U0001F514 Subscribe for more mind-blowing facts!" if mode in ("short", "clip") else \
+        "\n\n\U0001F514 Subscribe for more deep dives like this!"
     return f"\U0001F447 {q}{extra}{tail}"
 
 

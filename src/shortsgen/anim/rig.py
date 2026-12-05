@@ -20,8 +20,19 @@ AA = dict(AntiAlias=True)
 POSES = ["idle", "point", "wave", "walk", "shrug", "gasp", "think", "cheer", "present", "hold"]
 EXPRESSIONS = ["happy", "surprised", "worried", "thinking"]
 ROLES = ["narrator", "scientist", "explorer", "kid", "astronaut", "diver", "doctor", "engineer",
-         "king", "pharaoh", "roman", "knight", "pirate", "caveman", "viking"]
-ROLE_ALIASES = {"host": "narrator", "presenter": "narrator", "teacher": "narrator", "person": "narrator",
+         "king", "pharaoh", "roman", "knight", "pirate", "caveman", "viking",
+         # fix-6: modern / everyday roles so the outfit fits the topic (no lab coat in a video about Tetris)
+         "gamer", "chef", "athlete", "businessperson", "teacher", "farmer"]
+ENERGETIC = {"cheer", "gasp"}
+ROLE_ALIASES = {"host": "narrator", "presenter": "narrator", "person": "narrator", "professor_teacher": "teacher",
+                "tutor": "teacher", "lecturer": "teacher", "librarian": "teacher", "player": "gamer", "streamer": "gamer",
+                "programmer": "gamer", "coder": "gamer", "developer": "gamer", "hacker": "gamer", "youtuber": "gamer",
+                "cook": "chef", "baker": "chef", "waiter": "chef", "sportsman": "athlete", "sportsperson": "athlete",
+                "footballer": "athlete", "runner": "athlete", "cricketer": "athlete", "coach": "athlete",
+                "businessman": "businessperson", "businesswoman": "businessperson", "ceo": "businessperson",
+                "manager": "businessperson", "entrepreneur": "businessperson", "banker": "businessperson",
+                "investor": "businessperson", "office_worker": "businessperson", "lawyer": "businessperson",
+                "farmhand": "farmer", "villager": "farmer",
                 "researcher": "scientist", "professor": "scientist", "chemist": "scientist", "biologist": "scientist",
                 "archaeologist": "explorer", "adventurer": "explorer", "traveler": "explorer", "child": "kid",
                 "student": "kid", "girl": "kid", "boy": "kid", "cosmonaut": "astronaut", "nurse": "doctor",
@@ -80,6 +91,14 @@ def viseme(words: list[dict], t: float) -> tuple[float, float]:
 
 
 # ----------------------------------------------------------------------------- IK
+def _polyline(pts):
+    p = skia.Path()
+    p.moveTo(*pts[0])
+    for q in pts[1:]:
+        p.lineTo(*q)
+    return p
+
+
 def ik2(sx, sy, tx, ty, l1, l2, bend):
     """Two-bone IK. Returns elbow (ex, ey) and the clamped end point. bend=+1/-1 picks the elbow side."""
     dx, dy = tx - sx, ty - sy
@@ -100,7 +119,8 @@ def outfit_for(role: str, rng: random.Random, pal: dict) -> dict:
     o = dict(skin=skin, hair=hair, hair_style=rng.choice(["short", "spiky", "bob", "curly", "bun"]),
              shirt=pal.get("primary", "#3D5AFE"), pants="#2E3A59", shoes="#2B2B2B", hat=None, coat=None,
              beard=None, prop=None, head=1.0, scale=1.0, goggles=False, helmet=False, mask=False,
-             collar=None, sash=None, cape=None, backpack=None, stripes=None, belt=None, eyepatch=False)
+             collar=None, sash=None, cape=None, backpack=None, stripes=None, belt=None, eyepatch=False,
+             tie=None, apron=None, headband=None, glasses=False, headphones=None)
     if role == "narrator":
         o.update(shirt=pal.get("primary", "#3D5AFE"), pants="#283149", hair_style=rng.choice(["short", "spiky", "bob"]),
                  collar="#FFFFFF")
@@ -140,6 +160,25 @@ def outfit_for(role: str, rng: random.Random, pal: dict) -> dict:
     elif role == "caveman":
         o.update(shirt="#A1764B", pants="#A1764B", shoes=None, hair_style="curly", beard="full", prop="club",
                  stripes="#7A5230", hair="#4A3B33")
+    elif role == "gamer":
+        o.update(shirt=rng.choice(["#5E35B1", "#263238", "#00897B", "#C2185B"]), pants="#37474F", shoes="#ECEFF1",
+                 headphones=rng.choice(["#212121", "#E53935", "#29B6F6"]), glasses=rng.random() < 0.4,
+                 hair_style=rng.choice(["short", "spiky", "curly", "bob"]))
+    elif role == "chef":
+        o.update(shirt="#FAFAFA", pants="#424242", shoes="#2B2B2B", hat="toque", apron="#FFFFFF", collar="#E53935",
+                 prop="spoon")
+    elif role == "athlete":
+        o.update(shirt=rng.choice(["#E53935", "#1E88E5", "#43A047", "#FB8C00"]), pants="#263238", shoes="#FFFFFF",
+                 headband="#FFFFFF", stripes=None, hair_style=rng.choice(["short", "spiky", "bun"]), prop="ball")
+    elif role == "businessperson":
+        o.update(shirt="#FFFFFF", coat=rng.choice(["#263238", "#37474F", "#283593"]), pants="#263238", shoes="#3E2723",
+                 tie=rng.choice(["#C62828", "#1565C0", "#6A1B9A"]), hair_style=rng.choice(["short", "bob", "bun"]),
+                 prop="briefcase")
+    elif role == "teacher":
+        o.update(shirt=pal.get("primary", "#3D5AFE"), coat=rng.choice(["#8D6E63", "#5D4037", "#607D8B"]), pants="#37474F",
+                 glasses=True, hair_style=rng.choice(["bun", "short", "bob", "curly"]), prop="book")
+    elif role == "farmer":
+        o.update(shirt="#D84315", stripes="#FFAB91", pants="#1565C0", shoes="#5D4037", hat="straw", belt="#5D4037")
     elif role == "viking":
         o.update(shirt="#6D4C41", pants="#4E342E", hat="viking", beard="full", hair=rng.choice(["#D9A441", "#A23E2B"]),
                  belt="#3E2723", prop="axe", collar="#9E9E9E")
@@ -171,6 +210,9 @@ class Character:
         self.hand_R = (0.0, 0.0)
         self.hand_L = (0.0, 0.0)
         self.head_top = (0.0, -1.0)
+        self.beats: list[float] = []          # scene-local times of stressed words (nods / beat gestures)
+        self.talking_hand = False
+        self.style = str(theme.d.get("render_style") or "default").lower()   # fix-6: stickman | paper | clay | default
 
     # -- colour
     def C(self, hexc, a=1.0) -> int:
@@ -239,25 +281,33 @@ class Character:
             J["gaze"] = (0.8, -0.5)
             J["lean"] += 3
         elif pose == "wave":
-            R = (0.30 + math.sin(t * 9) * 0.05, -0.93)
+            # three friendly waves, then the hand comes down to a relaxed open gesture
+            wv = clamp(1 - (p - 2.1) / 0.6) if p > 2.1 else 1.0
+            sw = math.sin(t * 6.5) * 0.05 * wv
+            R = (lerp(0.36, 0.30 + sw, wv), lerp(-0.52, -0.93, wv))
             J["hand_R"] = "open"
-            J["head_tilt"] += 4
+            J["head_tilt"] += 4 * wv
         elif pose == "shrug":
-            cyc = 0.5 + 0.5 * math.sin(t * 3.0)
+            cyc = math.sin(math.pi * clamp(p / 1.3)) if p > 0 else 0.0     # one shrug, then rest
+            cyc = max(cyc, 0.25 if p > 1.3 else 0.0)
             R, L = (0.30, -0.52 - cyc * 0.04), (-0.30, -0.52 - cyc * 0.04)
             J["hand_R"] = J["hand_L"] = "open"
             J["shoulder"] = -0.025 * cyc
             J["head_tilt"] += 9 * cyc
         elif pose == "gasp":
-            R, L = (0.11, -0.74), (-0.11, -0.74)
-            J["lean"] -= 6
-            J["gaze"] = (0.0, -0.2)
+            # hands to the cheeks for a beat, then down to the chest (one reaction, no hopping)
+            hk_ = clamp(1 - (p - 1.3) / 0.6) if p > 1.3 else 1.0
+            R, L = (lerp(0.15, 0.11, hk_), lerp(-0.6, -0.74, hk_)), (lerp(-0.15, -0.11, hk_), lerp(-0.6, -0.74, hk_))
+            J["lean"] -= 6 * hk_
+            J["gaze"] = (0.0, -0.2 * hk_)
         elif pose == "think":
             R, L = (0.035, -0.675), (0.10, -0.50)
             J["head_tilt"] += 7
             J["gaze"] = (0.6, -0.9)
         elif pose == "cheer":
-            R, L = (0.33, -0.96), (-0.33, -0.96)
+            # arms up once, then they come down to a happy open stance
+            up = clamp(1 - (p - 1.4) / 0.7) if p > 1.4 else 1.0
+            R, L = (lerp(0.36, 0.33, up), lerp(-0.52, -0.96, up)), (lerp(-0.3, -0.33, up), lerp(-0.5, -0.96, up))
             J["hand_R"] = J["hand_L"] = "open"
         elif pose == "present":
             R = (0.38, -0.52 + math.sin(t * 2.2) * 0.01)
@@ -275,19 +325,45 @@ class Character:
             J["hand_R"] = "mitt"
         # walking cycle (front view): alternating foot lifts, counter arm swing, body bob
         if J["walk"]:
-            ph = t * 7.0
+            ph = t * 5.2
             J["FR"] = (0.075, -max(0.0, math.sin(ph)) * 0.07)
             J["FL"] = (-0.075, -max(0.0, -math.sin(ph)) * 0.07)
             J["jump"] += abs(math.sin(ph)) * 0.018
             J["R"] = (0.165, -0.33 - math.sin(ph) * 0.05)
             J["L"] = (-0.165, -0.33 + math.sin(ph) * 0.05)
             J["lean"] += math.sin(ph) * 2.5
-        # gasp: anticipation crouch -> jump with stretch -> squash landing
-        if pose == "gasp" and p > 0:
-            J.update(self._jump(p, 0.12, 0.42, 0.07))
-        if pose == "cheer" and p > 0:
-            J.update(self._jump((p % 0.75), 0.08, 0.45, 0.06))
+        # cheer: ONE small hop at the start, then it settles (it used to hop every 0.75 s for the whole shot)
+        if pose == "cheer" and 0 < p < 1.0:
+            J.update(self._jump(p, 0.1, 0.38, 0.035))
+        self._life(J, t, p)
         return J
+
+    def _life(self, J, t, p):
+        """Natural idle life on top of any pose: nods on stressed words, a slow look-around, a free-hand beat
+        gesture while talking. All eased and small, so characters never freeze and never fidget."""
+        beats = self.beats
+        if beats:
+            # nod: a soft dip of the head ~0.1 s after a stressed word starts, fading over 0.45 s
+            k = 0.0
+            for b in beats:
+                d = t - b
+                if 0 <= d < 0.45:
+                    k = max(k, math.sin(math.pi * d / 0.45))
+                elif d < 0:
+                    break
+            J["head_tilt"] += 3.2 * k
+            J["head_nod"] = 0.012 * k
+            if self.pose in ("idle", "present", "point", "hold", "think") and self.talking_hand:
+                # the free (left) hand lifts a touch on the beat, like a speaker emphasising a word
+                lx, ly = J["L"]
+                J["L"] = (lx - 0.03 * k, ly - 0.07 * k)
+                if k > 0.25:
+                    J["hand_L"] = "open"
+        # slow look-around every few seconds (eyes lead, head follows a little)
+        look = math.sin(t * 0.55 + self.blink_ph * 2)
+        if abs(look) > 0.85 and J["gaze"] == (0.0, 0.0):
+            J["gaze"] = (0.35 * math.copysign(1, look), -0.05)
+        J["head_tilt"] += J["gaze"][0] * 2.5
 
     def _leg_k(self):
         return 1.0
@@ -324,7 +400,10 @@ class Character:
         c.scale(H * J["sx"] * self.facing, H * J["sy"])
         if alpha < 0.995:
             c.saveLayerAlpha(None, int(255 * clamp(alpha)))
-        self._body(c, J, t, mouth)
+        if self.style == "stickman":
+            self._stickman(c, J, t, mouth)
+        else:
+            self._body(c, J, t, mouth)
         if alpha < 0.995:
             c.restore()
         c.restore()
@@ -428,11 +507,22 @@ class Character:
             col = skia.Path()
             col.moveTo(-0.07, sh_y - 0.035); col.quadTo(0, sh_y + 0.04, 0.07, sh_y - 0.035); col.close()
             self.fillp(c, col, o["collar"])
+        if o.get("tie"):
+            tie = skia.Path()
+            tie.moveTo(-0.018, sh_y - 0.02); tie.lineTo(0.018, sh_y - 0.02); tie.lineTo(0.03, sh_y + 0.13)
+            tie.lineTo(0.0, sh_y + 0.17); tie.lineTo(-0.03, sh_y + 0.13); tie.close()
+            self.fillp(c, tie, o["tie"])
+        if o.get("apron"):
+            ap = skia.Path()
+            ap.addRoundRect(skia.Rect.MakeLTRB(-0.095, sh_y + 0.06, 0.095, hip_y + 0.1), 0.03, 0.03)
+            self.fillp(c, ap, o["apron"])
+            c.drawLine(-0.06, sh_y + 0.06, -0.04, sh_y - 0.03, skia.Paint(**AA, Color=self.C(o["apron"]), StrokeWidth=0.014))
+            c.drawLine(0.06, sh_y + 0.06, 0.04, sh_y - 0.03, skia.Paint(**AA, Color=self.C(o["apron"]), StrokeWidth=0.014))
         if o["backpack"] and self.role in ("explorer",):
             for side in (-1, 1):
                 c.drawLine(side * 0.08, sh_y - 0.03, side * 0.07, hip_y, skia.Paint(**AA, Color=self.C(self.shade(o["backpack"], 0.7)), StrokeWidth=0.022))
         # ---- head (with secondary lag) - drawn before arms so hands can touch the face
-        hx, hy = 0.0, -0.80 + crouch + J["shoulder"] * 0.5 - lag * 0.4
+        hx, hy = 0.0, -0.80 + crouch + J["shoulder"] * 0.5 - lag * 0.4 + J.get("head_nod", 0.0)
         c.save()
         c.translate(hx, hy + 0.13 * hk)
         c.rotate(J["head_tilt"])
@@ -460,6 +550,63 @@ class Character:
         # ---- prop in right hand
         if o["prop"] and self.pose not in ("wave", "cheer", "gasp", "shrug", "point", "think"):
             self._prop(c, o["prop"], *self._hand_R, t)
+
+    def _stickman(self, c, J, t, mouth):
+        """Stickman style (fix-6): a clean line figure - circle head with dot eyes and a simple mouth, single-stroke
+        spine, arms and legs - driven by the same pose solver (poses, nods, lip-sync) as the rich 2D rig."""
+        crouch = J["crouch"]
+        hip_y = -0.34 + crouch
+        sh_y = -0.60 + crouch + J["shoulder"]
+        ink = skia.Paint(**AA, Color=self.ink, Style=skia.Paint.kStroke_Style, StrokeWidth=0.024,
+                         StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join)
+        head_c = -0.80 + crouch + J["shoulder"] * 0.5 + J.get("head_nod", 0.0)
+        # legs
+        for side, F in ((1, J["FR"]), (-1, J["FL"])):
+            hx = side * 0.02
+            fx, fy = F[0] * 0.8, F[1] - 0.01
+            (kx, ky), _ = ik2(hx, hip_y, fx, fy, 0.17, 0.17, side)
+            c.drawPath(_polyline([(hx, hip_y), (kx, ky), (fx, fy)]), ink)
+            c.drawLine(fx - 0.015, fy + 0.005, fx + side * 0.06, fy + 0.005, ink)       # little foot
+        # spine
+        c.drawLine(0, hip_y, 0, sh_y, ink)
+        # arms
+        for side, key in ((1, "R"), (-1, "L")):
+            T = J[key]
+            (ex, ey), (wx, wy) = ik2(0, sh_y + 0.02, T[0], T[1], 0.15, 0.145, side if T[1] < sh_y + 0.1 else -side)
+            c.drawPath(_polyline([(0, sh_y + 0.02), (ex, ey), (wx, wy)]), ink)
+            if key == "R":
+                self._hand_R = (wx, wy)
+            else:
+                self._hand_L = (wx, wy)
+        # head
+        c.save()
+        c.translate(0, head_c + 0.02)
+        c.rotate(J["head_tilt"])
+        r = 0.155
+        c.drawCircle(0, -0.02, r, skia.Paint(**AA, Color=skia.ColorWHITE))
+        c.drawCircle(0, -0.02, r, ink)
+        gx, gy = J["gaze"]
+        bt = (t + self.blink_ph) % self.blink_per
+        blink = bt < 0.12
+        for side in (-1, 1):
+            ex, ey = side * 0.052, -0.05
+            if blink:
+                c.drawLine(ex - 0.018, ey, ex + 0.018, ey, ink)
+            else:
+                c.drawCircle(ex + gx * 0.012, ey + gy * 0.012, 0.017, skia.Paint(**AA, Color=self.ink))
+        op, rd = (mouth or (0.0, 0.0))[:2]
+        surprised = self.expr == "surprised" or self.pose == "gasp"
+        if op > 0.25 or surprised:
+            c.drawOval(skia.Rect.MakeLTRB(-0.03 - 0.015 * rd, 0.03 - 0.035 * max(op, 0.6 if surprised else 0),
+                                          0.03 + 0.015 * rd, 0.03 + 0.035 * max(op, 0.6 if surprised else 0)),
+                       skia.Paint(**AA, Color=self.ink))
+        elif self.expr == "worried":
+            m = skia.Path(); m.moveTo(-0.045, 0.055); m.quadTo(0, 0.02, 0.045, 0.055)
+            c.drawPath(m, ink)
+        else:
+            m = skia.Path(); m.moveTo(-0.05, 0.025); m.quadTo(0, 0.075, 0.05, 0.025)
+            c.drawPath(m, ink)
+        c.restore()
 
     def _neck(self, c):
         o = self.o
@@ -550,6 +697,11 @@ class Character:
             x0, x1 = ex - er * 0.85 * side, ex + er * 0.85 * side
             c.drawLine(x0, a if side == 1 else b, x1, b if side == 1 else a,
                        skia.Paint(**AA, Color=self.C(self.shade(o["hair"], 0.8)) if o["hair"] else self.ink, StrokeWidth=0.016, StrokeCap=skia.Paint.kRound_Cap))
+        if o.get("glasses"):
+            gp = skia.Paint(**AA, Color=self.ink, Style=skia.Paint.kStroke_Style, StrokeWidth=0.011)
+            for side in (-1, 1):
+                c.drawRoundRect(skia.Rect.MakeXYWH(side * 0.066 - 0.048, -0.058, 0.096, 0.075), 0.025, 0.025, gp)
+            c.drawLine(-0.018, -0.03, 0.018, -0.03, gp)
         if o["goggles"]:
             for side in (-1, 1):
                 g = skia.Path(); g.addCircle(side * 0.065, -0.115, 0.04)
@@ -569,7 +721,19 @@ class Character:
             mk = skia.Path(); mk.addRoundRect(skia.Rect.MakeLTRB(-0.13, -0.08, 0.13, 0.04), 0.05, 0.05)
             self.fillp(c, mk, "#80DEEA", a=0.55)
             self.limb(c, [(0.14, 0.0), (0.18, -0.05), (0.18, -0.2)], 0.022, "#FFB300")
+        if o.get("headband") and not hat:
+            c.save()
+            c.clipPath(face, True)
+            c.drawRect(skia.Rect.MakeLTRB(-0.2, -0.135, 0.2, -0.1), skia.Paint(**AA, Color=self.C(o["headband"])))
+            c.restore()
         self._hat(c, hat, lag, t)
+        if o.get("headphones") and not o["helmet"]:
+            hp_ = skia.Paint(**AA, Color=self.C(o["headphones"]), Style=skia.Paint.kStroke_Style, StrokeWidth=0.022,
+                             StrokeCap=skia.Paint.kRound_Cap)
+            c.drawArc(skia.Rect.MakeLTRB(-0.19, -0.24, 0.19, 0.12), 190, 160, False, hp_)
+            for side in (-1, 1):
+                cup = skia.Path(); cup.addRoundRect(skia.Rect.MakeXYWH(side * 0.178 - 0.03, -0.05, 0.06, 0.09), 0.025, 0.025)
+                self.fillp(c, cup, o["headphones"])
         if o["helmet"]:
             hp = skia.Path(); hp.addCircle(0, -0.01, 0.24)
             c.drawPath(hp, skia.Paint(**AA, Color=self.C("#B3E5FC", 0.28)))
@@ -684,6 +848,20 @@ class Character:
             tc = skia.Path(); tc.moveTo(-0.26, 0.02); tc.quadTo(-0.15, -0.2, 0, -0.14); tc.quadTo(0.15, -0.2, 0.26, 0.02); tc.quadTo(0, -0.04, -0.26, 0.02)
             self.fillp(c, tc, "#212121")
             c.drawCircle(0, -0.07, 0.03, skia.Paint(**AA, Color=skia.ColorWHITE))
+        elif hat == "toque":
+            b = skia.Path(); b.addRoundRect(skia.Rect.MakeLTRB(-0.15, -0.06, 0.15, 0.02), 0.02, 0.02)
+            top = skia.Path()
+            for dx, dy, r in ((-0.09, -0.12, 0.08), (0.0, -0.16, 0.095), (0.09, -0.12, 0.08)):
+                top.addCircle(dx, dy, r)
+            top.addRect(skia.Rect.MakeLTRB(-0.14, -0.13, 0.14, -0.04))
+            self.fillp(c, skia.Simplify(top) or top, "#FFFFFF")
+            self.fillp(c, b, "#F5F5F5")
+        elif hat == "straw":
+            b = skia.Path(); b.addOval(skia.Rect.MakeLTRB(-0.27, -0.035, 0.27, 0.04))
+            self.fillp(c, b, "#E6C46A")
+            d = skia.Path(); d.addArc(skia.Rect.MakeLTRB(-0.15, -0.15, 0.15, 0.12), 180, 180); d.close()
+            self.fillp(c, d, "#F0D27D")
+            c.drawRect(skia.Rect.MakeLTRB(-0.15, -0.03, 0.15, -0.005), skia.Paint(**AA, Color=self.C("#C62828")))
         elif hat == "viking":
             d = skia.Path(); d.addArc(skia.Rect.MakeLTRB(-0.18, -0.17, 0.18, 0.13), 180, 180); d.close()
             for side in (-1, 1):
@@ -745,6 +923,22 @@ class Character:
             self.limb(c, [(0, 0.05), (0, -0.22)], 0.018, "#8D6E63")
             ax = skia.Path(); ax.moveTo(0, -0.2); ax.quadTo(0.1, -0.24, 0.11, -0.14); ax.quadTo(0.06, -0.15, 0, -0.14); ax.close()
             self.fillp(c, ax, "#CFD8DC")
+        elif prop == "spoon":
+            self.limb(c, [(0, 0.03), (0, -0.14)], 0.016, "#8D6E63")
+            sp_ = skia.Path(); sp_.addOval(skia.Rect.MakeLTRB(-0.03, -0.2, 0.03, -0.13))
+            self.fillp(c, sp_, "#A1887F")
+        elif prop == "ball":
+            self.circle(c, 0.02, -0.04, 0.055, "#FFFFFF")
+            c.drawArc(skia.Rect.MakeLTRB(-0.035, -0.095, 0.075, 0.015), 200, 140, False,
+                      skia.Paint(**AA, Color=self.C("#E53935"), Style=skia.Paint.kStroke_Style, StrokeWidth=0.01))
+        elif prop == "briefcase":
+            bc = skia.Path(); bc.addRoundRect(skia.Rect.MakeLTRB(-0.07, 0.02, 0.07, 0.12), 0.015, 0.015)
+            self.fillp(c, bc, "#6D4C41")
+            c.drawRect(skia.Rect.MakeLTRB(-0.07, 0.06, 0.07, 0.07), skia.Paint(**AA, Color=self.C("#4E342E")))
+        elif prop == "book":
+            bk = skia.Path(); bk.addRoundRect(skia.Rect.MakeLTRB(-0.06, -0.09, 0.05, 0.02), 0.01, 0.01)
+            self.fillp(c, bk, "#C62828")
+            c.drawRect(skia.Rect.MakeLTRB(-0.05, -0.08, 0.04, -0.065), skia.Paint(**AA, Color=self.C("#FFF8E1")))
         elif prop == "wrench":
             c.rotate(-20)
             self.limb(c, [(0, 0.04), (0, -0.14)], 0.022, "#90A4AE")

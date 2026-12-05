@@ -17,6 +17,12 @@ CDNS = ["https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/{code}.sv
         "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/{code}.svg"]
 FALLBACK = "\u2728"  # sparkles
 IMG_PREFIX = "img:"  # "img:tardigrade.photo.webp" -> a subject cutout from assets/library (see assets.py)
+DRAW_PREFIX = "draw:"  # "draw:tetris" -> a drawn prop for a named thing with no fitting emoji (see drawn.py)
+
+
+def is_special(e) -> bool:
+    """Not a Twemoji: a picture cutout or a drawn prop (never fetched from the CDN)."""
+    return isinstance(e, str) and (e.startswith(IMG_PREFIX) or e.startswith(DRAW_PREFIX))
 
 
 def emoji_codes(e: str) -> list[str]:
@@ -54,7 +60,7 @@ def fetch_svg(e: str) -> Path | None:
 
 def prefetch(emojis) -> dict[str, bool]:
     out = {}
-    for e in set(x for x in emojis if x and not str(x).startswith(IMG_PREFIX)):
+    for e in set(x for x in emojis if x and not is_special(str(x))):
         out[e] = fetch_svg(e) is not None
     fetch_svg(FALLBACK)
     missing = [e for e, ok in out.items() if not ok]
@@ -116,6 +122,13 @@ class IconBank:
         surf = skia.Surface(px, px)
         c = surf.getCanvas()
         c.clear(skia.ColorTRANSPARENT)
+        if e.startswith(DRAW_PREFIX):                 # vector prop drawn in code (Tetris pieces, server rack, badge)
+            from .drawn import draw as draw_prop
+            try:
+                draw_prop(c, e, px, font=self.theme.font("title", px * 0.3))
+            except Exception as ex:                   # never let a prop break a frame
+                log.warning("drawn prop %s failed: %s", e, ex)
+            return surf.makeImageSnapshot()
         if e.startswith(IMG_PREFIX):                  # raster cutout, fitted into the square, slightly bigger
             img = self._cutout(e) or self._cutout(IMG_PREFIX)
             if img is not None:

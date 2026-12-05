@@ -8,26 +8,111 @@ from __future__ import annotations
 
 import math
 import random
+import re
 
 import numpy as np
 import skia
 
 from .easing import clamp, lerp
+from .sets import Sets
 
 AA = dict(AntiAlias=True)
-ENVS = ["city", "ocean", "space", "forest", "jungle", "desert", "mountains", "ruins", "lab", "sky", "prehistoric"]
-ENV_ALIASES = {"underwater": "ocean", "sea": "ocean", "beach": "ocean", "woods": "forest", "rainforest": "jungle",
+ENVS = ["city", "ocean", "space", "forest", "jungle", "desert", "mountains", "ruins", "lab", "sky", "prehistoric",
+        # fix-6: everyday / modern sets so a topic never lands in an unrelated place (Tetris was shown in a lab)
+        "arcade", "home", "stadium", "kitchen", "street", "office", "classroom", "hospital", "farm", "beach", "studio",
+        "tech", "neutral"]
+INDOOR = {"lab", "arcade", "home", "kitchen", "office", "classroom", "hospital", "studio", "tech", "neutral"}
+DEFAULT_ENV = "neutral"           # unknown / unmatched set -> calm neutral backdrop (was: sky, and often lab)
+ENV_ALIASES = {"underwater": "ocean", "sea": "ocean", "deep_sea": "ocean", "reef": "ocean", "beach": "beach",
+               "seaside": "beach", "coast": "beach", "island": "beach", "woods": "forest", "rainforest": "jungle",
                "cave": "ruins", "ancient": "ruins", "temple": "ruins", "egypt": "desert", "laboratory": "lab",
-               "classroom": "lab", "clouds": "sky", "weather": "sky", "dinosaurs": "prehistoric", "volcano": "prehistoric",
-               "arctic": "mountains", "snow": "mountains", "town": "city", "street": "city", "cosmos": "space",
-               "planet": "space", "farm": "forest", "field": "forest", "body": "lab", "hospital": "lab"}
+               "science_lab": "lab", "school": "classroom", "class": "classroom", "university": "classroom",
+               "library": "classroom", "clouds": "sky", "weather": "sky", "dinosaurs": "prehistoric", "volcano": "prehistoric",
+               "arctic": "mountains", "snow": "mountains", "town": "street", "street": "street", "village": "street",
+               "neighborhood": "street", "neighbourhood": "street", "shop": "street", "market": "street", "cosmos": "space",
+               "planet": "space", "farm": "farm", "field": "farm", "countryside": "farm", "body": "hospital",
+               "hospital": "hospital", "clinic": "hospital", "medical": "hospital", "gaming": "arcade", "game": "arcade",
+               "games": "arcade", "video_game": "arcade", "gaming_room": "arcade", "arcade_room": "arcade",
+               "living_room": "home", "house": "home", "bedroom": "home", "room": "home", "stadium": "stadium",
+               "sports": "stadium", "sport": "stadium", "arena": "stadium", "gym": "stadium", "field_sports": "stadium",
+               "restaurant": "kitchen", "food": "kitchen", "cafe": "kitchen", "workplace": "office", "business": "office",
+               "bank": "office", "stage": "studio", "theater": "studio", "theatre": "studio", "concert": "studio",
+               "cinema": "studio", "tv_studio": "studio", "music": "studio", "server_room": "tech", "data_center": "tech",
+               "datacenter": "tech", "computer": "tech", "internet": "tech", "plain": "neutral", "studio_backdrop": "neutral",
+               "abstract": "neutral", "default": "neutral"}
+
+# topic words -> set (first match in this order wins; checked on the topic, then on each scene's narration)
+ENV_KEYWORDS = [
+    ("arcade", r"video ?games?|gaming|gamer|tetris|minecraft|fortnite|mario|nintendo|playstation|xbox|arcade|esports?|"
+               r"pac-?man|game ?boy|console|roblox|pok[eé]mon|zelda|joystick|speedrun"),
+    ("stadium", r"football|soccer|cricket|olympic|basketball|tennis|baseball|athlet|stadium|world cup|marathon|"
+                r"sprint|boxing|wrestl|rugby|hockey|\bf1\b|formula (?:1|one)|sports?\b|ipl\b|fifa|goalkeeper|referee"),
+    ("kitchen", r"\bfood|cook|recipe|kitchen|chef|bak(?:e|ing)|bread|pizza|chocolate|coffee|\btea\b|spice|curry|"
+                r"cheese|sugar|restaurant|\bmeal|\bdiet|fruit|vegetable|honey|noodle|rice\b|burger|ice cream|salt\b"),
+    ("tech", r"\binternet|computer|\bcloud (?:comput|infra|archit|stor|server)|server|data ?cent|software|"
+             r"\bcoding|programm|algorithm|\bai\b|artificial intelligence|machine learning|chatgpt|robot|cyber|hack|"
+             r"semiconductor|microchip|processor|\bcpu|\bgpu|wi-?fi|bitcoin|crypto|blockchain|smartphone|\bapps?\b|devops"),
+    ("hospital", r"hospital|doctor|surgeon|surgery|medicine|medical|vaccine|virus|disease|patient|nurse|heart attack|"
+                 r"cancer|\bblood|immune|antibiotic|pandemic|brain surgery"),
+    ("classroom", r"school|classroom|teacher|student|exam|homework|university|college|learn(?:ing)? |"
+                  r"alphabet|grammar|language|library|\bmath|education"),
+    ("office", r"\boffice|business|company|startup|\bceo\b|economy|stock market|money|salary|\bjob\b|career|"
+               r"meeting|brand|marketing|bank|finance|\btax|corporate|billionaire|invest"),
+    ("studio", r"\bmusic|\bsong|singer|concert|band\b|movie|film|cinema|hollywood|bollywood|actor|actress|\btv\b|"
+               r"television|\bshow\b|series|season \d|netflix|celebrit|theat(?:er|re)|stage|oscar|album|guitar|piano"),
+    ("farm", r"\bfarm|agricultur|crop|harvest|cow\b|cattle|chicken|wheat|tractor|village life|milk"),
+    ("beach", r"\bbeach|seaside|coast|surf|\bwaves?\b|island|sand\b|lighthouse|tide"),
+    ("home", r"\bhome\b|house|living room|bedroom|family|sleep|habit|daily life|everyday|household|pets?\b|\bcat\b|"
+             r"\bdog\b|furniture|clean(?:ing)?|morning routine"),
+    ("street", r"\btown|street|village|neighbou?rhood|traffic|\bshop|market|\bcar\b|bicycle|\bbus\b|road"),
+    ("space", r"\bspace\b|planet|\bstar\b|stars\b|galax|black hole|nasa|\bmoon|mars\b|astronaut|universe|comet|"
+              r"asteroid|rocket|satellite|orbit|\bsun\b|solar"),
+    ("ocean", r"\bocean|deep sea|underwater|shark|whale|octopus|coral|jellyfish|fish\b|squid|submarine|titanic"),
+    ("prehistoric", r"dinosaur|t-?rex|jurassic|prehistoric|fossil|volcano|lava|mammoth|ice age|caveman"),
+    ("desert", r"desert|sahara|egypt|pharaoh|pyramid|camel|cactus|mummy"),
+    ("ruins", r"ancient|ruins|roman|rome\b|greek|greece|temple|maya|aztec|archaeolog|empire|medieval|castle|knight|viking"),
+    ("jungle", r"jungle|rainforest|amazon|monkey|tiger|parrot|snake|frog"),
+    ("forest", r"forest|tree|woods|deer|bear\b|owl|mushroom|fungi|insect|\bant\b|bee\b|butterfl"),
+    ("mountains", r"mountain|everest|himalaya|arctic|antarctic|glacier|snow|\bice\b|polar|penguin"),
+    ("lab", r"\blab\b|laborator|experiment|scientist|chemi|atom|molecule|physics|\bdna\b|gene|quantum|cell\b|"
+            r"bacteria|microscope|element|radiation|nuclear"),
+    ("sky", r"weather|cloud\b|clouds\b|rain\b|storm|lightning|tornado|hurricane|rainbow|\bbirds?\b|flight|airplane|wind\b"),
+    ("city", r"\bcity|cities|skyscraper|metropolis|new york|tokyo|london|dubai|mumbai|urban"),
+]
+_ENV_RE = [(e, re.compile(p, re.I)) for e, p in ENV_KEYWORDS]
 
 
-def norm_env(name, default="sky") -> str:
-    n = str(name or "").lower().strip().replace(" ", "_")
+def env_for_text(text: str) -> str | None:
+    """Best-fitting set for a piece of text (topic / title / narration), or None when nothing matches."""
+    t = str(text or "")
+    if not t.strip():
+        return None
+    best, score = None, 0
+    for k, (env, rx) in enumerate(_ENV_RE):
+        n = len(rx.findall(t))
+        if n and (n > score):
+            best, score = env, n
+    return best
+
+
+def env_matches(env: str, text: str) -> bool:
+    """True when the narration / topic text gives a reason to be on this set."""
+    rx = dict(_ENV_RE).get(env)
+    return bool(rx and rx.search(str(text or "")))
+
+
+def norm_env(name, default=DEFAULT_ENV) -> str:
+    n = str(name or "").lower().strip().replace(" ", "_").replace("-", "_")
     if n in ENVS:
         return n
-    return ENV_ALIASES.get(n, default if default in ENVS else "sky")
+    if n in ENV_ALIASES:
+        return ENV_ALIASES[n]
+    for part in n.split("_"):                         # "gaming_den", "sports_arena" ...
+        if part in ENVS:
+            return part
+        if part in ENV_ALIASES:
+            return ENV_ALIASES[part]
+    return default if default in ENVS else DEFAULT_ENV
 
 
 # ----------------------------------------------------------------------------- colour helpers
@@ -243,7 +328,7 @@ def pyramid(x, base, w, h):
 
 
 # ----------------------------------------------------------------------------- the world
-class World:
+class World(Sets):
     def __init__(self, env: str, theme, W: int, H: int, seed: int = 1):
         self.env, self.th, self.W, self.H = norm_env(env), theme, W, H
         self.u = min(W, H) / 1080
@@ -266,7 +351,7 @@ class World:
         else:
             self.sky_paint = skia.Paint(Shader=skia.GradientShader.MakeLinear(
                 [skia.Point(0, 0), skia.Point(0, self.gy)], [self.P.col(top), self.P.col(bot)]))
-        if self.P.night and self.env not in ("space", "lab", "ocean"):
+        if self.P.night and self.env not in INDOOR | {"space", "ocean"}:
             self._night_stars()
         # sky + sun baked into one opaque backdrop (blitted with kSrc: ~memcpy)
         bs = skia.Surface(self.W, self.H)
@@ -295,6 +380,25 @@ class World:
         img = skia.Image.fromarray(np.ascontiguousarray(arr[y0:y1]), colorType=skia.ColorType.kRGBA_8888_ColorType,
                                    alphaType=skia.AlphaType.kPremul_AlphaType)
         self.layers.append(((img, y0), depth))
+
+    def _baked_shadow(self, img, style):
+        """(shadow image with `pad` transparent border, pad) for a static layer - computed once per layer image."""
+        cache = self.__dict__.setdefault("_shadow_cache", {})
+        key = (id(img), style)
+        if key in cache:
+            return cache[key]
+        u = self.u
+        if style == "paper":
+            dx, dy, sg, col = 10 * u, 13 * u, 2.0 * u, skia.Color(45, 32, 22, 115)
+        else:
+            dx, dy, sg, col = 5 * u, 9 * u, 12.0 * u, skia.Color(40, 28, 22, 90)
+        pad = int(max(abs(dx), abs(dy)) + 3 * sg + 4)
+        surf = skia.Surface(img.width() + 2 * pad, img.height() + 2 * pad)
+        c = surf.getCanvas()
+        c.drawImage(img, pad, pad, skia.SamplingOptions(),
+                    skia.Paint(ImageFilter=skia.ImageFilters.DropShadowOnly(dx, dy, sg, sg, col)))
+        cache[key] = (surf.makeImageSnapshot(), pad)
+        return cache[key]
 
     def X(self, f):  # layer-space x for a 0..1 fraction of the layer width
         return f * self.LW
@@ -783,10 +887,21 @@ class World:
         base_ox = -(self.LW - W) / 2
         fx, fy = cam.get("fx", W / 2), cam.get("fy", H * 0.45)
         lin = skia.SamplingOptions(skia.FilterMode.kLinear)
+        style = str(self.th.d.get("render_style") or "default").lower()
+        shadow = None
+        if style in ("paper", "clay"):           # fix-6 paper-cut / clay: each layer is a stacked cut-out with a shadow
+            u = self.u
+            shadow = (skia.ImageFilters.DropShadow(10 * u, 13 * u, 2.0 * u, 2.0 * u, skia.Color(45, 32, 22, 115))
+                      if style == "paper" else
+                      skia.ImageFilters.DropShadow(5 * u, 9 * u, 12.0 * u, 12.0 * u, skia.Color(40, 28, 22, 90)))
         for depth, kind, obj in self.items:
             ox = base_ox - px * depth
             s = 1 + (zoom - 1) * depth if depth >= 0.4 else 1.0   # far layers only pan (cheap blits)
             scaled = abs(s - 1) > 1e-3
+            baked = None
+            if shadow is not None and kind == "img":
+                baked = self._baked_shadow(obj[0], style)      # static layer: shadow rendered once, then just blitted
+            # live (animated) layers get no shadow: a per-frame drop-shadow layer costs ~140 ms
             if scaled:
                 canvas.save()
                 canvas.translate(fx, fy - py * depth)
@@ -797,6 +912,9 @@ class World:
                 canvas.translate(0, -py * depth)
             if kind == "img":
                 img, y0 = obj
+                if baked is not None:
+                    sh_img, pad = baked
+                    canvas.drawImage(sh_img, ox - pad, y0 - pad, lin)
                 if scaled:
                     canvas.drawImage(img, ox, y0, lin)
                 else:

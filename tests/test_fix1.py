@@ -41,7 +41,10 @@ def test_duration_window_and_trim():
     lo, hi = P.duration_window("short", s)
     assert lo == 60 and hi <= 110
     assert P.duration_window("long", s) == (300, 480)
-    assert P.clamp_seconds(200, "short", s) == 110 and P.clamp_seconds(30, "long", s) == 300
+    # fix-6: a manual length is honoured as asked (no 60-110 s / 5-8 min channel window), only a 10 s technical floor
+    assert P.clamp_seconds(200, "short", s) == 200 and P.clamp_seconds(30, "long", s) == 30
+    assert P.clamp_seconds(5, "short", s) == P.MIN_MANUAL_SECONDS
+    assert P.duration_window("short", s, 30) == (30 * 0.92, 30 * 1.08)
     scenes = [{"text": f"s{i}", "audio_duration": 10.0} for i in range(14)]
     scenes[5]["beat"] = "fact"
     total = P.trim_scenes(scenes, 14 * 10.12, 110)

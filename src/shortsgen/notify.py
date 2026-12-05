@@ -76,6 +76,21 @@ def send(text: str, silent: bool = False) -> None:
                          "disable_notification": "true" if silent else "false"})
 
 
+def log_channel(text: str) -> bool:
+    """Post to the PRIVATE Telegram log channel (TELEGRAM_LOG_CHAT_ID). Falls back to the main chat when the log
+    channel is not configured. Never raises."""
+    chat = os.getenv("TELEGRAM_LOG_CHAT_ID", "").strip()
+    data = {"text": text[:4000], "parse_mode": "HTML", "disable_web_page_preview": "true", "disable_notification": "true"}
+    if chat:
+        data["chat_id"] = chat
+    try:
+        r = _api("sendMessage", data)
+        return bool(r and r.get("ok"))
+    except Exception as e:
+        log.warning("log channel message failed: %s", e)
+        return False
+
+
 def esc(s) -> str:
     return html.escape(str(s or ""))
 

@@ -15,9 +15,12 @@ LIBRARY = """Scene library (choose ONE per narration scene). Every scene is draw
    "effects": ["FX", ...], "objects": [{"emoji": "E", "subject": "what it shows, plain English", "specific": true|false, "action": "hold|show|orbit|fall|grow|fly|swim|pop", "label": "optional <=3 words"}],
    "camera": "zoom_in|zoom_out|pan|shake|still", "label": "optional <=4 words on-screen"}
   1-2 characters, 0-2 effects, 0-2 objects.
-  SET  = city|ocean|space|forest|jungle|desert|mountains|ruins|lab|sky|prehistoric
-  ROLE = narrator|scientist|explorer|kid|astronaut|diver|doctor|engineer|king|pharaoh|roman|knight|pirate|caveman|viking
-  POSE = point|wave|walk|shrug|gasp|think|cheer|present|hold|idle
+  SET  = city|street|home|office|classroom|kitchen|arcade|stadium|studio|tech|hospital|farm|beach|ocean|space|forest|jungle|desert|mountains|ruins|lab|sky|prehistoric|neutral
+         (street = small town / shops; home = living room; arcade = video-game room; studio = stage for music/film/TV;
+          tech = server room for computers/internet/AI; ocean = UNDERWATER; beach = seaside; lab = science lab ONLY;
+          neutral = calm plain backdrop when no place fits)
+  ROLE = narrator|scientist|explorer|kid|astronaut|diver|doctor|engineer|king|pharaoh|roman|knight|pirate|caveman|viking|gamer|chef|athlete|businessperson|teacher|farmer
+  POSE = present|point|think|idle|hold|walk|wave|shrug|gasp|cheer   (calm poses first; gasp/cheer only for 1-2 real "wow" moments per video)
   FX   = waves|fire|explosion|plant|orbit|rain|snow|lightning|wind|fish|birds|bubbles|sparkles|embers|leaves|dust|volcano|meteor|tornado|dino|smoke|gears|dna|atom
 - title: {"text": "<=6 words", "emoji": "E", "subtitle": "optional <=4 words"}  -> ONLY for scene 1 (the hook)
 - counter: {"value": number, "prefix": "symbol only, e.g. $ or ~ (or empty)", "suffix": "unit <=2 words", "label": "optional", "emoji": "E"}  -> a specific number/statistic is said
@@ -110,7 +113,7 @@ def _num(v, default=None):
 
 
 def story_from(emoji, label="", idx=0, action="show", role="narrator", bg=None) -> dict:
-    poses = ["point", "present", "gasp", "think", "shrug", "cheer"]
+    poses = ["point", "present", "think", "present", "point", "shrug"]
     exprs = {"point": "happy", "present": "happy", "gasp": "surprised", "think": "thinking", "shrug": "worried", "cheer": "happy"}
     pose = poses[idx % len(poses)]
     sp = {"type": "story", "characters": [{"role": role, "pose": pose, "expression": exprs[pose]}],
@@ -308,7 +311,7 @@ def plan(script: dict, niche: dict, chunk: int = 14) -> tuple[list[dict], list[s
     n = len(scenes)
     specs: list[dict] = []
     ambient: list[str] = []
-    world = "sky"
+    world = "neutral"
     for c0 in range(0, n, chunk):
         part = scenes[c0:c0 + chunk]
         listing = "\n".join(f"{c0 + i + 1}. {s['text']}" for i, s in enumerate(part))
@@ -327,13 +330,19 @@ Rules:
 - Use 'story' for at least HALF of the scenes. Use data visuals (counter/bars/scale/timeline/globe/versus/process) only
   when the narration states numbers, sizes, dates, places or a comparison - and never the same data type twice in a row.
 - Pick sets, roles and props that fit the topic and era (e.g. ancient Egypt -> desert/ruins + pharaoh; deep sea ->
-  ocean + diver + fish; space -> space + astronaut + orbit; dinosaurs -> prehistoric + caveman/explorer + dino).
+  ocean + diver + fish; space -> space + astronaut + orbit; dinosaurs -> prehistoric + caveman/explorer + dino;
+  a video game such as Tetris -> arcade + gamer; food -> kitchen + chef; sport -> stadium + athlete; money/business ->
+  office + businessperson; school -> classroom + teacher; music/film/TV -> studio; computers/internet -> tech).
+  NEVER use a set, outfit or prop that has nothing to do with the sentence (no science lab for a game, no beakers
+  for a TV show). If no place fits, use "neutral".
   Keep one recurring main character (usually narrator, scientist or explorer) for continuity; add a second role when
   two sides or a historical figure appear.
 - Effects and objects must show the actual subject of the sentence (eruption -> volcano, growth -> plant, storm ->
   lightning/rain, animals -> fish/birds or the animal emoji as an object). Poses and expressions match the emotion.
 - Labels should reuse words from the narration (they pop in exactly when spoken). Keep all text short.
-- Emojis must depict the actual subject. Avoid arrow/sign/keycap emojis.
+- Emojis must depict the actual subject. Avoid arrow/sign/keycap emojis. If NO emoji truly shows a named thing
+  (a game, brand, app, person, landmark or machine), still give its exact name in "subject" with "specific": true -
+  never substitute a look-alike emoji (no brick for Tetris).
 - Also return "world": the main SET for this topic, and "ambient": 2-3 emojis for the setting.
 
 Narration scenes:
@@ -358,7 +367,7 @@ Return JSON with one spec per numbered scene; each spec carries its scene number
             if len(by_n) >= len(part) - 1 and len(raw) != len(part):   # align by scene number, not by position
                 raw = [by_n.get(i) for i in range(len(part))]
             if c0 == 0:
-                world = norm_env(data.get("world"), "sky")
+                world = norm_env(data.get("world"), "neutral")
             if not ambient:
                 ambient = [_emoji(a) for a in (data.get("ambient") or [])[:3]
                            if _emoji(a, "") and not any(ord(ch) in SCENERY for ch in a)]
@@ -389,6 +398,11 @@ Return JSON with one spec per numbered scene; each spec carries its scene number
             ems = _spec_emojis(specs[i])
             specs[i] = story_from(ems[0] if ems else None, (scenes[i].get("keywords") or [""])[0], i, bg=specs[i].get("bg"))
     apply_beats(specs, scenes)
+    try:                                   # fix-6: sets / outfits / props must fit the topic; calm pose budget
+        from .relevance import fit_plan
+        world = fit_plan(specs, script, world)
+    except Exception as e:                 # never let the check stop a video
+        log.warning("relevance check skipped: %s", e)
     from collections import Counter
     log.info("Animation plan (world=%s): %s", world, dict(Counter(s["type"] for s in specs)))
     return specs, ambient or ["\u2728"]

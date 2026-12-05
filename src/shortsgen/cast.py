@@ -34,7 +34,25 @@ ACCESSORIES = {           # rig features that already render
     "belt": {"belt": "#3E2723"},
     "mustache": {"beard": "mustache"},
     "beard": {"beard": "full"},
+    # fix-6: topic accessories (picked when the video's set calls for them, see TOPIC_ACCESSORY)
+    "headphones": {"headphones": "#212121"},
+    "apron": {"apron": "#FFFFFF"},
+    "headband": {"headband": "#FFFFFF"},
+    "tie": {"tie": "#C62828", "collar": "#FFFFFF"},
+    "glasses": {"glasses": True},
+    "hardhat": {"hat": "hardhat"},
+    "safari": {"hat": "safari", "backpack": "#8D6E63"},
+    "straw": {"hat": "straw"},
 }
+EVERYDAY = ["plain", "collar", "cap", "backpack", "scarf", "stripes", "jacket", "belt", "mustache", "beard", "glasses"]
+# the presenter's accessory follows the video's set (outfit fits the topic); random everyday look otherwise
+TOPIC_ACCESSORY = {"arcade": ["headphones", "glasses"], "tech": ["headphones", "glasses", "jacket"],
+                   "kitchen": ["apron"], "stadium": ["headband", "cap"], "office": ["tie", "jacket"],
+                   "classroom": ["glasses", "jacket", "collar"], "hospital": ["glasses", "collar"],
+                   "farm": ["straw", "belt"], "beach": ["cap", "plain"], "studio": ["jacket", "scarf", "collar"],
+                   "jungle": ["safari"], "desert": ["safari", "scarf"], "ruins": ["safari", "backpack"],
+                   "mountains": ["backpack", "scarf"], "forest": ["backpack", "cap"], "street": ["backpack", "cap", "jacket"],
+                   "home": ["plain", "collar", "stripes", "glasses"]}
 KEYS = ("skin", "hair", "hair_style", "shirt", "pants", "accessory")
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
 
@@ -55,8 +73,8 @@ def fingerprint(look: dict) -> str:
     return hashlib.sha1("|".join(str(look.get(k)) for k in KEYS).encode()).hexdigest()[:12]
 
 
-def _look(rng: random.Random) -> dict:
-    acc = rng.choice(list(ACCESSORIES))
+def _look(rng: random.Random, env: str | None = None) -> dict:
+    acc = rng.choice(TOPIC_ACCESSORY.get(env or "", EVERYDAY))
     return {"skin": rng.choice(SKINS), "hair": rng.choice(HAIRS), "hair_style": rng.choice(STYLES),
             "shirt": rng.choice(SHIRTS), "pants": rng.choice(PANTS), "accessory": acc}
 
@@ -85,7 +103,7 @@ def _from_sheet(sheet: dict) -> dict | None:
             o[k] = d[k]
     if d.get("hair_style") in STYLES + ["bald"]:
         o["hair_style"] = d["hair_style"]
-    if d.get("hat") in ("cap", "safari", "hardhat", "crown", "tricorn", "viking", "laurel", "nemes", "knight"):
+    if d.get("hat") in ("cap", "safari", "hardhat", "crown", "tricorn", "viking", "laurel", "nemes", "knight", "toque", "straw"):
         o["hat"] = d["hat"]
     if d.get("beard") in ("mustache", "full"):
         o["beard"] = d["beard"]
@@ -95,7 +113,7 @@ def _from_sheet(sheet: dict) -> dict | None:
     return o or None
 
 
-def choose(roles: list[str], seed: str, sheet: dict | None = None, record: bool = True) -> dict:
+def choose(roles: list[str], seed: str, sheet: dict | None = None, record: bool = True, env: str | None = None) -> dict:
     """{role: outfit overrides} for this video + 'fingerprint'. Unused combination guaranteed (up to 400 tries)."""
     try:
         if sheet:
@@ -105,11 +123,11 @@ def choose(roles: list[str], seed: str, sheet: dict | None = None, record: bool 
         st = _load()
         used = set(st.get("used", []))
         rng = random.Random(seed)
-        look = _look(rng)
+        look = _look(rng, env)
         for _ in range(400):
             if fingerprint(look) not in used:
                 break
-            look = _look(rng)
+            look = _look(rng, env)
         fp = fingerprint(look)
         cast = {"narrator": _outfit(look), "_fingerprint": fp, "_look": look}
         for r in sorted(set(roles) - {"narrator"}):

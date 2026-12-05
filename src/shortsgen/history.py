@@ -80,7 +80,8 @@ def add_index(entry: dict) -> None:
     d = load_json(INDEX, {}) or {"videos": []}
     keep = ("date", "niche", "mode", "format", "topic", "title", "subject", "category", "youtube_id", "facebook_id",
             "instagram_id", "series", "part", "publish_at", "parent", "ab_titles", "duration", "pending", "trend",
-            "item_id", "story", "kind", "headsup", "log_pending", "playlist_pending", "verified", "comment_pending")
+            "item_id", "story", "kind", "headsup", "log_pending", "playlist_pending", "verified", "comment_pending",
+            "preview", "style")
     d.setdefault("videos", []).append({k: entry.get(k) for k in keep if entry.get(k) is not None})
     save_json(INDEX, d)
 

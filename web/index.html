@@ -64,8 +64,9 @@
           <label id="mCustomWrap" hidden>Niche <input id="mCustom" maxlength="120" placeholder="e.g. Deep sea creatures"></label>
         </div>
         <label>Topic (optional) <input id="mTopic" maxlength="200" placeholder="Empty = AI picks a unique, catchy topic"></label>
+        <label>Source links (optional, up to 5) <textarea id="mLinks" rows="3" maxlength="2000" placeholder="One link per line: article, news, Reddit/X post or YouTube video about the topic. The script is written from these sources."></textarea></label>
         <div class="row">
-          <label>Length <input id="mSeconds" type="number" min="60" max="480" placeholder="Short 60-110 s · Long 300-480 s (empty = default)"></label>
+          <label>Length <input id="mSeconds" type="number" min="10" max="3600" placeholder="Any length, 10 s - 60 min (empty = default)"></label>
           <label>Style / theme
             <select id="mStyle">
               <option value="">Auto (best pick)</option>
@@ -73,6 +74,9 @@
               <option value="neon-space">Neon space</option>
               <option value="vintage-history">Vintage history</option>
               <option value="ai-cartoon">AI cartoon subjects (Pollinations - manual only)</option>
+              <option value="stickman">Stickman animation</option>
+              <option value="paper-cut">Paper-cut animation</option>
+              <option value="clay">Claymation look</option>
             </select></label>
           <label>Format
             <select id="mVFormat">
@@ -134,6 +138,44 @@
         2 long = Wed + Sun · 4 long = Tue, Thu, Sat, Sun. Saved in the repo (data/control/control.json) - redeploys never reset it;
         it switches back to the default by itself when the period ends.</small></p>
       <p id="ctlMsg" class="msg"></p>
+    </section>
+
+    <!-- ======================= STYLE SCHEDULE + TIMELINE (fix-6) ======================= -->
+    <section id="styles" class="card">
+      <h2>Style schedule <small class="muted">(e.g. 1 Stickman Short on selected days)</small></h2>
+      <form id="styleRuleForm">
+        <div class="row">
+          <label>Style <select id="srStyle">
+            <option value="stickman">Stickman animation</option>
+            <option value="paper-cut">Paper-cut animation</option>
+            <option value="clay">Claymation look</option>
+          </select></label>
+          <label>Shorts per day in this style <select id="srCount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label>Expires after <select id="srDays"><option value="7">1 week</option><option value="14" selected>2 weeks</option><option value="30">1 month</option><option value="60">2 months</option></select></label>
+        </div>
+        <div class="row">
+          <label>Specific dates <input id="srDates" type="text" placeholder="pick below or type 2026-12-06, 2026-12-08"></label>
+          <label>Add a date <input id="srDatePick" type="date"></label>
+        </div>
+        <div class="row" id="srWeekdays">
+          <span class="muted">or every…</span>
+          <label><input type="checkbox" value="0"> Mon</label><label><input type="checkbox" value="1"> Tue</label>
+          <label><input type="checkbox" value="2"> Wed</label><label><input type="checkbox" value="3"> Thu</label>
+          <label><input type="checkbox" value="4"> Fri</label><label><input type="checkbox" value="5"> Sat</label>
+          <label><input type="checkbox" value="6"> Sun</label>
+        </div>
+        <button type="submit">Save style rule</button>
+      </form>
+      <p class="muted"><small>On the chosen days, that many of the day's Shorts (starting with slot 1) use the style; the others use the usual
+        style. Saved in the repo (data/control/control.json) like schedule presets, and expires by itself. No days picked = every day until it expires.</small></p>
+      <div id="styleRules" class="items"></div>
+      <p id="styleMsg" class="msg"></p>
+
+      <h3>Calendar timeline <small class="muted">(next 4 weeks, IST)</small> <button type="button" class="ghost small" id="refreshTimeline">↻</button></h3>
+      <div id="timeline" class="timeline"><p class="muted">Loading…</p></div>
+
+      <h3>Recent videos <small class="muted">(thumbnails)</small></h3>
+      <div id="recentVideos" class="thumbs"><p class="muted">Loading…</p></div>
     </section>
 
     <!-- ======================= SHEETS ======================= -->
@@ -220,4 +262,3 @@
   <script src="app.js"></script>
 </body>
 </html>
-

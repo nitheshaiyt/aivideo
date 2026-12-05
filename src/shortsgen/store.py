@@ -52,6 +52,9 @@ def _summary(meta: dict, rel: dict, assets: list[dict]) -> dict:
         "duration": meta.get("duration"), "niche": meta.get("niche"), "created": meta.get("created"),
         "publish_at": meta.get("publish_at"), "release_id": rel.get("id"), "run_url": meta.get("run_url"),
         "parent_item": meta.get("parent_item"), "description": (m.get("description") or "")[:600],
+        # fix-6: timeline view (heads-up Shorts dates) + dashboard thumbnails
+        "base_date": meta.get("base_date"), "n": meta.get("n"), "publish_after_days": meta.get("publish_after_days"),
+        "preview": meta.get("preview"),
         "assets": [{"name": a["name"], "id": a.get("asset_id"), "size": a.get("size")} for a in assets]}.items()
         if v is not None}
 

@@ -1,0 +1,36 @@
+{
+  "name": "paper-cut",
+  "description": "Paper-cut animation: layered cut-paper shapes with soft drop shadows and paper grain, animated on twos (stop-motion feel).",
+  "render_style": "paper",
+  "palette": {
+    "bg_top": "#F6EEDD",
+    "bg_bottom": "#EADDC4",
+    "primary": "#2F6F8F",
+    "secondary": "#D9603B",
+    "accent": "#F2C14E",
+    "ink": "#3A2E26",
+    "text": "#3A2E26",
+    "card": "#FFF9EE"
+  },
+  "stroke": {
+    "width": 0,
+    "color": "ink",
+    "corner_radius": 24,
+    "shadow_offset": 10,
+    "shadow_color": "#3A2E2633"
+  },
+  "icons": {
+    "style": "sticker",
+    "outline_color": "#FFF9EE",
+    "outline_width": 0.05,
+    "shadow": true
+  },
+  "transition": {
+    "style": "wipe",
+    "styles": [
+      "wipe",
+      "dissolve"
+    ],
+    "duration": 0.55
+  }
+}

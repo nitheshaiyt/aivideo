@@ -43,6 +43,7 @@ exports.handler = async (event) => {
         byKey.set(`${kind}:${id}`, { id, kind, title: meta.title || (meta.meta && meta.meta.plain_title) || id, mode: meta.mode,
           duration: meta.duration, niche: meta.niche, created: meta.created || r.created_at, publish_at: meta.publish_at,
           description: meta.meta && meta.meta.description, run_url: meta.run_url, release_id: r.id,
+          preview: meta.preview, style: meta.style,
           assets: (r.assets || []).map((a) => ({ id: a.id, name: a.name, size: a.size })) });
       }
       diag.drafts_visible = byKey.size;
@@ -54,7 +55,7 @@ exports.handler = async (event) => {
           const stale = diag.token_push === true && diag.source.includes("releases");
           if (byKey.has(k)) {                        // release body unreadable -> fill the gaps from the index
             const cur = byKey.get(k);
-            for (const f of ["title", "mode", "duration", "niche", "created", "publish_at", "description", "run_url"]) {
+            for (const f of ["title", "mode", "duration", "niche", "created", "publish_at", "description", "run_url", "preview", "style"]) {
               if ((cur[f] == null || cur[f] === cur.id) && x[f] != null) cur[f] = x[f];
             }
           } else if (!stale) byKey.set(k, { ...x, from_index: true });

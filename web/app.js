@@ -26,7 +26,7 @@ $("#loginForm").addEventListener("submit", async (e) => {
 });
 $("#logout").addEventListener("click", async () => { await fetch("/api/login", { method: "DELETE" }); showLogin(); });
 
-function loadAll() { loadStats(); loadNiche(); loadGlobal(); loadApprovals(); loadControl(); loadCalendar(); loadRuns(); }
+function loadAll() { loadStats(); loadNiche(); loadGlobal(); loadApprovals(); loadControl(); loadCalendar(); loadRuns(); loadTimeline(); }
 
 // ---------------- overview
 async function loadStats() {
@@ -67,7 +67,7 @@ $("#manualForm").addEventListener("submit", async (e) => {
     format: document.querySelector("input[name=format]:checked").value,
     niche_mode: nm, niche: nm === "preset" ? $("#mPreset").value : $("#mCustom").value,
     topic: $("#mTopic").value, seconds: $("#mSeconds").value, style: $("#mStyle").value,
-    video_format: $("#mVFormat").value, post,
+    video_format: $("#mVFormat").value, post, links: $("#mLinks") ? $("#mLinks").value : "",
   };
   try {
     const r = await api("generate", { method: "POST", body: JSON.stringify(body) });
@@ -81,7 +81,9 @@ function itemCard(x, actions) {
   const mp4 = (x.assets || []).find((a) => a.name.endsWith(".mp4"));
   const png = (x.assets || []).find((a) => a.name.endsWith(".png"));
   const when = x.publish_at ? ` · goes live ${esc(String(x.publish_at).slice(0, 16).replace("T", " "))} IST` : "";
-  return `<div class="item"><b>${esc(x.title)}</b><br><small class="muted">${esc(x.mode)} · ${Math.round(x.duration || 0)} s · ${esc(x.niche || "")} · ${esc((x.created || "").slice(0, 16).replace("T", " "))}${when}</small>
+  const thumb = x.preview ? `<img class="thumb" loading="lazy" alt="thumbnail" src="/api/preview?f=${encodeURIComponent(x.preview)}">`
+    : (png && png.id ? `<img class="thumb" loading="lazy" alt="thumbnail" src="/api/preview?asset=${png.id}">` : "");
+  return `<div class="item${thumb ? " withthumb" : ""}">${thumb}<b>${esc(x.title)}</b>${x.style ? ` <small class="muted">· ${esc(x.style)}</small>` : ""}<br><small class="muted">${esc(x.mode)} · ${Math.round(x.duration || 0)} s · ${esc(x.niche || "")} · ${esc((x.created || "").slice(0, 16).replace("T", " "))}${when}</small>
     <div class="row">${mp4 && mp4.id ? `<a class="btn ghost" href="/api/approvals?download=${mp4.id}">⬇ Video (${(mp4.size / 1e6).toFixed(1)} MB)</a>` : ""}
     ${x.run_url ? `<a class="btn ghost" href="${esc(x.run_url)}" target="_blank" rel="noopener">Run ↗</a>` : ""}
     ${png ? `<a class="btn ghost" href="/api/approvals?download=${png.id}">⬇ Thumbnail</a>` : ""}${actions}</div></div>`;
@@ -229,8 +231,9 @@ function lengthLimits() {
   const f = document.querySelector("input[name=format]:checked");
   const long = f && f.value === "long";
   const el = $("#mSeconds");
-  el.min = long ? 300 : 60; el.max = long ? 480 : 110;
-  el.placeholder = long ? "300-480 s (empty = 5-8 min auto)" : "60-110 s (empty = auto)";
+  // fix-6: manual runs have no channel window - any length from 10 s to 60 min
+  el.min = 10; el.max = 3600;
+  el.placeholder = long ? "Any length, 10 s - 60 min (empty = 5-8 min auto)" : "Any length, 10 s - 60 min (empty = auto)";
 }
 document.querySelectorAll("input[name=format]").forEach((r) => r.addEventListener("change", lengthLimits));
 lengthLimits();
@@ -326,3 +329,58 @@ $("#applySheets").addEventListener("submit", (e) => {
 $("#sheetsClear").addEventListener("click", () => {
   if (confirm("Stop using sheets now (back to automatic)?")) ctl({ action: "clear_sheets", confirm: true }, $("#shMsg"));
 });
+
+
+// ---------------- fix-6: style schedule + calendar timeline + recent thumbnails
+if ($("#srDatePick")) $("#srDatePick").addEventListener("change", (e) => {
+  const v = e.target.value; if (!v) return;
+  const cur = $("#srDates").value.split(/[\s,]+/).filter(Boolean);
+  if (!cur.includes(v)) cur.push(v);
+  $("#srDates").value = cur.sort().join(", ");
+});
+if ($("#styleRuleForm")) $("#styleRuleForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const dates = $("#srDates").value.split(/[\s,]+/).filter(Boolean);
+  const weekdays = [...document.querySelectorAll("#srWeekdays input:checked")].map((c) => parseInt(c.value, 10));
+  try {
+    await api("control", { method: "POST", body: JSON.stringify({ action: "add_style_rule", style: $("#srStyle").value,
+      shorts: $("#srCount").value, days: $("#srDays").value, dates, weekdays }) });
+    msg($("#styleMsg"), "Style rule saved.");
+    $("#srDates").value = "";
+    loadTimeline();
+  } catch (err) { msg($("#styleMsg"), err.message, false); }
+});
+$("#styleRules") && $("#styleRules").addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-rule]"); if (!b) return;
+  if (!confirm("Delete this style rule?")) return;
+  try {
+    await api("control", { method: "POST", body: JSON.stringify({ action: "delete_style_rule", id: b.dataset.rule, confirm: true }) });
+    loadTimeline();
+  } catch (err) { msg($("#styleMsg"), err.message, false); }
+});
+const STYLE_NAMES = { stickman: "Stickman", "paper-cut": "Paper-cut", clay: "Claymation", usual: "Usual" };
+async function loadTimeline() {
+  if (!$("#timeline")) return;
+  try {
+    const d = await api("timeline?days=28");
+    const rules = d.style_rules || [];
+    $("#styleRules").innerHTML = rules.length ? rules.map((r) => {
+      const wd = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      const days = (r.dates || []).concat((r.weekdays || []).map((w) => "every " + wd[w]));
+      return `<div class="item"><b>${esc(STYLE_NAMES[r.style] || r.style)}</b> · ${r.shorts} Short${r.shorts > 1 ? "s" : ""}/day ·
+        ${days.length ? esc(days.join(", ")) : "every day"} · until ${esc(r.until || "")} ${r.live ? "" : "<small class=muted>(expired)</small>"}
+        <button type="button" class="ghost danger small" data-rule="${esc(r.id)}">Delete</button></div>`;
+    }).join("") : "<p class=muted>No style rules - every Short uses the usual style.</p>";
+    $("#timeline").innerHTML = d.days.map((day) => `<div class="day${day.today ? " today" : ""}${day.paused ? " paused" : ""}">
+      <div class="dh">${esc(day.weekday)} ${esc(day.date.slice(5))}</div>
+      <small class="muted">${day.shorts} Short${day.shorts === 1 ? "" : "s"}${day.longs ? " + " + day.longs + " long" : ""}${day.headsups ? " + " + day.headsups + " heads-up" : ""}${day.preset && day.preset !== "default" ? " · " + esc(day.preset) : ""}${day.paused ? " · paused" : ""}</small>
+      ${day.items.map((it) => `<span class="chip ${esc(it.kind)} st-${esc(it.style)}" title="${esc(it.topic || it.title || "")}">${
+        it.kind === "short" ? "S" + it.slot : it.kind === "long" ? "Long" : "Heads-up " + (it.n || "")} · ${esc(it.label || "Usual")}</span>`).join("")}
+    </div>`).join("");
+    const rec = d.recent || [];
+    $("#recentVideos").innerHTML = rec.length ? rec.map((v) => `<figure>${v.preview ? `<img loading="lazy" alt="" src="/api/preview?f=${encodeURIComponent(v.preview)}">` : `<div class="muted" style="aspect-ratio:9/16;background:#eee;border-radius:8px"></div>`}
+      <figcaption><small>${esc((v.title || "").slice(0, 60))}<br>${esc(v.mode || "")}${v.style ? " · " + esc(v.style) : ""}${v.youtube_id ? ` · <a href="https://youtu.be/${esc(v.youtube_id)}" target="_blank" rel="noopener">YouTube</a>` : ""}${v.facebook_id ? " · FB ✓" : ""}</small></figcaption></figure>`).join("")
+      : "<p class=muted>No posted videos recorded yet.</p>";
+  } catch (e) { $("#timeline").innerHTML = `<p class="msg err">${esc(e.message)}</p>`; }
+}
+$("#refreshTimeline") && $("#refreshTimeline").addEventListener("click", loadTimeline);

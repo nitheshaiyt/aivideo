@@ -6,11 +6,12 @@ spec = {"type": "story", "bg": "ocean", "characters": [{"role": "diver", "pose":
 from __future__ import annotations
 
 import math
+import re
 
 import skia
 
 from . import gfx
-from .easing import clamp, ease, easeOutBack, easeOutElastic, lerp, prog
+from .easing import clamp, ease, easeOutBack, lerp, prog
 from .fx import ANCHORED, FRONT, FxCtx, _star4, draw_fx
 from .icons import IMG_PREFIX
 from .rig import Character, viseme
@@ -123,12 +124,33 @@ class StoryScene(Scene):
         if objs and main.pose == "idle":
             a0 = self.objs[0]["act"]
             main.pose = "hold" if a0 == "hold" else ("point" if a0 in ("show", "grow", "pop", "fall") else main.pose)
-        self.cam_kind = str(spec.get("camera") or ("shake" if any(f in ("explosion", "volcano") for f in fx) else
-                                                      ["zoom_in", "pan", "zoom_out", "zoom_in"][index % 4])).lower()
+        self.cam_kind = str(spec.get("camera") or ["zoom_in", "pan", "zoom_out", "drift"][index % 4]).lower()
+        if self.cam_kind == "shake":            # fix-6: no harsh shake - a slow push-in carries the drama instead
+            self.cam_kind = "zoom_in"
+        # natural life: the narrating character nods / gestures on stressed words, and reacts once to a reveal
+        for k, cd in enumerate(self.chars):
+            cd["expr0"] = cd["ch"].expr
+            if k == self.speaker:
+                cd["ch"].beats = self._beats()
+                cd["ch"].talking_hand = True
         self.fxctx = FxCtx(W, H, u, self.gy, Painter(self.th), self.th, seed=index + 1)
         self.fx_t0 = self.sync(0, 1, (fx and fx[0]) or None, lo=0.25) if fx else 0.3
         self._shake = 0.0
         self.layout_fixes = self._fix_layout()
+
+    def _beats(self) -> list[float]:
+        """Stressed words (long words, numbers, words in the on-screen label) at least 0.9 s apart."""
+        label = " ".join(str(self.s.get(k) or "") for k in ("label",)).lower()
+        out, last = [], -9.0
+        for w in self.words or []:
+            word = re.sub(r"[^\w]", "", str(w.get("word", "")))
+            if not word:
+                continue
+            stressed = len(word) >= 7 or word[:1].isdigit() or (len(word) >= 4 and word.lower() in label)
+            if stressed and w["start"] - last >= 0.9:
+                out.append(float(w["start"]) + 0.05)
+                last = w["start"]
+        return out
 
     # ------------------------------------------------------------------ camera
     def camera(self, t):
@@ -143,21 +165,22 @@ class StoryScene(Scene):
         elif k == "pan":
             x = lerp(-0.07, 0.07, p) * W * (1 if self.i % 2 else -1)
             zoom = 1.04
-        else:
-            zoom = 1.02 + 0.015 * math.sin(t * 0.7)
+        else:                                     # drift: slow lateral glide with a gentle breath of zoom
+            zoom = 1.03 + 0.012 * math.sin(t * 0.5)
+            x = lerp(0.03, -0.03, p) * W * (1 if self.i % 2 else -1)
+        y = math.sin(t * 0.45 + self.i) * 6 * self.u          # the camera "breathes" - never perfectly static
         if any(c["ch"].pose == "walk" for c in self.chars):
             x += lerp(-0.06, 0.06, p) * W
-        # punch-in when the first object appears (anticipation dip, overshoot)
+        # soft push toward a reveal (when the first object appears): eased, no dip, no overshoot
         if self.objs:
             q = t - self.objs[0]["st"]
-            if 0 <= q < 0.7:
-                zoom += 0.05 * math.sin(q / 0.7 * math.pi) * (1 - q / 0.7) * 1.6 - (0.012 if q < 0.08 else 0)
-        sh = self._shake + (0.18 if k == "shake" else 0.0)
+            if 0 <= q < 1.2:
+                zoom += 0.022 * math.sin(math.pi * clamp(q / 1.2))
+        sh = self._shake * 0.25                   # big effects: a barely-there rumble instead of a hard shake
         sx = sy = rot = 0.0
-        if sh > 0:
-            sx = (math.sin(t * 61) + math.sin(t * 37)) * 9 * self.u * sh
-            sy = (math.sin(t * 53) + math.cos(t * 29)) * 9 * self.u * sh
-            rot = math.sin(t * 47) * 0.6 * sh
+        if sh > 0.01:
+            sx = math.sin(t * 13) * 4 * self.u * sh
+            sy = math.cos(t * 11) * 4 * self.u * sh
         focus = (self.chars[0]["x"], self.gy - self.chars[0]["H"] * 0.6)
         return dict(zoom=zoom, x=x, y=y, sx=sx, sy=sy, rot=rot, fx=focus[0], fy=focus[1])
 
@@ -191,6 +214,11 @@ class StoryScene(Scene):
             ch = cd["ch"]
             x, extra_y, sq, alpha = self._char_motion(cd, t)
             mouth = viseme(self.words, t) if k == self.speaker else (0.0, 0.0)
+            ch.expr = cd["expr0"]
+            if self.objs and k == self.speaker and cd["expr0"] in ("happy", "thinking"):
+                q = t - self.objs[0]["st"]
+                if self.objs[0]["st"] > 0.3 and 0 <= q < 0.9:   # a little "oh!" when the reveal appears
+                    ch.expr = "surprised"
             gaze = self._gaze(k, cd, t, positions)
             # ground shadow
             sw = cd["H"] * 0.24 * (1 - clamp(-extra_y / (cd["H"] * 0.6)) * 0.5)
@@ -233,26 +261,25 @@ class StoryScene(Scene):
 
     # ------------------------------------------------------------------ helpers
     def _char_motion(self, cd, t):
-        """Entrance: drop in from above with stretch, land with squash + elastic settle. Walkers stroll across."""
+        """Entrance (fix-6): a calm fade-in while sliding a few steps into place - it used to drop in from the sky
+        with a squash landing in EVERY shot, which read as constant jumping. Walkers stroll across slowly."""
         ch = cd["ch"]
         x = cd["x"]
         extra_y, sq, alpha = 0.0, None, 1.0
         if ch.pose == "walk":
-            x += lerp(-0.12, 0.12, prog(t, 0, self.dur)) * self.W * ch.facing
+            x += lerp(-0.1, 0.1, ease("easeInOutSine", prog(t, 0, self.dur))) * self.W * ch.facing
         if cd["cont"]:
             return x, extra_y, sq, alpha
         q = t - cd["enter"]
         if q < 0:
-            return x, -self.H, sq, 0.0
-        fall = 0.32
-        if q < fall:
-            f = q / fall
-            extra_y = -(1 - f * f) * self.H * 0.55
-            sq = (0.9, 1.14)
-        elif q < fall + 0.45:
-            f = (q - fall) / 0.45
-            s = (1 - easeOutElastic(f)) * 0.22
-            sq = (1 + s * 0.8, 1 - s)
+            return x, 0.0, sq, 0.0
+        dur = 0.55
+        if q < dur:
+            e = ease("easeOutCubic", q / dur)
+            alpha = clamp(q / (dur * 0.7))
+            side = -1 if cd["x"] < self.W * 0.5 else 1
+            x += side * (1 - e) * self.W * 0.06
+            extra_y = (1 - e) * cd["H"] * 0.025
         return x, extra_y, sq, alpha
 
     def _gaze(self, k, cd, t, positions):
@@ -359,8 +386,8 @@ class StoryScene(Scene):
                 ax += (W * 0.035 * (1 if j else -1)) if self.c.portrait else 0
 
         main = self.chars[0]
-        e = easeOutBack(clamp(q / 0.45), 2.2)
-        bob = math.sin(t * 2.2 + o["k"]) * 10 * u
+        e = easeOutBack(clamp(q / 0.55), 1.3)
+        bob = math.sin(t * 1.6 + o["k"]) * 8 * u
         if self.is_card(o["e"]) and act in ("show", "pop", "grow", "fall"):
             size = H * (0.17 if self.c.portrait else 0.24)       # a photo board standing on the ground (never floating)
             if len(side) > 1 and o in side:
@@ -373,18 +400,19 @@ class StoryScene(Scene):
             hx, hy = main["ch"].hand_R
             return (hx + main["ch"].facing * size * 0.15, hy - size * 0.35, size * 0.75 * e, math.sin(t * 2) * 6, 1)
         if act == "orbit":
-            a = t * 1.6 + o["k"] * math.pi
+            a = t * 1.0 + o["k"] * math.pi
             hx = main["x"]
             hy = self.gy - main["H"] * 0.8
-            return (hx + math.cos(a) * main["H"] * 0.36, hy + math.sin(a) * main["H"] * 0.1, size * 0.6 * e, t * 40, math.sin(a))
+            return (hx + math.cos(a) * main["H"] * 0.36, hy + math.sin(a) * main["H"] * 0.1, size * 0.6 * e,
+                    math.sin(t * 1.2) * 8, math.sin(a))
         if act == "fall":
             gy = self.gy - size * 0.45
             fall = 0.55
             if q < fall:
                 f = q / fall
-                return (ax, lerp(-size, gy, f * f), size, q * 200, 1)
+                return (ax, lerp(-size, gy, f * f), size, q * 60, 1)
             b = q - fall
-            h = abs(math.sin(b * 6)) * math.exp(-b * 3) * H * 0.08
+            h = abs(math.sin(b * 6)) * math.exp(-b * 4.5) * H * 0.04
             return (ax, gy - h, size, 0, 1)
         if act == "grow":
             g = easeOutBack(clamp(q / 1.4), 1.8) * (1 + 0.03 * math.sin(t * 3))

@@ -41,6 +41,14 @@ async function save(c, sha, message) {
   return putFile(PATH, JSON.stringify(c, null, 2) + "\n", message, sha);
 }
 
+const STYLE_ALIASES = { stick: "stickman", "stick-man": "stickman", papercut: "paper-cut", paper: "paper-cut", claymation: "clay" };
+const RENDER_STYLES = ["stickman", "paper-cut", "clay"];
+function normStyle(s) {
+  const n = String(s || "").trim().toLowerCase().replace(/[_ ]/g, "-");
+  const m = STYLE_ALIASES[n] || n;
+  return RENDER_STYLES.includes(m) ? m : null;
+}
+
 const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "sheet";
 const days = (n) => Math.max(1, Math.min(120, parseInt(n, 10) || 7));
 
@@ -132,6 +140,29 @@ async function mutate(b) {
       break;
     }
     case "clear_sheets": { need("stop using the sheets now"); c.sheets.active = null; break; }
+    case "add_style_rule": {
+      // fix-6: style schedule - e.g. {style: "stickman", dates: ["2026-12-06"], weekdays: [], shorts: 1, days: 14}
+      const style = normStyle(b.style);
+      if (!style) throw new Error("Pick a style: Stickman, Paper-cut or Claymation");
+      const dates = (Array.isArray(b.dates) ? b.dates : String(b.dates || "").split(/[\s,]+/)).map((d) => String(d).trim())
+        .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d));
+      const weekdays = (Array.isArray(b.weekdays) ? b.weekdays : []).map((w) => parseInt(w, 10)).filter((w) => w >= 0 && w <= 6);
+      const shorts = Math.max(1, Math.min(5, parseInt(b.shorts, 10) || 1));
+      const n = days(b.days);
+      c.style_schedule = c.style_schedule || { rules: [] };
+      c.style_schedule.rules = c.style_schedule.rules || [];
+      const rule = { id: "sr" + Date.now().toString(36), style, dates: [...new Set(dates)].sort(), weekdays: [...new Set(weekdays)].sort(),
+        shorts, from: istToday(), until: istToday(n), days: n, created_at: new Date().toISOString() };
+      c.style_schedule.rules.push(rule);
+      msg = `dashboard: style schedule ${style} x${shorts}/day for ${n} days`;
+      break;
+    }
+    case "delete_style_rule": {
+      need("delete this style rule");
+      c.style_schedule = c.style_schedule || { rules: [] };
+      c.style_schedule.rules = (c.style_schedule.rules || []).filter((r) => r.id !== b.id);
+      break;
+    }
     default: throw new Error("Unknown action");
   }
   await save(c, sha, msg);

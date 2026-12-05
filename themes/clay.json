@@ -1,0 +1,36 @@
+{
+  "name": "clay",
+  "description": "Claymation look: soft shaded rounded plasticine shapes, fingerprint-like texture and a subtle stop-motion wobble.",
+  "render_style": "clay",
+  "palette": {
+    "bg_top": "#CFE8F3",
+    "bg_bottom": "#F3E3CF",
+    "primary": "#4F86C6",
+    "secondary": "#E2725B",
+    "accent": "#F6C453",
+    "ink": "#3B302A",
+    "text": "#3B302A",
+    "card": "#FFF6E9"
+  },
+  "stroke": {
+    "width": 0,
+    "color": "ink",
+    "corner_radius": 40,
+    "shadow_offset": 10,
+    "shadow_color": "#3B302A33"
+  },
+  "icons": {
+    "style": "sticker",
+    "outline_color": "#FFF6E9",
+    "outline_width": 0.05,
+    "shadow": true
+  },
+  "transition": {
+    "style": "dissolve",
+    "styles": [
+      "dissolve",
+      "zoom"
+    ],
+    "duration": 0.55
+  }
+}

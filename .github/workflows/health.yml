@@ -63,4 +63,4 @@ jobs:
         if: always()
         run: |
           find assets/library -type f -size +400k -print -delete 2>/dev/null || true
-          python scripts/commit_data.py "chore(data): health/stats [skip ci]" data/history data/schedule data/quota data/analytics data/store data/control assets/library config/calendar.json
+          python scripts/commit_data.py "chore(data): health/stats [skip ci]" data/history data/schedule data/quota data/analytics data/store data/control data/previews assets/library config/calendar.json

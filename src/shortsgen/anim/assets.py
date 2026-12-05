@@ -471,6 +471,27 @@ def _card_from(ranked: list[dict], subject: str, src: str, vc=None) -> dict | No
     return None
 
 
+def _best_list(d) -> list | None:
+    """The ranker's pick list. Models often answer a bare list ([3, 0, 5] -> parsed as {"items": [...]}), an int, or
+    use another key ("indices", "picks") - all of these are fine (this was the 'missing best' warning)."""
+    if not isinstance(d, dict):
+        return None
+    for k in ("best", "items", "indices", "index", "picks", "selected", "order"):
+        v = d.get(k)
+        if isinstance(v, (int, str)) and str(v).strip().isdigit():
+            v = [v]
+        if isinstance(v, list):
+            out = []
+            for x in v:
+                if isinstance(x, dict):
+                    x = x.get("index", x.get("i"))
+                if x is not None and str(x).strip().isdigit():
+                    out.append(int(str(x).strip()))
+            if out or k == "best":
+                return out
+    return None
+
+
 def _rank(subject: str, look: str, cands: list[dict], scenic: bool = False, era: str | None = None) -> list[dict]:
     """Prefer titles that name the subject and aren't maps/diagrams; let the LLM pick the best few by text."""
     words = [w for w in re.findall(r"[a-z]{3,}", subject.lower())]
@@ -484,8 +505,13 @@ def _rank(subject: str, look: str, cands: list[dict], scenic: bool = False, era:
     need = 0.99 if len(words) <= 2 else 0.66            # every word of a short name must appear (no "Rosetta" for "European spacecraft")
     if scenic:
         need = 0.5                                       # "ocean wave": "Ocean waves at sunset.jpg" is fine
-    cands = sorted([c for c in cands if h(c) + 0.6 * bool(BAD_TITLE.search(c["title"])) - 0.15 * (c.get("mime") == "image/png") >= need
-                    and h(c) > 0.2], key=h, reverse=True)[:14]
+    strict = sorted([c for c in cands if h(c) + 0.6 * bool(BAD_TITLE.search(c["title"])) - 0.15 * (c.get("mime") == "image/png") >= need
+                     and h(c) > 0.2], key=h, reverse=True)[:14]
+    if not strict and cands and len(words) >= 2:
+        # nothing names every word (e.g. "cloud infrastructure"): keep the closest titles; the vision check still
+        # has to confirm the picture before it is used
+        strict = sorted([c for c in cands if h(c) >= 0.5], key=h, reverse=True)[:6]
+    cands = strict
     if len(cands) <= 2:
         return cands
     listing = "\n".join(f"{i}. {c['title'][:90]} | {c['desc'][:110]}" for i, c in enumerate(cands))
@@ -500,8 +526,8 @@ def _rank(subject: str, look: str, cands: list[dict], scenic: bool = False, era:
              "not a CRT)." if era == "modern" else "") + "\n\n" + listing +
             '\n\nReturn JSON: {"best": [index, ...]}',
             "You are a meticulous photo editor. Reply with strict JSON only.",
-            lambda d: None if isinstance(d.get("best"), list) else "missing 'best'", temperature=0.1, attempts=2)
-        order = [int(i) for i in d["best"] if str(i).isdigit() and int(i) < len(cands)]
+            lambda d: None if _best_list(d) is not None else "missing 'best'", temperature=0.1, attempts=2)
+        order = [int(i) for i in _best_list(d) if str(i).isdigit() and int(i) < len(cands)]
         return [cands[i] for i in dict.fromkeys(order)] + [c for i, c in enumerate(cands) if i not in order][:2]
     except Exception as e:
         log.debug("LLM rank failed: %s", e)
@@ -613,7 +639,10 @@ def resolve(subject: str, look: str = "", style: str = "cartoon", style_hint: st
                     log.info("asset '%s': %s photo card '%s' (no clean cutout)", subject, src, c["title"][:60])
                     meta = {k: c[k] for k in ("source", "title", "page", "license", "license_url", "author")}
                     return _save(photo_card(img), subject, "card", dict(meta, cutout="card", quality=0.6), aliases)
-    log.warning("no acceptable picture for '%s' (tried %s)", subject, ", ".join(tried) or "nothing")
+    if tried:
+        log.warning("no acceptable picture for '%s' (tried %s)", subject, ", ".join(tried))
+    else:
+        log.info("no picture for '%s': no openly licensed image is named after it (a drawn shape/emoji is used)", subject)
     return None
 
 

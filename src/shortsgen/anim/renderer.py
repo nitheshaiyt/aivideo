@@ -17,7 +17,7 @@ import numpy as np
 import skia
 
 from . import gfx
-from .easing import clamp, ease, easeOutBack
+from .easing import clamp, ease
 from .icons import IconBank
 from .scenes import Ctx, make_scene
 from .theme import Theme
@@ -49,15 +49,8 @@ class FrameDrawer:
         self.amb = [dict(e=self.ambient[k % len(self.ambient)], x=rng.random(), y=rng.random(), s=rng.uniform(0.12, 0.2),
                          sp=rng.uniform(0.02, 0.05), ph=rng.uniform(0, 6.28)) for k in range(6)] if self.ambient else []
         tr = self.th.d.get("transition", {})
-        self.tdur, self.tcol = float(tr.get("duration", 0.4)), tr.get("color", "accent")
-        styles = tr.get("styles") or [tr.get("style", "circle")]
-        self.trans = ["cut"]
-        for i in range(1, len(self.scenes)):
-            a, b = self.scenes[i - 1], self.scenes[i]
-            if self.world_on and a.kind == "story" and b.kind == "story" and a.bg == b.bg:
-                self.trans.append("match")     # same set: the camera pans on to the next shot
-            else:
-                self.trans.append(styles[i % len(styles)])
+        self.tdur, self.tcol = max(0.5, float(tr.get("duration", 0.4))), tr.get("color", "accent")
+        self.trans = transition_plan(self.scenes, tr.get("styles") or [tr.get("style", "circle")], self.world_on)
         self.dim_paint = skia.Paint(Shader=skia.GradientShader.MakeLinear(
             [skia.Point(0, 0), skia.Point(self.W * 0.3, self.H)], [self.th.color("bg_top"), self.th.color("bg_bottom")]))
         self.u = min(self.W, self.H) / 1080
@@ -65,6 +58,9 @@ class FrameDrawer:
         # animated Subscribe/Follow call-to-action windows [(start, dur)], and an optional thumbnail-style poster
         self.cta = [tuple(x) for x in job.get("cta", [])]
         self.cta_cfg = job.get("cta_cfg") or {}
+        from .styles import StyleFX
+        self.fx = StyleFX(self.th, self.W, self.H)
+        self.style = self.fx.style
         self.poster, self.poster_hold = None, float(job.get("poster_hold", 0.55))
         if job.get("poster") and job.get("f0", 0) < int((self.poster_hold + 0.3) * self.fps):
             from .thumbnail import poster_image
@@ -72,6 +68,11 @@ class FrameDrawer:
 
     # ------------------------------------------------------------------ pieces
     def world(self, c, sc, T, cam):
+        if getattr(self, "style", "default") == "stickman":
+            from .styles import draw_stickman_backdrop
+            from .world import ground_y
+            draw_stickman_backdrop(c, self.W, self.H, ground_y(self.W, self.H), getattr(sc, "bg", ""))
+            return
         if not self.world_on:
             self.bg.draw(c, T)
             for a in self.amb:
@@ -94,6 +95,8 @@ class FrameDrawer:
         c.translate(-cam["fx"], -cam["fy"])
         if alpha < 0.995:
             c.saveLayerAlpha(None, int(255 * clamp(alpha)))
+        # (paper-cut / clay depth comes from baked shadows on the static world layers - see world.World._baked_shadow;
+        #  a per-frame drop-shadow layer around the foreground cost ~140 ms per frame)
         sc.draw(c, t)
         if alpha < 0.995:
             c.restore()
@@ -114,9 +117,21 @@ class FrameDrawer:
         sc = self.scenes[idx]
         t = T - self.starts[idx]
         c.clear(skia.ColorBLACK)
+        style = getattr(self, "style", "default")
+        if style in ("paper", "clay"):
+            # stop-motion timing: hold each drawing for 2 (paper: 15/s) or ~2.5 (clay: 12/s) output frames + tiny jitter
+            from .styles import jitter, stepped_time
+            Ts = stepped_time(T, style)
+            t = max(0.0, t - (T - Ts))
+            T = Ts
+            dx, dy, rot = jitter(T, style, self.u)
+            # translate only (no rotation / scale): a rotated or scaled canvas makes every background blit resample,
+            # which cost ~90 ms/frame. The jitter is a whole number of pixels so blits stay pixel-aligned (cheap).
+            c.save()
+            c.translate(float(round(dx)), float(round(dy)))
         self.ov.begin(c)
         st = self.trans[idx] if idx < len(self.trans) else "cut"
-        td = 0.6 if st == "match" else self.tdur
+        td = TDUR.get(st, self.tdur)
         if idx > 0 and t < td:
             prev = self.scenes[idx - 1]
             self.transition(c, prev, prev.dur + t, sc, t, T, t / td, fi, st)
@@ -140,9 +155,13 @@ class FrameDrawer:
             c.translate(-self.W / 2, -self.H / 2)
             c.drawImage(self.poster, 0, 0, skia.SamplingOptions(), p)
             c.restore()
-            if T >= self.poster_hold:
+            if T >= self.poster_hold:          # a soft light bloom instead of a hard white flash
                 fl = clamp(1 - (T - self.poster_hold) / 0.3)
-                c.drawRect(skia.Rect.MakeWH(self.W, self.H), skia.Paint(Color=skia.Color(255, 255, 255, int(200 * fl))))
+                c.drawRect(skia.Rect.MakeWH(self.W, self.H), skia.Paint(Color=skia.Color(255, 255, 255, int(90 * fl))))
+        if style in ("paper", "clay"):
+            c.restore()                          # end of the stop-motion jitter transform
+        if getattr(self, "fx", None) is not None and self.fx.on:
+            self.fx.finish(c)
 
     def sfx_events(self) -> list[tuple[float, str]]:
         """Global-time sound cues: per-scene cues, transitions (whoosh / swish on match cuts), CTA taps."""
@@ -150,7 +169,7 @@ class FrameDrawer:
         for i, sc in enumerate(self.scenes):
             t0 = self.starts[i]
             if i > 0:
-                ev.append((max(0.0, t0 - 0.12), "swish" if self.trans[i] == "match" else "whoosh"))
+                ev.append((max(0.0, t0 - 0.12), "whoosh" if self.trans[i] == "whip" else "swish"))
             for (t, k) in getattr(sc, "sfx_events", lambda: [])() or []:
                 if 0 <= t < sc.dur:
                     ev.append((t0 + t, k))
@@ -174,73 +193,84 @@ class FrameDrawer:
             pc = dict(prev.camera(tp))
             self.fg(c, prev, tp, pc, dx=-e * W * FG_DEPTH * 0.55, alpha=1 - e)
             self.fg(c, cur, tc, cur.camera(tc), dx=(1 - e) * W * FG_DEPTH * 0.55, alpha=e)
-        elif st == "whip":
-            e = ease("easeInOutCubic", p)
-            c.save(); c.translate(-e * W, 0); self.scene(c, prev, tp, T); c.restore()
-            c.save(); c.translate((1 - e) * W, 0); self.scene(c, cur, tc, T); c.restore()
-            a = math.sin(p * math.pi)
-            rng = random.Random(fi // 2)
-            for k in range(16):   # speed lines sell the whip pan
-                y = rng.random() * H
-                L = rng.uniform(0.3, 0.9) * W
-                x = rng.uniform(-0.2, 1.0) * W
-                c.drawRoundRect(skia.Rect.MakeXYWH(x, y, L, rng.uniform(3, 12) * u), 6 * u, 6 * u,
-                                skia.Paint(**AA, Color=skia.Color(255, 255, 255, int(150 * a))))
-        elif st == "zoom":
-            if p < 0.5:
-                q = ease("easeInCubic", p * 2)
-                c.save(); c.translate(W / 2, H * 0.42); c.scale(1 + 1.6 * q, 1 + 1.6 * q); c.translate(-W / 2, -H * 0.42)
-                self.scene(c, prev, tp, T); c.restore()
-                c.drawPaint(skia.Paint(Color=self.th.color("card", 0.85 * q)))
-            else:
-                q = (p - 0.5) * 2
-                s = 0.78 + 0.22 * easeOutBack(q, 2.0)
-                c.save(); c.translate(W / 2, H * 0.42); c.scale(s, s); c.translate(-W / 2, -H * 0.42)
-                self.scene(c, cur, tc, T); c.restore()
-                c.drawPaint(skia.Paint(Color=self.th.color("card", 0.85 * (1 - ease("easeOutCubic", q)))))
-        elif st == "slide":
-            e = ease("easeInOutCubic", p)
-            c.save(); c.translate(-e * W, 0); self.scene(c, prev, tp, T); c.restore()
-            c.save(); c.translate((1 - e) * W, 0); self.scene(c, cur, tc, T); c.restore()
-        elif st == "glitch":
-            sc, tt = (prev, tp) if p < 0.5 else (cur, tc)
-            amp = (p * 2) if p < 0.5 else (1 - p) * 2
-            rng = random.Random(fi)
-            bands = 7
-            for b in range(bands):
-                y0, y1 = H * b / bands, H * (b + 1) / bands
-                c.save()
-                c.clipRect(skia.Rect.MakeLTRB(0, y0, W, y1))
-                c.translate(rng.uniform(-1, 1) * amp * W * 0.12, 0)
-                self.scene(c, sc, tt, T)
-                c.restore()
-            for k in range(4):
-                y = rng.random() * H
-                c.drawRect(skia.Rect.MakeXYWH(0, y, W, rng.uniform(4, 30) * u),
-                           skia.Paint(Color=self.th.color(rng.choice(["primary", "secondary", "accent"]), 0.55 * amp)))
-        elif st == "iris":
-            R = math.hypot(W, H) * 0.6
-            cx, cy = W / 2, H * 0.38
-            if p < 0.5:
-                self.scene(c, prev, tp, T)
-                r = R * (1 - ease("easeInCubic", p * 2)) + 1
-            else:
-                self.scene(c, cur, tc, T)
-                r = R * ease("easeOutCubic", (p - 0.5) * 2) + 1
-            c.save()
-            c.clipPath(skia.Path.Circle(cx, cy, r), skia.ClipOp.kDifference, True)
-            c.drawPaint(skia.Paint(Color=self.th.color(self.tcol)))
+        elif st == "whip":                         # gentle whip pan with a light horizontal motion blur
+            e = ease("easeInOutSine", p)
+            speed = math.sin(p * math.pi)               # 0 -> 1 -> 0
+            c.saveLayer(None, skia.Paint(ImageFilter=skia.ImageFilters.Blur(max(0.01, 26 * u * speed), 0.01)) if speed > 0.08 else None)
+            c.save(); c.translate(-e * W * 0.6, 0); self.scene(c, prev, tp, T); c.restore()
+            c.saveLayerAlpha(None, int(255 * clamp(e * 1.6 - 0.3)))
+            c.translate((1 - e) * W * 0.6, 0); self.scene(c, cur, tc, T)
             c.restore()
-            c.drawCircle(cx, cy, r, gfx.stroke_paint(self.th, self.th.color("card", 0.6), 6, u))
-        else:  # circle reveal
+            c.restore()
+        elif st == "zoom":                         # smooth zoom-through: push into the old shot, the new one settles
+            e = ease("easeInOutCubic", p)
+            fx, fy = W / 2, H * 0.42
+            c.save(); c.translate(fx, fy); c.scale(1 + 0.22 * e, 1 + 0.22 * e); c.translate(-fx, -fy)
+            self.scene(c, prev, tp, T); c.restore()
+            c.saveLayerAlpha(None, int(255 * ease("easeInOutSine", clamp((p - 0.15) / 0.7))))
+            s0 = 0.9 + 0.1 * e
+            c.translate(fx, fy); c.scale(s0, s0); c.translate(-fx, -fy)
+            self.scene(c, cur, tc, T)
+            c.restore()
+        elif st == "wipe":                         # soft-edged diagonal wipe (feathered, no hard line)
+            self.scene(c, prev, tp, T)
+            e = ease("easeInOutCubic", p)
+            feather = W * 0.35
+            x0 = -feather + e * (W + feather * 2)
+            c.saveLayer(None, None)
+            self.scene(c, cur, tc, T)
+            mask = skia.Paint(BlendMode=skia.BlendMode.kDstIn, Shader=skia.GradientShader.MakeLinear(
+                [skia.Point(x0 - feather, H * 0.15), skia.Point(x0, -H * 0.05)], [skia.ColorWHITE, skia.ColorTRANSPARENT]))
+            c.drawRect(skia.Rect.MakeWH(W, H), mask)
+            c.restore()
+        elif st == "circle":                       # soft circle reveal from the focus, thin calm ring
             self.scene(c, prev, tp, T)
             r = math.hypot(W, H) * 0.62 * ease("easeInOutCubic", p)
-            cx, cy = W / 2, H * 0.38
+            cx, cy = W / 2, H * 0.4
             c.save()
             c.clipPath(skia.Path.Circle(cx, cy, max(1, r)), skia.ClipOp.kIntersect, True)
             self.scene(c, cur, tc, T)
             c.restore()
-            c.drawCircle(cx, cy, r, gfx.stroke_paint(self.th, self.tcol, 34 * (1 - p) + 6, u))
+            c.drawCircle(cx, cy, r, gfx.stroke_paint(self.th, self.th.color("card", 0.55 * (1 - p)), 6, u))
+        else:                                      # dissolve: cross-fade with a slow drift of scale
+            e = ease("easeInOutSine", p)
+            fx, fy = W / 2, H * 0.42
+            c.save(); c.translate(fx, fy); c.scale(1 + 0.04 * e, 1 + 0.04 * e); c.translate(-fx, -fy)
+            self.scene(c, prev, tp, T); c.restore()
+            c.saveLayerAlpha(None, int(255 * e))
+            s0 = 1.04 - 0.04 * e
+            c.translate(fx, fy); c.scale(s0, s0); c.translate(-fx, -fy)
+            self.scene(c, cur, tc, T)
+            c.restore()
+
+
+# fix-6: calm, varied transitions. Theme styles are mapped onto the calm set (glitch / hard iris -> dissolve / circle),
+# and two neighbouring scene changes never use the same transition.
+CALM = {"whip": "whip", "slide": "whip", "zoom": "zoom", "glitch": "dissolve", "iris": "circle", "circle": "circle",
+        "wipe": "wipe", "dissolve": "dissolve", "fade": "dissolve"}
+TDUR = {"match": 0.6, "dissolve": 0.55, "zoom": 0.6, "wipe": 0.6, "whip": 0.5, "circle": 0.55, "cut": 0.0}
+
+
+def transition_plan(scenes, styles, world_on: bool = True) -> list[str]:
+    pool = []
+    for st in list(styles or []) + ["dissolve", "wipe", "zoom", "whip"]:
+        m = CALM.get(str(st).lower())
+        if m and m not in pool:
+            pool.append(m)
+    out = ["cut"]
+    prev = None
+    for i in range(1, len(scenes)):
+        a, b = scenes[i - 1], scenes[i]
+        if world_on and a.kind == "story" and b.kind == "story" and a.bg == b.bg and prev != "match":
+            st = "match"                          # same set: the camera glides on to the next shot
+        else:
+            k = (i * 3) % len(pool)
+            st = pool[k]
+            if st == prev:
+                st = pool[(k + 1) % len(pool)]
+        out.append(st)
+        prev = st
+    return out
 
 
 def _render_range(job: dict) -> str:

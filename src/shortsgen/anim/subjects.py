@@ -18,7 +18,8 @@ import re
 
 from .. import llm
 from . import assets
-from .icons import IMG_PREFIX
+from .drawn import badge_for, drawn_for
+from .icons import DRAW_PREFIX, IMG_PREFIX
 
 log = logging.getLogger("shortsgen.subjects")
 NEUTRAL = "\u2728"
@@ -28,7 +29,7 @@ CTX_KEYS = ("subject", "label", "headline", "text", "title", "year")
 def _walk(obj, scene: int, parent_ctx: str, out: list):
     if isinstance(obj, dict):
         ctx = " / ".join(str(obj[k]) for k in CTX_KEYS if obj.get(k)) or parent_ctx
-        if isinstance(obj.get("emoji"), str) and obj["emoji"] and not obj["emoji"].startswith(IMG_PREFIX):
+        if isinstance(obj.get("emoji"), str) and obj["emoji"] and not obj["emoji"].startswith((IMG_PREFIX, DRAW_PREFIX)):
             out.append({"ref": obj, "scene": scene, "ctx": ctx[:90]})
         for k, v in obj.items():
             if isinstance(v, (dict, list)):
@@ -180,9 +181,17 @@ def resolve_subjects(specs: list[dict], topic: str, narration: list[str], theme,
         elif not (v.get("specific") and not v.get("emoji_ok") and v.get("subject")):
             report["kept"] += 1          # symbol, or an acceptable emoji with no picture found
         else:
-            ref["emoji"] = NEUTRAL
-            ref["_drop"] = True
-            report["dropped"] += 1
+            # fix-6: a named thing with no truthful emoji and no free picture: our own drawing of it (Tetris pieces,
+            # a server rack ...) or a clean name badge - never a look-alike emoji (the brick shown for Tetris)
+            prop = drawn_for(_ctx_text(v, ref)) or (badge_for(v["subject"]) if _is_name(v["subject"]) else None)
+            if prop:
+                ref["emoji"] = prop
+                ref["subject"] = v["subject"]
+                report["drawn"] = report.get("drawn", 0) + 1
+            else:
+                ref["emoji"] = NEUTRAL
+                ref["_drop"] = True
+                report["dropped"] += 1
     # story objects without a truthful picture are removed instead of shown as a sparkle
     for sp in specs:
         if sp.get("type") == "story":
@@ -192,6 +201,16 @@ def resolve_subjects(specs: list[dict], topic: str, narration: list[str], theme,
     log.info("subjects: %d emojis kept, %d replaced by pictures, %d dropped; assets: %s",
              report["kept"], report["replaced"], report["dropped"], list(report["assets"]))
     return report
+
+
+def _ctx_text(v: dict, ref: dict) -> str:
+    return " ".join(str(x) for x in (v.get("subject"), ref.get("subject"), ref.get("label")) if x)
+
+
+def _is_name(subject: str) -> bool:
+    """A proper name (brand, game, person, landmark) - worth a name badge; generic nouns are simply dropped."""
+    words = [w for w in re.findall(r"[A-Za-z][\w'&.-]*", str(subject or ""))]
+    return bool(words) and len(words) <= 3 and any(w[0].isupper() for w in words)
 
 
 def _iter_dicts(obj):

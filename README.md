@@ -816,3 +816,26 @@ Emoji graphics: Twemoji by Twitter/X and contributors (jdecked fork), CC-BY 4.0.
 description.
 Map data: Natural Earth (public domain).
 AI images from Pollinations and voices from Edge TTS: check their current terms for commercial use.
+
+## Fix-6 (Dec 2026): relevance, calm motion, manual links, one voice, new styles, style schedule, dashboard thumbnails, Facebook
+
+- **Visual relevance**: sets, outfits and props are checked against the topic (`anim/relevance.py`); new sets in
+  `anim/sets.py` (neutral, arcade, home, stadium, kitchen, street, office, classroom, hospital, farm, beach, studio, tech)
+  and drawn props (Tetris blocks, Rubik cube, server, chip, arcade cabinet...). Unmatched topics get the calm `neutral` set.
+- **Calm motion**: no drop-from-sky entrances, one small hop on cheer, no camera shake, calm transitions (dissolve/circle
+  instead of glitch/iris), soft caption glow. 30 fps output.
+- **Manual length**: manual runs accept any length from 10 s to 60 min (`--seconds`); scheduled runs keep 60-110 s / 5-8 min.
+- **Manual source links**: dashboard *Manual video → Source links* (up to 5 URLs). The app reads the pages (readable text;
+  YouTube title/description/captions when available; Reddit/X best-effort) and the script is written from them. Works for
+  Shorts and long videos, with or without a typed topic (topic = first readable link title). CLI: `--links`.
+- **One narrator voice**: the whole video is voiced by the narrator voice (`settings.voice`). If it fails on any line, the
+  whole narration is re-voiced in one fallback voice - voices are never mixed. Character speech bubbles stay.
+- **New styles**: `stickman`, `paper-cut`, `clay` (themes/*.json, `render_style`). Selectable for manual runs.
+- **Style schedule**: dashboard *Style schedule* - pick a style, selected dates or weekdays, and how many of the day's
+  Shorts use it (e.g. 1 of 4 = 1 Stickman + 3 usual). Stored in `data/control/control.json` and expires like schedule presets.
+  The **calendar timeline** shows, for the next 4 weeks, each day's Shorts/long/heads-up and the style of each.
+- **Dashboard thumbnails**: each video gets a ~400 px JPEG in `data/previews/` (kept to the latest 80) shown in the
+  approvals list and *Recent videos*; older approvals fall back to their stored thumbnail.png.
+- **Facebook**: Reel vs Page-video is decided from the real file (vertical, 3-89.5 s); a failed Reel upload is retried as a
+  Page video (`graph.facebook.com`, the deprecated `graph-video` host is no longer used). A Facebook problem is logged as
+  `FACEBOOK NOT POSTED` and reported to the Telegram log channel, and the "Posted" message says what happened on Facebook.

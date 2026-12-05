@@ -28,6 +28,9 @@ on:
       video_format:
         description: "standard | quiz | myth_fact | top_list | what_if | versus (empty = rotation)"
         default: ""
+      links:
+        description: "Optional source links (articles, posts, YouTube videos) - one per line; the script is written from them"
+        default: ""
       post:
         description: "direct = render + post now; verify = render, send to Telegram, wait for Approve & post"
         type: choice
@@ -77,6 +80,7 @@ jobs:
       IN_STYLE: ${{ inputs.style }}
       IN_FORMAT: ${{ inputs.video_format }}
       IN_POST: ${{ inputs.post }}
+      IN_LINKS: ${{ inputs.links }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
@@ -86,6 +90,7 @@ jobs:
           [ -n "$IN_NICHE" ] && args+=(--niche "$IN_NICHE")
           [ "$IN_TREND" = "true" ] && args+=(--trend)
           [ -n "$IN_TOPIC" ] && args+=(--topic "$IN_TOPIC")
+          [ -n "$IN_LINKS" ] && args+=(--links "$IN_LINKS")
           [ -n "$IN_SECONDS" ] && args+=(--seconds "$IN_SECONDS")
           [ -n "$IN_STYLE" ] && args+=(--theme "$IN_STYLE")
           [ -n "$IN_FORMAT" ] && args+=(--format "$IN_FORMAT")
@@ -107,4 +112,4 @@ jobs:
         if: always()
         run: |
           find assets/library -type f -size +400k -print -delete 2>/dev/null || true
-          python scripts/commit_data.py "chore(data): manual video [skip ci]" data/history data/schedule data/quota data/analytics data/store data/control assets/library config/calendar.json
+          python scripts/commit_data.py "chore(data): manual video [skip ci]" data/history data/schedule data/quota data/analytics data/store data/control data/previews assets/library config/calendar.json

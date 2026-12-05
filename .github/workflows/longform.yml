@@ -70,4 +70,4 @@ jobs:
         if: always() && steps.gate.outputs.due == 'true'
         run: |
           find assets/library -type f -size +400k -print -delete 2>/dev/null || true
-          python scripts/commit_data.py "chore(data): scheduled long video [skip ci]" data/history data/schedule data/quota data/analytics data/store data/control assets/library config/calendar.json
+          python scripts/commit_data.py "chore(data): scheduled long video [skip ci]" data/history data/schedule data/quota data/analytics data/store data/control data/previews assets/library config/calendar.json

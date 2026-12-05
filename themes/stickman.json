@@ -1,0 +1,39 @@
+{
+  "name": "stickman",
+  "description": "Stickman animation: clean black line figures on a minimal paper-white backdrop with a simple ground line.",
+  "render_style": "stickman",
+  "palette": {
+    "bg_top": "#FBFBF7",
+    "bg_bottom": "#F1F0EA",
+    "bg_shapes": [
+      "#E6E5DE"
+    ],
+    "primary": "#1E1E1E",
+    "secondary": "#E4572E",
+    "accent": "#F2B134",
+    "ink": "#1A1A1A",
+    "text": "#1A1A1A",
+    "card": "#FFFFFF"
+  },
+  "stroke": {
+    "width": 5,
+    "color": "ink",
+    "corner_radius": 18,
+    "shadow_offset": 0,
+    "shadow_color": "#00000000"
+  },
+  "icons": {
+    "style": "sticker",
+    "outline_color": "#FFFFFF",
+    "outline_width": 0.04,
+    "shadow": false
+  },
+  "transition": {
+    "style": "dissolve",
+    "styles": [
+      "dissolve",
+      "wipe"
+    ],
+    "duration": 0.5
+  }
+}

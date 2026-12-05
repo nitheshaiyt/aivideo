@@ -658,8 +658,12 @@ def _post_stored(it: dict, kind: str, settings, publish_at: str | None = None, p
         record(it.get("niche") or "Interesting Facts Mix", h, {k: v for k, v in entry.items() if v is not None and k != "pending"})
         store.delete(it)
         yt = res.get("youtube") or {}
+        fb = res.get("facebook") or {}
+        fb_line = (f"\n\U0001F4FA Facebook: {fb['type']} {fb['id']}" if isinstance(fb, dict) and fb.get("id") else
+                   f"\n\u26A0\uFE0F Facebook: not posted - {notify.esc(str(res.get('facebook_error') or res.get('facebook_skipped'))[:300])}"
+                   if (res.get("facebook_error") or res.get("facebook_skipped")) else "")
         notify.send(f"\u2705 Posted {kind}: <b>{notify.esc(entry['title'])}</b>\n{yt.get('url', '')}" +
-                    (f" (public at {str(publish_at)[:16].replace('T', ' ')} IST)" if publish_at else ""))
+                    (f" (public at {str(publish_at)[:16].replace('T', ' ')} IST)" if publish_at else "") + fb_line)
     else:
         notify.send(f"\u274C Posting {kind} failed: {notify.esc(it.get('title'))}\n{notify.esc(res)}")
     return {"id": it["id"], "result": res}

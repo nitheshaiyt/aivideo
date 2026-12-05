@@ -72,6 +72,10 @@ FALLBACK_VOICES = {
 _NO_PROSODY: set[str] = {"en-US-AndrewMultilingualNeural"}
 _FEMALE = ("Ava", "Emma", "Jenny", "Aria", "Sonia", "Michelle", "Ana", "Libby", "Natasha", "Neerja")
 _DEAD: set[str] = set()          # voices that failed every try this run -> skip straight to a fallback next time
+# fix-6: ONE narrator voice per video. Once a voice has been chosen for the video (_LOCK), no other edge voice is
+# tried; if the locked voice cannot produce a line even after retries, the line is marked failed and the caller
+# re-voices the WHOLE narration in one fallback voice (see pipeline.voice_scenes) instead of mixing voices.
+_LOCK: dict = {"voice": None, "offline": False}
 
 
 # ---------------------------------------------------------------- offline fallbacks (never fail a video on TTS)
@@ -184,6 +188,18 @@ def offline_synthesize(text: str, out_mp3: Path, voice: str, rate: str = "+0%") 
     raise RuntimeError("offline TTS failed: " + " | ".join(errs))
 
 
+class VoiceUnavailable(RuntimeError):
+    """The one locked narrator voice could not voice a line (caller re-voices the whole video in one other voice)."""
+
+
+def lock_voice(voice: str | None, offline: bool = False) -> None:
+    _LOCK["voice"], _LOCK["offline"] = voice, offline
+
+
+def locked_voice() -> str | None:
+    return _LOCK["voice"]
+
+
 def voice_chain(voice: str) -> list[str]:
     env = [v.strip() for v in os.getenv("TTS_FALLBACK_VOICES", "").split(",") if v.strip()]
     gender = "female" if any(n in voice for n in _FEMALE) else "male"
@@ -226,8 +242,15 @@ def synthesize(text: str, out_mp3: Path, voice: str, rate: str = "+0%", pitch: s
     last = None
     offline_ok = os.getenv("TTS_OFFLINE_FALLBACK", "1").lower() not in ("0", "false", "no")
     if (_EDGE_DOWN["flag"] or os.getenv("TTS_ENGINE", "").lower() == "offline") and offline_ok:
+        if _LOCK["voice"] and not _LOCK["offline"]:
+            raise VoiceUnavailable("edge-tts is down for this run")
         return offline_synthesize(text, out_mp3, voice, rate)
-    voices = voice_chain(voice)[: max(1, int(os.getenv("TTS_MAX_VOICES", "3")))]
+    if _LOCK["voice"] and _LOCK["offline"]:
+        return offline_synthesize(text, out_mp3, _LOCK["voice"], rate)
+    if _LOCK["voice"]:
+        voices = [_LOCK["voice"]]
+    else:
+        voices = voice_chain(voice)[: max(1, int(os.getenv("TTS_MAX_VOICES", "3")))]
     for vi, v in enumerate(voices):
         prosody_ok = v not in _NO_PROSODY
         for attempt in range(retries):
@@ -266,6 +289,8 @@ def synthesize(text: str, out_mp3: Path, voice: str, rate: str = "+0%", pitch: s
             _DEAD.add(v)
         elif vi == 0:
             _DEAD.add(v)
+    if _LOCK["voice"]:
+        raise VoiceUnavailable(f"locked narrator voice {_LOCK['voice']} failed: {last}")
     if offline_ok:
         log.warning("edge-tts failed with %s (%s) - switching to offline TTS for the rest of this run", voices, last)
         _EDGE_DOWN["flag"] = True

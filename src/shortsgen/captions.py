@@ -218,10 +218,18 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 seg = []
                 for t in ln:
                     key = toks[idx][1]
-                    seg.append(f"{{\\c{YELLOW_}}}{t}{{\\c{WHITE_}}}" if key else t)
+                    # fix-6: the word being spoken glows a soft warm white, then settles (gentle karaoke feel;
+                    # colour only, so the line never jiggles). {\\r} stops the highlight leaking to later words.
+                    w0 = int(max(0.0, ph[idx]["start"] - start) * 1000) if idx < len(ph) else 0
+                    if key:
+                        seg.append(f"{{\\c{YELLOW_}}}{t}{{\\r}}")
+                    elif short:
+                        seg.append(f"{{\\t({w0},{w0 + 90},\\c&HB0F3FF&)\\t({w0 + 260},{w0 + 520},\\c{WHITE_})}}{t}{{\\r}}")
+                    else:
+                        seg.append(t)
                     idx += 1
                 out_lines.append(" ".join(seg))
-            pop = "{\\fscx86\\fscy86\\t(0,90,\\fscx100\\fscy100)}" if short else "{\\fad(60,0)}"
+            pop = "{\\fad(110,70)}"
             pos = f"{{\\an5\\pos({cx},{cy})}}" if short else f"{{\\an2\\pos({cx},{int(height - 70)})}}"
             events.append(f"Dialogue: 1,{_ts(start)},{_ts(end)},Caption,,0,0,0,,{pos}{pop}" + "\\N".join(out_lines))
 

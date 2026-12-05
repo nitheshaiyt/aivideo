@@ -318,7 +318,12 @@ def _grounding(topic: dict) -> str:
     if topic.get("context"):
         parts.append("\nSOURCE FACTS (base every specific claim - names, numbers, dates - ONLY on these sources or on "
                      "well-established knowledge; keep wording neutral, say 'reportedly' / 'according to' for news details, "
-                     "never speculate about real people):\n" + topic["context"][:3000] + "\n")
+                     "never speculate about real people):\n" + topic["context"][:14000 if topic.get("user_sources") else 3000] + "\n")
+    if topic.get("user_sources"):
+        parts.append("USER-PROVIDED LINKS: the viewer asked for a video about what these links report. Stay faithful to them: "
+                     "keep names, numbers, dates and quotes exactly as the sources give them, attribute claims to the "
+                     "source naturally in speech only when it helps ('according to the report'), and never invent facts "
+                     "the sources do not contain. Do not read out URLs.")
     r = topic.get("research") or {}
     name = topic.get("subject_name") or topic.get("topic")
     if r.get("strict"):
@@ -517,7 +522,7 @@ SPEAKER_RULE = (f"- Optional \"speaker\" per scene: who says the line, one of {F
 def length_words(seconds: float) -> tuple[int, int]:
     """Words for a target narration length (Brian Multilingual at the 'relaxed' pace + mood pauses ~2.4 words/s)."""
     w = int(seconds * 2.4)
-    return max(40, int(w * 0.9)), max(60, int(w * 1.08))
+    return max(14, int(w * 0.9)), max(20, int(w * 1.08))
 
 
 _STRUCT_KEYS = ("beat", "question", "options", "answer", "explain", "claim", "truth", "rank", "of", "title")
@@ -580,7 +585,7 @@ def write_short(topic: dict, niche: dict, settings: dict, fmt: str = "standard",
     lo_w, hi_w = cfg.get("min_words", 150), cfg.get("max_words", 245)     # ~62-102 s of narration (60-110 s Short)
     if seconds:                                   # manual trigger "length"
         lo_w, hi_w = length_words(seconds)
-        lo_s, hi_s = max(4, int(seconds / 6.5)), max(6, int(seconds / 3.6))
+        lo_s, hi_s = max(3, min(45, int(seconds / 6.5))), max(5, min(70, int(seconds / 3.6)))
     if fmt == "quiz":
         hi_s += 4
     target = f"{lo_w + (lo_w // 12)}-{hi_w - (hi_w // 14)}"
@@ -675,12 +680,16 @@ def write_long(topic: dict, niche: dict, settings: dict, max_sections: int | Non
     cfg = settings["long"]
     lo_sec, hi_sec = cfg.get("sections", [5, 6])
     lo_w, hi_w = cfg.get("words_per_section", [150, 175])
-    if seconds and not max_sections:              # manual trigger "length": ~1 section per 70 s
-        n = max(2, min(14, round((seconds - 50) / 70)))
+    if seconds and not max_sections:              # manual trigger "length": ~1 section per 68 s, any length
+        body = max(25.0, float(seconds) - 45)     # intro + outro take ~45 s
+        n = max(1, min(40, round(body / 68)))
         lo_sec = hi_sec = n
+        per = body * 2.4 / n                      # words per section at the relaxed pace
+        lo_w, hi_w = max(40, int(per * 0.92)), max(55, int(per * 1.08))
     if max_sections:
         lo_sec = hi_sec = max_sections
-    outline_prompt = f"""Plan a {'5-8 minute' if not max_sections else 'short test'} faceless YouTube video (16:9).
+    _len_txt = ("short test" if max_sections else f"{max(1, round(seconds / 60))}-minute" if seconds else "5-8 minute")
+    outline_prompt = f"""Plan a {_len_txt} faceless YouTube video (16:9).
 Topic: {topic['topic']}
 Angle: {topic.get('angle') or 'the most surprising angle'}
 Niche: {niche['niche']}   Language: {niche.get('language', 'English')}
@@ -751,7 +760,7 @@ image_prompt: vivid concrete visual for an AI image generator, wide cinematic 16
 Section heading: {heading}
 Cover these points: {points}{beat_rule}
 {SPEAKER_RULE}
-{_grounding(topic) if topic.get("research", {}).get("strict") else ""}
+{_grounding(topic) if (topic.get("research", {}).get("strict") or topic.get("user_sources")) else ""}
 LENGTH (mandatory): exactly {n_sc} scenes, each scene {per_sc - 3}-{per_sc + 4} words (one or two sentences), so the
 section totals about {sec_target} words. Count them. If the source facts are thin, add context, a comparison, an
 example or why it matters - never invent facts or numbers. Conversational, accurate, specific.

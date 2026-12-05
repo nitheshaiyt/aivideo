@@ -294,36 +294,60 @@ def _fb_post(url, **kw):
     return r.json()
 
 
-def upload_facebook(video: Path, meta: dict, duration: float, mode: str, publish_at: str | None = None,
-                    thumbnail: Path | None = None) -> dict:
-    """Reels (<= 90 s) or Page video. Scheduled via scheduled_publish_time (10 min - 30 days ahead)."""
-    ts = None
-    if publish_at:
-        t = datetime.fromisoformat(publish_at).timestamp()
-        if t - time.time() >= 11 * 60:
-            ts = int(t)
-    reel = mode in ("short", "clip") and duration <= 90
-    if mock():
-        r = _mock_log("facebook." + ("reel" if reel else "video"), file=str(video), scheduled_publish_time=ts,
-                      caption=meta["social_caption"][:200], thumbnail=str(thumbnail) if thumbnail else None)
-        return {"id": r["id"], "type": "reel" if reel else "video", "scheduled": bool(ts), "publish_at": publish_at}
+FB_REEL_MAX_SECONDS = 90.0      # Reels Publishing API: 3-90 s (error 1363128 outside that range)
+FB_REEL_MIN_SECONDS = 3.0
+
+
+def _probe_video(video: Path) -> dict:
+    """{duration, width, height} of the file itself (the stored duration can differ by rounding / a poster tail)."""
+    import json as _json
+    import subprocess
+    try:
+        info = _json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                           "stream=width,height:format=duration", "-of", "json", str(video)],
+                                          capture_output=True, text=True, timeout=60).stdout)
+        st = (info.get("streams") or [{}])[0]
+        return {"duration": float(info["format"]["duration"]), "width": int(st.get("width") or 0),
+                "height": int(st.get("height") or 0)}
+    except Exception:
+        return {}
+
+
+def _fb_error_text(e) -> str:
+    r = getattr(e, "response", None)
+    txt = str(e)
+    if r is not None:
+        try:
+            err = r.json().get("error", {})
+            txt = f"{r.status_code}: {err.get('message', r.text[:300])}" + (
+                f" (code {err.get('code')}{', subcode ' + str(err['error_subcode']) if err.get('error_subcode') else ''})")
+        except Exception:
+            txt = f"{r.status_code}: {r.text[:300]}"
+    return txt
+
+
+def _fb_reel(video: Path, meta: dict, ts: int | None) -> dict:
     page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
     size = Path(video).stat().st_size
-    if reel:
-        start = retry(lambda: _fb_post(f"{GRAPH}/{page}/video_reels", data={"upload_phase": "start", "access_token": token},
-                                       timeout=60), "fb reel start")
-        vid, upload_url = start["video_id"], start["upload_url"]
+    start = retry(lambda: _fb_post(f"{GRAPH}/{page}/video_reels", data={"upload_phase": "start", "access_token": token},
+                                   timeout=60), "fb reel start")
+    vid, upload_url = start["video_id"], start["upload_url"]
 
-        def _up():
-            with open(video, "rb") as f:
-                return _fb_post(upload_url, data=f, timeout=900,
-                                headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)})
-        retry(_up, "fb reel upload")
-        data = {"upload_phase": "finish", "video_id": vid, "description": meta["social_caption"], "access_token": token}
-        data.update({"video_state": "SCHEDULED", "scheduled_publish_time": str(ts)} if ts else {"video_state": "PUBLISHED"})
-        retry(lambda: _fb_post(f"{GRAPH}/{page}/video_reels", data=data, timeout=120), "fb reel finish")
-        log.info("Facebook Reel %s: video_id=%s", "scheduled" if ts else "published", vid)
-        return {"id": vid, "type": "reel", "scheduled": bool(ts), "publish_at": publish_at}
+    def _up():
+        with open(video, "rb") as f:
+            return _fb_post(upload_url, data=f, timeout=900,
+                            headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)})
+    retry(_up, "fb reel upload")
+    data = {"upload_phase": "finish", "video_id": vid, "description": meta["social_caption"], "access_token": token}
+    data.update({"video_state": "SCHEDULED", "scheduled_publish_time": str(ts)} if ts else {"video_state": "PUBLISHED"})
+    retry(lambda: _fb_post(f"{GRAPH}/{page}/video_reels", data=data, timeout=120), "fb reel finish")
+    log.info("Facebook Reel %s: video_id=%s", "scheduled" if ts else "published", vid)
+    return {"id": vid, "type": "reel", "scheduled": bool(ts)}
+
+
+def _fb_page_video(video: Path, meta: dict, ts: int | None, thumbnail: Path | None) -> dict:
+    """Regular Page video. graph.facebook.com (Meta deprecated the graph-video.facebook.com upload host)."""
+    page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
 
     def _video():
         files = {"source": (Path(video).name, open(video, "rb"), "video/mp4")}
@@ -333,14 +357,46 @@ def upload_facebook(video: Path, meta: dict, duration: float, mode: str, publish
         if ts:
             data.update(published="false", scheduled_publish_time=str(ts))
         try:
-            return _fb_post(f"https://graph-video.facebook.com/{GRAPH.rsplit('/', 1)[-1]}/{page}/videos", timeout=1800,
-                            data=data, files=files)
+            return _fb_post(f"{GRAPH}/{page}/videos", timeout=1800, data=data, files=files)
         finally:
             for f in files.values():
                 f[1].close()
     r = retry(_video, "fb page video")
     log.info("Facebook Page video %s: %s", "scheduled" if ts else "published", r.get("id"))
-    return {"id": r.get("id"), "type": "video", "scheduled": bool(ts), "publish_at": publish_at}
+    return {"id": r.get("id"), "type": "video", "scheduled": bool(ts)}
+
+
+def upload_facebook(video: Path, meta: dict, duration: float, mode: str, publish_at: str | None = None,
+                    thumbnail: Path | None = None) -> dict:
+    """Reels (3-90 s, vertical) or Page video. Scheduled via scheduled_publish_time (10 min - 30 days ahead).
+    fix-6: the REAL file duration decides Reel vs Page video, and a failed Reel upload falls back to the Page video
+    endpoint (which accepts any length / orientation), so a manual Short is never silently missing on Facebook."""
+    ts = None
+    if publish_at:
+        t = datetime.fromisoformat(publish_at).timestamp()
+        if t - time.time() >= 11 * 60:
+            ts = int(t)
+    info = _probe_video(Path(video)) if not mock() else {}
+    real = info.get("duration") or float(duration or 0)
+    vertical = (info.get("height", 0) > info.get("width", 0)) if info.get("width") else mode in ("short", "clip")
+    reel = mode in ("short", "clip") and vertical and FB_REEL_MIN_SECONDS <= real <= FB_REEL_MAX_SECONDS - 0.5
+    if mock():
+        r = _mock_log("facebook." + ("reel" if reel else "video"), file=str(video), scheduled_publish_time=ts,
+                      caption=meta["social_caption"][:200], thumbnail=str(thumbnail) if thumbnail else None)
+        return {"id": r["id"], "type": "reel" if reel else "video", "scheduled": bool(ts), "publish_at": publish_at}
+    attempts = []
+    if reel:
+        try:
+            return {**_fb_reel(video, meta, ts), "publish_at": publish_at}
+        except Exception as e:
+            attempts.append("reel: " + _fb_error_text(e))
+            log.warning("Facebook Reel upload failed (%s) - retrying as a Page video", attempts[-1])
+    try:
+        return {**_fb_page_video(video, meta, ts, thumbnail), "publish_at": publish_at,
+                **({"reel_error": attempts[0]} if attempts else {})}
+    except Exception as e:
+        attempts.append("page video: " + _fb_error_text(e))
+        raise RuntimeError(" | ".join(attempts)) from e
 
 
 def facebook_keepalive() -> dict:
@@ -400,6 +456,20 @@ def upload_instagram(video_url: str, meta: dict) -> dict:
     return {"id": mid}
 
 
+def _report_facebook(results: dict, meta: dict, mode: str, publish_at: str | None) -> None:
+    """fix-6: a Facebook problem is logged clearly and reported to the Telegram log channel (never silent)."""
+    from . import notify
+    why = results.get("facebook_error") or results.get("facebook_skipped")
+    title = (meta or {}).get("plain_title") or (meta or {}).get("title") or ""
+    log.error("FACEBOOK NOT POSTED (%s): %s", mode, why)
+    try:
+        notify.log_channel(f"\u26A0\uFE0F <b>Facebook not posted</b> ({notify.esc(mode)})\n<b>{notify.esc(title)}</b>\n"
+                           f"Reason: {notify.esc(str(why)[:600])}"
+                           + (f"\nPlanned publish: {notify.esc(str(publish_at)[:16].replace('T', ' '))} IST" if publish_at else ""))
+    except Exception as e:
+        log.warning("could not report the Facebook problem to Telegram: %s", e)
+
+
 # ------------------------------------------------------------------ orchestrator
 def upload_all(video: Path, meta: dict, duration: float, mode: str, settings: dict, publish_at: str | None = None,
                thumbnail: Path | None = None, comment: str | None = None, priority: str = "scheduled") -> dict:
@@ -417,6 +487,11 @@ def upload_all(video: Path, meta: dict, duration: float, mode: str, settings: di
 
     fb_ok = settings.get("facebook", {}).get("enabled", True) and facebook_enabled()
     fb_long = settings.get("facebook", {}).get("post_longform", True) or os.getenv("FB_POST_LONGFORM", "").lower() == "true"
+    if not facebook_enabled():
+        results["facebook_skipped"] = "FB_PAGE_ID / FB_PAGE_TOKEN not available in this workflow"
+        log.warning("Facebook upload skipped: FB_PAGE_ID / FB_PAGE_TOKEN not set in this workflow's environment")
+    elif not settings.get("facebook", {}).get("enabled", True):
+        results["facebook_skipped"] = "facebook.enabled=false in settings"
     if fb_ok and (mode in ("short", "clip") or fb_long):
         try:
             results["facebook"] = upload_facebook(video, meta, duration, mode, publish_at, thumbnail if mode == "long" else None)
@@ -425,8 +500,11 @@ def upload_all(video: Path, meta: dict, duration: float, mode: str, settings: di
             results["facebook_error"] = str(e)[:500]
             if publish_at:        # scheduling refused -> the maintenance job posts it at publish time
                 results["facebook_pending"] = True
-    else:
-        log.info("Facebook upload skipped")
+    elif fb_ok:
+        results["facebook_skipped"] = "long-form posting to Facebook is disabled"
+        log.info("Facebook upload skipped (long-form disabled)")
+    if results.get("facebook_error") or results.get("facebook_skipped"):
+        _report_facebook(results, meta, mode, publish_at)
 
     if mode == "short" and settings.get("instagram", {}).get("enabled", True) and instagram_enabled():
         # Instagram's API cannot schedule: maintenance posts it at publish time from the Facebook-hosted copy
