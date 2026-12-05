@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 7,
+  "category_index": 8,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1132,6 +1132,50 @@
       "preview": "data/previews/20261205-101912-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-05T10:25:05+05:30"
+    },
+    {
+      "topic": "The Nightmare Biology of the Deep-Sea Anglerfish",
+      "title": "The Nightmare Biology of the Deep-Sea Anglerfish",
+      "category": "ocean and deep-sea mysteries",
+      "hook": "FIRST EVER ANGLERFISH HUNT",
+      "subject": "Anglerfish",
+      "score": 8.25,
+      "trend": {
+        "title": "First known recording of a deep-sea anglerfish feeding reveals how it devours its prey - Phys.org",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9QWGhKeWw0VkRvYXd6VjVvQWdocm9MeTRQZFNNNThhTTNiWmsyTEY1SkN2MXc5YUgySFd6bzhUX1FrOFZoeHZkTkpTZFRWRlBQY29mcThpTmw3N3Qya0FGbVNfcWpZRzJOb2tOdFN6YVdEZEJZQ0tvMGxn?oc=5"
+      },
+      "format": "standard",
+      "story": "untold_story",
+      "kind": "news",
+      "mode": "short",
+      "duration": 78.4,
+      "keywords": [
+        "deep sea anglerfish",
+        "ocean mysteries",
+        "midnight zone",
+        "anglerfish feeding",
+        "marine biology",
+        "esca and illicium",
+        "strange ocean creatures",
+        "deep sea predator",
+        "science news",
+        "ocean facts"
+      ],
+      "publish_at": "2026-12-05T16:10:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "RXWFwbeGxJQ",
+      "facebook_id": "2485639985551162",
+      "ab_titles": [
+        "How Deep-Sea Anglerfish Actually Hunt"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261205-132004-short",
+      "preview": "data/previews/20261205-132004-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-05T13:27:46+05:30"
     }
   ]
 }

@@ -27,7 +27,8 @@
   "6a40688bc28f",
   "4d8854b9a330",
   "4ed03eadacaf",
-  "27fe53914041"
+  "27fe53914041",
+  "5ffdd044ca7a"
  ],
  "recent": [
   {
@@ -365,6 +366,18 @@
     "accessory": "backpack"
    },
    "seed": "The Bird That Deliberately Starts Wildfires to Flush Out Pre"
+  },
+  {
+   "fp": "5ffdd044ca7a",
+   "look": {
+    "skin": "#FFDCC2",
+    "hair": "#3B2A20",
+    "hair_style": "spiky",
+    "shirt": "#FF9100",
+    "pants": "#37474F",
+    "accessory": "backpack"
+   },
+   "seed": "The Nightmare Biology of the Deep-Sea Anglerfish|2026-12-05T"
   }
  ],
  "videos": []
