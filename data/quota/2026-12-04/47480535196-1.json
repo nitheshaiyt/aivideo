@@ -1,0 +1,43 @@
+{
+  "day": "2026-12-04",
+  "run": "47480535196-1",
+  "used": 102,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-05T04:54:45+00:00",
+      "note": "Meet Australia's Fire-Wielding Birds of Prey #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-05T04:54:48+00:00",
+      "note": "iWPvyVJjI6Q"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-05T04:55:07+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-05T04:55:07+00:00",
+      "note": "llqVKw45yYo"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-05T04:55:08+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

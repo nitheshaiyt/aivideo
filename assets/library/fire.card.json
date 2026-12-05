@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "FIRE 01.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:FIRE_01.JPG",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "MarcusObal",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "fire",
+  "slug": "fire",
+  "style": "card",
+  "file": "fire.card.webp",
+  "aliases": [],
+  "created": "2026-12-05",
+  "size": [
+    512,
+    384
+  ]
+}

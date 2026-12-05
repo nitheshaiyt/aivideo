@@ -26,7 +26,8 @@
   "ccb2d4429d7d",
   "6a40688bc28f",
   "4d8854b9a330",
-  "4ed03eadacaf"
+  "4ed03eadacaf",
+  "27fe53914041"
  ],
  "recent": [
   {
@@ -352,6 +353,18 @@
     "accessory": "beard"
    },
    "seed": "How Octopus Brains Grew Entirely Outside Their Heads|2026-12"
+  },
+  {
+   "fp": "27fe53914041",
+   "look": {
+    "skin": "#B57850",
+    "hair": "#7A4A24",
+    "hair_style": "bob",
+    "shirt": "#FF3D7F",
+    "pants": "#5D4037",
+    "accessory": "backpack"
+   },
+   "seed": "The Bird That Deliberately Starts Wildfires to Flush Out Pre"
   }
  ],
  "videos": []

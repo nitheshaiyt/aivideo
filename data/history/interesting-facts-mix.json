@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 6,
+  "category_index": 7,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1094,6 +1094,44 @@
       "playlist_pending": true,
       "headsup": 1,
       "date": "2026-12-05T08:21:48+05:30"
+    },
+    {
+      "topic": "The Bird That Deliberately Starts Wildfires to Flush Out Prey",
+      "title": "Meet Australia's Fire-Wielding Birds of Prey",
+      "category": "amazing animal facts",
+      "hook": "BIRDS THAT START WILDFIRES",
+      "subject": "firehawk raptors",
+      "score": 8.4,
+      "format": "standard",
+      "story": "what_happens_next",
+      "kind": "general",
+      "mode": "short",
+      "duration": 89.2,
+      "keywords": [
+        "firehawks",
+        "australian birds of prey",
+        "birds starting fires",
+        "animals using fire",
+        "nature facts",
+        "amazing animal facts",
+        "wildlife documentary",
+        "black kite",
+        "outback australia",
+        "smart animals"
+      ],
+      "publish_at": "2026-12-05T13:50:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "iWPvyVJjI6Q",
+      "facebook_id": "29610942378518358",
+      "ab_titles": [
+        "Why These Australian Birds Deliberately Start Wildfires"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261205-101912-short",
+      "preview": "data/previews/20261205-101912-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-05T10:25:05+05:30"
     }
   ]
 }

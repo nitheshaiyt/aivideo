@@ -820,6 +820,30 @@
       "headsup": 1,
       "log_pending": true,
       "playlist_pending": true
+    },
+    {
+      "date": "2026-12-05T10:25:05+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Bird That Deliberately Starts Wildfires to Flush Out Prey",
+      "title": "Meet Australia's Fire-Wielding Birds of Prey",
+      "subject": "firehawk raptors",
+      "category": "amazing animal facts",
+      "youtube_id": "iWPvyVJjI6Q",
+      "facebook_id": "29610942378518358",
+      "publish_at": "2026-12-05T13:50:00+05:30",
+      "ab_titles": [
+        "Why These Australian Birds Deliberately Start Wildfires"
+      ],
+      "duration": 89.2,
+      "item_id": "20261205-101912-short",
+      "story": "what_happens_next",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261205-101912-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

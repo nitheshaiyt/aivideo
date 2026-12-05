@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Khao Yai, Thailand, Tropical grasslands.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Khao_Yai,_Thailand,_Tropical_grasslands.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Vyacheslav Argenberg",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "grassland",
+  "slug": "grassland",
+  "style": "card",
+  "file": "grassland.card.webp",
+  "aliases": [],
+  "created": "2026-12-05",
+  "size": [
+    512,
+    384
+  ]
+}
