@@ -11,7 +11,7 @@
   <header>
     <h1>🎬 NidhiVerse Simplified <span>NS Control Panel</span></h1>
     <nav id="nav" hidden>
-      <a href="#overview">Overview</a><a href="#manual">Manual</a><a href="#approvals">Approvals</a>
+      <a href="#overview">Overview</a><a href="#manual">Manual</a><a href="#trending">Trending</a><a href="#approvals">Approvals</a>
       <a href="#control">Schedule</a><a href="#sheets">Sheets</a><a href="#niches">Niches</a><a href="#calendar">Calendar</a><a href="#runs">Runs</a>
       <button id="logout" class="ghost">Log out</button>
     </nav>
@@ -96,6 +96,28 @@
       <p id="manualMsg" class="msg"></p>
     </section>
 
+    <!-- ======================= TRENDING RADAR (fix-7) ======================= -->
+    <section id="trending" class="card">
+      <h2>Trending <small class="muted" id="trendingAt"></small> <button type="button" class="ghost small" id="refreshTrending">↻</button></h2>
+      <p class="muted"><small>Daily radar (Google Trends, Wikipedia, Google News, YouTube most-popular) filtered for the channel niche.
+        Pick a style / length below if you like, then press <b>Short</b> or <b>Long</b>: the video is made about exactly that topic
+        (topic locked) and comes to you for approval before posting.</small></p>
+      <div class="row trend-opts">
+        <label>Style / theme <select id="trStyle">
+          <option value="">Auto (best pick)</option>
+          <option value="flat-cartoon">Flat cartoon</option>
+          <option value="neon-space">Neon space</option>
+          <option value="vintage-history">Vintage history</option>
+          <option value="stickman">Stickman animation</option>
+          <option value="paper-cut">Paper-cut animation</option>
+          <option value="clay">Claymation look</option>
+        </select></label>
+        <label>Length (seconds, optional) <input id="trSeconds" type="number" min="10" max="3600" placeholder="default"></label>
+      </div>
+      <div id="trendingList" class="items"><p class="muted">Loading…</p></div>
+      <p id="trendingMsg" class="msg"></p>
+    </section>
+
     <!-- ======================= APPROVALS ======================= -->
     <section id="approvals" class="card">
       <h2>Waiting for approval <small class="muted" id="approvalsAt"></small> <button type="button" class="ghost" id="refreshApprovals">↻ Refresh</button></h2>
@@ -137,6 +159,14 @@
         (Sun, Wed, Fri 8 PM IST). 3 a day = 9–1, 1–5, 5–9 PM · 5 a day = 9–11:30, 11:30–2, 2–4:30, 4:30–7, 7–9:30 PM.
         2 long = Wed + Sun · 4 long = Tue, Thu, Sat, Sun. Saved in the repo (data/control/control.json) - redeploys never reset it;
         it switches back to the default by itself when the period ends.</small></p>
+      <h3>Best time to post <small class="muted">(fix-7)</small></h3>
+      <div class="item" id="bestTimeBox">
+        <p class="muted">Shifts the scheduled upload <b>times</b> toward when your viewers are active (weekly analysis of
+          YouTube Analytics + how your own videos did by publish hour). The <b>number</b> of daily uploads stays as set above.
+          Times always stay inside each slot's window.</p>
+        <div class="row"><button type="button" id="bestTimeToggle">…</button> <span id="bestTimeState" class="muted"></span></div>
+        <div id="bestTimeInfo" class="muted"><small>Loading…</small></div>
+      </div>
       <p id="ctlMsg" class="msg"></p>
     </section>
 
@@ -153,12 +183,12 @@
           <label>Shorts per day in this style <select id="srCount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
           <label>Expires after <select id="srDays"><option value="7">1 week</option><option value="14" selected>2 weeks</option><option value="30">1 month</option><option value="60">2 months</option></select></label>
         </div>
-        <div class="row">
-          <label>Specific dates <input id="srDates" type="text" placeholder="pick below or type 2026-12-06, 2026-12-08"></label>
-          <label>Add a date <input id="srDatePick" type="date"></label>
+        <div class="row sr-dates">
+          <label class="sr-dates-text">Specific dates <input id="srDates" type="text" placeholder="pick below or type 2026-12-06, 2026-12-08"></label>
+          <label class="sr-dates-pick">Add a date <input id="srDatePick" type="date"></label>
         </div>
-        <div class="row" id="srWeekdays">
-          <span class="muted">or every…</span>
+        <div class="weekday-chips" id="srWeekdays">
+          <span class="muted wd-lead">or every…</span>
           <label><input type="checkbox" value="0"> Mon</label><label><input type="checkbox" value="1"> Tue</label>
           <label><input type="checkbox" value="2"> Wed</label><label><input type="checkbox" value="3"> Thu</label>
           <label><input type="checkbox" value="4"> Fri</label><label><input type="checkbox" value="5"> Sat</label>

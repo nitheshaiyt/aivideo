@@ -326,6 +326,21 @@ def _grounding(topic: dict) -> str:
                      "the sources do not contain. Do not read out URLs.")
     r = topic.get("research") or {}
     name = topic.get("subject_name") or topic.get("topic")
+    if topic.get("user_topic"):
+        terms = r.get("terms") or [topic.get("topic")]
+        multi = ""
+        if len(terms) > 1:
+            multi = (f"- The topic names {len(terms)} things: {' / '.join(terms)}. The video must cover ALL of them and the "
+                     "connection / comparison between them (what each is, what makes each special, how they relate or "
+                     "differ). Do not drop one of them.\n")
+        parts.append(f"""USER TOPIC LOCK (the channel owner typed this topic - it is authoritative):
+- This video is ONLY about "{topic.get('topic')}". Explain it and make it interesting, staying exactly on it.
+- The title MUST contain: {', '.join(chr(34) + x + chr(34) for x in terms)}.
+{multi}- Never swap it for a 'more viral', trending or news angle that merely mentions these words (e.g. a celebrity
+  event, an accident, a market report). Do not drift into unrelated history or side stories.
+- Use the SOURCE FACTS about the topic itself.
+- Every list item / section must be about the topic itself (what it is, its features, its history, how the named
+  things relate). Do not pad the list with a loosely related angle from another field (space, politics, markets...).""")
     if r.get("strict"):
         parts.append(f"""SUBJECT LOCK: this video is ONLY about "{name}"{f" ({r['description']})" if r.get('description') else ""}.
 - The title MUST contain "{r.get('name') or name}".
@@ -371,6 +386,72 @@ def on_topic_error(data: dict, topic: dict) -> str | None:
         if core_tokens(topic.get("topic", "")) and overlap(topic["topic"], title + " " + " ".join(scenes[:3])) < 0.34:
             return "the title and opening must clearly be about the requested topic"
     return None
+
+
+def _term_in(term: str, text: str) -> bool:
+    from .research import core_tokens, _stem
+    words = {_stem(w) for w in re.findall(r"[a-z0-9][a-z0-9'&-]+", (text or "").lower())}
+    core = [_stem(w) for w in core_tokens(term)]
+    return bool(core) and all(w in words for w in core)
+
+
+def _script_lines(data: dict) -> list[str]:
+    lines = data.get("scenes")
+    if not lines:
+        lines = []
+        for key in ("intro", "outro"):
+            for x in data.get(key) or []:
+                lines.append(x)
+        for sec in data.get("sections") or []:
+            lines.append({"text": f"{sec.get('heading', '')}: {sec.get('points', '')}"})
+    return [str((x or {}).get("text", "") if isinstance(x, dict) else x) for x in lines]
+
+
+NEWS_DIVERSION = re.compile(r"\b(red carpet|met gala|capsiz\w*|shipwreck|vessel|supply shock|market outlook|"
+                            r"ministerial|summit|election|arrest\w*|lawsuit|scandal|viral post|trending on)\b", re.I)
+
+
+DOMAIN_DRIFT = re.compile(r"\b(outer space|cosmic|satellites?|orbit\w*|astronauts?|nasa|galaxy|galaxies|"
+                          r"elections?|parliament|ministers?|stock market|cryptocurrenc\w*|celebrities|celebrity)\b", re.I)
+
+
+def user_topic_error(data: dict, topic: dict) -> str | None:
+    """fix-7 validation for a user-given topic: every key term of the topic is in the title, each term is mentioned in
+    the script (for multi-part topics, in a fair share of the lines), and the script does not pivot to an unrelated
+    news event."""
+    if not topic.get("user_topic"):
+        return None
+    r = topic.get("research") or {}
+    terms = r.get("terms") or [topic.get("topic", "")]
+    title = str(data.get("title") or "")
+    lines = _script_lines(data)
+    body = " ".join(lines)
+    problems = []
+    missing_title = [x for x in terms if not _term_in(x, title)]
+    if missing_title:
+        problems.append(f"the title must contain {', '.join(repr(x) for x in missing_title)}")
+    missing_body = [x for x in terms if not _term_in(x, body)]
+    if missing_body:
+        problems.append(f"the script never mentions {', '.join(repr(x) for x in missing_body)}")
+    if len(terms) > 1 and lines:
+        for x in terms:
+            hits = sum(1 for ln in lines if _term_in(x, ln))
+            if hits < 2:
+                problems.append(f"only {hits} line(s) mention {x!r}; give every part of the topic real coverage")
+    if not NEWS_DIVERSION.search(topic.get("topic", "")):
+        div = [ln for ln in lines if NEWS_DIVERSION.search(ln)]
+        if len(div) >= 2:
+            problems.append("the script drifts into an unrelated news event (" +
+                            ", ".join(sorted({m.group(0).lower() for ln in div for m in [NEWS_DIVERSION.search(ln)] if m})) + ")")
+    # a whole list item / section that talks about another field (space, politics...) and never names the topic
+    off = [ln for ln in lines if DOMAIN_DRIFT.search(ln) and not any(_term_in(x, ln) for x in terms)
+           and not DOMAIN_DRIFT.search(topic.get("topic", ""))]
+    if off:
+        problems.append(f"{len(off)} line(s) are about another field instead of the topic, e.g. {off[0][:80]!r}")
+    if not problems:
+        return None
+    return (f'USER TOPIC "{topic.get("topic")}" was not followed: ' + "; ".join(problems) +
+            ". Rewrite the title and script so they are about exactly this topic.")
 
 
 def llm_topic_check(data: dict, topic: dict) -> str | None:
@@ -651,7 +732,7 @@ Return JSON exactly in this shape (scenes may carry the extra format fields desc
 
     _salv = length_salvage(lo_s, hi_s, _mid_w, _shape_err)
     data = llm.complete_json(prompt, SYSTEM, _v, temperature=0.85, attempts=4, salvage=_salv, rotate_after=2)
-    fb = llm_topic_check(data, topic)
+    fb = user_topic_error(data, topic) or llm_topic_check(data, topic)
     if fb:                                         # one rewrite with the editor's feedback
         log.warning("Script off-topic - rewriting: %s", fb[:200])
         try:
@@ -733,7 +814,7 @@ image_prompt: vivid concrete visual for an AI image generator, wide cinematic 16
 
     outline = llm.complete_json(outline_prompt, SYSTEM, _v_outline, temperature=0.85, salvage=_salv_outline,
                                 rotate_after=2)
-    fb = llm_topic_check(outline, topic)
+    fb = user_topic_error(outline, topic) or llm_topic_check(outline, topic)
     if fb:
         log.warning("Outline off-topic - rewriting: %s", fb[:200])
         try:

@@ -212,3 +212,75 @@ def enrich(topic: dict) -> dict:
         ctx = (ctx + "\n" if ctx else "") + r["facts"]
     return {**topic, "research": r, "context": ctx[:3500], "subject_name": r.get("label") or topic["topic"],
             "kind": r.get("kind", "general"), "sources": list(dict.fromkeys((topic.get("sources") or []) + r["sources"]))}
+
+
+# --------------------------------------------------------------------------- fix-7: user-given topic is authoritative
+_SPLIT = re.compile(r"\s*(?:,|;|\band\b|&|\bvs\.?\b|\bversus\b|\+)\s*", re.I)
+_LEAD = re.compile(r"^\s*(?:the\s+)?(?:topic\s*[:\-]\s*)?(?:(?:explain|tell me about|video about|about)\s+)", re.I)
+
+
+def topic_terms(topic: str) -> list[str]:
+    """Key terms of a user-given topic: its parts when it lists several things ("Kerala and Madagascar" ->
+    ["Kerala", "Madagascar"]), else the topic's core words."""
+    t = _LEAD.sub("", (topic or "").strip())
+    parts = [p.strip(" .!?\"'") for p in _SPLIT.split(t)]
+    parts = [p for p in parts if len(core_tokens(p)) >= 1 and len(p) >= 3]
+    if len(parts) >= 2:
+        return parts[:4]
+    core = core_tokens(t)
+    return [" ".join(core)] if core else ([t] if t else [])
+
+
+def _entity_summary(term: str) -> dict | None:
+    """Wikipedia summary for one part of a topic, only if the page title really is that term."""
+    for cand in [term] + wiki_search(term, 4):
+        low = cand.lower()
+        if low.startswith("list of") or "(disambiguation)" in low:
+            continue
+        if overlap(term, cand) >= 0.99 and overlap(cand, term) >= 0.5:
+            s = wiki_summary(cand)
+            if s:
+                return s
+    return None
+
+
+def lock_user_topic(topic: dict) -> dict:
+    """fix-7: the user typed this topic (manual run) or pinned it on the calendar. It is authoritative:
+    - research is redone for the topic's OWN terms (each place/thing named), from their Wikipedia pages;
+    - news headlines that merely mention the words (a red-carpet story, a shipping accident...) are dropped, so the
+      script cannot drift into an unrelated news event;
+    - the topic text itself is never rewritten."""
+    user = (topic.get("topic") or "").strip()
+    terms = topic_terms(user)
+    facts, sources, found_terms = [], [], []
+    for term in terms:
+        s = _entity_summary(term)
+        if s:
+            facts.append(f"{s['title']} ({s.get('description', '')}): {s['extract']}")
+            sources.append(s["url"])
+            found_terms.append(term)
+    old = topic.get("research") or {}
+    r = {**old, "strict": True, "user_locked": True, "name": user, "label": user, "terms": terms,
+         "kind": "general" if len(terms) > 1 or old.get("kind") == "news" else old.get("kind", "general"),
+         "found": bool(facts) or bool(old.get("found"))}
+    if facts:
+        r["facts"] = "\n\n".join(facts)
+        r["headlines"] = []
+        if len(terms) > 1:
+            r["wiki"] = None
+    ctx = topic.get("context") or ""
+    if facts and not topic.get("user_sources"):
+        # drop a previous context that was only unrelated headlines for this topic
+        if "Recent headlines:" in ctx and len(terms) > 1:
+            ctx = ""
+        ctx = (ctx + "\n\n" if ctx else "") + r["facts"] if r["facts"] not in ctx else ctx
+    log.info("User topic locked: %r (terms=%s, researched=%s)", user, terms, found_terms)
+    out = {**topic, "topic": user, "research": r, "context": ctx[:9000], "subject_name": user,
+            "kind": r["kind"], "user_topic": True,
+            "sources": list(dict.fromkeys((topic.get("sources") or []) + sources))}
+    # the niche's rotating category (e.g. "space and astronomy facts") must not colour a user-given topic: the script
+    # prompt and the visual set picker (relevance) both read "category"
+    if str(topic.get("category") or "") != user:
+        out["niche_category"] = topic.get("category")
+        out["category"] = user
+    return out

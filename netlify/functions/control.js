@@ -163,6 +163,11 @@ async function mutate(b) {
       c.style_schedule.rules = (c.style_schedule.rules || []).filter((r) => r.id !== b.id);
       break;
     }
+    case "best_time": {            // fix-7: toggle "shift scheduled upload times toward when viewers are online"
+      c.best_time = { enabled: !!b.enabled, changed_at: new Date().toISOString() };
+      msg = `dashboard: best time to post ${b.enabled ? "ON" : "OFF"}`;
+      break;
+    }
     default: throw new Error("Unknown action");
   }
   await save(c, sha, msg);

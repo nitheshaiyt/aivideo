@@ -839,3 +839,63 @@ AI images from Pollinations and voices from Edge TTS: check their current terms 
 - **Facebook**: Reel vs Page-video is decided from the real file (vertical, 3-89.5 s); a failed Reel upload is retried as a
   Page video (`graph.facebook.com`, the deprecated `graph-video` host is no longer used). A Facebook problem is logged as
   `FACEBOOK NOT POSTED` and reported to the Telegram log channel, and the "Posted" message says what happened on Facebook.
+
+## Fix-7 (Dec 2026): manual topic fidelity, style-schedule layout, distinct Paper-cut/Clay, trending radar, best time, chapters, weekly report
+
+### 1. Manual / calendar topic is authoritative
+- **Root cause of "Kerala and Madagascar" being diverted:** researching the combined phrase finds no Wikipedia page, so
+  `research.enrich` fell back to news headlines that merely mention the words (a Met Gala red-carpet story, a shipwreck,
+  a clove market) and marked the topic `news`; the writer followed those headlines. A second path: on a failed attempt
+  `runner._retrying` cleared `topic`, so a manual retry could pick an automatic topic. A third: a forced topic inherited the
+  niche's rotating category (e.g. "space and astronomy facts"), which leaked into the script ("Cosmic Space Connection")
+  and the visual set (space).
+- **Fix:** `research.lock_user_topic` (manual runs and calendar entries with an explicit topic) re-researches each named
+  part on its own Wikipedia page, drops unrelated headlines, and replaces the rotating category with the user's topic.
+  The writer prompt gets a USER TOPIC LOCK (title must contain every part; multi-part topics cover all parts and their
+  connection). `writer.user_topic_error` validates title/script (every term present, fair coverage, no news / other-field
+  drift) and triggers one rewrite. Retries keep a manual topic. Automatic topic picking is unchanged.
+
+### 2. Style schedule card
+Weekday checkboxes are compact pill chips (checkbox beside its label, one row, wraps on mobile); "Specific dates" text
+field and "Add a date" picker share one aligned row; the "or every…" label sits inline with the day chips.
+
+### 3. Paper-cut and Clay are now distinct
+- Paper-cut: every character part gets a cream cut-paper border with a slightly torn edge, an offset drop shadow (layered
+  cut-outs), no thin cartoon ink line; paper-fibre texture and stacked background layers with shadows.
+- Clay: chunkier rounded plasticine (limbs ~1.8x thicker), shaded rim + soft specular streak, soft contact shadows,
+  fingerprint-like blotchy texture, very slight squash-and-stretch breathing. Motion stays smooth.
+
+### 4. Trending topic radar (daily, no rendering)
+- Runs inside the existing **Health + stats** workflow at 06:00 IST (`python ops.py radar`). Sources: Google Trends RSS,
+  Wikipedia most-viewed, Google News RSS and YouTube **mostPopular** (videos.list, 1 quota unit each; never search.list).
+  Safety pre-filter + one LLM call pick up to 6 niche-fitting topics with a "why trending".
+- Saved to `data/trends/YYYY-MM-DD.json` (+ `index.json`, last 14 days). Telegram message with **Short** / **Long** buttons
+  per topic: the Netlify `/api/telegram` webhook dispatches `manual.yml` with that topic (verify-before-post, topic locked).
+- Dashboard **Trending** panel lists today's and earlier lists with source/why and Short/Long buttons (optional style and
+  length), using the same `/api/generate` manual flow.
+
+### 5. Best time to post (weekly)
+- `python ops.py best-times` (22:00 IST run, recomputes at most once a week) writes `data/analytics/posting_times.json`:
+  weekday activity from YouTube Analytics (views/watch time/subscribers per day, last 28 days) + hour-of-day learned from
+  the channel's own videos. **The Analytics API has no hour-of-day dimension** ("When your viewers are on YouTube" is
+  Studio-only), so hours come from your own videos' publish hours.
+- The scheduler shifts publish times toward better hours **inside each slot's window** (and long videos within what the
+  17:00 IST cron can reach). The number of daily uploads is not changed.
+- Dashboard → Automation & schedule → **Best time to post**: ON/OFF toggle and the chosen best hours/days.
+- Needs the `yt-analytics.readonly` scope (already requested by `get_youtube_token.py`) and the **YouTube Analytics API**
+  enabled in Google Cloud (APIs & Services → Library → "YouTube Analytics API" → Enable). If missing, the job logs
+  "re-run get_youtube_token.py" and falls back to the publish-hour learning. No new secrets.
+
+### 6. Auto chapters + Watch next (long videos)
+- Chapters come from the real section timings; rules enforced: first at 0:00, ≥ 3 chapters, every chapter incl. the last ≥ 10 s.
+- End screens cannot be set via the API: long videos get a soothing animated **Watch next** end card in the last ~9 s
+  naming the best-performing video (by views); its link is added to the description and the first comment (pin it in
+  Studio). Turn off with `"watch_next": {"enabled": false}` in settings.
+
+### 7. Weekly performance report (Sunday)
+- 22:00 IST stats run on Sundays: Telegram summary with views (total + this week), top video, subscribers gained and watch
+  time (Analytics if available), and what worked (best topic / style / posting time). Sent once per week.
+
+### Workflows / Actions minutes
+No new workflow or cron was added. Radar, best-time and weekly report ride on the existing Health + stats workflow
+(2 runs/day), adding only seconds per run, so the billed minutes stay the same (each job is billed rounded up to a minute).

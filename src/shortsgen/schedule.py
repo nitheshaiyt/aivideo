@@ -59,6 +59,14 @@ def pick_time(day: date, win: tuple[time, time], mode: str, rng: random.Random, 
     if a >= b:
         return a
     scores = best_hours(mode)
+    try:                                          # fix-7: dashboard toggle + weekly viewer-activity analysis
+        from . import besttime
+        if not besttime.enabled():
+            scores = {}
+        else:
+            scores = besttime.hour_scores(mode) or scores
+    except Exception as e:
+        log.debug("best-time scores unavailable: %s", e)
     mins = list(range(0, int((b - a).total_seconds() // 60) + 1, 5))
     w = []
     avg = (sum(scores.values()) / len(scores)) if scores else 1.0
@@ -80,6 +88,12 @@ def next_slot(mode: str, settings: dict, now: datetime | None = None, horizon_h:
         for d in range(0, 2):
             day = (now + timedelta(days=d)).date()
             at = datetime.combine(day, _t(c["long_time"]), IST)
+            try:                                  # fix-7: best-time shift, only inside what the 17:00 cron can reach
+                from . import besttime
+                at = besttime.long_time(day, c["long_time"], earliest=max(now + lead, at - timedelta(hours=1, minutes=30)),
+                                        latest=min(now + timedelta(hours=horizon_h), at + timedelta(hours=1, minutes=30)))
+            except Exception as e:
+                log.debug("best-time long shift skipped: %s", e)
             if (day.weekday() in c["long_days"] and now + lead <= at <= now + timedelta(hours=horizon_h)
                     and not slot_done({"date": day.isoformat(), "slot": "long"})):
                 return {"date": day.isoformat(), "slot": "long", "publish_at": at.isoformat()}

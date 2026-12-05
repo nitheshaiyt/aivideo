@@ -18,7 +18,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mock", action="store_true")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("health", "stats", "maintain", "approvals", "quota", "plan-week", "clips"):
+    for c in ("health", "stats", "maintain", "approvals", "quota", "plan-week", "clips", "radar", "weekly", "best-times"):
         sub.add_parser(c)
     a1 = sub.add_parser("approve")
     a1.add_argument("id")
@@ -50,6 +50,9 @@ def main() -> int:
                              "remaining": quota.remaining(s), "summary": quota.day_summary()},
            "plan-week": lambda: quota.plan_week(s, len(store.list_items("clip"))),
            "clips": lambda: ops.post_clips(s, force=True),
+           "radar": lambda: __import__("shortsgen.radar", fromlist=["run"]).run(),
+           "weekly": lambda: __import__("shortsgen.weekly", fromlist=["run"]).run(),
+           "best-times": lambda: __import__("shortsgen.besttime", fromlist=["update"]).update(),
            "approve": lambda: ops.approve(a.id, a.at),
            "reject": lambda: ops.reject(a.id),
            "slot": lambda: schedule.next_slot(a.mode, s),

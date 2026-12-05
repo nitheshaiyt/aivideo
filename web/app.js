@@ -26,7 +26,7 @@ $("#loginForm").addEventListener("submit", async (e) => {
 });
 $("#logout").addEventListener("click", async () => { await fetch("/api/login", { method: "DELETE" }); showLogin(); });
 
-function loadAll() { loadStats(); loadNiche(); loadGlobal(); loadApprovals(); loadControl(); loadCalendar(); loadRuns(); loadTimeline(); }
+function loadAll() { loadStats(); loadNiche(); loadGlobal(); loadApprovals(); loadControl(); loadCalendar(); loadRuns(); loadTimeline(); loadTrending(); loadBestTimeInfo(); }
 
 // ---------------- overview
 async function loadStats() {
@@ -261,6 +261,7 @@ function renderControl() {
   const s = f.schedule || {};
   $("#schedNow").innerHTML = `<b>${esc(s.shorts_per_day)} Shorts a day</b> · <b>${esc(s.long_per_week)} long a week</b> (${esc(DAYN[s.long_per_week] || "")}) · ` +
     (s.source === "default" ? "default" : `preset “${esc(s.source)}” until ${esc(s.until)} (then default)`);
+  renderBestTime();
   const presets = ((c.schedule || {}).presets) || [];
   const cur = $("#presetPick").value;
   $("#presetPick").innerHTML = `<option value="">— custom —</option>` + presets.map((p) =>
@@ -384,3 +385,72 @@ async function loadTimeline() {
   } catch (e) { $("#timeline").innerHTML = `<p class="msg err">${esc(e.message)}</p>`; }
 }
 $("#refreshTimeline") && $("#refreshTimeline").addEventListener("click", loadTimeline);
+
+// ---------------- fix-7: trending radar panel
+async function loadTrending() {
+  const box = $("#trendingList");
+  if (!box) return;
+  try {
+    const d = await api("trends");
+    const days = d.days || [];
+    $("#trendingAt").textContent = days.length ? `(latest ${days[0].date})` : "";
+    if (!days.length) { box.innerHTML = '<p class="muted">No trending list yet - the daily radar job fills this.</p>'; return; }
+    box.innerHTML = days.map((day, di) => `<div class="trend-day${di ? " older" : ""}">
+      <h3>${di ? "Earlier: " : "Today / latest: "}${esc(day.date)}</h3>
+      ${(day.topics || []).map((t) => `<div class="item trend-item">
+        <b>${t.id}. ${esc(t.topic)}</b>${t.why ? `<br><small>${esc(t.why)}</small>` : ""}
+        <br><small class="muted">${esc(t.source || "")}${t.traffic ? ` · ${esc(t.traffic)}` : ""}${t.url ? ` · <a href="${esc(t.url)}" target="_blank" rel="noopener">source ↗</a>` : ""}</small>
+        <div class="row"><button type="button" class="small" data-trend="${esc(t.topic)}" data-mode="short">▶ Short</button>
+          <button type="button" class="small alt" data-trend="${esc(t.topic)}" data-mode="long">🎬 Long</button></div>
+      </div>`).join("") || '<p class="muted">No safe niche-fitting trends that day.</p>'}
+    </div>`).join("");
+  } catch (e) { box.innerHTML = `<p class="msg err">${esc(e.message)}</p>`; }
+}
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest && e.target.closest("button[data-trend]");
+  if (!b) return;
+  const topic = b.dataset.trend, mode = b.dataset.mode;
+  if (!confirm(`Make a ${mode === "long" ? "long video" : "Short"} about "${topic}"? It will be sent for approval before posting.`)) return;
+  b.disabled = true;
+  try {
+    await api("generate", { method: "POST", body: JSON.stringify({ format: mode, niche_mode: "default", topic,
+      seconds: $("#trSeconds").value, style: $("#trStyle").value, video_format: "", post: "verify", links: "" }) });
+    msg($("#trendingMsg"), `Started a ${mode === "long" ? "long video" : "Short"} about "${topic}" (verify before post).`);
+  } catch (err) { msg($("#trendingMsg"), err.message, false); }
+  b.disabled = false;
+});
+if ($("#refreshTrending")) $("#refreshTrending").addEventListener("click", loadTrending);
+
+// ---------------- fix-7: best time to post
+const WD = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+function renderBestTime() {
+  const c = (CTL && CTL.control) || {};
+  const on = (c.best_time || {}).enabled !== false;
+  const b = $("#bestTimeToggle");
+  if (!b) return;
+  b.textContent = on ? "Turn best-time shift OFF" : "Turn best-time shift ON";
+  $("#bestTimeState").textContent = on ? "ON ✅" : "OFF ⏸ (default random times in each window)";
+}
+async function loadBestTimeInfo() {
+  const box = $("#bestTimeInfo");
+  if (!box) return;
+  try {
+    const d = await api("trends");
+    const pt = d.posting_times;
+    if (!pt) { box.innerHTML = "<small>No analysis yet - the weekly job fills this.</small>"; return; }
+    const hs = (pt.hour_scores || {}).short || {};
+    const top = Object.keys(hs).sort((a, b) => hs[b] - hs[a]).slice(0, 3).map((h) => `${String(h).padStart(2, "0")}:00`);
+    const ws = pt.weekday_scores || {};
+    const days = Object.keys(ws).sort((a, b) => ws[b] - ws[a]).slice(0, 2).map((k) => WD[+k]);
+    box.innerHTML = `<small>Last analysis: ${esc(pt.updated || "?")} · best Shorts hours: ${top.length ? top.join(", ") + " IST" : "not enough data yet"}` +
+      ` · best weekdays: ${days.length ? days.join(", ") : "n/a"}` +
+      (pt.analytics_ok ? " · YouTube Analytics ✅" : ` · <span class="err">YouTube Analytics not available: ${esc(pt.analytics_note || "")}</span>`) + "</small>";
+  } catch (e) { box.innerHTML = `<small>${esc(e.message)}</small>`; }
+}
+if ($("#bestTimeToggle")) $("#bestTimeToggle").addEventListener("click", async () => {
+  const on = (((CTL && CTL.control) || {}).best_time || {}).enabled !== false;
+  try {
+    CTL = { ...CTL, ...(await api("control", { method: "POST", body: JSON.stringify({ action: "best_time", enabled: !on }) })) };
+    renderBestTime();
+  } catch (e) { msg($("#ctlMsg"), e.message, false); }
+});

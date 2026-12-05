@@ -10,22 +10,35 @@ def fmt_ts(seconds: float) -> str:
     return f"{h}:{m:02d}:{sec:02d}" if h else f"{m}:{sec:02d}"
 
 
-def build_chapters(scenes: list[dict]) -> list[tuple[float, str]]:
+def build_chapters(scenes: list[dict], duration: float | None = None) -> list[tuple[float, str]]:
+    """Chapter list from the ACTUAL section timings of the rendered scenes (fix-7: real timeline starts).
+    YouTube rules: first chapter at 0:00, >= 3 chapters, every chapter (incl. the last one up to the end) >= 10 s."""
     chapters, last = [], None
     for sc in scenes:
-        sec = sc.get("section") or "Intro"
+        sec = str(sc.get("section") or "Intro").strip()
         if sec != last:
-            chapters.append((sc["start"], sec))
+            chapters.append((float(sc.get("start") or 0.0), sec))
             last = sec
     if chapters:
         chapters[0] = (0.0, chapters[0][1])
-    # YouTube needs >=3 chapters, each >=10 s
-    cleaned = []
+    if duration is None and scenes:
+        duration = max(float(sc.get("end") or 0.0) for sc in scenes)
+    cleaned: list[tuple[float, str]] = []
     for t, name in chapters:
         if cleaned and t - cleaned[-1][0] < 10:
             continue
         cleaned.append((t, name))
-    return cleaned if len(cleaned) >= 3 else []
+    while cleaned and duration and duration - cleaned[-1][0] < 10:     # last chapter too short -> merge into previous
+        cleaned.pop()
+    # timestamps must be strictly increasing whole seconds (YouTube parses m:ss)
+    out, seen = [], set()
+    for t, name in cleaned:
+        k = int(t)
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append((float(k), name))
+    return out if len(out) >= 3 else []
 
 
 CHANNEL = "NidhiVerse Simplified"

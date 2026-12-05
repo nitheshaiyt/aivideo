@@ -22,7 +22,10 @@ def _retrying(kw: dict, attempts: int) -> dict:
             if i + 1 < attempts:
                 notify.send(f"\U0001F501 Attempt {i + 1} failed ({notify.esc(str(e)[:200])}) - retrying", silent=True)
                 time.sleep(20)
-                kw = {**kw, "topic": None if not kw.get("calendar_entry") else kw.get("topic")}
+                # fix-7: a user-given topic (manual dashboard run) is never dropped on retry - only an automatic
+                # scheduled topic may be replaced by a fresh one
+                if not kw.get("calendar_entry") and not (kw.get("manual") and kw.get("topic")):
+                    kw = {**kw, "topic": None}
     raise last
 
 

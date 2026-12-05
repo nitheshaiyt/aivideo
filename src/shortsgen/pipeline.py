@@ -302,6 +302,13 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
             forced = re.sub(r"\s+[-|–]\s+(Wikipedia|YouTube|Reddit).*$", "", user_sources["titles"][0]).strip() or None
             log.info("Topic taken from the first readable link: %r", forced)
     t = writer.pick_topic(niche, history, settings, mode, forced_topic=forced, fmt=fmt)
+    if forced and (manual or calendar_entry):     # fix-7: a user-given topic is authoritative (never diverted)
+        from .research import lock_user_topic
+        try:
+            t = lock_user_topic(t)
+        except Exception as e:
+            log.warning("user-topic lock skipped: %s", e)
+            t = {**t, "user_topic": True}
     if user_sources and user_sources.get("context"):
         t["user_sources"] = user_sources
         t["context"] = ("SOURCES PROVIDED BY THE USER (the script must be based on these; do not add facts that "
@@ -462,6 +469,19 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
     if anim_theme is not None:
         from .anim.thumbnail import cta_windows      # Shorts: once (end); long: twice (mid + end) by default
         cta_w = cta_windows(settings, mode, duration, scenes[-1]["start"])
+    # fix-7: long videos - "Watch next" end card (best-performing video) in the last ~9 s, instead of the end CTA
+    wn = None
+    if mode == "long" and anim_theme is not None and (settings.get("watch_next") or {}).get("enabled", True):
+        try:
+            from . import watchnext
+            best = watchnext.best_video(exclude_topic=script.get("topic"))
+            w = watchnext.window(duration)
+            if best and w:
+                wn = {"t0": w[0], "dur": w[1], **best}
+                cta_w = [(a, d) for a, d in cta_w if a + d <= w[0] + 0.5]
+                log.info("Watch next end card: %s (%s)", best["title"], best["url"])
+        except Exception as e:
+            log.warning("watch-next skipped: %s", e)
     use_poster_flag = anim_theme is not None and mode == "short" and settings.get("poster", {}).get("enabled", True)
     ass = build_ass(scenes, workdir / "captions.ass", w, h, mode, settings,
                     hook_text="" if anim_theme is not None else script["hook_text"],
@@ -497,7 +517,7 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         use_poster = poster if use_poster_flag else None
         render_t0 = time.time()
         video_raw = render_animation(timeline, anim_theme, w, h, fps, workdir, ambient, world=world, cta=cta_w,
-                                     poster=use_poster)
+                                     poster=use_poster, watch_next=wn)
         events = collect_sfx(timeline, anim_theme, w, h, fps, world, cta_w, use_poster) if use_sfx else []
     else:
         render_t0 = time.time()
@@ -540,9 +560,14 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         extra.append("Emoji graphics: Twemoji (CC-BY 4.0). Music & sound effects: original, generated for this channel.")
     if settings.get("ai_disclosure", False):
         extra.append("Made with AI assistance: AI-written and AI-fact-checked script, AI narration voices, computer animation.")
+    if wn:                                            # fix-7: best video link in the long-video description
+        links = list(links or []) + [f"\u25B6 Watch next: {wn['title']} - {wn['url']}"]
     meta = build_metadata(script, scenes, mode, niche=niche, links=links, extra=extra, settings=settings)
     meta["synthetic"] = True
     meta["first_comment"] = first_comment(script, mode)
+    if wn:
+        meta["first_comment"] = (meta["first_comment"] or "") + f"\n\n\u25B6 Watch next: {wn['title']}\n{wn['url']}"
+        meta["watch_next"] = {k: wn[k] for k in ("id", "title", "url", "views") if k in wn}
     save_json(workdir / "metadata.json", meta)
 
     # 8) post

@@ -74,6 +74,24 @@ exports.handler = async (event) => {
         await tg("editMessageReplyMarkup", { ...mid, reply_markup: { inline_keyboard: [[
           { text: op === "ap" ? "✅ Approved - posting…" : "🗑 Rejected", callback_data: "noop" }]] } });
         await tg("answerCallbackQuery", { callback_query_id: cq.id, text: text.slice(0, 190) });
+      } else if (op === "ts" || op === "tl") {   // fix-7 trending radar: Make Short / Make Long for a listed topic
+        const day = String(rest[0] || "").replace(/\D/g, "").slice(0, 8);
+        const n = parseInt(rest[1], 10);
+        const iso = day.length === 8 ? `${day.slice(0, 4)}-${day.slice(4, 6)}-${day.slice(6, 8)}` : "";
+        const data = iso ? await getJson(`data/trends/${iso}.json`, null) : null;
+        const t = data && (data.topics || []).find((x) => Number(x.id) === n);
+        if (!t || !t.topic) {
+          await tg("answerCallbackQuery", { callback_query_id: cq.id, text: "This topic list has expired" });
+          return json(200, {});
+        }
+        const mode = op === "ts" ? "short" : "long";
+        await dispatch("manual.yml", { mode, niche: "", trend: "false", topic: String(t.topic).slice(0, 200), seconds: "",
+          style: "", video_format: "", post: "verify", links: "" });
+        await tg("answerCallbackQuery", { callback_query_id: cq.id,
+          text: `Started a ${mode === "short" ? "Short" : "long video"}: ${t.topic}`.slice(0, 190) });
+        await tg("sendMessage", { chat_id: cq.message.chat.id,
+          text: `\u{1F3AC} Started a ${mode === "short" ? "Short" : "long video"} about "${t.topic}" (topic locked). ` +
+                "It will arrive here for approval (verify before post)." });
       } else {
         await tg("answerCallbackQuery", { callback_query_id: cq.id });
       }

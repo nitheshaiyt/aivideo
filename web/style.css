@@ -41,3 +41,26 @@ button.danger{background:#3a1f2a;color:var(--err)}button.small{padding:4px 9px;f
 .item img.thumb { width: 120px; float: left; margin: 0 10px 6px 0; }
 .item.withthumb { overflow: hidden; }
 @media (max-width: 800px) { .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* fix-7: style-schedule weekday picker - compact inline chips, checkbox beside its label */
+.weekday-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.weekday-chips .wd-lead{margin-right:2px;font-size:13px}
+.weekday-chips label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:5px 12px 5px 9px;border:1px solid var(--line);
+  border-radius:999px;background:#0d1020;color:var(--ink);font-size:14px;cursor:pointer;flex:none;user-select:none}
+.weekday-chips label input[type=checkbox]{width:16px;height:16px;margin:0;padding:0;flex:none;accent-color:var(--pri);cursor:pointer}
+.weekday-chips label:has(input:checked){border-color:var(--pri);background:#1d2750;color:#fff}
+
+/* fix-7: style-schedule card - dates row aligned: wide text field + compact date picker, same height */
+#styleRuleForm .row{align-items:flex-end;gap:12px}
+#styleRuleForm .row>label{display:flex;flex-direction:column;gap:5px;margin:4px 0}
+#styleRuleForm .row>label>input,#styleRuleForm .row>label>select{margin-top:0;height:40px}
+#styleRuleForm .sr-dates>label.sr-dates-text{flex:3 1 320px}
+#styleRuleForm .sr-dates>label.sr-dates-pick{flex:1 1 170px;max-width:240px}
+#styleRuleForm .weekday-chips{margin:12px 0 14px}
+#styleRuleForm button[type=submit]{margin-top:2px}
+
+/* fix-7: trending radar panel */
+.trend-opts{align-items:flex-end;gap:12px;margin:6px 0 10px}
+.trend-day h3{margin:10px 0 6px;font-size:15px}
+.trend-day.older{opacity:.8}
+.trend-item .row{margin-top:6px;gap:8px}

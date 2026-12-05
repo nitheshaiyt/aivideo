@@ -58,6 +58,7 @@ class FrameDrawer:
         # animated Subscribe/Follow call-to-action windows [(start, dur)], and an optional thumbnail-style poster
         self.cta = [tuple(x) for x in job.get("cta", [])]
         self.cta_cfg = job.get("cta_cfg") or {}
+        self.watch_next = job.get("watch_next")          # fix-7: long videos - "Watch next" end card
         from .styles import StyleFX
         self.fx = StyleFX(self.th, self.W, self.H)
         self.style = self.fx.style
@@ -143,6 +144,11 @@ class FrameDrawer:
             for (t0, d) in self.cta:
                 if t0 <= T <= t0 + d:
                     draw_cta(c, self.th, self.W, self.H, T - t0, d, cfg=self.cta_cfg)
+        if self.watch_next:
+            wn = self.watch_next
+            if wn["t0"] <= T <= wn["t0"] + wn["dur"]:
+                from ..watchnext import draw as draw_watch_next
+                draw_watch_next(c, self.th, self.W, self.H, T - wn["t0"], wn["dur"], wn)
         if self.poster is not None and T < self.poster_hold + 0.3:
             # thumbnail-style first frame, then a quick zoom-out + white flash into the video
             q = clamp((T - self.poster_hold) / 0.14)
@@ -310,7 +316,7 @@ def collect_sfx(timeline: list[dict], theme: Theme, W: int, H: int, fps: int, wo
 
 def render_animation(timeline: list[dict], theme: Theme, W: int, H: int, fps: int, workdir: Path,
                      ambient: list[str] | None = None, workers: int | None = None, world: str | None = None,
-                     cta: list | None = None, poster: dict | None = None) -> Path:
+                     cta: list | None = None, poster: dict | None = None, watch_next: dict | None = None) -> Path:
     """timeline: [{spec, start, end, frames, words (scene-local), text}] -> workdir/video_raw.mp4"""
     workdir = Path(workdir)
     segdir = workdir / "segments"
@@ -330,7 +336,7 @@ def render_animation(timeline: list[dict], theme: Theme, W: int, H: int, fps: in
         if bounds[k + 1] <= bounds[k]:
             continue
         jobs.append({"W": W, "H": H, "fps": fps, "theme": theme.d, "scenes": scenes, "ambient": ambient or [], "world": world,
-                     "cta": cta or [], "cta_cfg": cta_cfg, "poster": poster,
+                     "cta": cta or [], "cta_cfg": cta_cfg, "poster": poster, "watch_next": watch_next,
                      "f0": bounds[k], "f1": bounds[k + 1], "out": str(segdir / f"seg_{k:03d}.mp4"),
                      "ff_threads": 1 if workers > 1 else 4})
     t0 = time.time()

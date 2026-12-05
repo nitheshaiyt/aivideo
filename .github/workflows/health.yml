@@ -2,6 +2,8 @@ name: Health + stats (daily)
 
 # 06:00 IST: token keep-alive (YouTube refresh + channels.list, Facebook debug_token) + free-service health -> Telegram
 # 22:00 IST: views/likes/top topics per niche -> dashboard + Telegram, learns best posting hours
+# fix-7: 06:00 IST also runs the trending-topic radar (no rendering); the 22:00 IST run sends the weekly performance
+# report on Sundays and refreshes the best-time-to-post analysis once a week. No new cron = no extra billed minutes.
 on:
   schedule:
     - cron: "30 0 * * *"    # 06:00 IST health
@@ -59,8 +61,18 @@ jobs:
       - name: Stats
         if: always() && (github.event.schedule == '30 16 * * *' || inputs.job == 'both' || inputs.job == 'stats')
         run: python ops.py stats
+      - name: Trending topic radar (fix-7, morning run)
+        if: always() && (github.event.schedule == '30 0 * * *' || inputs.job == 'both' || inputs.job == 'health')
+        continue-on-error: true
+        run: python ops.py radar
+      - name: Best time to post (fix-7, weekly) + weekly performance report (Sundays)
+        if: always() && (github.event.schedule == '30 16 * * *' || inputs.job == 'both' || inputs.job == 'stats')
+        continue-on-error: true
+        run: |
+          python ops.py best-times
+          python ops.py weekly
       - name: Commit bot data (history, slots, quota ledger, assets)
         if: always()
         run: |
           find assets/library -type f -size +400k -print -delete 2>/dev/null || true
-          python scripts/commit_data.py "chore(data): health/stats [skip ci]" data/history data/schedule data/quota data/analytics data/store data/control data/previews assets/library config/calendar.json
+          python scripts/commit_data.py "chore(data): health/stats [skip ci]" data/history data/schedule data/quota data/analytics data/store data/control data/previews assets/library config/calendar.json data/trends

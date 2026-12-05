@@ -231,11 +231,79 @@ class Character:
 
     # -- primitives (unit space: 1.0 = character height)
     def fillp(self, c, path, col, outline=True, a=1.0):
+        if self.style == "paper" and a >= 0.99:
+            self._paper_under(c, path, closed=True)
+        clay = self.style == "clay" and a >= 0.99 and isinstance(col, str)
+        if clay:
+            c.save()
+            c.translate(self.ow * 0.7, self.ow * 1.6)
+            c.drawPath(path, skia.Paint(AntiAlias=True, Color=skia.Color(45, 32, 25, 60)))
+            c.restore()
+            c.drawPath(path, skia.Paint(AntiAlias=True, Color=self.C(self.shade(col, 0.74))))   # darker plasticine rim
         c.drawPath(path, skia.Paint(**AA, Color=self.C(col, a) if isinstance(col, str) else col))
+        if clay:
+            c.save()
+            c.clipPath(path, skia.ClipOp.kIntersect, True)
+            c.translate(self.ow * 0.9, self.ow * 1.0)          # lit from top-left: body shifted down-right leaves a rim
+            c.drawPath(path, skia.Paint(**AA, Color=self.C(col)))
+            c.translate(-self.ow * 2.6, -self.ow * 3.0)
+            hp = skia.Paint(AntiAlias=True, Color=skia.Color(255, 255, 255, 80), Style=skia.Paint.kStroke_Style,
+                            StrokeWidth=self.ow * 1.6, StrokeCap=skia.Paint.kRound_Cap)
+            c.drawPath(path, hp)
+            c.restore()
         if outline:
             self.outline(c, path)
 
+    # -- fix-7: style-specific material treatment of the character parts
+    def _paper_under_limb(self, c, path, width, base):
+        c.save()
+        c.translate(self.ow * 1.1, self.ow * 1.6)
+        c.drawPath(path, skia.Paint(**AA, **base, Color=skia.Color(70, 52, 36, 70), StrokeWidth=width + self.ow * 3.2))
+        c.restore()
+        c.drawPath(path, skia.Paint(**AA, **base, Color=skia.Color(250, 244, 228), StrokeWidth=width + self.ow * 3.2,
+                                    PathEffect=skia.DiscretePathEffect.Make(self.ow * 2.2, self.ow * 0.45, 7)))
+
+    def _clay_limb(self, c, path, width, col, base):
+        """Plasticine limb: chunkier, soft contact shadow, darker rim on the shaded side, specular streak."""
+        w = width * 1.8
+        c.save()
+        c.translate(self.ow * 0.8, self.ow * 1.8)
+        c.drawPath(path, skia.Paint(**AA, **base, Color=skia.Color(40, 30, 25, 55), StrokeWidth=w + self.ow * 1.2))
+        c.restore()
+        c.drawPath(path, skia.Paint(**AA, **base, Color=self.C(self.shade(col, 0.72)) if isinstance(col, str) else col, StrokeWidth=w))
+        c.save()
+        c.translate(-self.ow * 0.35, -self.ow * 0.45)
+        c.drawPath(path, skia.Paint(**AA, **base, Color=self.C(col), StrokeWidth=w * 0.86))
+        c.restore()
+        c.save()
+        c.translate(-w * 0.18, -w * 0.2)
+        c.drawPath(path, skia.Paint(**AA, **base, Color=skia.Color(255, 255, 255, 120), StrokeWidth=w * 0.22))
+        c.restore()
+
+    def _paper_under(self, c, path, closed=True):
+        """Cut-paper: a slightly offset drop shadow of this layer plus a cream cut-paper
+        border (torn edge) under the fill, so each part reads as a separate paper cut-out."""
+        shadow = getattr(self, "_pshadow", None)
+        if shadow is None:
+            shadow = self._pshadow = skia.Paint(AntiAlias=True, Color=skia.Color(70, 52, 36, 70))
+            edge = skia.Paint(AntiAlias=True, Color=skia.Color(250, 244, 228), Style=skia.Paint.kStroke_Style,
+                              StrokeWidth=self.ow * 3.2, StrokeJoin=skia.Paint.kRound_Join,
+                              PathEffect=skia.DiscretePathEffect.Make(self.ow * 2.2, self.ow * 0.45, 7))
+            self._pedge = edge
+        if not closed:
+            shadow = skia.Paint(shadow)
+            shadow.setStyle(skia.Paint.kStroke_Style)
+        c.save()
+        c.translate(self.ow * 1.1, self.ow * 1.6)
+        c.drawPath(path, shadow)
+        c.restore()
+        c.drawPath(path, self._pedge)
+
     def outline(self, c, path, w=None):
+        if self.style == "paper":   # no thin cartoon ink line: the cut-paper border drawn by fillp is the edge
+            return
+        if self.style == "clay":    # plasticine: no hard ink line, the shaded rim gives the volume
+            return
         p = skia.Paint(**AA, Color=self.ink, Style=skia.Paint.kStroke_Style, StrokeWidth=w or self.ow,
                        StrokeJoin=skia.Paint.kRound_Join, StrokeCap=skia.Paint.kRound_Cap)
         if self.glow:
@@ -251,6 +319,11 @@ class Character:
         for p in pts[1:]:
             path.lineTo(*p)
         base = dict(Style=skia.Paint.kStroke_Style, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join)
+        if self.style == "paper":
+            self._paper_under_limb(c, path, width, base)
+        elif self.style == "clay":
+            self._clay_limb(c, path, width, col, base)
+            return
         if self.glow:
             c.drawPath(path, skia.Paint(**AA, **base, Color=self.ink, StrokeWidth=width + self.ow * 4,
                                         MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, self.glow * 0.0012)))
@@ -400,11 +473,18 @@ class Character:
         c.scale(H * J["sx"] * self.facing, H * J["sy"])
         if alpha < 0.995:
             c.saveLayerAlpha(None, int(255 * clamp(alpha)))
+        if self.style == "clay":
+            # slight plasticine squash-and-stretch: slow, smooth breathing of the volume (kept subtle so motion stays soothing)
+            k = math.sin(t * 2.2 + self.blink_ph) * 0.018
+            c.save()
+            c.scale(1 + k, 1 - k)
         if self.style == "stickman":
             self._stickman(c, J, t, mouth)
         else:
             self._body(c, J, t, mouth)
         if alpha < 0.995:
+            c.restore()
+        if self.style == "clay":
             c.restore()
         c.restore()
         # world-space hand positions (for held / pointed-at objects)
