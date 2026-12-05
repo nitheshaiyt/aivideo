@@ -31,7 +31,8 @@
   "5ffdd044ca7a",
   "96fd187949b0",
   "55225a83fb22",
-  "6be4896d5150"
+  "6be4896d5150",
+  "b834c24724fc"
  ],
  "recent": [
   {
@@ -417,6 +418,18 @@
     "accessory": "collar"
    },
    "seed": "Hunting Wives Season 2|2026-12-05T17:31:33.227932+05:30"
+  },
+  {
+   "fp": "b834c24724fc",
+   "look": {
+    "skin": "#6B4226",
+    "hair": "#BDBDBD",
+    "hair_style": "bob",
+    "shirt": "#FF9100",
+    "pants": "#283149",
+    "accessory": "collar"
+   },
+   "seed": "Nicolette Stone's Love Relationship in the series Neighbours"
   }
  ],
  "videos": []

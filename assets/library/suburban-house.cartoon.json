@@ -1,0 +1,20 @@
+{
+  "source": "pollinations",
+  "license": "AI-generated (Pollinations)",
+  "prompt": "cute flat vector cartoon illustration, bold dark outline, bright friendly colours of a suburban house (A single-story detached suburban house with a brick facade.), single full-body subject centered, isolated on a plain solid white background, no text, no frame, no shadow, sticker style, accurate anatomy",
+  "model": "black-forest-labs/flux.1-schnell",
+  "cutout": "u2netp",
+  "quality": 0.99,
+  "subject": "suburban house",
+  "slug": "suburban-house",
+  "style": "cartoon",
+  "file": "suburban-house.cartoon.webp",
+  "aliases": [
+    "neighbours house"
+  ],
+  "created": "2026-12-05",
+  "size": [
+    512,
+    273
+  ]
+}

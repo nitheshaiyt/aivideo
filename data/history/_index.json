@@ -951,6 +951,20 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261205-172816-short.jpg"
+    },
+    {
+      "date": "2026-12-05T18:48:42+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "Nicolette Stone's Love Relationship in the series Neighbours",
+      "title": "Nicolette Stone's Love Relationship Neighbours: 5 Shocking Secrets",
+      "category": "Nicolette Stone's Love Relationship in the series Neighbours",
+      "duration": 126.6,
+      "pending": "20261205-183617-short",
+      "story": "five_things",
+      "kind": "general",
+      "preview": "data/previews/20261205-183617-short.jpg"
     }
   ]
 }
