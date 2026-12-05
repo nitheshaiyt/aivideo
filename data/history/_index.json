@@ -878,10 +878,14 @@
       "item_id": "20261205-132004-short",
       "story": "untold_story",
       "kind": "news",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261205-132004-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-05T20:29+05:30",
+      "playlists": [
+        "Shorts",
+        "ocean and deep-sea mysteries"
+      ]
     },
     {
       "date": "2026-12-05T15:24:39+05:30",
@@ -902,10 +906,14 @@
       "item_id": "20261205-151625-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261205-151625-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-05T20:29+05:30",
+      "playlists": [
+        "'what if' scenarios",
+        "Shorts"
+      ]
     },
     {
       "date": "2026-12-05T17:05:46+05:30",
@@ -948,9 +956,13 @@
       "item_id": "20261205-172816-short",
       "story": "how_it_works",
       "kind": "media",
-      "log_pending": true,
-      "playlist_pending": true,
-      "preview": "data/previews/20261205-172816-short.jpg"
+      "preview": "data/previews/20261205-172816-short.jpg",
+      "verified": true,
+      "public_at": "2026-12-05T20:29+05:30",
+      "playlists": [
+        "Hunting Wives Season 2",
+        "Shorts"
+      ]
     },
     {
       "date": "2026-12-05T18:48:42+05:30",
