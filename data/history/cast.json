@@ -30,7 +30,8 @@
   "27fe53914041",
   "5ffdd044ca7a",
   "96fd187949b0",
-  "55225a83fb22"
+  "55225a83fb22",
+  "6be4896d5150"
  ],
  "recent": [
   {
@@ -404,6 +405,18 @@
     "accessory": "belt"
    },
    "seed": "Tardigrades Surviving Mars-Like Environments|2026-12-05T16:5"
+  },
+  {
+   "fp": "6be4896d5150",
+   "look": {
+    "skin": "#6B4226",
+    "hair": "#5C3A6E",
+    "hair_style": "curly",
+    "shirt": "#7C4DFF",
+    "pants": "#2E3A59",
+    "accessory": "collar"
+   },
+   "seed": "Hunting Wives Season 2|2026-12-05T17:31:33.227932+05:30"
   }
  ],
  "videos": []

@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Dunkwu's Emmy Statuette.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dunkwu%27s_Emmy_Statuette.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Onyeidumuje",
+  "cutout": "u2netp",
+  "quality": 0.82,
+  "subject": "Emmy Award",
+  "slug": "emmy-award",
+  "style": "photo",
+  "file": "emmy-award.photo.webp",
+  "aliases": [
+    "emmy award trophy"
+  ],
+  "created": "2026-12-05",
+  "size": [
+    224,
+    512
+  ]
+}
