@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 8,
+  "category_index": 9,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1176,6 +1176,42 @@
       "preview": "data/previews/20261205-132004-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-05T13:27:46+05:30"
+    },
+    {
+      "topic": "5 Terrifying Things That Would Happen If The Sun Vanished Instantly",
+      "title": "What Happens 8 Minutes After the Sun Dies?",
+      "category": "'what if' scenarios",
+      "hook": "THE SUN VANISHES INSTANTLY",
+      "subject": "sun vanishing",
+      "score": 8.25,
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "short",
+      "duration": 87.8,
+      "keywords": [
+        "what if the sun vanished",
+        "sun explodes",
+        "earth without sun",
+        "space facts",
+        "timeline of earth ending",
+        "science facts",
+        "astronomy facts",
+        "terrifying space facts"
+      ],
+      "publish_at": "2026-12-05T18:25:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "E50iU6sunH8",
+      "facebook_id": "2518251365674530",
+      "ab_titles": [
+        "5 Terrifying Things If the Sun Vanished"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261205-151625-short",
+      "preview": "data/previews/20261205-151625-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-05T15:24:39+05:30"
     }
   ]
 }

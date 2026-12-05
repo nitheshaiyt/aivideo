@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "An orbital sunrise colorfully illuminates the Earth's atmosphere (iss071e439624).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:An_orbital_sunrise_colorfully_illuminates_the_Earth%27s_atmosphere_(iss071e439624).jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA Johnson Space Center",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "Earth atmosphere",
+  "slug": "earth-atmosphere",
+  "style": "card",
+  "file": "earth-atmosphere.card.webp",
+  "aliases": [],
+  "created": "2026-12-05",
+  "size": [
+    512,
+    384
+  ]
+}

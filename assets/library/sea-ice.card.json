@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Ice, Frozen Sea of Azov, Russia.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ice,_Frozen_Sea_of_Azov,_Russia.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Vyacheslav Argenberg",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "sea ice",
+  "slug": "sea-ice",
+  "style": "card",
+  "file": "sea-ice.card.webp",
+  "aliases": [],
+  "created": "2026-12-05",
+  "size": [
+    512,
+    384
+  ]
+}

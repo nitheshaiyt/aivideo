@@ -844,10 +844,14 @@
       "item_id": "20261205-101912-short",
       "story": "what_happens_next",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261205-101912-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-05T15:24+05:30",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
     },
     {
       "date": "2026-12-05T13:27:46+05:30",
@@ -877,6 +881,30 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261205-132004-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-05T15:24:39+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "5 Terrifying Things That Would Happen If The Sun Vanished Instantly",
+      "title": "What Happens 8 Minutes After the Sun Dies?",
+      "subject": "sun vanishing",
+      "category": "'what if' scenarios",
+      "youtube_id": "E50iU6sunH8",
+      "facebook_id": "2518251365674530",
+      "publish_at": "2026-12-05T18:25:00+05:30",
+      "ab_titles": [
+        "5 Terrifying Things If the Sun Vanished"
+      ],
+      "duration": 87.8,
+      "item_id": "20261205-151625-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261205-151625-short.jpg",
       "style": "flat-cartoon"
     }
   ]

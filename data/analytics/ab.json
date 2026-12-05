@@ -190,24 +190,33 @@
     "winner": "A"
   },
   "TpD-BGSYPK4": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "4 Weather Events That Look Like CGI #Shorts",
     "title_b": "Nature's Most Unreal Weather Moments",
     "views_a": 12,
     "rate_a": 2.0,
-    "swapped_at": "2026-12-05T02:51:49.357824+00:00"
+    "swapped_at": "2026-12-05T02:51:49.357824+00:00",
+    "rate_b": 0.3333333333333333,
+    "winner": "A"
   },
   "0jJ9hiTnqIM": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "The Ancient Underground City Built 85 Meters Deep",
     "title_b": "How 20,000 Ancient People Lived Under Concrete Rock",
     "views_a": 13,
     "rate_a": 2.1666666666666665,
-    "swapped_at": "2026-12-05T02:51:49.357824+00:00"
+    "swapped_at": "2026-12-05T02:51:49.357824+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "llqVKw45yYo": {
     "phase": "A",
     "title_a": "How Octopuses Grow Brains Outside Their Heads #Shorts",
     "title_b": "The Secret Brain Tissue Living in Octopus Arms"
+  },
+  "iWPvyVJjI6Q": {
+    "phase": "A",
+    "title_a": "Meet Australia's Fire-Wielding Birds of Prey #Shorts",
+    "title_b": "Why These Australian Birds Deliberately Start Wildfires"
   }
 }

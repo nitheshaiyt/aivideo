@@ -28,7 +28,8 @@
   "4d8854b9a330",
   "4ed03eadacaf",
   "27fe53914041",
-  "5ffdd044ca7a"
+  "5ffdd044ca7a",
+  "96fd187949b0"
  ],
  "recent": [
   {
@@ -378,6 +379,18 @@
     "accessory": "backpack"
    },
    "seed": "The Nightmare Biology of the Deep-Sea Anglerfish|2026-12-05T"
+  },
+  {
+   "fp": "96fd187949b0",
+   "look": {
+    "skin": "#C68A62",
+    "hair": "#1E1B1A",
+    "hair_style": "short",
+    "shirt": "#FF3D7F",
+    "pants": "#2E3A59",
+    "accessory": "plain"
+   },
+   "seed": "5 Terrifying Things That Would Happen If The Sun Vanished In"
   }
  ],
  "videos": []
