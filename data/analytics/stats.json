@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-04T22:56+05:30",
+  "at": "2026-12-05T22:45+05:30",
   "videos": [
     {
       "id": null,
@@ -179,7 +179,7 @@
       "topic": "The bizarre fungus that turns ants into brain-controlled zombies",
       "published": "2026-12-01T15:50:00+05:30",
       "privacy": "public",
-      "views": 159,
+      "views": 161,
       "likes": 4,
       "comments": 1
     },
@@ -205,7 +205,7 @@
       "topic": "Facts About America",
       "published": "2026-12-01T20:45:00+05:30",
       "privacy": "public",
-      "views": 56,
+      "views": 58,
       "likes": 4,
       "comments": 1
     },
@@ -218,7 +218,7 @@
       "topic": "Could Humanity Survive if Earth Was Ejected from the Solar System?",
       "published": "2026-12-02T10:27:00+05:30",
       "privacy": "public",
-      "views": 826,
+      "views": 825,
       "likes": 19,
       "comments": 2
     },
@@ -231,8 +231,8 @@
       "topic": "Bulls reacting to the color red",
       "published": "2026-12-02T13:50:00+05:30",
       "privacy": "public",
-      "views": 693,
-      "likes": 8,
+      "views": 696,
+      "likes": 7,
       "comments": 1
     },
     {
@@ -282,8 +282,8 @@
       "format": null,
       "topic": "Was The Eye Of Africa Made By A Meteorite?",
       "published": "2026-12-05T21:30+05:30",
-      "privacy": "private",
-      "views": 1,
+      "privacy": "public",
+      "views": 3,
       "likes": 1,
       "comments": 0
     },
@@ -296,7 +296,7 @@
       "topic": "Your brain actually hallucinates your entire conscious reality a fraction of a second in the past",
       "published": "2026-12-03T10:13:00+05:30",
       "privacy": "public",
-      "views": 1189,
+      "views": 1116,
       "likes": 34,
       "comments": 1
     },
@@ -322,7 +322,7 @@
       "topic": "The Ultimate Survival Hack of Tardigrades",
       "published": "2026-12-03T16:19:00+05:30",
       "privacy": "public",
-      "views": 129,
+      "views": 130,
       "likes": 7,
       "comments": 1
     },
@@ -348,7 +348,7 @@
       "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
       "published": "2026-12-03T19:05:00+05:30",
       "privacy": "public",
-      "views": 939,
+      "views": 1015,
       "likes": 19,
       "comments": 1
     },
@@ -374,7 +374,7 @@
       "topic": "Warren Buffett",
       "published": "2026-12-03T19:24:31+05:30",
       "privacy": "public",
-      "views": 172,
+      "views": 160,
       "likes": 3,
       "comments": 1
     },
@@ -393,16 +393,16 @@
     },
     {
       "id": "7z1dRa-RVSA",
-      "title": "The Surprising History of Catch 22's Dinosaur Sounds #Shorts",
+      "title": "Why Dinosaur Sounds Is Catch 22's Boldest Album #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "standard",
       "topic": "The true sound of dinosaur roars",
       "published": "2026-12-04T09:50:00+05:30",
       "privacy": "public",
-      "views": 32,
+      "views": 52,
       "likes": 2,
-      "comments": 1
+      "comments": 4
     },
     {
       "id": "ohmsCv9gjQg",
@@ -413,8 +413,8 @@
       "topic": "Sperm Whale Click vs. Saturn V Rocket: Which Sound Can Literally Vibrate You to Death?",
       "published": "2026-12-04T13:25:00+05:30",
       "privacy": "public",
-      "views": 4,
-      "likes": 1,
+      "views": 21,
+      "likes": 2,
       "comments": 1
     },
     {
@@ -439,8 +439,8 @@
       "topic": "4 Bizarre Weather Phenomena That Look Like CGI",
       "published": "2026-12-04T19:20:00+05:30",
       "privacy": "public",
-      "views": 3,
-      "likes": 2,
+      "views": 55,
+      "likes": 3,
       "comments": 1
     },
     {
@@ -452,17 +452,134 @@
       "topic": "The Ancient Underground City of Derinkuyu Built to House 20,000 People",
       "published": "2026-12-04T20:00:00+05:30",
       "privacy": "public",
-      "views": 3,
+      "views": 13,
       "likes": 1,
       "comments": 1
+    },
+    {
+      "id": "llqVKw45yYo",
+      "title": "The Secret Brain Tissue Living in Octopus Arms #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "How Octopus Brains Grew Entirely Outside Their Heads",
+      "published": "2026-12-05T10:15:00+05:30",
+      "privacy": "public",
+      "views": 7,
+      "likes": 1,
+      "comments": 1
+    },
+    {
+      "id": "yHjHsSVdvwo",
+      "title": "A Home Renovation Found an Ancient City #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "format": null,
+      "topic": "A Home Renovation Found an Ancient City",
+      "published": "2026-12-07T21:30+05:30",
+      "privacy": "private",
+      "views": 3,
+      "likes": 1,
+      "comments": 0
+    },
+    {
+      "id": "iWPvyVJjI6Q",
+      "title": "Why These Australian Birds Deliberately Start Wildfires #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Bird That Deliberately Starts Wildfires to Flush Out Prey",
+      "published": "2026-12-05T13:50:00+05:30",
+      "privacy": "public",
+      "views": 25,
+      "likes": 2,
+      "comments": 2
+    },
+    {
+      "id": "RXWFwbeGxJQ",
+      "title": "The Nightmare Biology of the Deep-Sea Anglerfish #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Nightmare Biology of the Deep-Sea Anglerfish",
+      "published": "2026-12-05T16:10:00+05:30",
+      "privacy": "public",
+      "views": 5,
+      "likes": 1,
+      "comments": 1
+    },
+    {
+      "id": "E50iU6sunH8",
+      "title": "What Happens 8 Minutes After the Sun Dies? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "5 Terrifying Things That Would Happen If The Sun Vanished Instantly",
+      "published": "2026-12-05T18:25:00+05:30",
+      "privacy": "public",
+      "views": 23,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": null,
+      "title": "Tardigrades Surviving Mars-Like Environments",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Tardigrades Surviving Mars-Like Environments",
+      "published": "2026-12-05T17:05:46+05:30",
+      "privacy": null,
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": null,
+      "title": "How Hunting Wives Season 2 Surpassed Season 1",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Hunting Wives Season 2",
+      "published": "2026-12-05T17:51:54+05:30",
+      "privacy": null,
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "ZGjS-edG688",
+      "title": "How Hunting Wives Season 2 Surpassed Season 1 #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Hunting Wives Season 2",
+      "published": "2026-12-05T18:23:50+05:30",
+      "privacy": "public",
+      "views": 5,
+      "likes": 1,
+      "comments": 1
+    },
+    {
+      "id": null,
+      "title": "Nicolette Stone's Love Relationship Neighbours: 5 Shocking Secrets",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "Nicolette Stone's Love Relationship in the series Neighbours",
+      "published": "2026-12-05T18:48:42+05:30",
+      "privacy": null,
+      "views": 0,
+      "likes": 0,
+      "comments": 0
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 35,
-      "views": 7288,
-      "likes": 181,
-      "comments": 25
+      "videos": 44,
+      "views": 7455,
+      "likes": 188,
+      "comments": 33
     }
   },
   "top": [
@@ -475,8 +592,21 @@
       "topic": "Your brain actually hallucinates your entire conscious reality a fraction of a second in the past",
       "published": "2026-12-03T10:13:00+05:30",
       "privacy": "public",
-      "views": 1189,
+      "views": 1116,
       "likes": 34,
+      "comments": 1
+    },
+    {
+      "id": "TO6hsWqSC0U",
+      "title": "The Horror Movie Parasite That Steals a Fish's Tongue #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
+      "published": "2026-12-03T19:05:00+05:30",
+      "privacy": "public",
+      "views": 1015,
+      "likes": 19,
       "comments": 1
     },
     {
@@ -490,19 +620,6 @@
       "privacy": "public",
       "views": 979,
       "likes": 21,
-      "comments": 1
-    },
-    {
-      "id": "TO6hsWqSC0U",
-      "title": "The Horror Movie Parasite That Steals a Fish's Tongue #Shorts",
-      "niche": "Interesting Facts Mix",
-      "mode": "short",
-      "format": "what_if",
-      "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
-      "published": "2026-12-03T19:05:00+05:30",
-      "privacy": "public",
-      "views": 939,
-      "likes": 19,
       "comments": 1
     },
     {
@@ -527,7 +644,7 @@
       "topic": "Could Humanity Survive if Earth Was Ejected from the Solar System?",
       "published": "2026-12-02T10:27:00+05:30",
       "privacy": "public",
-      "views": 826,
+      "views": 825,
       "likes": 19,
       "comments": 2
     },
@@ -540,8 +657,8 @@
       "topic": "Bulls reacting to the color red",
       "published": "2026-12-02T13:50:00+05:30",
       "privacy": "public",
-      "views": 693,
-      "likes": 8,
+      "views": 696,
+      "likes": 7,
       "comments": 1
     },
     {
@@ -571,19 +688,6 @@
       "comments": 1
     },
     {
-      "id": "blnPQEaMywc",
-      "title": "How Warren Buffett Became the Richest Man #Shorts",
-      "niche": "Interesting Facts Mix",
-      "mode": "short",
-      "format": "versus",
-      "topic": "Warren Buffett",
-      "published": "2026-12-03T19:24:31+05:30",
-      "privacy": "public",
-      "views": 172,
-      "likes": 3,
-      "comments": 1
-    },
-    {
       "id": "fTySQC1G-7M",
       "title": "The bizarre fungus that turns ants into brain-controlled zombies #Shorts",
       "niche": "Interesting Facts Mix",
@@ -592,8 +696,21 @@
       "topic": "The bizarre fungus that turns ants into brain-controlled zombies",
       "published": "2026-12-01T15:50:00+05:30",
       "privacy": "public",
-      "views": 159,
+      "views": 161,
       "likes": 4,
+      "comments": 1
+    },
+    {
+      "id": "blnPQEaMywc",
+      "title": "How Warren Buffett Became the Richest Man #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Warren Buffett",
+      "published": "2026-12-03T19:24:31+05:30",
+      "privacy": "public",
+      "views": 160,
+      "likes": 3,
       "comments": 1
     },
     {
@@ -631,7 +748,7 @@
       "topic": "The Ultimate Survival Hack of Tardigrades",
       "published": "2026-12-03T16:19:00+05:30",
       "privacy": "public",
-      "views": 129,
+      "views": 130,
       "likes": 7,
       "comments": 1
     },
@@ -657,37 +774,37 @@
       "topic": "Facts About America",
       "published": "2026-12-01T20:45:00+05:30",
       "privacy": "public",
-      "views": 56,
+      "views": 58,
       "likes": 4,
       "comments": 1
     }
   ],
   "totals": {
-    "views": 7288,
-    "likes": 181,
-    "comments": 25
+    "views": 7455,
+    "likes": 188,
+    "comments": 33
   },
-  "count": 35,
+  "count": 44,
   "by_format": {
     "what_if": {
       "videos": 7,
-      "views": 3234
+      "views": 3237
     },
     "top_list": {
-      "videos": 5,
-      "views": 438
+      "videos": 7,
+      "views": 516
     },
     "standard": {
-      "videos": 16,
-      "views": 3243
+      "videos": 22,
+      "views": 3317
     },
     "myth_fact": {
-      "videos": 3,
-      "views": 197
+      "videos": 4,
+      "views": 204
     },
     "versus": {
       "videos": 4,
-      "views": 176
+      "views": 181
     }
   }
 }
