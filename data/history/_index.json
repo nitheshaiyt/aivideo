@@ -906,6 +906,20 @@
       "playlist_pending": true,
       "preview": "data/previews/20261205-151625-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-05T17:05:46+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Tardigrades Surviving Mars-Like Environments",
+      "title": "Tardigrades Surviving Mars-Like Environments",
+      "category": "Tardigrades Surviving Mars-Like Environments",
+      "duration": 89.6,
+      "pending": "20261205-165845-short",
+      "story": "most_extraordinary",
+      "kind": "general",
+      "preview": "data/previews/20261205-165845-short.jpg"
     }
   ]
 }

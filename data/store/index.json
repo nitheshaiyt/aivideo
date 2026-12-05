@@ -216,6 +216,31 @@
      "size": 278949
     }
    ]
+  },
+  {
+   "kind": "approval",
+   "id": "20261205-165845-short",
+   "title": "Tardigrades Surviving Mars-Like Environments",
+   "mode": "short",
+   "duration": 89.56666666666666,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-12-05T17:05:38+05:30",
+   "release_id": 470266687,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/47514582383",
+   "description": "Discover the groundbreaking experiments showing tardigrades surviving Mars-like environments. Learn how these microscopic water bears survive radiation, freezing cold, and vacuum conditions.\n\nDo you think tardigrades could naturally survive on the real Mars? Tell me in the comments!\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nImage credits:\n- \"First Recorded Image of Tardigrade.jpg\" by Johann August Ephraim Goeze, Public domain, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:First_Recorded_Image_of_Tardigrade.jpg\n- \"Mars Valles Marineris EDIT.jpg\" by Mars",
+   "preview": "data/previews/20261205-165845-short.jpg",
+   "assets": [
+    {
+     "name": "20261205-165845-short-tardigrades-surviving-mars-like-environments.mp4",
+     "id": 836443339,
+     "size": 36223786
+    },
+    {
+     "name": "thumbnail.png",
+     "id": 836443435,
+     "size": 651887
+    }
+   ]
   }
  ]
 }

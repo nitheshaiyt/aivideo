@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Spreadthelove - Treated human melanoma cell A375.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spreadthelove_-_Treated_human_melanoma_cell_A375.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "TatiK2023",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "human cell",
+  "slug": "human-cell",
+  "style": "card",
+  "file": "human-cell.card.webp",
+  "aliases": [],
+  "created": "2026-12-05",
+  "size": [
+    512,
+    384
+  ]
+}

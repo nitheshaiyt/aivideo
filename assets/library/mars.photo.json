@@ -1,0 +1,23 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Mars Valles Marineris EDIT.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mars_Valles_Marineris_EDIT.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Mars_Valles_Marineris.jpeg: NASA picture derivative work: Lošmi (talk)",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Mars",
+  "slug": "mars",
+  "style": "photo",
+  "file": "mars.photo.webp",
+  "aliases": [
+    "mars globe",
+    "mars surface chamber"
+  ],
+  "created": "2026-12-05",
+  "size": [
+    512,
+    511
+  ]
+}
