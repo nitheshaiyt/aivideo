@@ -25,7 +25,8 @@
   "2ba579601316",
   "ccb2d4429d7d",
   "6a40688bc28f",
-  "4d8854b9a330"
+  "4d8854b9a330",
+  "4ed03eadacaf"
  ],
  "recent": [
   {
@@ -339,6 +340,18 @@
     "accessory": "stripes"
    },
    "seed": "The Ancient Underground City of Derinkuyu Built to House 20,"
+  },
+  {
+   "fp": "4ed03eadacaf",
+   "look": {
+    "skin": "#6B4226",
+    "hair": "#BDBDBD",
+    "hair_style": "bob",
+    "shirt": "#00BFA5",
+    "pants": "#4E342E",
+    "accessory": "beard"
+   },
+   "seed": "How Octopus Brains Grew Entirely Outside Their Heads|2026-12"
   }
  ],
  "videos": []

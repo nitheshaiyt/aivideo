@@ -1,0 +1,20 @@
+{
+  "source": "openverse/flickr",
+  "title": "Ross-s Goose - A rare bird sighted near the Ocracoke boat docks on Wednesday Jan. 26, 2022",
+  "page": "https://www.flickr.com/photos/106602675@N05/52045854320",
+  "license": "PDM 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "author": "CapeHatterasNPS",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "bird",
+  "slug": "bird",
+  "style": "card",
+  "file": "bird.card.webp",
+  "aliases": [],
+  "created": "2026-12-05",
+  "size": [
+    512,
+    384
+  ]
+}

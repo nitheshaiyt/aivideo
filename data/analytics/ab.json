@@ -160,37 +160,49 @@
     "winner": "B"
   },
   "7z1dRa-RVSA": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Why Dinosaur Sounds Is Catch 22's Boldest Album #Shorts",
     "title_b": "The Surprising History of Catch 22's Dinosaur Sounds",
     "views_a": 28,
     "rate_a": 4.666666666666667,
-    "swapped_at": "2026-12-04T15:24:50.188617+00:00"
+    "swapped_at": "2026-12-04T15:24:50.188617+00:00",
+    "rate_b": 2.3333333333333335,
+    "winner": "A"
   },
   "ohmsCv9gjQg": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Can a Sperm Whale Click Kill You Faster Than a Rocket? #Shorts",
     "title_b": "Whale Click vs Saturn V: Which Sound Actually Kills?",
     "views_a": 3,
     "rate_a": 0.5,
-    "swapped_at": "2026-12-04T15:24:50.188617+00:00"
+    "swapped_at": "2026-12-04T15:24:50.188617+00:00",
+    "rate_b": 1.8333333333333333,
+    "winner": "B"
   },
   "bVznLwEWwPk": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Why Is This 40-Kilometer Eye Visible From Space? #Shorts",
     "title_b": "The Strange 131-Million-Year-Old Secret of the Eye of Africa",
     "views_a": 2,
     "rate_a": 0.3333333333333333,
-    "swapped_at": "2026-12-04T18:09:34.916644+00:00"
+    "swapped_at": "2026-12-04T18:09:34.916644+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "TpD-BGSYPK4": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "4 Weather Events That Look Like CGI #Shorts",
-    "title_b": "Nature's Most Unreal Weather Moments"
+    "title_b": "Nature's Most Unreal Weather Moments",
+    "views_a": 12,
+    "rate_a": 2.0,
+    "swapped_at": "2026-12-05T02:51:49.357824+00:00"
   },
   "0jJ9hiTnqIM": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "The Ancient Underground City Built 85 Meters Deep",
-    "title_b": "How 20,000 Ancient People Lived Under Concrete Rock"
+    "title_b": "How 20,000 Ancient People Lived Under Concrete Rock",
+    "views_a": 13,
+    "rate_a": 2.1666666666666665,
+    "swapped_at": "2026-12-05T02:51:49.357824+00:00"
   }
 }

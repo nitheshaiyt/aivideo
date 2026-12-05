@@ -778,6 +778,48 @@
         "Full Videos",
         "ancient civilizations"
       ]
+    },
+    {
+      "date": "2026-12-05T08:21:33+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "How Octopus Brains Grew Entirely Outside Their Heads",
+      "title": "How Octopuses Grow Brains Outside Their Heads",
+      "subject": "Cephalopod Brains",
+      "category": "amazing animal facts",
+      "youtube_id": "llqVKw45yYo",
+      "facebook_id": "1715410966594390",
+      "publish_at": "2026-12-05T10:15:00+05:30",
+      "ab_titles": [
+        "The Secret Brain Tissue Living in Octopus Arms"
+      ],
+      "duration": 92.7,
+      "trend": {
+        "title": "Cephalopod brain expansion is driven by neurogenic organs outside the central nervous system - Science | AAAS",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9RMVlmOGppRkZkODdsSnJoR2FBTm9mYUJRbUZreEZxNlFBWnNOdmh5b2k3a1dzeGVKRWlXcHRzWi1QYy1HZDZBSkV2N0hOdmgzbTdXMHh5TlFsbWRYZ1F3OQ?oc=5"
+      },
+      "item_id": "20261205-081329-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true
+    },
+    {
+      "date": "2026-12-05T08:21:48+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "topic": "A Home Renovation Found an Ancient City",
+      "title": "A Home Renovation Found an Ancient City",
+      "youtube_id": "yHjHsSVdvwo",
+      "facebook_id": "1712476957132415",
+      "publish_at": "2026-12-07T21:30+05:30",
+      "parent": "0jJ9hiTnqIM",
+      "headsup": 1,
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }
