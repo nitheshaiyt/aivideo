@@ -1,0 +1,29 @@
+{
+  "day": "2026-12-05",
+  "run": "47522003495-1",
+  "used": 100,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-05T12:53:40+00:00",
+      "note": "How Hunting Wives Season 2 Surpassed Season 1 #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-05T12:53:47+00:00",
+      "note": "ZGjS-edG688"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-05T12:53:48+00:00",
+      "note": "ZGjS-edG688"
+    }
+  ],
+  "uploads": 1
+}

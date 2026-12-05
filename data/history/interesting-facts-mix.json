@@ -1259,9 +1259,12 @@
         "Hunting Wives Season 3"
       ],
       "niche": "Interesting Facts Mix",
-      "pending": "20261205-172816-short",
+      "item_id": "20261205-172816-short",
       "preview": "data/previews/20261205-172816-short.jpg",
-      "date": "2026-12-05T17:51:54+05:30"
+      "youtube_id": "ZGjS-edG688",
+      "log_pending": true,
+      "playlist_pending": true,
+      "date": "2026-12-05T18:23:50+05:30"
     }
   ]
 }
