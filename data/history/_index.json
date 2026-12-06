@@ -1006,10 +1006,14 @@
       "item_id": "20261206-080224-short",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261206-080224-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-06T13:25+05:30",
+      "playlists": [
+        "Shorts",
+        "science facts that sound fake"
+      ]
     },
     {
       "date": "2026-12-06T08:10:29+05:30",
@@ -1047,6 +1051,30 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261206-102421-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-06T13:25:21+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "4 Wild Earth Scenarios: What If Oxygen Doubled Right Now?",
+      "title": "What If Earth's Oxygen Doubled Right Now?",
+      "subject": "doubled atmospheric oxygen",
+      "category": "ancient civilizations",
+      "youtube_id": "kEchHrt4wYw",
+      "facebook_id": "1704514221379095",
+      "publish_at": "2026-12-06T15:25:00+05:30",
+      "ab_titles": [
+        "Why Doubling Earth's Oxygen Is Pure Nightmare"
+      ],
+      "duration": 85.7,
+      "item_id": "20261206-131923-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261206-131923-short.jpg",
       "style": "flat-cartoon"
     }
   ]

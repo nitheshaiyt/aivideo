@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 2,
+  "category_index": 3,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1384,6 +1384,44 @@
       "preview": "data/previews/20261206-102421-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-06T10:32:16+05:30"
+    },
+    {
+      "topic": "4 Wild Earth Scenarios: What If Oxygen Doubled Right Now?",
+      "title": "What If Earth's Oxygen Doubled Right Now?",
+      "category": "ancient civilizations",
+      "hook": "OXYGEN JUST DOUBLED",
+      "subject": "doubled atmospheric oxygen",
+      "score": 8.1,
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "short",
+      "duration": 85.7,
+      "keywords": [
+        "oxygen doubled",
+        "what if earth",
+        "science facts",
+        "hyperoxia",
+        "giant insects",
+        "wildfire hazards",
+        "earth scenarios",
+        "interesting facts",
+        "mind blowing facts",
+        "science fiction"
+      ],
+      "publish_at": "2026-12-06T15:25:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "kEchHrt4wYw",
+      "facebook_id": "1704514221379095",
+      "ab_titles": [
+        "Why Doubling Earth's Oxygen Is Pure Nightmare"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261206-131923-short",
+      "preview": "data/previews/20261206-131923-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-06T13:25:21+05:30"
     }
   ]
 }

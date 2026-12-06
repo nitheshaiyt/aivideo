@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Image of lungs and liver.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Image_of_lungs_and_liver.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Bhavya akula",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "lungs",
+  "slug": "lungs",
+  "style": "card",
+  "file": "lungs.card.webp",
+  "aliases": [],
+  "created": "2026-12-06",
+  "size": [
+    512,
+    384
+  ]
+}

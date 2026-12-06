@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Lady fern at Myrstigen trail 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lady_fern_at_Myrstigen_trail_1.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "W.carter",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "fern",
+  "slug": "fern",
+  "style": "card",
+  "file": "fern.card.webp",
+  "aliases": [],
+  "created": "2026-12-06",
+  "size": [
+    512,
+    384
+  ]
+}
