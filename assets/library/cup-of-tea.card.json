@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Cup of tea image.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cup_of_tea_image.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Darakshanehaluddin",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "cup of tea",
+  "slug": "cup-of-tea",
+  "style": "card",
+  "file": "cup-of-tea.card.webp",
+  "aliases": [],
+  "created": "2026-12-06",
+  "size": [
+    512,
+    384
+  ]
+}

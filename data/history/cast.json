@@ -33,7 +33,8 @@
   "55225a83fb22",
   "6be4896d5150",
   "b834c24724fc",
-  "1c0b4b51a8d5"
+  "1c0b4b51a8d5",
+  "18be3fd3943a"
  ],
  "recent": [
   {
@@ -443,6 +444,18 @@
     "accessory": "glasses"
    },
    "seed": "The Incredible Fungi That Eat Radiation for Energy|2026-12-0"
+  },
+  {
+   "fp": "18be3fd3943a",
+   "look": {
+    "skin": "#B57850",
+    "hair": "#5C3A6E",
+    "hair_style": "bob",
+    "shirt": "#3D5AFE",
+    "pants": "#5D4037",
+    "accessory": "mustache"
+   },
+   "seed": "The strange psychological condition where patients lose the "
   }
  ],
  "videos": []

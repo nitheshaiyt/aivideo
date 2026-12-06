@@ -1,0 +1,36 @@
+{
+  "day": "2026-12-05",
+  "run": "47610329301-1",
+  "used": 52,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-06T05:02:08+00:00",
+      "note": "The Strange Brain Condition Where Moving Objects Vanish #Sho"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-06T05:02:10+00:00",
+      "note": "3CA_3AE7gC8"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-06T05:02:17+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-06T05:02:18+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

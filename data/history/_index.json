@@ -1024,6 +1024,30 @@
       "headsup": 2,
       "log_pending": true,
       "playlist_pending": true
+    },
+    {
+      "date": "2026-12-06T10:32:16+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The strange psychological condition where patients lose the ability to recognize moving objects",
+      "title": "The Strange Brain Condition Where Moving Objects Vanish",
+      "subject": "Akinetopsia",
+      "category": "general mind-blowing facts",
+      "youtube_id": "3CA_3AE7gC8",
+      "facebook_id": "1129711706360928",
+      "publish_at": "2026-12-06T14:25:00+05:30",
+      "ab_titles": [
+        "Why Can't These Patients See Movement?"
+      ],
+      "duration": 96.4,
+      "item_id": "20261206-102421-short",
+      "story": "how_it_works",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261206-102421-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Brain Lateral (NIH BioArt 60).png",
+  "page": "https://commons.wikimedia.org/wiki/File:Brain_Lateral_(NIH_BioArt_60).png",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Courtesy of NIAID Ryan Kissinger",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "human brain",
+  "slug": "human-brain",
+  "style": "card",
+  "file": "human-brain.card.webp",
+  "aliases": [],
+  "created": "2026-12-06",
+  "size": [
+    512,
+    384
+  ]
+}

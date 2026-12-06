@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Eye iris.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Eye_iris.jpg",
+  "license": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "author": "che (Please credit as \"Petr Novák, Wikipedia\" in case you use this outside Wikimedia projects.)",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "human eye",
+  "slug": "human-eye",
+  "style": "card",
+  "file": "human-eye.card.webp",
+  "aliases": [],
+  "created": "2026-12-06",
+  "size": [
+    512,
+    384
+  ]
+}

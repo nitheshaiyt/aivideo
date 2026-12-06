@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Teapot 2010 G1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Teapot_2010_G1.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "George Chernilevsky",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "teapot",
+  "slug": "teapot",
+  "style": "card",
+  "file": "teapot.card.webp",
+  "aliases": [],
+  "created": "2026-12-06",
+  "size": [
+    512,
+    384
+  ]
+}

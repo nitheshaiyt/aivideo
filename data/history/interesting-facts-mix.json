@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 1,
+  "category_index": 2,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1346,6 +1346,44 @@
       "playlist_pending": true,
       "headsup": 2,
       "date": "2026-12-06T08:10:29+05:30"
+    },
+    {
+      "topic": "The strange psychological condition where patients lose the ability to recognize moving objects",
+      "title": "The Strange Brain Condition Where Moving Objects Vanish",
+      "category": "general mind-blowing facts",
+      "hook": "LIQUID FREEZES IN MID AIR",
+      "subject": "Akinetopsia",
+      "score": 8.55,
+      "format": "standard",
+      "story": "how_it_works",
+      "kind": "general",
+      "mode": "short",
+      "duration": 96.4,
+      "keywords": [
+        "akinetopsia",
+        "motion blindness",
+        "brain conditions",
+        "neuroscience facts",
+        "psychology facts",
+        "how the brain works",
+        "rare medical conditions",
+        "visual cortex",
+        "mind blowing facts",
+        "science shorts"
+      ],
+      "publish_at": "2026-12-06T14:25:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "3CA_3AE7gC8",
+      "facebook_id": "1129711706360928",
+      "ab_titles": [
+        "Why Can't These Patients See Movement?"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261206-102421-short",
+      "preview": "data/previews/20261206-102421-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-06T10:32:16+05:30"
     }
   ]
 }
