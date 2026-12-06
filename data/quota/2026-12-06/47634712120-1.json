@@ -1,0 +1,85 @@
+{
+  "day": "2026-12-06",
+  "run": "47634712120-1",
+  "used": 304,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-06T09:56:16+00:00",
+      "note": "What Does the Sun Actually Sound Like? #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-06T09:56:19+00:00",
+      "note": "4y3xDFBea_Y"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-06T09:56:32+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-06T09:56:32+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-06T09:56:33+00:00",
+      "note": "general mind-blowing facts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-06T09:56:34+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-06T09:56:35+00:00",
+      "note": "3CA_3AE7gC8"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-06T09:56:35+00:00",
+      "note": "kEchHrt4wYw"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-06T09:56:36+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-06T09:56:36+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-06T09:56:36+00:00",
+      "note": "E50iU6sunH8"
+    }
+  ],
+  "uploads": 1
+}

@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Parker Solar Probe spacecraft model.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Parker_Solar_Probe_spacecraft_model.png",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "National Aeronautics and Space Administration (NASA)",
+  "cutout": "alpha",
+  "quality": 1.08,
+  "subject": "Parker Solar Probe",
+  "slug": "parker-solar-probe",
+  "style": "photo",
+  "file": "parker-solar-probe.photo.webp",
+  "aliases": [],
+  "created": "2026-12-06",
+  "size": [
+    512,
+    401
+  ]
+}

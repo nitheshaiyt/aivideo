@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 3,
+  "category_index": 4,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1422,6 +1422,50 @@
       "preview": "data/previews/20261206-131923-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-06T13:25:21+05:30"
+    },
+    {
+      "topic": "What Does the Sun Actually Sound Like?",
+      "title": "What Does the Sun Actually Sound Like?",
+      "category": "space and astronomy facts",
+      "hook": "THE SUN IS EXTREMELY NOISY",
+      "subject": "Parker Solar Probe",
+      "score": 7.05,
+      "trend": {
+        "title": "APOD: 2026 December 6: Parker: Sounds of the Solar Wind - NASA Science (.gov)",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNTm9TYlBwNFdFZjhWRDIwckVWTDREamQ1S1pDX2VoVjNLZTZ1WHNzRV9SeFJUekpyNmw3ZE8tQV80dkhuX293aGZ4YTJYb0hfVGFzcG15RzB0THdScmx3VDk2bmkwT1Zjbld5Vy04ei0tcFJNV0t6YXE0aVJDZnhXbThZcm5OekNNY1pqSTBGeVdEMjBTek1n?oc=5"
+      },
+      "format": "standard",
+      "story": "discovery_changed",
+      "kind": "general",
+      "mode": "short",
+      "duration": 85.0,
+      "keywords": [
+        "sun sound",
+        "what does the sun sound like",
+        "parker solar probe",
+        "space facts",
+        "astronomy facts",
+        "nasa sun sounds",
+        "solar wind sound",
+        "science facts",
+        "sun noise",
+        "space sound waves"
+      ],
+      "publish_at": "2026-12-06T20:05:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "4y3xDFBea_Y",
+      "facebook_id": "1163915796023037",
+      "ab_titles": [
+        "If Space Had Air, the Sun Would Be Deafening"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261206-151559-short",
+      "preview": "data/previews/20261206-151559-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-06T15:26:31+05:30"
     }
   ]
 }

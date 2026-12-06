@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Hubble ultra deep field.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hubble_ultra_deep_field.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA and the European Space Agency.",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "outer space",
+  "slug": "outer-space",
+  "style": "card",
+  "file": "outer-space.card.webp",
+  "aliases": [],
+  "created": "2026-12-06",
+  "size": [
+    512,
+    384
+  ]
+}

@@ -240,16 +240,23 @@
     "winner": "B"
   },
   "E50iU6sunH8": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "What Happens 8 Minutes After the Sun Dies? #Shorts",
     "title_b": "5 Terrifying Things If the Sun Vanished",
     "views_a": 57,
     "rate_a": 9.5,
-    "swapped_at": "2026-12-06T02:40:30.546101+00:00"
+    "swapped_at": "2026-12-06T02:40:30.546101+00:00",
+    "rate_b": 2.0,
+    "winner": "A"
   },
   "2cdGeoodDbc": {
     "phase": "A",
     "title_a": "How a Chernobyl Fungus Eats Deadly Radiation #Shorts",
     "title_b": "The Chernobyl Fungus That Feeds on Radiation"
+  },
+  "3CA_3AE7gC8": {
+    "phase": "A",
+    "title_a": "The Strange Brain Condition Where Moving Objects Vanish #Shorts",
+    "title_b": "Why Can't These Patients See Movement?"
   }
 }

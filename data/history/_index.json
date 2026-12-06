@@ -1048,10 +1048,14 @@
       "item_id": "20261206-102421-short",
       "story": "how_it_works",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261206-102421-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-06T15:26+05:30",
+      "playlists": [
+        "Shorts",
+        "general mind-blowing facts"
+      ]
     },
     {
       "date": "2026-12-06T13:25:21+05:30",
@@ -1075,6 +1079,36 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261206-131923-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-06T15:26:31+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "What Does the Sun Actually Sound Like?",
+      "title": "What Does the Sun Actually Sound Like?",
+      "subject": "Parker Solar Probe",
+      "category": "space and astronomy facts",
+      "youtube_id": "4y3xDFBea_Y",
+      "facebook_id": "1163915796023037",
+      "publish_at": "2026-12-06T20:05:00+05:30",
+      "ab_titles": [
+        "If Space Had Air, the Sun Would Be Deafening"
+      ],
+      "duration": 85.0,
+      "trend": {
+        "title": "APOD: 2026 December 6: Parker: Sounds of the Solar Wind - NASA Science (.gov)",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNTm9TYlBwNFdFZjhWRDIwckVWTDREamQ1S1pDX2VoVjNLZTZ1WHNzRV9SeFJUekpyNmw3ZE8tQV80dkhuX293aGZ4YTJYb0hfVGFzcG15RzB0THdScmx3VDk2bmkwT1Zjbld5Vy04ei0tcFJNV0t6YXE0aVJDZnhXbThZcm5OekNNY1pqSTBGeVdEMjBTek1n?oc=5"
+      },
+      "item_id": "20261206-151559-short",
+      "story": "discovery_changed",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261206-151559-short.jpg",
       "style": "flat-cartoon"
     }
   ]
