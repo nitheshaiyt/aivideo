@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-05T22:45+05:30",
+  "at": "2026-12-06T22:45+05:30",
   "videos": [
     {
       "id": null,
@@ -231,7 +231,7 @@
       "topic": "Bulls reacting to the color red",
       "published": "2026-12-02T13:50:00+05:30",
       "privacy": "public",
-      "views": 696,
+      "views": 687,
       "likes": 7,
       "comments": 1
     },
@@ -257,7 +257,7 @@
       "topic": "What Lies Hidden Beneath the Antarctic Ice Sheet",
       "published": "2026-12-02T18:15:00+05:30",
       "privacy": "public",
-      "views": 136,
+      "views": 135,
       "likes": 6,
       "comments": 1
     },
@@ -283,9 +283,9 @@
       "topic": "Was The Eye Of Africa Made By A Meteorite?",
       "published": "2026-12-05T21:30+05:30",
       "privacy": "public",
-      "views": 3,
+      "views": 8,
       "likes": 1,
-      "comments": 0
+      "comments": 1
     },
     {
       "id": "7RGYX19WaIg",
@@ -296,7 +296,7 @@
       "topic": "Your brain actually hallucinates your entire conscious reality a fraction of a second in the past",
       "published": "2026-12-03T10:13:00+05:30",
       "privacy": "public",
-      "views": 1116,
+      "views": 1114,
       "likes": 34,
       "comments": 1
     },
@@ -348,7 +348,7 @@
       "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
       "published": "2026-12-03T19:05:00+05:30",
       "privacy": "public",
-      "views": 1015,
+      "views": 1018,
       "likes": 19,
       "comments": 1
     },
@@ -400,7 +400,7 @@
       "topic": "The true sound of dinosaur roars",
       "published": "2026-12-04T09:50:00+05:30",
       "privacy": "public",
-      "views": 52,
+      "views": 59,
       "likes": 2,
       "comments": 4
     },
@@ -439,7 +439,7 @@
       "topic": "4 Bizarre Weather Phenomena That Look Like CGI",
       "published": "2026-12-04T19:20:00+05:30",
       "privacy": "public",
-      "views": 55,
+      "views": 124,
       "likes": 3,
       "comments": 1
     },
@@ -458,14 +458,14 @@
     },
     {
       "id": "llqVKw45yYo",
-      "title": "The Secret Brain Tissue Living in Octopus Arms #Shorts",
+      "title": "How Octopuses Grow Brains Outside Their Heads #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "myth_fact",
       "topic": "How Octopus Brains Grew Entirely Outside Their Heads",
       "published": "2026-12-05T10:15:00+05:30",
       "privacy": "public",
-      "views": 7,
+      "views": 9,
       "likes": 1,
       "comments": 1
     },
@@ -478,7 +478,7 @@
       "topic": "A Home Renovation Found an Ancient City",
       "published": "2026-12-07T21:30+05:30",
       "privacy": "private",
-      "views": 3,
+      "views": 0,
       "likes": 1,
       "comments": 0
     },
@@ -491,20 +491,20 @@
       "topic": "The Bird That Deliberately Starts Wildfires to Flush Out Prey",
       "published": "2026-12-05T13:50:00+05:30",
       "privacy": "public",
-      "views": 25,
-      "likes": 2,
+      "views": 39,
+      "likes": 3,
       "comments": 2
     },
     {
       "id": "RXWFwbeGxJQ",
-      "title": "The Nightmare Biology of the Deep-Sea Anglerfish #Shorts",
+      "title": "How Deep-Sea Anglerfish Actually Hunt #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "standard",
       "topic": "The Nightmare Biology of the Deep-Sea Anglerfish",
       "published": "2026-12-05T16:10:00+05:30",
       "privacy": "public",
-      "views": 5,
+      "views": 14,
       "likes": 1,
       "comments": 1
     },
@@ -517,9 +517,9 @@
       "topic": "5 Terrifying Things That Would Happen If The Sun Vanished Instantly",
       "published": "2026-12-05T18:25:00+05:30",
       "privacy": "public",
-      "views": 23,
-      "likes": 0,
-      "comments": 0
+      "views": 165,
+      "likes": 1,
+      "comments": 1
     },
     {
       "id": null,
@@ -556,7 +556,7 @@
       "topic": "Hunting Wives Season 2",
       "published": "2026-12-05T18:23:50+05:30",
       "privacy": "public",
-      "views": 5,
+      "views": 17,
       "likes": 1,
       "comments": 1
     },
@@ -572,14 +572,79 @@
       "views": 0,
       "likes": 0,
       "comments": 0
+    },
+    {
+      "id": "2cdGeoodDbc",
+      "title": "The Chernobyl Fungus That Feeds on Radiation #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The Incredible Fungi That Eat Radiation for Energy",
+      "published": "2026-12-06T11:25:00+05:30",
+      "privacy": "public",
+      "views": 7,
+      "likes": 2,
+      "comments": 1
+    },
+    {
+      "id": "E-WOc9omWaQ",
+      "title": "Ancient City Built as an Underground Trap #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "format": null,
+      "topic": "Ancient City Built as an Underground Trap",
+      "published": "2026-12-10T21:30+05:30",
+      "privacy": "private",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "3CA_3AE7gC8",
+      "title": "Why Can't These Patients See Movement? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The strange psychological condition where patients lose the ability to recognize moving objects",
+      "published": "2026-12-06T14:25:00+05:30",
+      "privacy": "public",
+      "views": 27,
+      "likes": 1,
+      "comments": 1
+    },
+    {
+      "id": "kEchHrt4wYw",
+      "title": "What If Earth's Oxygen Doubled Right Now? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "4 Wild Earth Scenarios: What If Oxygen Doubled Right Now?",
+      "published": "2026-12-06T15:25:00+05:30",
+      "privacy": "public",
+      "views": 4,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "4y3xDFBea_Y",
+      "title": "What Does the Sun Actually Sound Like? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "What Does the Sun Actually Sound Like?",
+      "published": "2026-12-06T20:05:00+05:30",
+      "privacy": "public",
+      "views": 11,
+      "likes": 1,
+      "comments": 1
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 44,
-      "views": 7455,
-      "likes": 188,
-      "comments": 33
+      "videos": 49,
+      "views": 7752,
+      "likes": 194,
+      "comments": 39
     }
   },
   "top": [
@@ -592,7 +657,7 @@
       "topic": "Your brain actually hallucinates your entire conscious reality a fraction of a second in the past",
       "published": "2026-12-03T10:13:00+05:30",
       "privacy": "public",
-      "views": 1116,
+      "views": 1114,
       "likes": 34,
       "comments": 1
     },
@@ -605,7 +670,7 @@
       "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
       "published": "2026-12-03T19:05:00+05:30",
       "privacy": "public",
-      "views": 1015,
+      "views": 1018,
       "likes": 19,
       "comments": 1
     },
@@ -657,7 +722,7 @@
       "topic": "Bulls reacting to the color red",
       "published": "2026-12-02T13:50:00+05:30",
       "privacy": "public",
-      "views": 696,
+      "views": 687,
       "likes": 7,
       "comments": 1
     },
@@ -685,6 +750,19 @@
       "privacy": "public",
       "views": 244,
       "likes": 8,
+      "comments": 1
+    },
+    {
+      "id": "E50iU6sunH8",
+      "title": "What Happens 8 Minutes After the Sun Dies? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "5 Terrifying Things That Would Happen If The Sun Vanished Instantly",
+      "published": "2026-12-05T18:25:00+05:30",
+      "privacy": "public",
+      "views": 165,
+      "likes": 1,
       "comments": 1
     },
     {
@@ -735,7 +813,7 @@
       "topic": "What Lies Hidden Beneath the Antarctic Ice Sheet",
       "published": "2026-12-02T18:15:00+05:30",
       "privacy": "public",
-      "views": 136,
+      "views": 135,
       "likes": 6,
       "comments": 1
     },
@@ -753,54 +831,41 @@
       "comments": 1
     },
     {
-      "id": "Wwnhanck0O0",
-      "title": "Why NASA Flattened Half Of This Space Rock #Shorts",
-      "niche": "Interesting Facts Mix",
-      "mode": "short",
-      "format": "what_if",
-      "topic": "What Actually Happened When NASA Smashed a Spacecraft Into an Asteroid?",
-      "published": "2026-11-30T12:55:00+05:30",
-      "privacy": "public",
-      "views": 63,
-      "likes": 4,
-      "comments": 1
-    },
-    {
-      "id": "6UTcnDLlT_M",
-      "title": "Why South America Defies Geography #Shorts",
+      "id": "TpD-BGSYPK4",
+      "title": "4 Weather Events That Look Like CGI #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "top_list",
-      "topic": "Facts About America",
-      "published": "2026-12-01T20:45:00+05:30",
+      "topic": "4 Bizarre Weather Phenomena That Look Like CGI",
+      "published": "2026-12-04T19:20:00+05:30",
       "privacy": "public",
-      "views": 58,
-      "likes": 4,
+      "views": 124,
+      "likes": 3,
       "comments": 1
     }
   ],
   "totals": {
-    "views": 7455,
-    "likes": 188,
-    "comments": 33
+    "views": 7752,
+    "likes": 194,
+    "comments": 39
   },
-  "count": 44,
+  "count": 49,
   "by_format": {
     "what_if": {
       "videos": 7,
-      "views": 3237
+      "views": 3238
     },
     "top_list": {
-      "videos": 7,
-      "views": 516
+      "videos": 8,
+      "views": 731
     },
     "standard": {
-      "videos": 22,
-      "views": 3317
+      "videos": 25,
+      "views": 3390
     },
     "myth_fact": {
-      "videos": 4,
-      "views": 204
+      "videos": 5,
+      "views": 212
     },
     "versus": {
       "videos": 4,

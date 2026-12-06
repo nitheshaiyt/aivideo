@@ -1,0 +1,35 @@
+{
+  "week": "2026-W49",
+  "sent": "2026-12-06T22:45+05:30",
+  "report": {
+    "at": "2026-12-06T22:45+05:30",
+    "videos": 37,
+    "total_views": 7730,
+    "week_views": 3986,
+    "top": {
+      "id": "TO6hsWqSC0U",
+      "title": "The Horror Movie Parasite That Steals a Fish's Tongue #Shorts",
+      "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
+      "style": null,
+      "mode": "short",
+      "views": 1018,
+      "week_views": 911,
+      "publish_at": "2026-12-03T19:05:00+05:30"
+    },
+    "subs_net": null,
+    "watch_minutes": null,
+    "analytics_note": "YouTube Analytics unavailable: <HttpError 403 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2026-11-28&endDate=2026-12-04&metrics=views%2C - the token may lack yt-analytics.readonly: re-run get_youtube_token.py and update the secret",
+    "best_topic": [
+      "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
+      911.0,
+      1
+    ],
+    "best_style": [
+      "flat-cartoon",
+      23.571428571428573,
+      7
+    ],
+    "best_hour": "10:00 IST",
+    "best_weekday": null
+  }
+}
