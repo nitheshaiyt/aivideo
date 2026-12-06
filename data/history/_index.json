@@ -1076,10 +1076,14 @@
       "item_id": "20261206-131923-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261206-131923-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-06T20:32+05:30",
+      "playlists": [
+        "Shorts",
+        "ancient civilizations"
+      ]
     },
     {
       "date": "2026-12-06T15:26:31+05:30",
@@ -1106,10 +1110,14 @@
       "item_id": "20261206-151559-short",
       "story": "discovery_changed",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261206-151559-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-06T20:32+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
     }
   ]
 }

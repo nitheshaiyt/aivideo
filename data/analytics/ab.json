@@ -250,13 +250,29 @@
     "winner": "A"
   },
   "2cdGeoodDbc": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "How a Chernobyl Fungus Eats Deadly Radiation #Shorts",
-    "title_b": "The Chernobyl Fungus That Feeds on Radiation"
+    "title_b": "The Chernobyl Fungus That Feeds on Radiation",
+    "views_a": 7,
+    "rate_a": 1.1666666666666667,
+    "swapped_at": "2026-12-06T15:02:12.006727+00:00"
   },
   "3CA_3AE7gC8": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "The Strange Brain Condition Where Moving Objects Vanish #Shorts",
-    "title_b": "Why Can't These Patients See Movement?"
+    "title_b": "Why Can't These Patients See Movement?",
+    "views_a": 25,
+    "rate_a": 4.166666666666667,
+    "swapped_at": "2026-12-06T15:02:12.006727+00:00"
+  },
+  "kEchHrt4wYw": {
+    "phase": "A",
+    "title_a": "What If Earth's Oxygen Doubled Right Now? #Shorts",
+    "title_b": "Why Doubling Earth's Oxygen Is Pure Nightmare"
+  },
+  "4y3xDFBea_Y": {
+    "phase": "A",
+    "title_a": "What Does the Sun Actually Sound Like? #Shorts",
+    "title_b": "If Space Had Air, the Sun Would Be Deafening"
   }
 }
