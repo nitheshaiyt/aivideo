@@ -1,47 +1,15 @@
 {
-  "at": "2026-12-06T20:32+05:30",
+  "at": "2026-12-06T23:26+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "kEchHrt4wYw",
-      "playlists": [
-        "Shorts",
-        "ancient civilizations"
-      ]
-    },
-    {
-      "id": "4y3xDFBea_Y",
-      "playlists": [
-        "Shorts",
-        "space and astronomy facts"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "kEchHrt4wYw"
-    },
-    {
-      "id": "4y3xDFBea_Y"
-    }
-  ],
-  "comments": [
-    {
-      "id": "4y3xDFBea_Y",
-      "comment_id": "UgzbEiSCLZDEgfnkQ9R4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
   "ab_titles": [
     {
-      "id": "2cdGeoodDbc",
+      "id": "kEchHrt4wYw",
       "swap": "A->B",
-      "rate_a": 1.2
-    },
-    {
-      "id": "3CA_3AE7gC8",
-      "swap": "A->B",
-      "rate_a": 4.2
+      "rate_a": 0.7
     }
   ],
   "followups": [
