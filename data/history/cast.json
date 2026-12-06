@@ -32,7 +32,8 @@
   "96fd187949b0",
   "55225a83fb22",
   "6be4896d5150",
-  "b834c24724fc"
+  "b834c24724fc",
+  "1c0b4b51a8d5"
  ],
  "recent": [
   {
@@ -430,6 +431,18 @@
     "accessory": "collar"
    },
    "seed": "Nicolette Stone's Love Relationship in the series Neighbours"
+  },
+  {
+   "fp": "1c0b4b51a8d5",
+   "look": {
+    "skin": "#C68A62",
+    "hair": "#D9A441",
+    "hair_style": "spiky",
+    "shirt": "#43A047",
+    "pants": "#311B92",
+    "accessory": "glasses"
+   },
+   "seed": "The Incredible Fungi That Eat Radiation for Energy|2026-12-0"
   }
  ],
  "videos": []

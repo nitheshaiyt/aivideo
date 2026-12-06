@@ -210,32 +210,41 @@
     "winner": "A"
   },
   "llqVKw45yYo": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "How Octopuses Grow Brains Outside Their Heads #Shorts",
     "title_b": "The Secret Brain Tissue Living in Octopus Arms",
     "views_a": 7,
     "rate_a": 1.1666666666666667,
-    "swapped_at": "2026-12-05T14:59:23.330277+00:00"
+    "swapped_at": "2026-12-05T14:59:23.330277+00:00",
+    "rate_b": -0.16666666666666666,
+    "winner": "A"
   },
   "iWPvyVJjI6Q": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Meet Australia's Fire-Wielding Birds of Prey #Shorts",
     "title_b": "Why These Australian Birds Deliberately Start Wildfires",
     "views_a": 18,
     "rate_a": 3.0,
-    "swapped_at": "2026-12-05T14:59:23.330277+00:00"
+    "swapped_at": "2026-12-05T14:59:23.330277+00:00",
+    "rate_b": 3.1666666666666665,
+    "winner": "B"
   },
   "RXWFwbeGxJQ": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "The Nightmare Biology of the Deep-Sea Anglerfish #Shorts",
     "title_b": "How Deep-Sea Anglerfish Actually Hunt",
     "views_a": 5,
     "rate_a": 0.8333333333333334,
-    "swapped_at": "2026-12-05T17:56:38.517428+00:00"
+    "swapped_at": "2026-12-05T17:56:38.517428+00:00",
+    "rate_b": 0.8333333333333334,
+    "winner": "B"
   },
   "E50iU6sunH8": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "What Happens 8 Minutes After the Sun Dies? #Shorts",
-    "title_b": "5 Terrifying Things If the Sun Vanished"
+    "title_b": "5 Terrifying Things If the Sun Vanished",
+    "views_a": 57,
+    "rate_a": 9.5,
+    "swapped_at": "2026-12-06T02:40:30.546101+00:00"
   }
 }

@@ -1,0 +1,71 @@
+{
+  "day": "2026-12-05",
+  "run": "47598621462-1",
+  "used": 154,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-06T02:40:09+00:00",
+      "note": "How a Chernobyl Fungus Eats Deadly Radiation #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-06T02:40:11+00:00",
+      "note": "2cdGeoodDbc"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-06T02:40:17+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-06T02:40:21+00:00",
+      "note": "Ancient City Built as an Underground Trap #Shorts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-06T02:40:30+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-06T02:40:30+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-06T02:40:31+00:00",
+      "note": "llqVKw45yYo"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-06T02:40:32+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-06T02:40:33+00:00",
+      "note": "E50iU6sunH8"
+    }
+  ],
+  "uploads": 2
+}

@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 0,
+  "category_index": 1,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1290,6 +1290,62 @@
       "pending": "20261205-183617-short",
       "preview": "data/previews/20261205-183617-short.jpg",
       "date": "2026-12-05T18:48:42+05:30"
+    },
+    {
+      "topic": "The Incredible Fungi That Eat Radiation for Energy",
+      "title": "How a Chernobyl Fungus Eats Deadly Radiation",
+      "category": "science facts that sound fake",
+      "hook": "THIS FUNGUS EATS RADIATION",
+      "subject": "Radiotrophic fungi",
+      "score": 8.4,
+      "trend": {
+        "title": "A Chernobyl Fungus Appears to Have Evolved an Incredible Ability - ScienceAlert",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZV9EcWdkNnNwRHl6bEFpdjRhLVdwc2NVaDJOXzJ2ZlByZUNEREJjTE90MWxYdk92WVRiNEprV1duajBoRHpqSWFCU2ZiQXBTa3RIRUdrZXJ6MFlHZ0hzSHlFV0NHZVNORldYRG1ZSVBSbElEQzhDZjdCdDFQbXo1cTU2c2F2RzRMU2hpWmJkc0NWTk11eHJZUg?oc=5"
+      },
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 105.9,
+      "keywords": [
+        "chernobyl fungus",
+        "radiotrophic fungi",
+        "radiosynthesis",
+        "melanin energy",
+        "radiation eating mold",
+        "science facts",
+        "weird biology",
+        "space radiation shield"
+      ],
+      "publish_at": "2026-12-06T11:25:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "2cdGeoodDbc",
+      "facebook_id": "1737395244609284",
+      "ab_titles": [
+        "The Chernobyl Fungus That Feeds on Radiation"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261206-080224-short",
+      "preview": "data/previews/20261206-080224-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-06T08:10:16+05:30"
+    },
+    {
+      "title": "Ancient City Built as an Underground Trap",
+      "topic": "Ancient City Built as an Underground Trap",
+      "mode": "clip",
+      "niche": "Interesting Facts Mix",
+      "publish_at": "2026-12-10T21:30+05:30",
+      "parent": "0jJ9hiTnqIM",
+      "youtube_id": "E-WOc9omWaQ",
+      "facebook_id": "1788286292239524",
+      "log_pending": true,
+      "playlist_pending": true,
+      "headsup": 2,
+      "date": "2026-12-06T08:10:29+05:30"
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Armillaria mellea, Honey Fungus, UK 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Armillaria_mellea,_Honey_Fungus,_UK_1.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Stu's Images",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "fungus",
+  "slug": "fungus",
+  "style": "card",
+  "file": "fungus.card.webp",
+  "aliases": [],
+  "created": "2026-12-06",
+  "size": [
+    512,
+    384
+  ]
+}
