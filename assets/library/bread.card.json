@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Home made sour dough bread.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Home_made_sour_dough_bread.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Tomascastelazo",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "bread",
+  "slug": "bread",
+  "style": "card",
+  "file": "bread.card.webp",
+  "aliases": [],
+  "created": "2026-12-06",
+  "size": [
+    512,
+    384
+  ]
+}

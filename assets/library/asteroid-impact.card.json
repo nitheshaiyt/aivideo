@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Impact event.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Impact_event.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "The original uploader was Fredrik at English Wikipedia.",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "asteroid impact",
+  "slug": "asteroid-impact",
+  "style": "card",
+  "file": "asteroid-impact.card.webp",
+  "aliases": [],
+  "created": "2026-12-06",
+  "size": [
+    512,
+    384
+  ]
+}

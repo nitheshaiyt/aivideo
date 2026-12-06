@@ -36,7 +36,9 @@
   "1c0b4b51a8d5",
   "18be3fd3943a",
   "83fff019065e",
-  "2737e7473b1a"
+  "2737e7473b1a",
+  "5c67e406832f",
+  "a3c8f7d4cb6b"
  ],
  "recent": [
   {
@@ -482,6 +484,30 @@
     "accessory": "stripes"
    },
    "seed": "What Does the Sun Actually Sound Like?|2026-12-06T15:16:35.4"
+  },
+  {
+   "fp": "5c67e406832f",
+   "look": {
+    "skin": "#B57850",
+    "hair": "#4A3B33",
+    "hair_style": "bun",
+    "shirt": "#EC407A",
+    "pants": "#263238",
+    "accessory": "belt"
+   },
+   "seed": "6 Mind-Blowing Brain Glitches That Change How You Perceive R"
+  },
+  {
+   "fp": "a3c8f7d4cb6b",
+   "look": {
+    "skin": "#E3A87F",
+    "hair": "#5C3A6E",
+    "hair_style": "bun",
+    "shirt": "#8D6E63",
+    "pants": "#4E342E",
+    "accessory": "belt"
+   },
+   "seed": "Sharks Are Actually Older Than Trees|2026-12-06T17:59:13.299"
   }
  ],
  "videos": []

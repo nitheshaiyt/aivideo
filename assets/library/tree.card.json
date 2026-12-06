@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Flame tree mali.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flame_tree_mali.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Robin Taylor from Bamako, Mali",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "tree",
+  "slug": "tree",
+  "style": "card",
+  "file": "tree.card.webp",
+  "aliases": [],
+  "created": "2026-12-06",
+  "size": [
+    512,
+    384
+  ]
+}
