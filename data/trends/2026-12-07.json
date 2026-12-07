@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-07",
+  "at": "2026-12-07T07:24+05:30",
+  "niche": "Interesting Facts Mix",
+  "sources_checked": 84,
+  "topics": [
+    {
+      "id": 1,
+      "topic": "Gaia Telescope's Black Hole Discovery",
+      "why": "Astronomers uncovered the closest known black hole to Earth using Gaia telescope data.",
+      "angle": "Explore how scientists map billions of stars and how invisible black holes are detected right in our cosmic backyard.",
+      "source": "Google News SCIENCE",
+      "source_title": "Closest black hole to Earth uncovered in Gaia telescope's map of 2.8 billion Milky Way stars - Live Science",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNbE5UZE5TRGJiTWJMRkhtbWtQRFNwcmdSdllDVFQxanlnNEUyeUdaTjNaUFNFV0hsclFCd3l6T29wcmhvaDVzd0JyNHFZcmlId0Q3WGtNblg4MmVvQVYtRk44WE1tUmNXdENPZk5Ma1ROYVNFTVg2NWJ4d3Z3ckVfWktZRDV3andDWGlsenFRQUFJOFM0Q3BTRy1SSVhDWlJnUWZ6aEdBeWdUcm5fX2Z6QXZDRnJubW5uZ1M2XzhwaW1lTEVZX2RUV2xJMVEwVnZ6bmN0dnlSV2JsTmc4TzhWRG9WRQ?oc=5"
+    },
+    {
+      "id": 2,
+      "topic": "The Geminid Meteor Shower",
+      "why": "The annual Geminid meteor shower is peak-trending as it prepares to show up to 150 meteors per hour.",
+      "angle": "Explain why the Geminids are unique compared to other meteor showers, as they originate from an asteroid rather than a comet.",
+      "source": "Google News SCIENCE",
+      "source_title": "Geminids could bring 150 meteors an hour to December skies - KATU",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQYXlheXllekpydU00VC10NnFRVDVBWWI1WUJidk5FbXlOMGhCMjFWQjBGVmpCVnNHcXpkVXN3d2NxS0JSd0hjVVg4MFlBeUIxczhtamdjWDAxUHptMGR2SU9BeVZZQVB6dUp4VWV6U00zRlRzMFlmRlprR0JONG9kRUR6SlJ1X3NYRllPVzgxNGlnSkxtQkRyTkh0MUhmVUlucXFmZXRBSno?oc=5"
+    },
+    {
+      "id": 3,
+      "topic": "Radiotrophic Chernobyl Fungus",
+      "why": "Scientific studies are highlighting fungi in Chernobyl that feed on radiation.",
+      "angle": "Dive into the bizarre biology of radiotropism and how fungi use melanin to convert harmful radiation into cellular energy.",
+      "source": "Google News SCIENCE",
+      "source_title": "A Chernobyl Fungus Appears to Have Evolved an Incredible Ability - ScienceAlert",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZV9EcWdkNnNwRHl6bEFpdjRhLVdwc2NVaDJOXzJ2ZlByZUNEREJjTE90MWxYdk92WVRiNEprV1duajBoRHpqSWFCU2ZiQXBTa3RIRUdrZXJ6MFlHZ0hzSHlFV0NHZVNORldYRG1ZSVBSbElEQzhDZjdCdDFQbXo1cTU2c2F2RzRMU2hpWmJkc0NWTk11eHJZUg?oc=5"
+    },
+    {
+      "id": 4,
+      "topic": "Squid Neurons Outside the Brain",
+      "why": "Scientists discovered that squid grow functional neurons in hidden organs outside their central nervous system.",
+      "angle": "Examine the mind-bending decentralized nervous systems of cephalopods and how they control skin color and tentacles independently.",
+      "source": "Google News SCIENCE",
+      "source_title": "Squid Grow Neurons in Hidden Organs Outside Their Brains, Scientists Discover - ScienceAlert",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdU9YaGdMZG1iTnUyOEdnQVQ5SmNoYkt3TjFuRWpYc3pReWRBb2RVb2tRM24wemRmdkRzNVhvWVVqOXFqc05fZXZ5UHMzcFNPOUs3dHgtRXFRbUgxZTgxX2NsNjFyNmpWOEdhSGc0QUlFd1pncGZiMDQ2SF9YVl9WMTg5c0FScHhuQkd5QXgwdVBaRElwdjlIRm5ZMnN1YmdBb1RBUjJSS3BrMC11LUVZQzZR?oc=5"
+    },
+    {
+      "id": 5,
+      "topic": "Tardigrade Indestructibility Secrets",
+      "why": "New research is uncovering the exact molecular mechanisms behind tardigrade extreme resilience.",
+      "angle": "Unpack the 'fake science' facts about microscopic water bears that can survive absolute zero, cosmic radiation, and the vacuum of space.",
+      "source": "Google News SCIENCE",
+      "source_title": "Scientists Are Getting Closer to Understanding the Extreme Resilience of Tardigrades - WIRED",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNRHQza29BSkRqeEpiay1YT2VYNG9ySnVWckxSOG91azJoUHdLVXFjQmJlS0FPOUZ1OGJQWnhkdlBZTmtSWk1sdTZ6dTBURmVhR19hNnRieXdlMVNjZy1tZndsb3dSSEktLUFYTWhfSUNuOGE1R3hTSDNfR2VQVmNHTHBLZi1wRlFRbW9PRDRTc0VDM1BJZmRCQ0VnUzgxTTNHR2diSnItOWtlQXhVRFFKb000aw?oc=5"
+    },
+    {
+      "id": 6,
+      "topic": "Atomic Repulsion and Touch",
+      "why": "A popular science trend highlights the physics fact that matter never truly touches on an atomic level.",
+      "angle": "Break down electromagnetic repulsion to show viewers why they've technically never touched anything in their entire lives.",
+      "source": "YouTube trending US",
+      "source_title": "You've Never Actually Touched Your Phone 🤯",
+      "traffic": "2732380",
+      "url": "https://youtu.be/jkJBIPwtRKs"
+    }
+  ]
+}
