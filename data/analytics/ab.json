@@ -290,13 +290,29 @@
     "winner": "A"
   },
   "jE-KGbViFS0": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "What If You Dropped Mount Everest Into the Mariana Trench? #Shorts",
-    "title_b": "Dropping Mount Everest Into the Deepest Ocean Trench"
+    "title_b": "Dropping Mount Everest Into the Deepest Ocean Trench",
+    "views_a": 2,
+    "rate_a": 0.3333333333333333,
+    "swapped_at": "2026-12-07T15:26:03.984563+00:00"
   },
   "hd3lFhq2Ex0": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "5 Brain Glitches That Prove Your Reality Is an Illusion #Shorts",
-    "title_b": "Why Your Brain is Lying to You Every Single Second"
+    "title_b": "Why Your Brain is Lying to You Every Single Second",
+    "views_a": 5,
+    "rate_a": 0.8333333333333334,
+    "swapped_at": "2026-12-07T15:26:03.984563+00:00"
+  },
+  "bs1qQJP_zLM": {
+    "phase": "A",
+    "title_a": "Why Octopus Brains Defy Everything We Know About Intelligence #Shorts",
+    "title_b": "How This Animal Put Two-Thirds of Its Brain in Its Arms"
+  },
+  "RWIZ-D9ZVYg": {
+    "phase": "A",
+    "title_a": "What Happens If You Jump Through a Tunnel to Earth's Core? #Shorts",
+    "title_b": "The 84‑Minute Free‑Fall: Surviving Earth's Center Tunnel"
   }
 }
