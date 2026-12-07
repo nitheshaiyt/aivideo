@@ -39,7 +39,8 @@
   "2737e7473b1a",
   "5c67e406832f",
   "a3c8f7d4cb6b",
-  "04cec3e2b792"
+  "04cec3e2b792",
+  "f67a83d38868"
  ],
  "recent": [
   {
@@ -521,6 +522,18 @@
     "accessory": "collar"
    },
    "seed": "Mariana Trench Depth vs. Mount Everest Inverted|2026-12-07T0"
+  },
+  {
+   "fp": "f67a83d38868",
+   "look": {
+    "skin": "#8D5A3B",
+    "hair": "#5C3A6E",
+    "hair_style": "bob",
+    "shirt": "#5C6BC0",
+    "pants": "#263238",
+    "accessory": "scarf"
+   },
+   "seed": "5 Brain Glitches That Prove Your Reality Is an Illusion|2026"
   }
  ],
  "videos": []

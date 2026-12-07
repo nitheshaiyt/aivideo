@@ -1142,6 +1142,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261207-080610-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-07T10:38:35+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "5 Brain Glitches That Prove Your Reality Is an Illusion",
+      "title": "5 Brain Glitches That Prove Your Reality Is an Illusion",
+      "subject": "rubber hand illusion",
+      "category": "psychology and brain facts",
+      "youtube_id": "hd3lFhq2Ex0",
+      "facebook_id": "1038187232019283",
+      "publish_at": "2026-12-07T14:00:00+05:30",
+      "ab_titles": [
+        "Why Your Brain is Lying to You Every Single Second"
+      ],
+      "duration": 93.8,
+      "item_id": "20261207-103148-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261207-103148-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }
