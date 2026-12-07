@@ -1166,10 +1166,14 @@
       "item_id": "20261207-103148-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261207-103148-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-07T15:52+05:30",
+      "playlists": [
+        "Shorts",
+        "psychology and brain facts"
+      ]
     },
     {
       "date": "2026-12-07T13:56:47+05:30",
@@ -1199,6 +1203,30 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261207-134717-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-07T15:52:48+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "What would happen to your body if you jumped straight through a hole dug entirely through the center of the Earth?",
+      "title": "What Happens If You Jump Through a Tunnel to Earth's Core?",
+      "subject": "earth tunnel fall",
+      "category": "unsolved history mysteries",
+      "youtube_id": "RWIZ-D9ZVYg",
+      "facebook_id": "1195495569813537",
+      "publish_at": "2026-12-07T18:05:00+05:30",
+      "ab_titles": [
+        "The 84‑Minute Free‑Fall: Surviving Earth's Center Tunnel"
+      ],
+      "duration": 85.5,
+      "item_id": "20261207-153928-short",
+      "story": "what_would_happen",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261207-153928-short.jpg",
       "style": "flat-cartoon"
     }
   ]

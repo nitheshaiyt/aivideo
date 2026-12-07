@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Saint Isaac's Cathedral - Foucault pendulum in 1984.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Saint_Isaac%27s_Cathedral_-_Foucault_pendulum_in_1984.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "This photo is a scanned Reversal film (Slide).",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "pendulum",
+  "slug": "pendulum",
+  "style": "card",
+  "file": "pendulum.card.webp",
+  "aliases": [],
+  "created": "2026-12-07",
+  "size": [
+    512,
+    384
+  ]
+}

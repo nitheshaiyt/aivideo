@@ -1,0 +1,78 @@
+{
+  "day": "2026-12-07",
+  "run": "47796611078-1",
+  "used": 254,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-07T10:22:37+00:00",
+      "note": "What Happens If You Jump Through a Tunnel to Earth's Core? #"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-07T10:22:40+00:00",
+      "note": "RWIZ-D9ZVYg"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-07T10:22:49+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-07T10:22:49+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-07T10:22:50+00:00",
+      "note": "psychology and brain facts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-07T10:22:51+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-07T10:22:51+00:00",
+      "note": "hd3lFhq2Ex0"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-07T10:22:52+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-07T10:22:52+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-07T10:22:53+00:00",
+      "note": "4y3xDFBea_Y"
+    }
+  ],
+  "uploads": 1
+}

@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 7,
+  "category_index": 8,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1584,6 +1584,44 @@
       "preview": "data/previews/20261207-134717-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-07T13:56:47+05:30"
+    },
+    {
+      "topic": "What would happen to your body if you jumped straight through a hole dug entirely through the center of the Earth?",
+      "title": "What Happens If You Jump Through a Tunnel to Earth's Core?",
+      "category": "unsolved history mysteries",
+      "hook": "JUMP THROUGH EARTH?",
+      "subject": "earth tunnel fall",
+      "score": 8.95,
+      "format": "what_if",
+      "story": "what_would_happen",
+      "kind": "general",
+      "mode": "short",
+      "duration": 85.5,
+      "keywords": [
+        "Earth tunnel",
+        "free fall",
+        "gravity",
+        "Earth's core",
+        "physics facts",
+        "what if",
+        "science experiment",
+        "harmonic oscillator",
+        "temperature",
+        "pressure"
+      ],
+      "publish_at": "2026-12-07T18:05:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "RWIZ-D9ZVYg",
+      "facebook_id": "1195495569813537",
+      "ab_titles": [
+        "The 84‑Minute Free‑Fall: Surviving Earth's Center Tunnel"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261207-153928-short",
+      "preview": "data/previews/20261207-153928-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-07T15:52:48+05:30"
     }
   ]
 }

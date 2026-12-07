@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "The Earth seen from Apollo 17.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "Earth's surface",
+  "slug": "earth-s-surface",
+  "style": "card",
+  "file": "earth-s-surface.card.webp",
+  "aliases": [],
+  "created": "2026-12-07",
+  "size": [
+    512,
+    384
+  ]
+}
