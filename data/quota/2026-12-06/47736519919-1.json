@@ -1,0 +1,78 @@
+{
+  "day": "2026-12-06",
+  "run": "47736519919-1",
+  "used": 205,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-07T02:42:58+00:00",
+      "note": "What If You Dropped Mount Everest Into the Mariana Trench? #"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-07T02:43:01+00:00",
+      "note": "jE-KGbViFS0"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-07T02:43:13+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-07T02:43:14+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-07T02:43:14+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-07T02:43:15+00:00",
+      "note": "3CA_3AE7gC8"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-07T02:43:15+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-07T02:43:16+00:00",
+      "note": "kEchHrt4wYw"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-07T02:43:17+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-07T02:43:17+00:00",
+      "note": "4y3xDFBea_Y"
+    }
+  ],
+  "uploads": 1
+}

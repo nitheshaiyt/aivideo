@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Atlantic-trench.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Atlantic-trench.JPG",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "USGS",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "ocean trench",
+  "slug": "ocean-trench",
+  "style": "card",
+  "file": "ocean-trench.card.webp",
+  "aliases": [],
+  "created": "2026-12-07",
+  "size": [
+    512,
+    384
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Jiaolong submersible.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jiaolong_submersible.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Shujianyang",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "submersible",
+  "slug": "submersible",
+  "style": "photo",
+  "file": "submersible.photo.webp",
+  "aliases": [
+    "deep sea submersible"
+  ],
+  "created": "2026-12-07",
+  "size": [
+    512,
+    293
+  ]
+}

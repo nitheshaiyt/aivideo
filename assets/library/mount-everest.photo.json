@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Mount Everest, Nepal, Himalayas.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mount_Everest,_Nepal,_Himalayas.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Vyacheslav Argenberg",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Mount Everest",
+  "slug": "mount-everest",
+  "style": "photo",
+  "file": "mount-everest.photo.webp",
+  "aliases": [],
+  "created": "2026-12-07",
+  "size": [
+    438,
+    382
+  ]
+}

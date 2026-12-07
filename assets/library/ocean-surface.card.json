@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Surface layer of the ocean.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Surface_layer_of_the_ocean.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NOAA",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "ocean surface",
+  "slug": "ocean-surface",
+  "style": "card",
+  "file": "ocean-surface.card.webp",
+  "aliases": [],
+  "created": "2026-12-07",
+  "size": [
+    512,
+    384
+  ]
+}

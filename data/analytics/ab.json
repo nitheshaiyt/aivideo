@@ -250,32 +250,41 @@
     "winner": "A"
   },
   "2cdGeoodDbc": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "How a Chernobyl Fungus Eats Deadly Radiation #Shorts",
     "title_b": "The Chernobyl Fungus That Feeds on Radiation",
     "views_a": 7,
     "rate_a": 1.1666666666666667,
-    "swapped_at": "2026-12-06T15:02:12.006727+00:00"
+    "swapped_at": "2026-12-06T15:02:12.006727+00:00",
+    "rate_b": 1.5,
+    "winner": "B"
   },
   "3CA_3AE7gC8": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "The Strange Brain Condition Where Moving Objects Vanish #Shorts",
     "title_b": "Why Can't These Patients See Movement?",
     "views_a": 25,
     "rate_a": 4.166666666666667,
-    "swapped_at": "2026-12-06T15:02:12.006727+00:00"
+    "swapped_at": "2026-12-06T15:02:12.006727+00:00",
+    "rate_b": 2.5,
+    "winner": "A"
   },
   "kEchHrt4wYw": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "What If Earth's Oxygen Doubled Right Now? #Shorts",
     "title_b": "Why Doubling Earth's Oxygen Is Pure Nightmare",
     "views_a": 4,
     "rate_a": 0.6666666666666666,
-    "swapped_at": "2026-12-06T17:55:32.511564+00:00"
+    "swapped_at": "2026-12-06T17:55:32.511564+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "4y3xDFBea_Y": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "What Does the Sun Actually Sound Like? #Shorts",
-    "title_b": "If Space Had Air, the Sun Would Be Deafening"
+    "title_b": "If Space Had Air, the Sun Would Be Deafening",
+    "views_a": 13,
+    "rate_a": 2.1666666666666665,
+    "swapped_at": "2026-12-07T02:43:14.016030+00:00"
   }
 }

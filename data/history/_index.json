@@ -1118,6 +1118,30 @@
         "Shorts",
         "space and astronomy facts"
       ]
+    },
+    {
+      "date": "2026-12-07T08:13:12+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Mariana Trench Depth vs. Mount Everest Inverted",
+      "title": "What If You Dropped Mount Everest Into the Mariana Trench?",
+      "subject": "everest vs trench",
+      "category": "ocean and deep-sea mysteries",
+      "youtube_id": "jE-KGbViFS0",
+      "facebook_id": "1520594436947292",
+      "publish_at": "2026-12-07T10:55:00+05:30",
+      "ab_titles": [
+        "Dropping Mount Everest Into the Deepest Ocean Trench"
+      ],
+      "duration": 78.2,
+      "item_id": "20261207-080610-short",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261207-080610-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

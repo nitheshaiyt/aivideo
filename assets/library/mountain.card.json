@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Everest, Himalayas.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Everest,_Himalayas.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Vyacheslav Argenberg",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "mountain",
+  "slug": "mountain",
+  "style": "card",
+  "file": "mountain.card.webp",
+  "aliases": [],
+  "created": "2026-12-07",
+  "size": [
+    512,
+    384
+  ]
+}
