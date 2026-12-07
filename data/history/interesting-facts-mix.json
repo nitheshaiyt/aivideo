@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 6,
+  "category_index": 7,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1542,6 +1542,48 @@
       "preview": "data/previews/20261207-103148-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-07T10:38:35+05:30"
+    },
+    {
+      "topic": "How Octopus Brains Defy Everything We Know About Animal Intelligence",
+      "title": "Why Octopus Brains Defy Everything We Know About Intelligence",
+      "category": "ocean and deep-sea mysteries",
+      "hook": "THEIR BRAIN IS IN THEIR ARMS",
+      "subject": "Cephalopod intelligence",
+      "score": 7.9,
+      "trend": {
+        "title": "Cephalopod brain expansion is driven by neurogenic organs outside the central nervous system - Science | AAAS",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9RMVlmOGppRkZkODdsSnJoR2FBTm9mYUJRbUZreEZxNlFBWnNOdmh5b2k3a1dzeGVKRWlXcHRzWi1QYy1HZDZBSkV2N0hOdmgzbTdXMHh5TlFsbWRYZ1F3OQ?oc=5"
+      },
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 105.8,
+      "keywords": [
+        "octopus intelligence",
+        "decentralized brain",
+        "cephalopod nervous system",
+        "octopus facts",
+        "ocean mysteries",
+        "deep sea animals",
+        "animal intelligence",
+        "science shorts"
+      ],
+      "publish_at": "2026-12-07T16:15:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "bs1qQJP_zLM",
+      "facebook_id": "1850603939491668",
+      "ab_titles": [
+        "How This Animal Put Two-Thirds of Its Brain in Its Arms"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261207-134717-short",
+      "preview": "data/previews/20261207-134717-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-07T13:56:47+05:30"
     }
   ]
 }

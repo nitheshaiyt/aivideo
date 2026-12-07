@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Sea water Virgo.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sea_water_Virgo.jpg",
+  "license": "CC BY 2.5",
+  "license_url": "https://creativecommons.org/licenses/by/2.5",
+  "author": "Jyi1693",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "ocean water",
+  "slug": "ocean-water",
+  "style": "card",
+  "file": "ocean-water.card.webp",
+  "aliases": [],
+  "created": "2026-12-07",
+  "size": [
+    512,
+    384
+  ]
+}

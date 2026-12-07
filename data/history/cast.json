@@ -40,7 +40,8 @@
   "5c67e406832f",
   "a3c8f7d4cb6b",
   "04cec3e2b792",
-  "f67a83d38868"
+  "f67a83d38868",
+  "36b4e6eba426"
  ],
  "recent": [
   {
@@ -534,6 +535,18 @@
     "accessory": "scarf"
    },
    "seed": "5 Brain Glitches That Prove Your Reality Is an Illusion|2026"
+  },
+  {
+   "fp": "36b4e6eba426",
+   "look": {
+    "skin": "#FFDCC2",
+    "hair": "#BDBDBD",
+    "hair_style": "short",
+    "shirt": "#26C6DA",
+    "pants": "#5D4037",
+    "accessory": "stripes"
+   },
+   "seed": "How Octopus Brains Defy Everything We Know About Animal Inte"
   }
  ],
  "videos": []

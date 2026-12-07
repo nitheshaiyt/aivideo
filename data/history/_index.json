@@ -1138,10 +1138,14 @@
       "item_id": "20261207-080610-short",
       "story": "extreme_comparison",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261207-080610-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-07T13:56+05:30",
+      "playlists": [
+        "Shorts",
+        "ocean and deep-sea mysteries"
+      ]
     },
     {
       "date": "2026-12-07T10:38:35+05:30",
@@ -1165,6 +1169,36 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261207-103148-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-07T13:56:47+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "How Octopus Brains Defy Everything We Know About Animal Intelligence",
+      "title": "Why Octopus Brains Defy Everything We Know About Intelligence",
+      "subject": "Cephalopod intelligence",
+      "category": "ocean and deep-sea mysteries",
+      "youtube_id": "bs1qQJP_zLM",
+      "facebook_id": "1850603939491668",
+      "publish_at": "2026-12-07T16:15:00+05:30",
+      "ab_titles": [
+        "How This Animal Put Two-Thirds of Its Brain in Its Arms"
+      ],
+      "duration": 105.8,
+      "trend": {
+        "title": "Cephalopod brain expansion is driven by neurogenic organs outside the central nervous system - Science | AAAS",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9RMVlmOGppRkZkODdsSnJoR2FBTm9mYUJRbUZreEZxNlFBWnNOdmh5b2k3a1dzeGVKRWlXcHRzWi1QYy1HZDZBSkV2N0hOdmgzbTdXMHh5TlFsbWRYZ1F3OQ?oc=5"
+      },
+      "item_id": "20261207-134717-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261207-134717-short.jpg",
       "style": "flat-cartoon"
     }
   ]

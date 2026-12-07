@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Harvest mouse and blossom.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Harvest_mouse_and_blossom.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Charlie Marshall",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "mouse",
+  "slug": "mouse",
+  "style": "card",
+  "file": "mouse.card.webp",
+  "aliases": [],
+  "created": "2026-12-07",
+  "size": [
+    512,
+    384
+  ]
+}
