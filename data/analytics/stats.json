@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-06T22:45+05:30",
+  "at": "2026-12-07T22:58+05:30",
   "videos": [
     {
       "id": null,
@@ -179,7 +179,7 @@
       "topic": "The bizarre fungus that turns ants into brain-controlled zombies",
       "published": "2026-12-01T15:50:00+05:30",
       "privacy": "public",
-      "views": 161,
+      "views": 163,
       "likes": 4,
       "comments": 1
     },
@@ -232,7 +232,7 @@
       "published": "2026-12-02T13:50:00+05:30",
       "privacy": "public",
       "views": 687,
-      "likes": 7,
+      "likes": 8,
       "comments": 1
     },
     {
@@ -283,7 +283,7 @@
       "topic": "Was The Eye Of Africa Made By A Meteorite?",
       "published": "2026-12-05T21:30+05:30",
       "privacy": "public",
-      "views": 8,
+      "views": 11,
       "likes": 1,
       "comments": 1
     },
@@ -413,7 +413,7 @@
       "topic": "Sperm Whale Click vs. Saturn V Rocket: Which Sound Can Literally Vibrate You to Death?",
       "published": "2026-12-04T13:25:00+05:30",
       "privacy": "public",
-      "views": 21,
+      "views": 22,
       "likes": 2,
       "comments": 1
     },
@@ -439,7 +439,7 @@
       "topic": "4 Bizarre Weather Phenomena That Look Like CGI",
       "published": "2026-12-04T19:20:00+05:30",
       "privacy": "public",
-      "views": 124,
+      "views": 126,
       "likes": 3,
       "comments": 1
     },
@@ -477,7 +477,7 @@
       "format": null,
       "topic": "A Home Renovation Found an Ancient City",
       "published": "2026-12-07T21:30+05:30",
-      "privacy": "private",
+      "privacy": "public",
       "views": 0,
       "likes": 1,
       "comments": 0
@@ -491,7 +491,7 @@
       "topic": "The Bird That Deliberately Starts Wildfires to Flush Out Prey",
       "published": "2026-12-05T13:50:00+05:30",
       "privacy": "public",
-      "views": 39,
+      "views": 41,
       "likes": 3,
       "comments": 2
     },
@@ -517,8 +517,8 @@
       "topic": "5 Terrifying Things That Would Happen If The Sun Vanished Instantly",
       "published": "2026-12-05T18:25:00+05:30",
       "privacy": "public",
-      "views": 165,
-      "likes": 1,
+      "views": 166,
+      "likes": 2,
       "comments": 1
     },
     {
@@ -556,7 +556,7 @@
       "topic": "Hunting Wives Season 2",
       "published": "2026-12-05T18:23:50+05:30",
       "privacy": "public",
-      "views": 17,
+      "views": 23,
       "likes": 1,
       "comments": 1
     },
@@ -582,7 +582,7 @@
       "topic": "The Incredible Fungi That Eat Radiation for Energy",
       "published": "2026-12-06T11:25:00+05:30",
       "privacy": "public",
-      "views": 7,
+      "views": 16,
       "likes": 2,
       "comments": 1
     },
@@ -601,14 +601,14 @@
     },
     {
       "id": "3CA_3AE7gC8",
-      "title": "Why Can't These Patients See Movement? #Shorts",
+      "title": "The Strange Brain Condition Where Moving Objects Vanish #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "standard",
       "topic": "The strange psychological condition where patients lose the ability to recognize moving objects",
       "published": "2026-12-06T14:25:00+05:30",
       "privacy": "public",
-      "views": 27,
+      "views": 43,
       "likes": 1,
       "comments": 1
     },
@@ -621,7 +621,7 @@
       "topic": "4 Wild Earth Scenarios: What If Oxygen Doubled Right Now?",
       "published": "2026-12-06T15:25:00+05:30",
       "privacy": "public",
-      "views": 4,
+      "views": 13,
       "likes": 0,
       "comments": 1
     },
@@ -634,17 +634,69 @@
       "topic": "What Does the Sun Actually Sound Like?",
       "published": "2026-12-06T20:05:00+05:30",
       "privacy": "public",
-      "views": 11,
-      "likes": 1,
+      "views": 21,
+      "likes": 2,
+      "comments": 1
+    },
+    {
+      "id": "jE-KGbViFS0",
+      "title": "What If You Dropped Mount Everest Into the Mariana Trench? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Mariana Trench Depth vs. Mount Everest Inverted",
+      "published": "2026-12-07T10:55:00+05:30",
+      "privacy": "public",
+      "views": 2,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "hd3lFhq2Ex0",
+      "title": "Why Your Brain is Lying to You Every Single Second #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "5 Brain Glitches That Prove Your Reality Is an Illusion",
+      "published": "2026-12-07T14:00:00+05:30",
+      "privacy": "public",
+      "views": 5,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "bs1qQJP_zLM",
+      "title": "Why Octopus Brains Defy Everything We Know About Intelligence #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "How Octopus Brains Defy Everything We Know About Animal Intelligence",
+      "published": "2026-12-07T16:15:00+05:30",
+      "privacy": "public",
+      "views": 1,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "RWIZ-D9ZVYg",
+      "title": "What Happens If You Jump Through a Tunnel to Earth's Core? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "What would happen to your body if you jumped straight through a hole dug entirely through the center of the Earth?",
+      "published": "2026-12-07T18:05:00+05:30",
+      "privacy": "public",
+      "views": 1,
+      "likes": 0,
       "comments": 1
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 49,
-      "views": 7752,
-      "likes": 194,
-      "comments": 39
+      "videos": 53,
+      "views": 7822,
+      "likes": 197,
+      "comments": 42
     }
   },
   "top": [
@@ -723,7 +775,7 @@
       "published": "2026-12-02T13:50:00+05:30",
       "privacy": "public",
       "views": 687,
-      "likes": 7,
+      "likes": 8,
       "comments": 1
     },
     {
@@ -761,8 +813,8 @@
       "topic": "5 Terrifying Things That Would Happen If The Sun Vanished Instantly",
       "published": "2026-12-05T18:25:00+05:30",
       "privacy": "public",
-      "views": 165,
-      "likes": 1,
+      "views": 166,
+      "likes": 2,
       "comments": 1
     },
     {
@@ -774,7 +826,7 @@
       "topic": "The bizarre fungus that turns ants into brain-controlled zombies",
       "published": "2026-12-01T15:50:00+05:30",
       "privacy": "public",
-      "views": 161,
+      "views": 163,
       "likes": 4,
       "comments": 1
     },
@@ -839,37 +891,37 @@
       "topic": "4 Bizarre Weather Phenomena That Look Like CGI",
       "published": "2026-12-04T19:20:00+05:30",
       "privacy": "public",
-      "views": 124,
+      "views": 126,
       "likes": 3,
       "comments": 1
     }
   ],
   "totals": {
-    "views": 7752,
-    "likes": 194,
-    "comments": 39
+    "views": 7822,
+    "likes": 197,
+    "comments": 42
   },
-  "count": 49,
+  "count": 53,
   "by_format": {
     "what_if": {
-      "videos": 7,
-      "views": 3238
+      "videos": 8,
+      "views": 3239
     },
     "top_list": {
-      "videos": 8,
-      "views": 731
+      "videos": 9,
+      "views": 748
     },
     "standard": {
       "videos": 25,
-      "views": 3390
+      "views": 3429
     },
     "myth_fact": {
-      "videos": 5,
-      "views": 212
+      "videos": 6,
+      "views": 222
     },
     "versus": {
-      "videos": 4,
-      "views": 181
+      "videos": 5,
+      "views": 184
     }
   }
 }
