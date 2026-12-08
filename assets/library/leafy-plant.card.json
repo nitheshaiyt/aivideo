@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Green leafy plant C.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Green_leafy_plant_C.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Deishini Mariam",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "leafy plant",
+  "slug": "leafy-plant",
+  "style": "card",
+  "file": "leafy-plant.card.webp",
+  "aliases": [],
+  "created": "2026-12-08",
+  "size": [
+    512,
+    384
+  ]
+}

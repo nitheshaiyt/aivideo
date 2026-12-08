@@ -1239,6 +1239,30 @@
         "Shorts",
         "unsolved history mysteries"
       ]
+    },
+    {
+      "date": "2026-12-08T08:14:48+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The Sahara Desert Was Not Always Sand: Busting Modern Misconceptions",
+      "title": "The Sahara Desert Used to Be Green and Lush",
+      "subject": "green sahara",
+      "category": "geography and strange places on Earth",
+      "youtube_id": "5aSQV4aIDSo",
+      "facebook_id": "1835737097577938",
+      "publish_at": "2026-12-08T10:40:00+05:30",
+      "ab_titles": [
+        "Why the World's Largest Hot Desert Was Once Green"
+      ],
+      "duration": 82.2,
+      "item_id": "20261208-080724-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261208-080724-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

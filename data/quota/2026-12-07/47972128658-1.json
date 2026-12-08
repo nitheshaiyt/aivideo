@@ -1,0 +1,78 @@
+{
+  "day": "2026-12-07",
+  "run": "47972128658-1",
+  "used": 205,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-08T02:44:38+00:00",
+      "note": "The Sahara Desert Used to Be Green and Lush #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T02:44:40+00:00",
+      "note": "5aSQV4aIDSo"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T02:44:49+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T02:44:50+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T02:44:50+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T02:44:50+00:00",
+      "note": "jE-KGbViFS0"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T02:44:52+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T02:44:52+00:00",
+      "note": "bs1qQJP_zLM"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T02:44:53+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T02:44:53+00:00",
+      "note": "RWIZ-D9ZVYg"
+    }
+  ],
+  "uploads": 1
+}

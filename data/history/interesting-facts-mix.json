@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 8,
+  "category_index": 9,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1622,6 +1622,41 @@
       "preview": "data/previews/20261207-153928-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-07T15:52:48+05:30"
+    },
+    {
+      "topic": "The Sahara Desert Was Not Always Sand: Busting Modern Misconceptions",
+      "title": "The Sahara Desert Used to Be Green and Lush",
+      "category": "geography and strange places on Earth",
+      "hook": "THE SAHARA WAS ONCE GREEN",
+      "subject": "green sahara",
+      "score": 8.55,
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 82.2,
+      "keywords": [
+        "Sahara Desert",
+        "Green Sahara",
+        "geography facts",
+        "Lake Megachad",
+        "myths vs facts",
+        "Earth history",
+        "deserts"
+      ],
+      "publish_at": "2026-12-08T10:40:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "5aSQV4aIDSo",
+      "facebook_id": "1835737097577938",
+      "ab_titles": [
+        "Why the World's Largest Hot Desert Was Once Green"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261208-080724-short",
+      "preview": "data/previews/20261208-080724-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-08T08:14:48+05:30"
     }
   ]
 }
