@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-07T22:58+05:30",
+  "at": "2026-12-08T23:00+05:30",
   "videos": [
     {
       "id": null,
@@ -270,7 +270,7 @@
       "topic": "The 'Eye of Africa' Secretly Recorded Pangea's Breakup",
       "published": "2026-12-02T20:00:00+05:30",
       "privacy": "public",
-      "views": 6,
+      "views": 8,
       "likes": 0,
       "comments": 1
     },
@@ -386,7 +386,7 @@
       "format": null,
       "topic": "How Pangea's Breakup Built The Eye Of Africa",
       "published": "2026-12-08T21:30+05:30",
-      "privacy": "private",
+      "privacy": "public",
       "views": 2,
       "likes": 1,
       "comments": 0
@@ -480,7 +480,7 @@
       "privacy": "public",
       "views": 0,
       "likes": 1,
-      "comments": 0
+      "comments": 2
     },
     {
       "id": "iWPvyVJjI6Q",
@@ -491,7 +491,7 @@
       "topic": "The Bird That Deliberately Starts Wildfires to Flush Out Prey",
       "published": "2026-12-05T13:50:00+05:30",
       "privacy": "public",
-      "views": 41,
+      "views": 42,
       "likes": 3,
       "comments": 2
     },
@@ -556,7 +556,7 @@
       "topic": "Hunting Wives Season 2",
       "published": "2026-12-05T18:23:50+05:30",
       "privacy": "public",
-      "views": 23,
+      "views": 24,
       "likes": 1,
       "comments": 1
     },
@@ -595,7 +595,7 @@
       "topic": "Ancient City Built as an Underground Trap",
       "published": "2026-12-10T21:30+05:30",
       "privacy": "private",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 0
     },
@@ -634,7 +634,7 @@
       "topic": "What Does the Sun Actually Sound Like?",
       "published": "2026-12-06T20:05:00+05:30",
       "privacy": "public",
-      "views": 21,
+      "views": 27,
       "likes": 2,
       "comments": 1
     },
@@ -647,7 +647,7 @@
       "topic": "Mariana Trench Depth vs. Mount Everest Inverted",
       "published": "2026-12-07T10:55:00+05:30",
       "privacy": "public",
-      "views": 2,
+      "views": 3,
       "likes": 0,
       "comments": 1
     },
@@ -660,7 +660,7 @@
       "topic": "5 Brain Glitches That Prove Your Reality Is an Illusion",
       "published": "2026-12-07T14:00:00+05:30",
       "privacy": "public",
-      "views": 5,
+      "views": 25,
       "likes": 0,
       "comments": 1
     },
@@ -673,9 +673,9 @@
       "topic": "How Octopus Brains Defy Everything We Know About Animal Intelligence",
       "published": "2026-12-07T16:15:00+05:30",
       "privacy": "public",
-      "views": 1,
+      "views": 4,
       "likes": 0,
-      "comments": 0
+      "comments": 1
     },
     {
       "id": "RWIZ-D9ZVYg",
@@ -689,14 +689,66 @@
       "views": 1,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "id": "5aSQV4aIDSo",
+      "title": "Why the World's Largest Hot Desert Was Once Green #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The Sahara Desert Was Not Always Sand: Busting Modern Misconceptions",
+      "published": "2026-12-08T10:40:00+05:30",
+      "privacy": "public",
+      "views": 1,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "rPDTjlbv_TQ",
+      "title": "Why This Parasitic Fungus Turns Dead Insects Into Drones #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The parasitic fungus that turns dead cicadas into flying salt shakers of death",
+      "published": "2026-12-08T13:25:00+05:30",
+      "privacy": "public",
+      "views": 3,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "WPlKH62E5VQ",
+      "title": "How Do We Catch Dust From Asteroids in Space? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "Catching Space Dust: How We Snag Asteroids",
+      "published": "2026-12-08T16:45:00+05:30",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "j2FUduDE3JY",
+      "title": "Could You Survive a Plane Jump Without a Parachute on a Snowy Slope? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "Surviving a jump from an airplane without a parachute by landing on a steep snowy slope.",
+      "published": "2026-12-08T18:20:00+05:30",
+      "privacy": "public",
+      "views": 1,
+      "likes": 0,
+      "comments": 1
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 53,
-      "views": 7822,
+      "videos": 57,
+      "views": 7862,
       "likes": 197,
-      "comments": 42
+      "comments": 49
     }
   },
   "top": [
@@ -897,31 +949,31 @@
     }
   ],
   "totals": {
-    "views": 7822,
+    "views": 7862,
     "likes": 197,
-    "comments": 42
+    "comments": 49
   },
-  "count": 53,
+  "count": 57,
   "by_format": {
     "what_if": {
-      "videos": 8,
-      "views": 3239
+      "videos": 9,
+      "views": 3240
     },
     "top_list": {
       "videos": 9,
-      "views": 748
+      "views": 770
     },
     "standard": {
-      "videos": 25,
-      "views": 3429
+      "videos": 26,
+      "views": 3441
     },
     "myth_fact": {
-      "videos": 6,
-      "views": 222
+      "videos": 8,
+      "views": 226
     },
     "versus": {
       "videos": 5,
-      "views": 184
+      "views": 185
     }
   }
 }
