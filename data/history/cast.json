@@ -44,7 +44,8 @@
   "36b4e6eba426",
   "5699163586c8",
   "125007cca116",
-  "5a7457378ab5"
+  "5a7457378ab5",
+  "77dda86b385f"
  ],
  "recent": [
   {
@@ -586,6 +587,18 @@
     "accessory": "apron"
    },
    "seed": "The parasitic fungus that turns dead cicadas into flying sal"
+  },
+  {
+   "fp": "77dda86b385f",
+   "look": {
+    "skin": "#B57850",
+    "hair": "#1E1B1A",
+    "hair_style": "bob",
+    "shirt": "#43A047",
+    "pants": "#1B5E20",
+    "accessory": "glasses"
+   },
+   "seed": "Catching Space Dust: How We Snag Asteroids|2026-12-08T13:27:"
   }
  ],
  "videos": []

@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 10,
+  "category_index": 11,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1695,6 +1695,48 @@
       "preview": "data/previews/20261208-102455-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-08T10:31:00+05:30"
+    },
+    {
+      "topic": "Catching Space Dust: How We Snag Asteroids",
+      "title": "How Do We Catch Dust From Asteroids in Space?",
+      "category": "technology and invention origins",
+      "hook": "CATCHING ROCKS IN SPACE",
+      "subject": "Asteroid Sample Return",
+      "score": 7.8,
+      "trend": {
+        "title": "Watch a Chinese Spacecraft Scoop Up Bits of an Asteroid - The New York Times",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPdEFMckZ3akdoMUZTRF9Lei1kQ1V3d0xEQWFXd3pWVjM0NFdUaFYtTUdvcnNfQThuZG93cGNJT3JRd3M1TTlnOTBHSzZmZW1WMDJrZi1WUkNlcC14d3BidzhGNXBiSTlNRXRpVWNDQzFjdTkwZWdVRUNxUjMtLU9YQjI0VQ?oc=5"
+      },
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 71.0,
+      "keywords": [
+        "asteroid sample return",
+        "space dust",
+        "how spacecraft catch asteroids",
+        "space exploration facts",
+        "asteroid missions",
+        "cosmos facts",
+        "space technology",
+        "astronomy shorts"
+      ],
+      "publish_at": "2026-12-08T16:45:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "WPlKH62E5VQ",
+      "facebook_id": "2265963293959350",
+      "ab_titles": [
+        "Snagging Space Rocks: The Engineering Behind Asteroid Catching"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261208-132713-short",
+      "preview": "data/previews/20261208-132713-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-08T13:32:06+05:30"
     }
   ]
 }

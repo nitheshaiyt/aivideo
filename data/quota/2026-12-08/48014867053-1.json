@@ -1,0 +1,71 @@
+{
+  "day": "2026-12-08",
+  "run": "48014867053-1",
+  "used": 253,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-08T08:01:45+00:00",
+      "note": "How Do We Catch Dust From Asteroids in Space? #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T08:01:51+00:00",
+      "note": "WPlKH62E5VQ"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T08:02:07+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T08:02:08+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T08:02:08+00:00",
+      "note": "geography and strange places on Earth"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T08:02:09+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T08:02:10+00:00",
+      "note": "5aSQV4aIDSo"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T08:02:11+00:00",
+      "note": "rPDTjlbv_TQ"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T08:02:11+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

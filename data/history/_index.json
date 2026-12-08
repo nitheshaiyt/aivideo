@@ -1259,10 +1259,14 @@
       "item_id": "20261208-080724-short",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261208-080724-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-08T13:32+05:30",
+      "playlists": [
+        "Shorts",
+        "geography and strange places on Earth"
+      ]
     },
     {
       "date": "2026-12-08T10:31:00+05:30",
@@ -1286,6 +1290,36 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261208-102455-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-08T13:32:06+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "Catching Space Dust: How We Snag Asteroids",
+      "title": "How Do We Catch Dust From Asteroids in Space?",
+      "subject": "Asteroid Sample Return",
+      "category": "technology and invention origins",
+      "youtube_id": "WPlKH62E5VQ",
+      "facebook_id": "2265963293959350",
+      "publish_at": "2026-12-08T16:45:00+05:30",
+      "ab_titles": [
+        "Snagging Space Rocks: The Engineering Behind Asteroid Catching"
+      ],
+      "duration": 71.0,
+      "trend": {
+        "title": "Watch a Chinese Spacecraft Scoop Up Bits of an Asteroid - The New York Times",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPdEFMckZ3akdoMUZTRF9Lei1kQ1V3d0xEQWFXd3pWVjM0NFdUaFYtTUdvcnNfQThuZG93cGNJT3JRd3M1TTlnOTBHSzZmZW1WMDJrZi1WUkNlcC14d3BidzhGNXBiSTlNRXRpVWNDQzFjdTkwZWdVRUNxUjMtLU9YQjI0VQ?oc=5"
+      },
+      "item_id": "20261208-132713-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261208-132713-short.jpg",
       "style": "flat-cartoon"
     }
   ]
