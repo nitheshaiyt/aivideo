@@ -330,13 +330,29 @@
     "winner": "A"
   },
   "5aSQV4aIDSo": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "The Sahara Desert Used to Be Green and Lush #Shorts",
-    "title_b": "Why the World's Largest Hot Desert Was Once Green"
+    "title_b": "Why the World's Largest Hot Desert Was Once Green",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-08T15:22:20.641913+00:00"
   },
   "rPDTjlbv_TQ": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "The Zombie Fungus That Turns Cicadas Into Salt Shakers #Shorts",
-    "title_b": "Why This Parasitic Fungus Turns Dead Insects Into Drones"
+    "title_b": "Why This Parasitic Fungus Turns Dead Insects Into Drones",
+    "views_a": 3,
+    "rate_a": 0.5,
+    "swapped_at": "2026-12-08T15:22:20.641913+00:00"
+  },
+  "WPlKH62E5VQ": {
+    "phase": "A",
+    "title_a": "How Do We Catch Dust From Asteroids in Space? #Shorts",
+    "title_b": "Snagging Space Rocks: The Engineering Behind Asteroid Catching"
+  },
+  "j2FUduDE3JY": {
+    "phase": "A",
+    "title_a": "Could You Survive a Plane Jump Without a Parachute on a Snowy Slope? #Shorts",
+    "title_b": "How a Snowy Mountain Can Save a Free‑Faller From Certain Death"
   }
 }

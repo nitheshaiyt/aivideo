@@ -1,0 +1,105 @@
+{
+  "day": "2026-12-08",
+  "run": "48092579937-1",
+  "used": 455,
+  "calls": [
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T15:22:14+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T15:22:14+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlists.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T15:22:15+00:00",
+      "note": "technology and invention origins"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T15:22:15+00:00",
+      "note": "technology and invention origins"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T15:22:16+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T15:22:16+00:00",
+      "note": "science facts that sound fake"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T15:22:18+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T15:22:19+00:00",
+      "note": "WPlKH62E5VQ"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T15:22:20+00:00",
+      "note": "j2FUduDE3JY"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T15:22:20+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T15:22:21+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T15:22:21+00:00",
+      "note": "5aSQV4aIDSo"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T15:22:21+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T15:22:22+00:00",
+      "note": "rPDTjlbv_TQ"
+    }
+  ]
+}
