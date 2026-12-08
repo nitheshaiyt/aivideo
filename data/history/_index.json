@@ -1287,10 +1287,14 @@
       "item_id": "20261208-102455-short",
       "story": "hidden_truth",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261208-102455-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-08T15:42+05:30",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
     },
     {
       "date": "2026-12-08T13:32:06+05:30",
@@ -1320,6 +1324,30 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261208-132713-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-08T15:42:47+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "Surviving a jump from an airplane without a parachute by landing on a steep snowy slope.",
+      "title": "Could You Survive a Plane Jump Without a Parachute on a Snowy Slope?",
+      "subject": "terminal velocity",
+      "category": "science facts that sound fake",
+      "youtube_id": "j2FUduDE3JY",
+      "facebook_id": "1175607881685393",
+      "publish_at": "2026-12-08T18:20:00+05:30",
+      "ab_titles": [
+        "How a Snowy Mountain Can Save a Free‑Faller From Certain Death"
+      ],
+      "duration": 101.1,
+      "item_id": "20261208-153206-short",
+      "story": "what_would_happen",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261208-153206-short.jpg",
       "style": "flat-cartoon"
     }
   ]

@@ -1,0 +1,71 @@
+{
+  "day": "2026-12-08",
+  "run": "48035003950-1",
+  "used": 204,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-08T10:12:37+00:00",
+      "note": "Could You Survive a Plane Jump Without a Parachute on a Snow"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T10:12:40+00:00",
+      "note": "j2FUduDE3JY"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T10:12:48+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T10:12:49+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T10:12:49+00:00",
+      "note": "amazing animal facts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T10:12:50+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T10:12:51+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-08T10:12:51+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-08T10:12:51+00:00",
+      "note": "RWIZ-D9ZVYg"
+    }
+  ],
+  "uploads": 1
+}

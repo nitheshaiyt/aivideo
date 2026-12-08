@@ -1,32 +1,30 @@
 {
-  "at": "2026-12-08T13:32+05:30",
+  "at": "2026-12-08T15:43+05:30",
   "verify_public": [],
   "playlists": [
     {
-      "id": "5aSQV4aIDSo",
+      "id": "rPDTjlbv_TQ",
       "playlists": [
         "Shorts",
-        "geography and strange places on Earth"
+        "amazing animal facts"
       ]
     }
   ],
   "log_channel": [
     {
-      "id": "5aSQV4aIDSo"
+      "id": "rPDTjlbv_TQ"
     }
   ],
-  "comments": [
-    {
-      "id": "5aSQV4aIDSo",
-      "comment_id": "UgysNqxTNBWYgBi5R-N4AaABAg"
-    },
-    {
-      "id": "rPDTjlbv_TQ",
-      "comment_id": "UgwZwgvtoVQozuKYpmB4AaABAg"
-    }
-  ],
+  "comments": [],
   "headsup": [],
-  "ab_titles": [],
+  "ab_titles": [
+    {
+      "id": "RWIZ-D9ZVYg",
+      "winner": "A",
+      "rate_a": 0.2,
+      "rate_b": 0.0
+    }
+  ],
   "followups": [
     {
       "id": "20261204-180343-long",

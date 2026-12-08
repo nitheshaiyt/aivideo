@@ -320,16 +320,23 @@
     "winner": "A"
   },
   "RWIZ-D9ZVYg": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "What Happens If You Jump Through a Tunnel to Earth's Core? #Shorts",
     "title_b": "The 84‑Minute Free‑Fall: Surviving Earth's Center Tunnel",
     "views_a": 1,
     "rate_a": 0.16666666666666666,
-    "swapped_at": "2026-12-08T02:44:50.128453+00:00"
+    "swapped_at": "2026-12-08T02:44:50.128453+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "5aSQV4aIDSo": {
     "phase": "A",
     "title_a": "The Sahara Desert Used to Be Green and Lush #Shorts",
     "title_b": "Why the World's Largest Hot Desert Was Once Green"
+  },
+  "rPDTjlbv_TQ": {
+    "phase": "A",
+    "title_a": "The Zombie Fungus That Turns Cicadas Into Salt Shakers #Shorts",
+    "title_b": "Why This Parasitic Fungus Turns Dead Insects Into Drones"
   }
 }

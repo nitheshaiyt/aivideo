@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 11,
+  "category_index": 0,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1737,6 +1737,44 @@
       "preview": "data/previews/20261208-132713-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-08T13:32:06+05:30"
+    },
+    {
+      "topic": "Surviving a jump from an airplane without a parachute by landing on a steep snowy slope.",
+      "title": "Could You Survive a Plane Jump Without a Parachute on a Snowy Slope?",
+      "category": "science facts that sound fake",
+      "hook": "SURVIVE NO PARACHUTE",
+      "subject": "terminal velocity",
+      "score": 7.95,
+      "format": "what_if",
+      "story": "what_would_happen",
+      "kind": "general",
+      "mode": "short",
+      "duration": 101.1,
+      "keywords": [
+        "plane jump",
+        "parachute freefall",
+        "snowy slope survival",
+        "terminal velocity",
+        "impact physics",
+        "snow cushion",
+        "extreme survival",
+        "skydiving accidents",
+        "Anatoli Kvochur",
+        "physics of fall"
+      ],
+      "publish_at": "2026-12-08T18:20:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "j2FUduDE3JY",
+      "facebook_id": "1175607881685393",
+      "ab_titles": [
+        "How a Snowy Mountain Can Save a Free‑Faller From Certain Death"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261208-153206-short",
+      "preview": "data/previews/20261208-153206-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-08T15:42:47+05:30"
     }
   ]
 }
