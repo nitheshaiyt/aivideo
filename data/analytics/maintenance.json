@@ -1,51 +1,31 @@
 {
-  "at": "2026-12-08T20:52+05:30",
+  "at": "2026-12-08T23:32+05:30",
   "verify_public": [],
   "playlists": [
     {
-      "id": "WPlKH62E5VQ",
+      "id": "JmBEr41x690",
       "playlists": [
-        "Shorts",
-        "technology and invention origins"
-      ]
-    },
-    {
-      "id": "j2FUduDE3JY",
-      "playlists": [
-        "Shorts",
-        "science facts that sound fake"
+        "Shorts"
       ]
     }
   ],
   "log_channel": [
     {
-      "id": "WPlKH62E5VQ"
-    },
-    {
-      "id": "j2FUduDE3JY"
+      "id": "JmBEr41x690"
     }
   ],
   "comments": [
     {
-      "id": "WPlKH62E5VQ",
-      "comment_id": "UgwHEnvvIh0jb1P5VSt4AaABAg"
-    },
-    {
-      "id": "j2FUduDE3JY",
-      "comment_id": "UgyunQ-i68sGoZEKsjt4AaABAg"
+      "id": "JmBEr41x690",
+      "comment_id": "UgxKGHfA4feKHbvMXYR4AaABAg"
     }
   ],
   "headsup": [],
   "ab_titles": [
     {
-      "id": "5aSQV4aIDSo",
+      "id": "WPlKH62E5VQ",
       "swap": "A->B",
       "rate_a": 0.0
-    },
-    {
-      "id": "rPDTjlbv_TQ",
-      "swap": "A->B",
-      "rate_a": 0.5
     }
   ],
   "followups": [

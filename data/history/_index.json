@@ -644,8 +644,11 @@
       "publish_at": "2026-12-08T21:30+05:30",
       "parent": "b9b2PCS_2oY",
       "headsup": 2,
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-12-08T23:32+05:30",
+      "playlists": [
+        "Shorts"
+      ]
     },
     {
       "date": "2026-12-04T08:53:26+05:30",
