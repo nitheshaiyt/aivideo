@@ -1263,6 +1263,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261208-080724-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-08T10:31:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The parasitic fungus that turns dead cicadas into flying salt shakers of death",
+      "title": "The Zombie Fungus That Turns Cicadas Into Salt Shakers",
+      "subject": "Massospora cicadina",
+      "category": "amazing animal facts",
+      "youtube_id": "rPDTjlbv_TQ",
+      "facebook_id": "1010024914997574",
+      "publish_at": "2026-12-08T13:25:00+05:30",
+      "ab_titles": [
+        "Why This Parasitic Fungus Turns Dead Insects Into Drones"
+      ],
+      "duration": 98.0,
+      "item_id": "20261208-102455-short",
+      "story": "hidden_truth",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261208-102455-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

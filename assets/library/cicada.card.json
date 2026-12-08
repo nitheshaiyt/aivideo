@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Cicada-Sitia-Lasithi-Crete-Greece.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cicada-Sitia-Lasithi-Crete-Greece.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Petro Stelte",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "cicada",
+  "slug": "cicada",
+  "style": "card",
+  "file": "cicada.card.webp",
+  "aliases": [],
+  "created": "2026-12-08",
+  "size": [
+    512,
+    384
+  ]
+}
