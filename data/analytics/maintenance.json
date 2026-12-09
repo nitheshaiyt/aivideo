@@ -1,37 +1,15 @@
 {
-  "at": "2026-12-09T21:26+05:30",
+  "at": "2026-12-09T23:58+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "gOBrAj6jidM",
-      "playlists": [
-        "Shorts",
-        "psychology and brain facts"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "gOBrAj6jidM"
-    }
-  ],
-  "comments": [
-    {
-      "id": "gOBrAj6jidM",
-      "comment_id": "UgxR7jO-107j5JwzTSJ4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
   "ab_titles": [
     {
-      "id": "_fY1fEZAUYU",
+      "id": "rHriM6vp3C8",
       "swap": "A->B",
-      "rate_a": 0.7
-    },
-    {
-      "id": "6kg6V-qXVKc",
-      "swap": "A->B",
-      "rate_a": 1.8
+      "rate_a": 0.3
     }
   ],
   "followups": [],
