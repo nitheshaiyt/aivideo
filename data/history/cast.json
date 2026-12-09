@@ -49,7 +49,8 @@
   "df44a7f368b1",
   "9d337bbda087",
   "135a6f19969c",
-  "a7f5f3d6178b"
+  "a7f5f3d6178b",
+  "131960a4011c"
  ],
  "recent": [
   {
@@ -651,6 +652,18 @@
     "accessory": "belt"
    },
    "seed": "Using Claude to find a new dwarf planet candidate in public "
+  },
+  {
+   "fp": "131960a4011c",
+   "look": {
+    "skin": "#6B4226",
+    "hair": "#1E1B1A",
+    "hair_style": "short",
+    "shirt": "#5C6BC0",
+    "pants": "#311B92",
+    "accessory": "apron"
+   },
+   "seed": "Sunburn is not caused by your skin being baked by heat|2026-"
   }
  ],
  "videos": []

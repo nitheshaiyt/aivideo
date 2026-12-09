@@ -1,0 +1,78 @@
+{
+  "day": "2026-12-09",
+  "run": "48262320454-1",
+  "used": 303,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-09T08:44:49+00:00",
+      "note": "Why Sunburn Is Not Actually Your Skin Baking #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-09T08:44:52+00:00",
+      "note": "rHriM6vp3C8"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-09T08:45:04+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-09T08:45:04+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-09T08:45:05+00:00",
+      "note": "unsolved history mysteries"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-09T08:45:06+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-09T08:45:07+00:00",
+      "note": "general mind-blowing facts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-09T08:45:09+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-09T08:45:09+00:00",
+      "note": "6kg6V-qXVKc"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-09T08:45:10+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

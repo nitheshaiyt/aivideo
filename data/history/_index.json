@@ -1380,10 +1380,14 @@
       "item_id": "20261209-080917-short",
       "story": "mystery_of",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261209-080917-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-09T14:15+05:30",
+      "playlists": [
+        "Shorts",
+        "unsolved history mysteries"
+      ]
     },
     {
       "date": "2026-12-09T11:00:23+05:30",
@@ -1404,10 +1408,14 @@
       "item_id": "20261209-104927-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261209-104927-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-09T14:15+05:30",
+      "playlists": [
+        "Shorts",
+        "general mind-blowing facts"
+      ]
     },
     {
       "date": "2026-12-09T13:32:05+05:30",
@@ -1422,6 +1430,30 @@
       "story": "could_it_happen",
       "kind": "general",
       "preview": "data/previews/20261209-132557-short.jpg"
+    },
+    {
+      "date": "2026-12-09T14:15:02+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "Sunburn is not caused by your skin being baked by heat",
+      "title": "Why Sunburn Is Not Actually Your Skin Baking",
+      "subject": "sunburn radiation",
+      "category": "human body facts",
+      "youtube_id": "rHriM6vp3C8",
+      "facebook_id": "2235976610291401",
+      "publish_at": "2026-12-09T16:05:00+05:30",
+      "ab_titles": [
+        "The Hidden Truth About What Sunburn Really Is"
+      ],
+      "duration": 81.2,
+      "item_id": "20261209-140717-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261209-140717-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

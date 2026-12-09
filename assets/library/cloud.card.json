@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Riiulpilv - Shelf cloud (2) copy.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Riiulpilv_-_Shelf_cloud_(2)_copy.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Kristian Pikner",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "cloud",
+  "slug": "cloud",
+  "style": "card",
+  "file": "cloud.card.webp",
+  "aliases": [],
+  "created": "2026-12-09",
+  "size": [
+    512,
+    384
+  ]
+}
