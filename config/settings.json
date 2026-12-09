@@ -260,5 +260,14 @@
     "saturation": 1.07,
     "contrast": 1.03,
     "sharpen": 0.35
+  },
+  "malayalam": {
+    "natural": true,
+    "rate": "-7%",
+    "pitch_male": "-2Hz",
+    "pitch_female": "+1Hz",
+    "reverb": true,
+    "workers": 4,
+    "_voice_comment": "fix-9: natural = phrase-by-phrase edge-tts voicing with varied pauses (150-450 ms), number/English-word spelling and a light de-ess/reverb polish; set false for the old one-shot read. rate/pitch_* = gentle delivery tuning. (Indic Parler-TTS / IndicF5 were evaluated and NOT adopted - see README fix-9.)"
   }
 }

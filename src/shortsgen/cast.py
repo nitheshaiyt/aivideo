@@ -87,39 +87,24 @@ def _outfit(look: dict) -> dict:
     return o
 
 
-def _from_sheet(sheet: dict) -> dict | None:
-    """Character sheet JSON keys (all optional): skin, hair, hair_style, shirt, pants, shoes, hat, coat, beard, collar,
-    backpack, sash, palette [..]. Plain text sheets only steer the writer (see sheet_notes)."""
-    txt = (sheet or {}).get("text") or ""
-    try:
-        d = json.loads(txt) if txt.strip().startswith("{") else {}
-    except ValueError:
-        d = {}
-    if not d:
-        return None
-    o = {}
-    for k in ("skin", "hair", "shirt", "pants", "shoes", "coat", "collar", "backpack", "sash", "belt", "stripes"):
-        if isinstance(d.get(k), str) and HEX.match(d[k]):
-            o[k] = d[k]
-    if d.get("hair_style") in STYLES + ["bald"]:
-        o["hair_style"] = d["hair_style"]
-    if d.get("hat") in ("cap", "safari", "hardhat", "crown", "tricorn", "viking", "laurel", "nemes", "knight", "toque", "straw"):
-        o["hat"] = d["hat"]
-    if d.get("beard") in ("mustache", "full"):
-        o["beard"] = d["beard"]
-    pal = d.get("palette") if isinstance(d.get("palette"), list) else []
-    if pal and "shirt" not in o and isinstance(pal[0], str) and HEX.match(pal[0]):
-        o["shirt"] = pal[0]
-    return o or None
+def _from_sheet(sheet: dict, image_colors: dict | None = None) -> dict | None:
+    """fix-9: the sheet's look for the rig (colour names or hex, free-text outfit / appearance words, species, glasses,
+    skirt, plaid, freckles, flower ...) - see sheets.character_profile. image_colors (skin / hair / shirt estimated from
+    the reference image) only fill keys the sheet does not set."""
+    from .sheets import character_overrides
+    return character_overrides(sheet, image_colors)
 
 
-def choose(roles: list[str], seed: str, sheet: dict | None = None, record: bool = True, env: str | None = None) -> dict:
+def choose(roles: list[str], seed: str, sheet: dict | None = None, record: bool = True, env: str | None = None,
+           image_colors: dict | None = None) -> dict:
     """{role: outfit overrides} for this video + 'fingerprint'. Unused combination guaranteed (up to 400 tries)."""
     try:
         if sheet:
-            ov = _from_sheet(sheet)
-            if ov:
-                return {"narrator": ov, "_fingerprint": "sheet:" + str(sheet.get("id")), "_sheet": sheet.get("name")}
+            ov = _from_sheet(sheet, image_colors)
+            if ov:           # same look in every video while the sheet is active (fixed fingerprint, no rotation)
+                out = {r: dict(ov) for r in set(roles) | {"narrator"}}
+                out.update({"_fingerprint": "sheet:" + str(sheet.get("id")), "_sheet": sheet.get("name")})
+                return out
         st = _load()
         used = set(st.get("used", []))
         rng = random.Random(seed)
@@ -145,38 +130,58 @@ def choose(roles: list[str], seed: str, sheet: dict | None = None, record: bool 
         return {}
 
 
-def apply_style_sheet(theme_d: dict, sheet: dict | None) -> list[str]:
-    """Style sheet JSON keys (optional): palette {primary, secondary, accent, ...} or [hex, hex, hex], caption
-    {primary, keyword}, world. Returns notes of what changed. Text sheets only steer the writer."""
-    notes = []
+def apply_style_sheet(theme_d: dict, sheet: dict | None, images: list | None = None, workdir=None) -> list[str]:
+    """fix-9 style sheet -> theme: palette (list / object, hex or colour names; else extracted from the reference images),
+    caption colours, a soft colour tint over the scene backgrounds and (with images) a blurred background texture.
+    Returns notes of what changed. Text-only keys (mood, pacing ...) steer the writer."""
+    notes: list[str] = []
     if not sheet:
         return notes
     try:
-        txt = sheet.get("text") or ""
-        d = json.loads(txt) if txt.strip().startswith("{") else {}
-        pal = d.get("palette")
-        if isinstance(pal, list):
-            pal = dict(zip(("primary", "secondary", "accent"), pal))
-        if isinstance(pal, dict):
-            for k, v in pal.items():
-                if isinstance(v, str) and HEX.match(v) and k in theme_d.get("palette", {}):
-                    theme_d["palette"][k] = v
-                    notes.append(f"palette.{k}")
-        cap = d.get("caption") if isinstance(d.get("caption"), dict) else {}
-        for k in ("primary", "keyword", "outline"):
-            if isinstance(cap.get(k), str) and HEX.match(cap[k]):
-                theme_d.setdefault("caption", {})[k] = cap[k]
-                notes.append(f"caption.{k}")
+        from . import sheets as SH
+        prof = SH.style_profile(sheet)
+        pal = dict(prof["palette"])
+        from_img = False
+        if not pal and images:
+            cols = SH.palette_from_images(images)
+            if len(cols) >= 2:
+                pal = SH.theme_palette_from(cols)
+                from_img = True
+        tp = theme_d.setdefault("palette", {})
+        for k, v in pal.items():
+            if k in tp or k in ("bg_shapes", "series"):
+                tp[k] = v
+                notes.append(f"palette.{k}")
+        if from_img:
+            notes.append("palette from image")
+        cap = dict(prof["caption"])
+        if pal and not cap and pal.get("accent"):
+            lt = SH.lum(pal["accent"]) > 0.45
+            cap = {"keyword": pal["accent"] if lt else (pal.get("bg_top") or "#FFE500"), "outline": pal.get("ink") or "#000000"}
+        for k, v in cap.items():
+            theme_d.setdefault("caption", {})[k] = v
+            notes.append(f"caption.{k}")
+        if pal.get("bg_top"):                      # soft mood tint over the illustrated backgrounds
+            w = theme_d.setdefault("world", {})
+            w["tint"], w["amount"] = pal["bg_top"], 0.28
+            notes.append("background tint")
+        ch = theme_d.setdefault("character", {})
+        if pal.get("primary"):
+            ch["body"] = pal["primary"]
+        if prof["texture"] != "off" and images and workdir:
+            tex = SH.make_texture(images, __import__("pathlib").Path(workdir) / "style_texture.jpg")
+            if tex:
+                theme_d["texture"] = {"file": tex, "alpha": 0.2}
+                notes.append("background texture")
+        if prof.get("world"):
+            theme_d["_sheet_world"] = prof["world"]
+            notes.append(f"world {prof['world']}")
     except Exception as e:
         log.warning("style sheet ignored: %s", e)
     return notes
 
 
-def sheet_notes(sheets: dict) -> str:
-    """Prompt text for the writer from the active sheets (plain text or JSON)."""
-    out = []
-    for kind in ("character", "style"):
-        sh = (sheets or {}).get(kind)
-        if sh and sh.get("text"):
-            out.append(f"{kind.upper()} SHEET '{sh.get('name')}': {str(sh['text'])[:1500]}")
-    return "\n".join(out)
+def sheet_notes(sheets: dict, lang: str = "en") -> str:
+    """Prompt text for the writer from the active sheets (personality, catch-phrases, tone; text or JSON)."""
+    from .sheets import brief
+    return brief(sheets, lang)

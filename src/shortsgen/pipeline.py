@@ -263,6 +263,15 @@ def _lang_settings(settings: dict, lang: str, voice: str | None = None) -> dict:
     s = copy.deepcopy(settings)
     s["voice"] = LG.ml_voice(voice or (s.get("malayalam") or {}).get("voice"))
     s["voice_pitch"] = "+0Hz"
+    try:                                          # fix-9: natural Malayalam delivery (slower rate, gentle pitch tuning, pauses)
+        from . import mlvoice
+        mlvoice.configure(s.get("malayalam"))
+        if mlvoice.enabled():
+            s["voice_rate"] = mlvoice.CFG["rate"]
+            s["voice_pitch"] = mlvoice.CFG["pitch_female" if "Sobhana" in s["voice"] else "pitch_male"]
+            s["pace"] = "normal"
+    except Exception as e:
+        log.warning("natural Malayalam settings skipped: %s", e)
     s.setdefault("character_voices", {})["enabled"] = False
     s.setdefault("captions", {})["uppercase"] = False
     # t183u: Malayalam channel tag; no "Subscribe on YouTube / Follow on Facebook" anywhere - ONE Malayalam CTA at the
@@ -285,12 +294,13 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         niche_obj: dict | None = None, series: str | None = None, part: int | None = None, make_clips: bool | None = None,
         manual: bool = False, calendar_entry: dict | None = None, source_links: list[str] | None = None,
         user_script: str | None = None, language: str | None = None, captions: str | None = None,
-        voice: str | None = None) -> dict:
+        voice: str | None = None, sheet_override: dict | None = None) -> dict:
     """post: 'direct' (upload now / scheduled), 'verify' (store privately + Telegram + dashboard Approve & post),
     'none' (render only).
     fix-8: user_script = the user's own narration (authoritative, narrated as given); language 'en' | 'ml';
     captions (Malayalam videos) 'ml' = exact Malayalam narration | 'en' = English translation timed to the speech;
-    voice (Malayalam) 'male' | 'female' | an edge-tts ml-IN voice."""
+    voice (Malayalam) 'male' | 'female' | an edge-tts ml-IN voice.
+    fix-9: sheet_override {"character": preset id/name, "style": preset id/name} = presets chosen for this manual video."""
     from . import language as LG
     settings = load_settings()
     lang = LG.norm_lang(language)
@@ -338,7 +348,7 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         script["sources"] = list(source_links or [])
         try:
             from .control import active_sheets
-            sheets = active_sheets(mode)
+            sheets = active_sheets(mode, override=sheet_override)
         except Exception:
             pass
     else:
@@ -380,9 +390,9 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         try:                                       # dashboard character / style sheets for a period (fail-safe)
             from .control import active_sheets
             from .cast import sheet_notes
-            sheets = active_sheets(mode)
+            sheets = active_sheets(mode, override=sheet_override)
             if sheets.get("character") or sheets.get("style"):
-                t["sheet_notes"] = sheet_notes(sheets)
+                t["sheet_notes"] = sheet_notes(sheets, lang)
                 log.info("Using sheets: character=%s style=%s", (sheets.get("character") or {}).get("name"),
                          (sheets.get("style") or {}).get("name"))
         except Exception as e:
@@ -443,6 +453,16 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
 
     # 2) voiceover with character voices (adjust speed to land inside the duration window)
     scenes = script["scenes"]
+    try:                                       # fix-9: the character sheet's `voice` words (gender / softness / pace)
+        from . import sheets as SH
+        if sheets.get("character"):
+            new = SH.apply_voice(settings, SH.character_profile(sheets["character"]), lang)
+            if new is not settings:
+                settings = new
+                log.info("Character sheet voice: %s rate %s pitch %s", settings.get("voice"), settings.get("voice_rate"),
+                         settings.get("voice_pitch"))
+    except Exception as e:
+        log.warning("sheet voice ignored: %s", e)
     rate = base_rate(settings)
     total = voice_scenes(scenes, workdir, settings, rate)
     lo, hi = duration_window(mode, settings, seconds)
@@ -485,19 +505,39 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
                                                      "scenes": [{**sc, "text": sc.get("text_en") or sc.get("image_prompt") or sc["text"]}
                                                                 for sc in scenes]}
         specs, ambient = plan(plan_script, niche)
+        host_cfg = None
         try:                                   # item 9: new look every video, never a repeated combination
+            from . import sheets as SH
             from .cast import apply_style_sheet, choose as choose_cast
+            from .control import sheet_images
+            char_sheet, style_sheet = sheets.get("character"), sheets.get("style")
+            ch_imgs = sheet_images(char_sheet)
+            if ch_imgs:                        # fix-9: portrait from the reference image = on-screen host (+ colour hints)
+                host_cfg = SH.prepare_host(char_sheet, ch_imgs, workdir / "sheet")
+            img_cols = SH.image_character_colors(host_cfg) if host_cfg else {}
             roles = sorted({str(c.get("role") or "narrator") for sp in specs for c in (sp.get("characters") or [])})
             main_set = next((s.get("bg") for s in specs if s.get("bg")), None)
             cast = choose_cast(roles or ["narrator"], f"{script['topic']}|{now_ist().isoformat()}",
-                               sheet=sheets.get("character"), record=record_history, env=main_set)
+                               sheet=char_sheet, record=record_history, env=main_set, image_colors=img_cols)
             if cast:
                 anim_theme.d["cast"] = {k: v for k, v in cast.items() if not k.startswith("_")}
                 log.info("Cast look %s%s", cast.get("_fingerprint"), f" (sheet {cast['_sheet']})" if cast.get("_sheet") else "")
-            changed = apply_style_sheet(anim_theme.d, sheets.get("style"))
+                if cast.get("_sheet"):         # the sheet's character is THE host in every scene (one recognisable look)
+                    for sp in specs:
+                        for c in sp.get("characters") or []:
+                            c["role"] = "narrator"
+            changed = apply_style_sheet(anim_theme.d, style_sheet, images=sheet_images(style_sheet), workdir=workdir)
             if changed:
                 anim_theme = Theme(data=anim_theme.d)
                 log.info("Style sheet applied: %s", ", ".join(changed))
+                sw = anim_theme.d.get("_sheet_world")
+                if sw:
+                    for sp in specs:
+                        if not sp.get("bg") or sp.get("bg") == "neutral":
+                            sp["bg"] = sw
+            if host_cfg:
+                anim_theme.d["host"] = host_cfg
+                log.info("Host portrait from the reference image: box %s face %s", host_cfg.get("box"), host_cfg.get("face"))
         except Exception as e:
             log.warning("cast/style step skipped: %s", e)
         if settings.get("assets", {}).get("enabled", True):

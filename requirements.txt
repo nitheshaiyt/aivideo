@@ -12,3 +12,4 @@ onnxruntime>=1.17      # subject cutouts: u2netp background removal (4.6 MB mode
 google-api-python-client>=2.100
 google-auth>=2.25
 google-auth-oauthlib>=1.2   # only needed for get_youtube_token.py (run once on your PC)
+opencv-python-headless>=4.9,<5    # fix-9: portrait detection / reference-image colours (optional - code falls back without it)

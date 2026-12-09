@@ -241,11 +241,23 @@ def _stretch(out_mp3: Path, words: list[dict], rate: str) -> list[dict]:
 
 
 def synthesize(text: str, out_mp3: Path, voice: str, rate: str = "+0%", pitch: str = "+0Hz",
-               retries: int = 4) -> dict:
+               retries: int = 4, natural: bool = True) -> dict:
     """Returns {"path", "duration", "words": [{word,start,end}], "voice"}.
     Per voice: `retries` tries with exponential backoff + jitter (2, 4, 8, 16 s ...); the last try of each voice
     resets rate/pitch (some SSML prosody values make the service return nothing). Then the next similar voice."""
     out_mp3 = Path(out_mp3)
+    if natural and voice.startswith("ml-"):      # fix-9: phrase-by-phrase Malayalam with natural pauses (+ optional Indic engine)
+        try:
+            from . import mlvoice
+            if mlvoice.enabled() and not _EDGE_DOWN["flag"]:
+                res = mlvoice.synthesize(text, out_mp3, voice, rate, pitch,
+                                         lambda t, p, v, r, pi: synthesize(t, p, v, r, pi, retries=retries, natural=False))
+                if res:
+                    return res
+        except VoiceUnavailable:
+            raise
+        except Exception as e:
+            log.warning("natural Malayalam voice skipped: %s", str(e)[:120])
     last = None
     offline_ok = os.getenv("TTS_OFFLINE_FALLBACK", "1").lower() not in ("0", "false", "no")
     if (_EDGE_DOWN["flag"] or os.getenv("TTS_ENGINE", "").lower() == "offline") and offline_ok:

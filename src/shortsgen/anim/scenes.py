@@ -159,8 +159,12 @@ class TitleScene(Scene):
         idl = gfx.idle(th, t, 0, u)
         rp = clamp(t / 0.6)
         gfx.ring(canvas, th, self.cx, ey, esz * 0.62 * (1 + 0.04 * math.sin(t * 4)), rp, "secondary", 14, u, track=th.pal.get("track"))
-        with gfx.xform(canvas, self.cx, ey + idl["dy"], e["scale"] * idl["s"], e["rot"] + idl["rot"], e["alpha"]):
-            self.ic.draw(canvas, self.emoji(), 0, 0, esz)
+        host = getattr(self.c, "host", None)
+        if host is not None and host.on and host.card is not None:      # fix-9: the sheet's portrait hosts the intro
+            host.draw_card(canvas, th, self.cx, ey, esz * 1.55, t, u)
+        else:
+            with gfx.xform(canvas, self.cx, ey + idl["dy"], e["scale"] * idl["s"], e["rot"] + idl["rot"], e["alpha"]):
+                self.ic.draw(canvas, self.emoji(), 0, 0, esz)
         # title words pop one by one
         maxw = self.bw * (0.96 if port else 0.9)
         fs = 150 * u if port else 120 * u

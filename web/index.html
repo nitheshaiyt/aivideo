@@ -12,7 +12,7 @@
     <h1>🎬 NidhiVerse Simplified <span>NS Control Panel</span></h1>
     <nav id="nav" hidden>
       <a href="#overview">Overview</a><a href="#manual">Manual</a><a href="#trending">Trending</a><a href="#approvals">Approvals</a>
-      <a href="#control">Schedule</a><a href="#sheets">Sheets</a><a href="#niches">Niches</a><a href="#calendar">Calendar</a><a href="#runs">Runs</a>
+      <a href="#control">Schedule</a><a href="#sheets">Presets</a><a href="#niches">Niches</a><a href="#calendar">Calendar</a><a href="#runs">Runs</a>
       <button id="logout" class="ghost">Log out</button>
     </nav>
   </header>
@@ -75,6 +75,11 @@
             </select></label>
           <label id="mPresetWrap" hidden>My niches <select id="mPreset"></select></label>
           <label id="mCustomWrap" hidden>Niche <input id="mCustom" maxlength="120" placeholder="e.g. Deep sea creatures"></label>
+        </div>
+        <div class="row preset-pick">
+          <label>Character preset <select id="mChar"><option value="">— default (active preset, else automatic) —</option></select></label>
+          <label>Style preset <select id="mStylePreset"><option value="">— default (active preset, else automatic) —</option></select></label>
+          <p class="muted"><small>Only for this video: overrides an active period preset. Works for Malayalam videos too.</small></p>
         </div>
         <label>Topic (optional) <input id="mTopic" maxlength="200" placeholder="Empty = AI picks a unique, catchy topic"></label>
         <label>Your script (optional) <small class="muted" id="mScriptCount"></small>
@@ -226,32 +231,68 @@
 
     <!-- ======================= SHEETS ======================= -->
     <section id="sheets" class="card">
-      <h2>Character &amp; style sheets</h2>
-      <p class="muted">A <b>character sheet</b> describes who appears (look, outfit, personality, catch-phrases); a <b>style sheet</b>
-        the look of the video (palette, mood, background world, captions, pacing). Text or JSON, plus up to 4 reference images.
-        Pick them for a period - afterwards videos go back to the automatic rotation.</p>
-      <form id="sheetForm">
-        <div class="row">
-          <label>Type <select id="shType"><option value="character">Character sheet</option><option value="style">Style sheet</option></select></label>
-          <label>Name <input id="shName" maxlength="60" required placeholder="e.g. Professor Owl, Neon Noir"></label>
-          <label>Images (optional) <input id="shImgs" type="file" accept=".png,.jpg,.jpeg,.webp" multiple></label>
-        </div>
-        <label>Sheet (text or JSON) <textarea id="shText" rows="6" maxlength="20000" required placeholder='{"name": "Professor Owl", "species": "owl", "outfit": "tweed jacket, round glasses", "palette": ["#7a4b2a", "#f2d7a6"], "voice": "warm, curious", "personality": "nerdy, playful"}'></textarea></label>
-        <button type="submit">Save sheet</button>
-      </form>
-      <div class="grid2">
-        <div><h3>Character sheets</h3><div id="chList" class="items"></div></div>
-        <div><h3>Style sheets</h3><div id="stList" class="items"></div></div>
-      </div>
+      <h2>Presets <small class="muted">character &amp; style sheets</small></h2>
+      <p class="muted">Every sheet you save is a named <b>preset</b>. A <b>character</b> preset is the host (look, outfit, voice,
+        personality, catch-phrases, reference image); a <b>style</b> preset is the look of the video (palette, mood, background).
+        Activate presets for a period - afterwards videos go back to the automatic rotation. For one video only, pick a preset in
+        <a href="#manual">Manual trigger</a>.</p>
+
+      <h3>In use now</h3>
+      <div class="row now-row"><p id="sheetsNow" class="muted"></p>
+        <button type="button" class="danger" id="sheetsClear" hidden>⏹ Turn off now</button></div>
+
+      <h3>Your presets</h3>
+      <div id="presetList" class="presets"><p class="muted">Loading…</p></div>
+
+      <h3>Activate for a period</h3>
       <form id="applySheets" class="row">
         <label>Character <select id="aCh"><option value="">— automatic —</option></select></label>
         <label>Style <select id="aSt"><option value="">— automatic —</option></select></label>
         <label>Use for <select id="aModes"><option value="short,long">Shorts + long</option><option value="short">Shorts only</option><option value="long">Long only</option></select></label>
-        <label>For <select id="aDays"><option value="7">1 week</option><option value="14">2 weeks</option><option value="30">1 month</option></select></label>
-        <button type="submit">Use from today</button>
-        <button type="button" class="ghost" id="sheetsClear">Stop using sheets</button>
+        <label>For <select id="aDays"><option value="7">1 week (default)</option><option value="14">2 weeks</option><option value="28">4 weeks</option><option value="custom">Custom days…</option><option value="end">Until a date…</option></select></label>
+        <label id="aCustomWrap" hidden>Days <input id="aCustom" type="number" min="1" max="120" value="10"></label>
+        <label id="aEndWrap" hidden>Last day <input id="aEnd" type="date"></label>
+        <button type="submit">Activate from today</button>
       </form>
-      <p id="sheetsNow" class="muted"></p>
+
+      <h3 id="shFormTitle">New preset</h3>
+      <form id="sheetForm">
+        <input type="hidden" id="shId">
+        <div class="row">
+          <label>Type <select id="shType"><option value="character">Character preset</option><option value="style">Style preset</option></select></label>
+          <label>Name <input id="shName" maxlength="60" required placeholder="e.g. Professor Owl, Dreamy Luna"></label>
+          <label>Reference images (optional, up to 4) <input id="shImgs" type="file" accept=".png,.jpg,.jpeg,.webp" multiple></label>
+        </div>
+        <label>Sheet (text or JSON) <textarea id="shText" rows="6" maxlength="20000" required placeholder='{"name": "Professor Owl", "species": "owl", "outfit": "tweed jacket, round glasses", "voice": "warm, curious male voice", "personality": ["nerdy", "playful"], "catchphrases": ["Hoot hoot, fact time!"], "palette": ["brown", "cream", "#2b2f4a"]}'></textarea></label>
+        <p class="muted help"><small>Plain text or JSON - describe the look in your own words (hair, skin, outfit, accessories) and the app draws it.
+          Colours can be names or hex. <b>With a reference image</b>, a portrait is cropped from it and shown as the on-screen host.</small></p>
+        <details class="keys"><summary>Show supported keys</summary>
+          <div class="keys-grid">
+            <div><h4>Character sheet</h4><dl>
+              <dt>species</dt><dd>human (default), owl, cat, fox, dog, bear, rabbit, panda; other animals get round ears + a muzzle</dd>
+              <dt>appearance / hair / skin</dt><dd>colour words and style words: bun, ponytail, curly, wavy, spiky, bob, short, long, bald; skin tone words; "freckles"</dd>
+              <dt>accessories</dt><dd>glasses, hat/cap/straw/crown/chef hat, beard, mustache, flower (any colour), headphones, scarf, backpack, headband</dd>
+              <dt>outfit</dt><dd>"cream sweater and brown plaid skirt, tweed jacket": colours + garments (top, jacket/coat, skirt, pants, shoes, scarf, tie, apron); plaid / off-shoulder / tweed / denim understood</dd>
+              <dt>skin, hair, shirt, pants, skirt, shoes, coat, collar, backpack, sash, belt, stripes</dt><dd>hex or colour name, set directly</dd>
+              <dt>hair_style, hat, beard</dt><dd>bald|short|spiky|bob|curly|bun, a hat name, mustache|full</dd>
+              <dt>voice</dt><dd>male / female, soft, gentle, soothing, calm, warm, deep, energetic, slow/fast, british/indian/australian, or an exact name like en-US-AvaNeural. Malayalam videos keep Malayalam voices: the gender word picks Sobhana or Midhun</dd>
+              <dt>personality, catchphrases, role, tone, consistency</dt><dd>go to the writer (catch-phrases used sparingly; not in Malayalam videos)</dd>
+              <dt>palette</dt><dd>list of colours; the first is the shirt colour if none is given</dd>
+              <dt>host_mode, portrait, portrait_box</dt><dd>"image" (default with a reference image) or "cartoon"; <code>portrait</code> = which uploaded image (1-4) has the portrait; <code>portrait_box</code> = [x, y, w, h] as fractions</dd>
+            </dl></div>
+            <div><h4>Style sheet</h4><dl>
+              <dt>palette</dt><dd>list (primary, secondary, accent …) or object {primary, secondary, accent, ink, text, bg_top, bg_bottom}; hex or names. 4+ colours are sorted automatically (lightest = background, darkest = text)</dd>
+              <dt>caption</dt><dd>{primary, keyword, outline} colours</dd>
+              <dt>mood, visual_style, pacing, captions, music</dt><dd>words for the writer</dd>
+              <dt>background_world</dt><dd>a set name (ocean, space, forest, classroom …) sets the scene backgrounds</dd>
+              <dt>texture</dt><dd>"auto" (default with images) or "off": soft blurred texture from your reference image</dd>
+              <dt>images</dt><dd>palette + mood tint + texture are taken from them when the JSON has no palette</dd>
+            </dl></div>
+          </div>
+        </details>
+        <div class="row actions"><button type="submit" id="shSave">Save preset</button>
+          <button type="button" class="ghost" id="shCancel" hidden>Cancel edit</button></div>
+      </form>
       <p id="shMsg" class="msg"></p>
     </section>
 

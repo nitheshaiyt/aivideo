@@ -928,3 +928,54 @@ No new workflow or cron was added. Radar, best-time and weekly report ride on th
 - **Long videos**: 19:20 IST backup cron + late-run catch-up until 22:30 IST, queued concurrency, missed-slot alert in
   the daily health run. Health + stats now run once a day (06:00 IST, weekly report on Sundays).
 - **Trending Shuffle** button (dashboard + Telegram "More topics"): served by a Netlify function, no Actions minutes.
+
+## Fix-9 (Dec 2026): presets, real character & style sheets, portrait host, natural Malayalam voice
+
+### Presets (dashboard → **Presets**)
+Every saved character / style sheet is a named **preset** (list with thumbnail of its first image, type, ACTIVE badge,
+Activate / Edit / Delete). Activate for **1 week (default), 2, 4 weeks, custom days or until a date**, for Shorts, long or
+both; **Turn off now** ends it immediately (automatic rotation resumes at once). **Delete** (with confirm) also removes the
+preset's images from `data/control/sheets/` and deactivates it when active. **Edit** keeps the id (and images unless you
+upload new ones). Netlify actions: `save_sheet` (+`id`, `clear_images`), `delete_sheet`, `apply_sheets` (`days` | `end_date`),
+`deactivate_sheets`; images are shown through `/api/sheet_image`.
+**Manual videos** (dashboard form *and* Telegram) can pick a *Character preset* / *Style preset*: it replaces the active
+period preset of that type for that one video (empty = default behaviour). It travels in the existing `options` input
+(`character_sheet` / `style_sheet`) → `generate.py` → `pipeline.run(sheet_override=…)`; Malayalam videos work the same.
+Telegram: `/presets` lists them, `/preset Luna ml | octopus hearts` starts one video (`ml`, `long` flags optional).
+
+### What every sheet key does now
+**Character sheet** (JSON or plain text; colours may be hex **or names**: cream, dark brown, navy …)
+| Key | Effect |
+|---|---|
+| `species` | owl, cat, fox, dog, bear, rabbit, panda drawn as an animal head on the cartoon host (other animals: round ears + muzzle). `human` = default |
+| `appearance.hair` / `hair` | colour + style words (bun, ponytail, curly, wavy, spiky, bob, short, bald) |
+| `appearance.skin` / `skin`, "freckles" | skin tone words or colour; freckles drawn |
+| `appearance.accessories`, `outfit` | free text read as "<colour> <garment>": top/sweater/dress, jacket/coat/cardigan/tweed, skirt (+ plaid / checked), pants, shoes, scarf, tie, apron; glasses, hat/cap/straw/crown/chef hat, beard/mustache, flower (any colour), headphones, headband, off-shoulder neckline |
+| `skin hair shirt pants skirt shoes coat collar backpack sash belt stripes` | exact colours (hex or name), always win over the free text |
+| `voice` | edge-tts voice + rate/pitch for English (female/male, soft/gentle/soothing/calm, warm, deep, energetic, british/indian/australian, or an exact `en-US-AvaNeural`); Malayalam keeps ml-IN voices (gender word picks Sobhana/Midhun, gentle extra slowing) |
+| `personality`, `catchphrases`, `role`, `tone`, `consistency` | the writer's brief; catch-phrases used at most twice per script (greeting / sign-off), never in Malayalam videos |
+| `palette` | colour list; first colour = shirt if none given |
+| `host_mode`, `portrait`, `portrait_box` | `image` (default when a reference image exists) / `cartoon`; which uploaded image holds the portrait (1-4); optional box as fractions |
+| reference images (≤ 4) | the portrait is auto-cropped (largest dense panel on a collage sheet; face centring with OpenCV Haar when it finds a face) and shown as an animated host card in the intro + a small circular avatar (pulsing ring while speaking) in a corner; skin/hair/top colours are estimated from it for keys the sheet leaves open |
+
+**Style sheet**: `palette` (list or object; 4-6 colours are sorted: lightest → background, darkest → text/outline, rest by
+strength → primary / secondary / accent), `caption` colours, `background_world` (a set name), `texture` (`auto`/`off`),
+mood words → writer. With **images** and no palette the palette is extracted from them; a soft blurred texture and a colour
+tint of the backgrounds are added. A character sheet keeps the same look in **every** video while active (fixed fingerprint
+`sheet:<id>`; every role in the video uses it).
+Limits: the host stays a flat cartoon (it cannot reproduce an anime-realistic portrait - that is what the portrait card is
+for); eye colour, a flower's exact position, tights and exact hair length are not drawn; animal hosts get the animal head on the
+human body (no tail / wings); a collage must have the portrait as its largest panel unless you set `portrait`/`portrait_box`.
+
+### Natural Malayalam voice (free, edge-tts)
+Before: one long request per scene → flat rhythm and ~1 s dead gaps at sentence ends. Now (`settings.malayalam.natural`,
+default on): numbers / % / decimals are spoken as Malayalam words, English words and acronyms are written in Malayalam
+script, the line is split at sentence / comma / connector boundaries (≤ 9 words), every phrase is voiced in parallel (4
+threads), edge's silence is trimmed and replaced by **varied pauses (150-450 ms)**, delivery is slightly slower
+(`rate -7%`, Midhun `-2Hz`, Sobhana `+1Hz`), a light FFmpeg polish (low-cut, de-ess, small room echo) is applied and the channel's
+usual EQ / compression / −14 LUFS master follows. The writer is told to use colloquial spoken Malayalam. Any failure falls
+back to the old one-shot read.
+**Free open-source engines evaluated, not adopted:** AI4Bharat Indic Parler-TTS and IndicF5 are *gated* on Hugging Face
+(a token + accepting terms is needed, the unauthenticated download returns 401) and are ~1-2 GB models that run (estimated - not measurable without the gated download) at roughly
+10-40× real time on 2-4 vCPU (≈ 15-60 Actions minutes for a 90 s Short vs ≈ 7 now; the monthly estimate above leaves only ≈ 425
+minutes); Meta MMS-TTS Malayalam is ungated but CC-BY-NC (non-commercial) and flat VITS quality. Not worth it for the cost.

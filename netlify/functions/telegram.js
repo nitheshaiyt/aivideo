@@ -8,6 +8,7 @@
 const crypto = require("crypto");
 const { json, guard, dispatch, getJson } = require("../lib/github");
 const { shuffle, findTopic } = require("../lib/shuffle");
+const PRE = require("../lib/presets");
 
 const BOT = process.env.TELEGRAM_BOT_TOKEN;
 const CHAT = String(process.env.TELEGRAM_CHAT_ID || "");
@@ -127,6 +128,21 @@ exports.handler = async (event) => {
         await dispatch("manual.yml", { mode: "short", niche: "", trend: "false", topic, seconds: "", style: "",
           video_format: "", post: "verify", links: "", options: JSON.stringify({ language: "ml", captions: "ml", voice: "male" }) });
         reply = `\u{1F334} Started a Malayalam Short${topic ? ` about "${topic}"` : ""}. It will arrive here for approval.`;
+      } else if (c === "/presets") {              // fix-9: list the saved character / style presets
+        const ctl = await getJson("data/control/control.json", {});
+        const all = PRE.listPresets(ctl);
+        reply = all.length ? "Presets:\n" + all.map((p) => `${p.type === "style" ? "\u{1F3A8}" : "\u{1F9D1}"} ${p.name}`).join("\n") +
+          "\n\nUse one: /preset <name> [ml] [long] | <topic>" : "No presets yet - save one in the dashboard (Presets).";
+      } else if (c === "/preset") {               // fix-9: "/preset Luna ml | octopus hearts" = one video with that preset
+        const cmd2 = PRE.parsePresetCommand(m.text);
+        const ctl = await getJson("data/control/control.json", {});
+        const pr = PRE.findPreset(ctl, cmd2.query);
+        if (!pr) reply = cmd2.query ? `No single preset matches \u201C${cmd2.query}\u201D - see /presets` : "Usage: /preset <name> [ml] [long] | <topic>";
+        else {
+          await dispatch("manual.yml", { mode: cmd2.mode, niche: "", trend: "false", topic: cmd2.topic, seconds: "", style: "",
+            video_format: "", post: "verify", links: "", options: JSON.stringify(PRE.optionsFor(pr, cmd2.ml)) });
+          reply = `\u{1F3AC} Started a ${cmd2.ml ? "Malayalam " : ""}${cmd2.mode} with the preset \u201C${pr.name}\u201D${cmd2.topic ? ` about "${cmd2.topic}"` : ""}. It will arrive here for approval.`;
+        }
       } else if (c === "/approve" || c === "/reject") {
         const id = cleanId(arg);
         reply = id ? await act(id, c === "/approve" ? "approve" : "reject") : `Usage: ${c} <id> (see /pending)`;

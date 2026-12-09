@@ -2,7 +2,9 @@
 // {format: "short"|"long", niche_mode: "default"|"custom"|"preset"|"trend", niche, topic, seconds, style, video_format,
 //  post: "direct"|"verify", links: "one or more URLs (one per line)",
 //  fix-8: script: "optional full narration (narrated as given)", language: "en"|"ml", captions: "ml"|"en",
-//  voice: "male"|"female"}
+//  voice: "male"|"female",
+//  fix-9: character_sheet / style_sheet: preset ids (ch-… / st-…) chosen for THIS video; they override an active period
+//  preset of that type for this one video, empty = default behaviour}
 // workflow_dispatch inputs are size-limited (and max 10 inputs), so a script is committed to data/scripts/<id>.txt
 // first and only its path travels in the single JSON "options" input.
 const crypto = require("crypto");
@@ -35,6 +37,9 @@ exports.handler = async (event) => {
       options.captions = b.captions === "en" ? "en" : "ml";
       options.voice = b.voice === "female" ? "female" : "male";
     }
+    const PID = /^(ch|st)-[a-z0-9-]{1,60}$/;
+    if (PID.test(String(b.character_sheet || "")) && b.character_sheet.startsWith("ch-")) options.character_sheet = b.character_sheet;
+    if (PID.test(String(b.style_sheet || "")) && b.style_sheet.startsWith("st-")) options.style_sheet = b.style_sheet;
     const script = String(b.script || "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim();
     if (script) {
       if (script.length > MAX_SCRIPT) return json(400, { error: `Script is too long (${script.length} characters, max ${MAX_SCRIPT})` });

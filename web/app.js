@@ -133,6 +133,7 @@ $("#manualForm").addEventListener("submit", async (e) => {
     video_format: $("#mVFormat").value, post, links: $("#mLinks") ? $("#mLinks").value : "",
     script: $("#mScript") ? $("#mScript").value : "", language: curLang(),
     voice: $("#mVoice") ? $("#mVoice").value : "male", captions: $("#mCaptions") ? $("#mCaptions").value : "ml",
+    character_sheet: $("#mChar") ? $("#mChar").value : "", style_sheet: $("#mStylePreset") ? $("#mStylePreset").value : "",
   };
   try {
     const r = await api("generate", { method: "POST", body: JSON.stringify(body) });
@@ -338,18 +339,34 @@ function renderControl() {
   $("#presetPick").innerHTML = `<option value="">— custom —</option>` + presets.map((p) =>
     `<option value="${esc(p.name)}">${esc(p.name)} (${p.shorts_per_day}/day, ${p.long_per_week} long/wk)</option>`).join("");
   if (presets.some((p) => p.name === cur)) $("#presetPick").value = cur;
+  renderPresets(c, f);
+}
+function renderPresets(c, f) {
   const sh = c.sheets || {}, a = f.sheets;
-  const card = (x, type) => `<div class="item"><b>${esc(x.name)}</b> <small class="muted">${esc((x.saved_at || "").slice(0, 10))} · ${(x.images || []).length} image(s)</small>
-    <pre style="white-space:pre-wrap;max-height:120px;overflow:auto;font-size:12px">${esc(String(x.text).slice(0, 600))}</pre>
-    <button type="button" class="ghost danger" data-del="${esc(x.id)}" data-type="${type}">Delete</button></div>`;
-  $("#chList").innerHTML = (sh.characters || []).map((x) => card(x, "character")).join("") || "<p class=muted>None yet.</p>";
-  $("#stList").innerHTML = (sh.styles || []).map((x) => card(x, "style")).join("") || "<p class=muted>None yet.</p>";
-  $("#aCh").innerHTML = `<option value="">— automatic —</option>` + (sh.characters || []).map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");
-  $("#aSt").innerHTML = `<option value="">— automatic —</option>` + (sh.styles || []).map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");
+  const act = a || {};
+  const all = [].concat((sh.characters || []).map((x) => ({ ...x, type: "character" })), (sh.styles || []).map((x) => ({ ...x, type: "style" })));
+  const isOn = (x) => !!a && (act.character === x.id || act.style === x.id);
+  $("#presetList").innerHTML = all.map((x) => {
+    const im = (x.images || [])[0];
+    const thumb = im ? `<img loading="lazy" alt="" src="/api/sheet_image?p=${encodeURIComponent(im)}">` : (x.type === "style" ? "🎨" : "🧑");
+    return `<div class="preset${isOn(x) ? " active" : ""}"><div class="pthumb">${thumb}</div>
+      <div><h4>${esc(x.name)}</h4><span class="badge">${x.type === "style" ? "Style" : "Character"}</span>${isOn(x) ? `<span class="badge on">ACTIVE until ${esc(act.until)}</span>` : ""}
+      <br><small class="muted">${esc((x.saved_at || "").slice(0, 10))} · ${(x.images || []).length} image(s)</small></div>
+      <div class="pbtn"><button type="button" data-act="use" data-type="${x.type}" data-id="${esc(x.id)}">Activate…</button>
+        <button type="button" class="ghost" data-act="edit" data-type="${x.type}" data-id="${esc(x.id)}">Edit</button>
+        <button type="button" class="ghost danger" data-act="del" data-type="${x.type}" data-id="${esc(x.id)}">Delete</button></div></div>`;
+  }).join("") || "<p class=muted>No presets yet - save one below.</p>";
+  const opt = (lst) => (sh[lst] || []).map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");
+  const keep = (id, html, first) => { const el = $(id), v = el.value; el.innerHTML = first + html; if ([...el.options].some((o) => o.value === v)) el.value = v; };
+  keep("#aCh", opt("characters"), `<option value="">— automatic —</option>`);
+  keep("#aSt", opt("styles"), `<option value="">— automatic —</option>`);
+  if ($("#mChar")) keep("#mChar", opt("characters"), `<option value="">— default (active preset, else automatic) —</option>`);
+  if ($("#mStylePreset")) keep("#mStylePreset", opt("styles"), `<option value="">— default (active preset, else automatic) —</option>`);
   const nm = (lst, id) => ((sh[lst] || []).find((x) => x.id === id) || {}).name;
-  $("#sheetsNow").innerHTML = a ? `In use until ${esc(a.until)} for ${esc((a.modes || []).join(" + "))}: ` +
-    [a.character && `character “${esc(nm("characters", a.character))}”`, a.style && `style “${esc(nm("styles", a.style))}”`].filter(Boolean).join(", ")
-    : "No sheet in use - automatic characters, outfits and styles.";
+  $("#sheetsNow").innerHTML = a ? `In use until <b>${esc(act.until)}</b> (exclusive) for ${esc((act.modes || []).join(" + "))}: ` +
+    [act.character && `character “${esc(nm("characters", act.character))}”`, act.style && `style “${esc(nm("styles", act.style))}”`].filter(Boolean).join(", ")
+    : "No preset in use - automatic characters, outfits and styles.";
+  $("#sheetsClear").hidden = !a;
 }
 $("#autoToggle").addEventListener("click", () => {
   const on = (CTL.in_force || {}).automation !== false;
@@ -380,26 +397,55 @@ $("#schedClear").addEventListener("click", () => {
   if (confirm("Go back to the default schedule (4 Shorts a day, 3 long a week) right now?")) ctl({ action: "clear_schedule", confirm: true }, $("#ctlMsg"));
 });
 const toB64 = (file) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = rej; r.readAsDataURL(file); });
+function resetPresetForm() {
+  $("#sheetForm").reset(); $("#shId").value = ""; $("#shFormTitle").textContent = "New preset";
+  $("#shSave").textContent = "Save preset"; $("#shCancel").hidden = true; $("#shType").disabled = false;
+}
 $("#sheetForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const files = [...($("#shImgs").files || [])].slice(0, 4);
   if (files.some((f) => f.size > 1.4e6)) return msg($("#shMsg"), "Each image must be under 1.4 MB", false);
   const images = await Promise.all(files.map(async (f) => ({ name: f.name, data: await toB64(f) })));
-  const r = await ctl({ action: "save_sheet", type: $("#shType").value, name: $("#shName").value, text: $("#shText").value, images }, $("#shMsg"));
-  if (r) { $("#sheetForm").reset(); }
+  const r = await ctl({ action: "save_sheet", id: $("#shId").value || undefined, type: $("#shType").value, name: $("#shName").value, text: $("#shText").value, images }, $("#shMsg"));
+  if (r) resetPresetForm();
 });
-["#chList", "#stList"].forEach((id) => $(id).addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-del]");
-  if (b && confirm("Delete this sheet? (If it is in use, videos go back to automatic.)")) ctl({ action: "delete_sheet", type: b.dataset.type, id: b.dataset.del, confirm: true }, $("#shMsg"));
-}));
+$("#shCancel").addEventListener("click", resetPresetForm);
+$("#presetList").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-act]");
+  if (!b) return;
+  const sh = (CTL.control || {}).sheets || {}, type = b.dataset.type, id = b.dataset.id;
+  const x = (sh[type === "style" ? "styles" : "characters"] || []).find((y) => y.id === id);
+  if (!x) return;
+  if (b.dataset.act === "del") {
+    const on = !!(CTL.in_force || {}).sheets && ((CTL.in_force.sheets.character === id) || (CTL.in_force.sheets.style === id));
+    if (confirm(`Delete the preset “${x.name}” and its ${(x.images || []).length} image(s)?${on ? " It is active now - it will be turned off." : ""} This cannot be undone.`))
+      ctl({ action: "delete_sheet", type, id, confirm: true }, $("#shMsg"));
+  } else if (b.dataset.act === "edit") {
+    $("#shId").value = id; $("#shType").value = type; $("#shType").disabled = true; $("#shName").value = x.name; $("#shText").value = x.text;
+    $("#shFormTitle").textContent = `Edit preset “${x.name}” (leave images empty to keep the current ones)`;
+    $("#shSave").textContent = "Save changes"; $("#shCancel").hidden = false;
+    $("#sheetForm").scrollIntoView({ behavior: "smooth" });
+  } else {
+    $(type === "style" ? "#aSt" : "#aCh").value = id;
+    $("#applySheets").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+});
+$("#aDays").addEventListener("change", () => {
+  $("#aCustomWrap").hidden = $("#aDays").value !== "custom";
+  $("#aEndWrap").hidden = $("#aDays").value !== "end";
+});
 $("#applySheets").addEventListener("submit", (e) => {
   e.preventDefault();
-  if (!$("#aCh").value && !$("#aSt").value) return msg($("#shMsg"), "Pick a character and/or a style sheet", false);
-  if (!confirm(`Use the selected sheet(s) for ${$("#aDays").value} days from today?`)) return;
-  ctl({ action: "apply_sheets", character: $("#aCh").value || null, style: $("#aSt").value || null, modes: $("#aModes").value.split(","), days: $("#aDays").value }, $("#shMsg"));
+  if (!$("#aCh").value && !$("#aSt").value) return msg($("#shMsg"), "Pick a character and/or a style preset", false);
+  const d = $("#aDays").value;
+  const body = { action: "apply_sheets", character: $("#aCh").value || null, style: $("#aSt").value || null, modes: $("#aModes").value.split(",") };
+  if (d === "end") { if (!$("#aEnd").value) return msg($("#shMsg"), "Pick the last day", false); body.end_date = $("#aEnd").value; }
+  else body.days = d === "custom" ? $("#aCustom").value : d;
+  if (!confirm(`Use the selected preset(s) ${body.end_date ? "until " + body.end_date : "for " + body.days + " days from today"}? Afterwards videos go back to automatic.`)) return;
+  ctl(body, $("#shMsg"));
 });
 $("#sheetsClear").addEventListener("click", () => {
-  if (confirm("Stop using sheets now (back to automatic)?")) ctl({ action: "clear_sheets", confirm: true }, $("#shMsg"));
+  if (confirm("Turn the active preset off now? Automatic rotation resumes immediately.")) ctl({ action: "deactivate_sheets", confirm: true }, $("#shMsg"));
 });
 
 

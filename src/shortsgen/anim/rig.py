@@ -120,7 +120,8 @@ def outfit_for(role: str, rng: random.Random, pal: dict) -> dict:
              shirt=pal.get("primary", "#3D5AFE"), pants="#2E3A59", shoes="#2B2B2B", hat=None, coat=None,
              beard=None, prop=None, head=1.0, scale=1.0, goggles=False, helmet=False, mask=False,
              collar=None, sash=None, cape=None, backpack=None, stripes=None, belt=None, eyepatch=False,
-             tie=None, apron=None, headband=None, glasses=False, headphones=None)
+             tie=None, apron=None, headband=None, glasses=False, headphones=None,
+             skirt=None, plaid=None, offshoulder=False, freckles=False, flower=None, species=None, lashes=False)
     if role == "narrator":
         o.update(shirt=pal.get("primary", "#3D5AFE"), pants="#283149", hair_style=rng.choice(["short", "spiky", "bob"]),
                  collar="#FFFFFF")
@@ -560,11 +561,30 @@ class Character:
             s = skia.Path()
             s.moveTo(-0.15, sh_y - 0.02); s.lineTo(-0.08, sh_y - 0.04); s.lineTo(0.16, hip_y + 0.02); s.lineTo(0.08, hip_y + 0.06); s.close()
             c.drawPath(s, skia.Paint(**AA, Color=self.C(o["sash"])))
+        if o.get("plaid") == "shirt":
+            self._plaid(c, o["shirt"], sh_y - 0.05, hip_y + 0.08, 0.14)
+        if o.get("offshoulder"):                      # fix-9: bare shoulders / wide neckline in skin colour
+            ns = skia.Path()
+            ns.moveTo(-0.16, sh_y - 0.05); ns.lineTo(0.16, sh_y - 0.05); ns.lineTo(0.16, sh_y + 0.01)
+            ns.quadTo(0.08, sh_y + 0.045, 0.0, sh_y + 0.04); ns.quadTo(-0.08, sh_y + 0.045, -0.16, sh_y + 0.01); ns.close()
+            c.drawPath(ns, skia.Paint(**AA, Color=self.C(o["skin"])))
         if self.role == "caveman":
             s = skia.Path()
             s.moveTo(-0.2, sh_y + 0.05); s.lineTo(0.05, sh_y - 0.05); s.lineTo(0.2, sh_y - 0.05); s.lineTo(0.2, sh_y + 0.02); s.lineTo(-0.2, sh_y + 0.16); s.close()
             c.drawPath(s, skia.Paint(**AA, Color=self.C(o["skin"])))
         c.restore()
+        if o.get("skirt"):                            # fix-9: skirt over the legs, hem sways with the idle motion
+            sw = lag * 0.8
+            sk = skia.Path()
+            sk.moveTo(-0.125, hip_y - 0.03); sk.lineTo(0.125, hip_y - 0.03)
+            sk.lineTo(0.205 + sw, hip_y + 0.19); sk.quadTo(0.0, hip_y + 0.23, -0.205 + sw, hip_y + 0.19); sk.close()
+            self.fillp(c, sk, o["skirt"])
+            if o.get("plaid") == "skirt":
+                c.save(); c.clipPath(sk, True)
+                self._plaid(c, o["skirt"], hip_y - 0.04, hip_y + 0.24, 0.23)
+                c.restore()
+            c.drawRect(skia.Rect.MakeLTRB(-0.127, hip_y - 0.035, 0.127, hip_y - 0.012),
+                       skia.Paint(**AA, Color=self.C(self.shade(o["skirt"], 0.72))))
         if o["coat"]:
             for side in (-1, 1):
                 cp = skia.Path()
@@ -630,6 +650,22 @@ class Character:
         # ---- prop in right hand
         if o["prop"] and self.pose not in ("wave", "cheer", "gasp", "shrug", "point", "think"):
             self._prop(c, o["prop"], *self._hand_R, t)
+
+    def _plaid(self, c, base, y0, y1, half):
+        """Tartan / check stripes over the current clip (fix-9)."""
+        dark = skia.Paint(**AA, Color=self.C(self.shade(base, 0.62), 0.55), StrokeWidth=0.014)
+        light = skia.Paint(**AA, Color=self.C("#FFFFFF", 0.22), StrokeWidth=0.006)
+        step = 0.05
+        x = -half
+        while x <= half:
+            c.drawLine(x, y0, x, y1, dark)
+            c.drawLine(x + step / 2, y0, x + step / 2, y1, light)
+            x += step
+        y = y0
+        while y <= y1:
+            c.drawLine(-half, y, half, y, dark)
+            c.drawLine(-half, y + step / 2, half, y + step / 2, light)
+            y += step
 
     def _stickman(self, c, J, t, mouth):
         """Stickman style (fix-6): a clean line figure - circle head with dot eyes and a simple mouth, single-stroke
@@ -729,15 +765,25 @@ class Character:
         if hs == "bun" and hat is None and not o["helmet"]:
             self.circle(c, 0, -0.2 - lag * 0.5, 0.07, o["hair"])
         # ears + face
-        for side in (-1, 1):
-            self.circle(c, side * 0.165, 0.0, 0.035, skin)
+        sp = o.get("species")
+        if sp:
+            self._animal_ears(c, sp, skin)
+        else:
+            for side in (-1, 1):
+                self.circle(c, side * 0.165, 0.0, 0.035, skin)
         face = skia.Path()
         face.addOval(skia.Rect.MakeLTRB(-0.17, -0.165, 0.17, 0.155))
         self.fillp(c, face, skin)
         # front hair
-        if not o["helmet"] and hat not in ("nemes", "knight"):
+        if not o["helmet"] and hat not in ("nemes", "knight") and not sp:
             self._hair(c, hs, o["hair"], lag)
-        if o["beard"] == "full":
+        if o.get("flower"):                           # fix-9: a flower tucked in the hair
+            fx_, fy_ = 0.1, -0.15
+            for k in range(5):
+                a = k * 2 * math.pi / 5 - math.pi / 2
+                self.circle(c, fx_ + math.cos(a) * 0.022, fy_ + math.sin(a) * 0.022, 0.018, o["flower"])
+            self.circle(c, fx_, fy_, 0.012, "#FFD54F")
+        if o["beard"] == "full" and not sp:
             bd = skia.Path()
             bd.moveTo(-0.16, 0.0); bd.quadTo(-0.15, 0.2, 0.0, 0.22); bd.quadTo(0.15, 0.2, 0.16, 0.0)
             bd.quadTo(0.1, 0.1, 0.0, 0.09); bd.quadTo(-0.1, 0.1, -0.16, 0.0); bd.close()
@@ -748,6 +794,8 @@ class Character:
         er = 0.04 * (1.22 if surprised else 1.0)
         bt = (t + self.blink_ph) % self.blink_per
         blink = 1.0 - (math.sin(clamp(bt / 0.16) * math.pi) if bt < 0.16 else 0.0)
+        if sp:
+            self._animal_face(c, sp, skin, face)
         for side in (-1, 1):
             ex, ey = side * 0.066, -0.02
             if o["eyepatch"] and side == 1:
@@ -762,6 +810,10 @@ class Character:
                 px, py = ex + gx * er * 0.35, ey + gy * er * 0.35 * blink
                 c.drawCircle(px, py, er * 0.52, skia.Paint(**AA, Color=self.C("#1B1B2A")))
                 c.drawCircle(px - er * 0.18, py - er * 0.2, er * 0.17, skia.Paint(**AA, Color=skia.ColorWHITE))
+                if o.get("lashes"):                  # fix-9: small lashes on the outer corner of each eye
+                    lp = skia.Paint(**AA, Color=self.ink, StrokeWidth=0.01, StrokeCap=skia.Paint.kRound_Cap)
+                    c.drawLine(ex + side * er * 0.8, ey - er * 0.2, ex + side * er * 1.35, ey - er * 0.75, lp)
+                    c.drawLine(ex + side * er * 0.85, ey + er * 0.05, ex + side * er * 1.45, ey - er * 0.2, lp)
             else:
                 c.drawLine(ex - er * 0.8, ey, ex + er * 0.8, ey, skia.Paint(**AA, Color=self.ink, StrokeWidth=0.012, StrokeCap=skia.Paint.kRound_Cap))
             # brows
@@ -788,11 +840,19 @@ class Character:
                 self.fillp(c, g, "#80DEEA", a=0.9)
             c.drawLine(-0.17, -0.115, 0.17, -0.115, skia.Paint(**AA, Color=self.ink, StrokeWidth=0.01))
         # nose + cheeks
-        c.drawOval(skia.Rect.MakeLTRB(-0.018, 0.02, 0.018, 0.05), skia.Paint(**AA, Color=self.C(self.shade(skin, 0.86))))
+        if sp:
+            self._animal_nose(c, sp, skin)
+        else:
+            c.drawOval(skia.Rect.MakeLTRB(-0.018, 0.02, 0.018, 0.05), skia.Paint(**AA, Color=self.C(self.shade(skin, 0.86))))
+        if o.get("freckles"):                         # fix-9
+            fp = skia.Paint(**AA, Color=self.C(self.shade(skin, 0.68), 0.8))
+            for side in (-1, 1):
+                for fx2, fy2 in ((0.085, 0.032), (0.112, 0.047), (0.092, 0.062), (0.125, 0.07), (0.07, 0.05)):
+                    c.drawCircle(side * fx2, fy2, 0.0058, fp)
         if self.blush:
             for side in (-1, 1):
                 c.drawCircle(side * 0.11, 0.05, 0.026, skia.Paint(**AA, Color=self.C("#FF7F96", 0.35)))
-        if o["beard"] == "mustache":
+        if o["beard"] == "mustache" and not sp:
             m = skia.Path()
             m.moveTo(-0.07, 0.075); m.quadTo(-0.03, 0.045, 0, 0.065); m.quadTo(0.03, 0.045, 0.07, 0.075); m.quadTo(0.0, 0.085, -0.07, 0.075)
             self.fillp(c, m, o["hair"])
@@ -820,6 +880,71 @@ class Character:
             self.outline(c, hp, self.ow * 1.4)
             c.drawArc(skia.Rect.MakeLTRB(-0.19, -0.2, 0.19, 0.18), 200, 50, False,
                       skia.Paint(**AA, Color=skia.Color(255, 255, 255, 170), Style=skia.Paint.kStroke_Style, StrokeWidth=0.02, StrokeCap=skia.Paint.kRound_Cap))
+
+    # -- fix-9: simple animal hosts (head only; the body stays the cartoon rig)
+    def _animal_ears(self, c, sp, fur):
+        inner = "#F4B6C2"
+        if sp in ("cat", "fox", "owl"):
+            h = {"cat": 0.27, "fox": 0.31, "owl": 0.24}[sp]
+            for side in (-1, 1):
+                e = skia.Path()
+                e.moveTo(side * 0.165, -0.04); e.lineTo(side * 0.14, -h); e.lineTo(side * 0.035, -0.14); e.close()
+                self.fillp(c, e, fur)
+                if sp != "owl":
+                    i = skia.Path()
+                    i.moveTo(side * 0.14, -0.08); i.lineTo(side * 0.128, -h + 0.045); i.lineTo(side * 0.07, -0.14); i.close()
+                    c.drawPath(i, skia.Paint(**AA, Color=self.C("#F4B6C2" if sp == "cat" else "#FFF3E0")))
+        elif sp == "dog":
+            for side in (-1, 1):
+                e = skia.Path(); e.addOval(skia.Rect.MakeLTRB(side * 0.2 - 0.05, -0.12, side * 0.2 + 0.05, 0.08))
+                self.fillp(c, e, self.shade(fur, 0.72))
+        elif sp == "rabbit":
+            for side in (-1, 1):
+                e = skia.Path(); e.addOval(skia.Rect.MakeLTRB(side * 0.075 - 0.04, -0.4, side * 0.075 + 0.04, -0.1))
+                self.fillp(c, e, fur)
+                i = skia.Path(); i.addOval(skia.Rect.MakeLTRB(side * 0.075 - 0.02, -0.36, side * 0.075 + 0.02, -0.14))
+                c.drawPath(i, skia.Paint(**AA, Color=self.C(inner)))
+        else:                                          # bear / panda / any other animal: round ears
+            col = "#2B2B2B" if sp == "panda" else self.shade(fur, 0.9)
+            for side in (-1, 1):
+                self.circle(c, side * 0.125, -0.15, 0.052, col)
+
+    def _animal_face(self, c, sp, fur, face):
+        if sp == "owl":
+            for side in (-1, 1):
+                self.circle(c, side * 0.066, -0.015, 0.075, self._mixc(fur, "#FFFFFF", 0.6))
+        elif sp == "panda":
+            for side in (-1, 1):
+                e = skia.Path(); e.addOval(skia.Rect.MakeLTRB(side * 0.066 - 0.04, -0.075, side * 0.066 + 0.04, 0.03))
+                c.drawPath(e, skia.Paint(**AA, Color=self.C("#2B2B2B")))
+        elif sp == "fox":
+            c.save(); c.clipPath(face, True)
+            w = skia.Path()
+            w.moveTo(-0.18, 0.0); w.quadTo(-0.08, 0.05, 0.0, 0.0); w.quadTo(0.08, 0.05, 0.18, 0.0)
+            w.lineTo(0.18, 0.2); w.lineTo(-0.18, 0.2); w.close()
+            c.drawPath(w, skia.Paint(**AA, Color=self.C("#FFF3E0")))
+            c.restore()
+
+    def _mixc(self, a, b, k):
+        ra = [int(a.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+        rb = [int(b.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+        return "#{:02X}{:02X}{:02X}".format(*(int(ra[i] + (rb[i] - ra[i]) * k) for i in range(3)))
+
+    def _animal_nose(self, c, sp, fur):
+        wp = skia.Paint(**AA, Color=self.ink, StrokeWidth=0.007, StrokeCap=skia.Paint.kRound_Cap)
+        if sp == "owl":
+            b = skia.Path(); b.moveTo(-0.03, 0.01); b.lineTo(0.03, 0.01); b.lineTo(0.0, 0.065); b.close()
+            self.fillp(c, b, "#F5A623")
+            return
+        m = skia.Path(); m.addOval(skia.Rect.MakeLTRB(-0.055, 0.03, 0.055, 0.105))
+        c.drawPath(m, skia.Paint(**AA, Color=self.C(self._mixc(fur, "#FFFFFF", 0.55))))
+        nose = "#F48FB1" if sp in ("cat", "rabbit") else "#2B2B2B"
+        n = skia.Path(); n.addOval(skia.Rect.MakeLTRB(-0.022, 0.028, 0.022, 0.052))
+        c.drawPath(n, skia.Paint(**AA, Color=self.C(nose)))
+        if sp in ("cat", "fox", "rabbit"):
+            for side in (-1, 1):
+                for dy in (-0.012, 0.012):
+                    c.drawLine(side * 0.07, 0.06 + dy * 0.5, side * 0.17, 0.05 + dy * 2.2, wp)
 
     def _hair(self, c, hs, col, lag):
         p = skia.Path()

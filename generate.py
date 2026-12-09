@@ -54,7 +54,7 @@ def main() -> int:
     ap.add_argument("--language", choices=["en", "ml"], help="video language (ml = Malayalam)")
     ap.add_argument("--captions", choices=["ml", "en"], help="Malayalam videos: ml = Malayalam captions, en = English")
     ap.add_argument("--voice", help="Malayalam voice: male (ml-IN-MidhunNeural) | female (ml-IN-SobhanaNeural)")
-    ap.add_argument("--options", default="", help="JSON from the dashboard: {language, captions, voice, script}")
+    ap.add_argument("--options", default="", help="JSON from the dashboard: {language, captions, voice, script, character_sheet, style_sheet}")
     args = ap.parse_args()
     opts = {}
     raw_opts = args.options or os.getenv("IN_OPTIONS", "")
@@ -68,6 +68,7 @@ def main() -> int:
     language = args.language or opts.get("language") or None
     captions = args.captions or opts.get("captions") or None
     voice = args.voice or opts.get("voice") or None
+    sheet_override = {k: str(opts[o]) for k, o in (("character", "character_sheet"), ("style", "style_sheet")) if opts.get(o)} or None
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s", datefmt="%H:%M:%S")
     if args.mock:
@@ -83,7 +84,8 @@ def main() -> int:
         summary = runner.manual(args.mode, args.niche, args.topic, args.theme, args.format, args.seconds,
                                 args.post if upload else "none", trend=args.trend,
                                 links=parse_links(args.links or os.getenv("IN_LINKS", "")),
-                                user_script=user_script, language=language, captions=captions, voice=voice)
+                                user_script=user_script, language=language, captions=captions, voice=voice,
+                                sheet_override=sheet_override)
     else:
         summary = pipeline.run(mode=args.mode, niche_override=args.niche, topic=args.topic, upload=upload,
                                record_history=record, out=args.out, max_sections=args.max_sections, sfx=args.sfx,
@@ -91,7 +93,7 @@ def main() -> int:
                                fmt=args.format, seconds=args.seconds, post=args.post if upload else "none",
                                publish_at=args.publish_at, series=args.series, part=args.part,
                                make_clips=False if args.no_clips else None, user_script=user_script,
-                               language=language, captions=captions, voice=voice)
+                               language=language, captions=captions, voice=voice, sheet_override=sheet_override)
     print(json.dumps({k: v for k, v in summary.items() if k != "metadata"}, indent=2, default=str))
     errors = [k for k in (summary.get("uploads") or {}) if k.endswith("_error")]
     return 1 if errors else 0

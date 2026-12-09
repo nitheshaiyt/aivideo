@@ -135,6 +135,15 @@ async function putFile(path, content, message, sha) {
   });
 }
 
+// fix-9: delete a file (sheet images when a preset is deleted); a missing file is fine
+async function delFile(path, message) {
+  const old = await gh(`/repos/${REPO}/contents/${path}?ref=${encodeURIComponent(BRANCH)}`).catch((e) => { if (e.status === 404) return null; throw e; });
+  if (!old || !old.sha) return false;
+  if (!/\[skip netlify\]/.test(message)) message += SKIP;
+  await gh(`/repos/${REPO}/contents/${path}`, { method: "DELETE", body: JSON.stringify({ message, sha: old.sha, branch: BRANCH }) });
+  return true;
+}
+
 async function dispatch(workflow, inputs) {
   return gh(`/repos/${REPO}/actions/workflows/${workflow}/dispatches`, {
     method: "POST", body: JSON.stringify({ ref: BRANCH, inputs }),
@@ -150,5 +159,5 @@ function slugify(text, maxLen = 60) {
 
 const clean = (v, n = 200) => String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 
-module.exports = { REPO, BRANCH, json, guard, gh, getFile, getJson, putFile, dispatch, slugify, clean,
+module.exports = { REPO, BRANCH, json, guard, gh, getFile, getJson, putFile, delFile, dispatch, slugify, clean,
   makeSession, cookieHeader, checkPassword, validSession, sameOrigin };

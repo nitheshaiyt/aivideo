@@ -99,7 +99,8 @@ def words(text: str) -> int:
 
 # ------------------------------------------------------------------ LLM: translate / polish
 SYSTEM_ML = ("You are a native Malayalam scriptwriter and voice-over editor from Kerala. You write fluent, natural, "
-             "spoken Malayalam (like a popular Malayalam YouTube explainer), in correct Malayalam Unicode script, "
+             "SPOKEN, conversational Malayalam (the way a friendly Malayali explains things to a friend, like a popular "
+             "Malayalam YouTube explainer - never stiff, bookish written Malayalam), in correct Malayalam Unicode script, "
              "never transliterated, never word-by-word translation. Reply with strict JSON only.")
 
 
@@ -119,6 +120,11 @@ Rules:
 - Malayalam Unicode script only. Keep numbers as digits. Well-known names may stay as they are commonly written in
   Malayalam (transliterate them into Malayalam script, e.g. "നാസ"); no English sentences.
 - Short, clear sentences that sound good when read by a text-to-speech voice. No literal word-by-word translation.
+- Colloquial spoken style (സംസാരഭാഷ): everyday words and verb forms people actually say aloud, not formal / Sanskritised written
+  Malayalam; at most about 12 words per sentence; use commas where a speaker would pause; an occasional natural
+  conversational touch ("അറിയാമോ?", "ശരിക്കും", "നോക്കാം") but never forced.
+- Write numbers and English words so they are easy to say: digits are fine (they are spoken as Malayalam number words);
+  any English term is written in Malayalam script.
 - The last line keeps the question to the viewer as a plain question. Do NOT add "subscribe", "follow" or "comment" asks (the channel adds its own Malayalam closing line after it).
 Return JSON: {{"title_ml": "catchy Malayalam title (max 70 characters)", "hook_ml": "2-5 word Malayalam on-screen hook",
 "description_ml": "2-3 Malayalam sentences", "lines": ["...", "..."]}}"""

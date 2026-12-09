@@ -39,6 +39,17 @@ class FrameDrawer:
         self.world_on = self.th.d.get("world", {}).get("enabled", True)
         self.ctx = Ctx(self.W, self.H, self.th, self.icons, self.fps, specs=specs,
                        world=job.get("world") or "sky", seed=job.get("seed", 7))
+        from .host import HostImages
+        self.host = HostImages(self.th.d.get("host"))        # fix-9: sheet portrait (intro card + corner avatar)
+        self.ctx.host = self.host
+        self.texture = None
+        tcfg = self.th.d.get("texture") or {}
+        if tcfg.get("file"):
+            try:
+                self.texture = skia.Image.open(str(tcfg["file"]))
+                self.tex_alpha = float(tcfg.get("alpha", 0.2))
+            except Exception:
+                self.texture = None
         self.bg = gfx.Background(self.th, self.W, self.H, seed=job.get("seed", 7))
         self.ov = gfx.Overlay(self.th, self.W, self.H)
         self.scenes = [make_scene(s["spec"], self.ctx, s["end"] - s["start"], s["words"], s["text"], i)
@@ -124,10 +135,24 @@ class FrameDrawer:
             self.draw_motes(c, T, cam)
             return
         get_world(sc.bg, self.th, self.W, self.H, self.wseed).draw(c, T, cam)
+        self.draw_texture(c, T)
         if sc.dim > 0:
             self.dim_paint.setAlphaf(sc.dim)
             c.drawRect(skia.Rect.MakeWH(self.W, self.H), self.dim_paint)
         self.draw_motes(c, T, cam)
+
+    def draw_texture(self, c, T):
+        """fix-9: blurred reference-image texture over the background (style sheet), drifting very slowly."""
+        if self.texture is None:
+            return
+        iw, ih = self.texture.width(), self.texture.height()
+        z = 1.12 + 0.03 * math.sin(T * 0.12)
+        sw, sh = iw / z, ih / z
+        sx, sy = (iw - sw) / 2 + math.sin(T * 0.07) * (iw - sw) / 2, (ih - sh) / 2 + math.cos(T * 0.05) * (ih - sh) / 2
+        p = skia.Paint(AntiAlias=True)
+        p.setAlphaf(self.tex_alpha)
+        c.drawImageRect(self.texture, skia.Rect.MakeXYWH(sx, sy, sw, sh), skia.Rect.MakeWH(self.W, self.H),
+                        skia.SamplingOptions(skia.FilterMode.kLinear), p)
 
     def fg(self, c, sc, t, cam, dx=0.0, alpha=1.0):
         c.save()
@@ -182,6 +207,12 @@ class FrameDrawer:
         else:
             self.scene(c, sc, t, T)
         self.ov.end(c, T, fi)
+        if self.host.on:                                     # fix-9: portrait avatar while narrating
+            title_card = idx == 0 and sc.kind == "title" and self.host.card is not None
+            if not title_card or t > sc.dur - 0.01:
+                from .host import speaking_level
+                appear = 1.0 if idx > 0 else clamp(t / 0.4)
+                self.host.draw_avatar(c, self.th, self.W, self.H, T, speaking_level(sc.words, t), appear)
         if self.cta:
             from .thumbnail import draw_cta
             for (t0, d) in self.cta:

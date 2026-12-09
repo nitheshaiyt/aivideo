@@ -52,12 +52,34 @@ DATA = {
 }
 
 
+# fix-9: sample presets (Presets list, activation, manual-form dropdowns). PRESET_THUMB=<png> serves a real thumbnail.
+_SH = {"characters": [{"id": "ch-luna", "name": "Luna", "text": '{"name": "Luna", "voice": "Soft, gentle, soothing female voice"}',
+                       "images": ["data/control/sheets/ch-luna-1.png"], "saved_at": "2026-12-09T12:00:00Z"},
+                      {"id": "ch-professor-owl", "name": "Professor Owl", "text": '{"species": "owl", "outfit": "tweed jacket, round glasses"}',
+                       "images": [], "saved_at": "2026-12-08T09:00:00Z"}],
+       "styles": [{"id": "st-dreamy-mood", "name": "Dreamy cozy mood", "text": '{"palette": ["#7a4b2a", "#f2d7a6", "#e8a7c0"]}',
+                   "images": ["data/control/sheets/st-dreamy-mood-1.png"], "saved_at": "2026-12-09T12:05:00Z"}],
+       "active": {"character": "ch-luna", "style": "st-dreamy-mood", "modes": ["short", "long"], "from": "2026-12-09", "until": "2026-12-16", "days": 7}}
+DATA["control"] = {"control": {"automation": {"enabled": True}, "schedule": {"presets": [], "active": None}, "sheets": _SH},
+                   "in_force": {"automation": True, "schedule": {"shorts_per_day": 4, "long_per_week": 3, "source": "default"},
+                                "sheets": _SH["active"]}, "today": "2026-12-09"}
+
+
 class H(SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
         super().__init__(*a, directory=str(WEB), **k)
 
     def _api(self):
         key = self.path[len("/api/"):]
+        if key.startswith("sheet_image"):
+            import os
+            f = os.environ.get("PRESET_THUMB")
+            body = Path(f).read_bytes() if f and Path(f).exists() else b""
+            self.send_response(200 if body else 404)
+            self.send_header("Content-Type", "image/png")
+            self.end_headers()
+            self.wfile.write(body)
+            return
         body = json.dumps(DATA.get(key, {"ok": True})).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")

@@ -104,13 +104,15 @@ def _maybe_clip_slot(slot, settings) -> dict | None:
 
 def manual(mode: str, niche: str | None, topic: str | None, theme: str | None, fmt: str | None, seconds: float | None,
            post: str, trend: bool = False, links: list[str] | None = None, user_script: str | None = None,
-           language: str | None = None, captions: str | None = None, voice: str | None = None) -> dict:
+           language: str | None = None, captions: str | None = None, voice: str | None = None,
+           sheet_override: dict | None = None) -> dict:
     """Dashboard trigger. post = direct | verify. niche '' = default pool; trend=True = pick a viral news topic.
     fix-8: user_script (narrated as given), language en|ml, captions ml|en, voice male|female (Malayalam)."""
     settings = load_settings()
     kw = dict(mode=mode, niche_override=niche or None, topic=topic or None, theme=theme or None, fmt=fmt or None,
               seconds=seconds or None, post=post, manual=True, upload=True, record_history=True, source_links=links or None,
-              user_script=user_script or None, language=language or None, captions=captions or None, voice=voice or None)
+              user_script=user_script or None, language=language or None, captions=captions or None, voice=voice or None,
+              sheet_override=sheet_override or None)
     if trend:
         import os
         os.environ["TREND_FORCE"] = "1"

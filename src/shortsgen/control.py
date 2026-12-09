@@ -100,14 +100,39 @@ def schedule_overrides(now: datetime | None = None) -> dict:
     return out
 
 
-def active_sheets(mode: str, now: datetime | None = None) -> dict:
-    """{'character': {...} | None, 'style': {...} | None} for this video (mode 'short'/'long'/'clip')."""
+def find_sheet(ref: str | None, kind: str | None = None) -> dict | None:
+    """A saved preset by id or (case-insensitive) name. kind: 'character' | 'style' | None (either)."""
+    ref = str(ref or "").strip()
+    if not ref:
+        return None
+    sh = load().get("sheets") or {}
+    for lst in (("characters",) if kind == "character" else ("styles",) if kind == "style" else ("characters", "styles")):
+        items = sh.get(lst) or []
+        hit = next((x for x in items if x.get("id") == ref), None) or next((x for x in items if str(x.get("name", "")).lower() == ref.lower()), None)
+        if hit:
+            return hit
+    return None
+
+
+def active_sheets(mode: str, now: datetime | None = None, override: dict | None = None) -> dict:
+    """{'character': {...} | None, 'style': {...} | None} for this video (mode 'short'/'long'/'clip').
+    fix-9: `override` = {"character": id|name, "style": id|name} from a manual run (dashboard / Telegram 'Preset'):
+    a chosen preset replaces the active-period preset of that type for this one video; an empty type keeps the default
+    behaviour (active period preset for this mode, else normal automatic styling)."""
     sh = load().get("sheets") or {}
     act = sh.get("active")
-    if not _live(act, now) or (act.get("modes") and (mode if mode != "clip" else "short") not in act["modes"]):
-        return {"character": None, "style": None}
-    find = lambda lst, i: next((x for x in (sh.get(lst) or []) if x.get("id") == i), None)  # noqa: E731
-    return {"character": find("characters", act.get("character")), "style": find("styles", act.get("style"))}
+    out = {"character": None, "style": None}
+    if _live(act, now) and not (act.get("modes") and (mode if mode != "clip" else "short") not in act["modes"]):
+        find = lambda lst, i: next((x for x in (sh.get(lst) or []) if x.get("id") == i), None)  # noqa: E731
+        out = {"character": find("characters", act.get("character")), "style": find("styles", act.get("style"))}
+    for kind in ("character", "style"):
+        if (override or {}).get(kind):
+            hit = find_sheet(override[kind], kind)
+            if hit:
+                out[kind] = hit
+            else:
+                log.warning("preset %r (%s) not found - using the default", override[kind], kind)
+    return out
 
 
 def sheet_images(sheet: dict | None) -> list[Path]:
