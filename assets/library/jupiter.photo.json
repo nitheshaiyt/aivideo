@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Jupiter OPAL 2024.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA/STSCI (S.T.A.R.S)",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Jupiter",
+  "slug": "jupiter",
+  "style": "photo",
+  "file": "jupiter.photo.webp",
+  "aliases": [],
+  "created": "2026-12-09",
+  "size": [
+    512,
+    482
+  ]
+}

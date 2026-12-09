@@ -51,7 +51,9 @@
   "135a6f19969c",
   "a7f5f3d6178b",
   "131960a4011c",
-  "00b1a2e7efaa"
+  "00b1a2e7efaa",
+  "8dc9aabf8d4d",
+  "c7569b58c312"
  ],
  "recent": [
   {
@@ -677,6 +679,30 @@
     "accessory": "collar"
    },
    "seed": "3 Bizarre Psychological Syndromes Where Patients Believe The"
+  },
+  {
+   "fp": "8dc9aabf8d4d",
+   "look": {
+    "skin": "#8D5A3B",
+    "hair": "#4A3B33",
+    "hair_style": "bob",
+    "shirt": "#00BFA5",
+    "pants": "#37474F",
+    "accessory": "belt"
+   },
+   "seed": "Why 'Hot Jupiters' Are the Most Hellish Worlds in the Univer"
+  },
+  {
+   "fp": "c7569b58c312",
+   "look": {
+    "skin": "#6B4226",
+    "hair": "#5C3A6E",
+    "hair_style": "bob",
+    "shirt": "#FF9100",
+    "pants": "#5D4037",
+    "accessory": "mustache"
+   },
+   "seed": "5 Deep-Sea Creatures That Generate Light Brighter Than Sunli"
   }
  ],
  "videos": []

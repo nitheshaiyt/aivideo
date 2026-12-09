@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "NOAA Ocean Exploration Viperfish Chauliodus danae.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:NOAA_Ocean_Exploration_Viperfish_Chauliodus_danae.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NOAA Ocean Exploration, Voyage to the Ridge 2022",
+  "cutout": "u2netp",
+  "quality": 0.75,
+  "subject": "viperfish",
+  "slug": "viperfish",
+  "style": "photo",
+  "file": "viperfish.photo.webp",
+  "aliases": [],
+  "created": "2026-12-09",
+  "size": [
+    512,
+    226
+  ]
+}

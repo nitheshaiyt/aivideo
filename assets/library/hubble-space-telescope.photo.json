@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Hubble 2009 close-up.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hubble_2009_close-up.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA",
+  "cutout": "u2netp",
+  "quality": 0.98,
+  "subject": "Hubble Space Telescope",
+  "slug": "hubble-space-telescope",
+  "style": "photo",
+  "file": "hubble-space-telescope.photo.webp",
+  "aliases": [],
+  "created": "2026-12-09",
+  "size": [
+    512,
+    411
+  ]
+}

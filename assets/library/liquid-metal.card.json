@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Pouring liquid mercury bionerd.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pouring_liquid_mercury_bionerd.jpg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "Bionerd",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "liquid metal",
+  "slug": "liquid-metal",
+  "style": "card",
+  "file": "liquid-metal.card.webp",
+  "aliases": [],
+  "created": "2026-12-09",
+  "size": [
+    512,
+    384
+  ]
+}
