@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 2,
+  "category_index": 3,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1847,6 +1847,32 @@
       "preview": "data/previews/20261209-104927-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-09T11:00:23+05:30"
+    },
+    {
+      "topic": "Using Claude to find a new dwarf planet candidate in public telescope data",
+      "title": "Using Claude to Find Dwarf Planet Candidate Public Telescope Data",
+      "category": "Using Claude to find a new dwarf planet candidate in public telescope data",
+      "hook": "AI FINDS NEW DWARF PLANET",
+      "format": "standard",
+      "story": "could_it_happen",
+      "kind": "general",
+      "mode": "short",
+      "duration": 79.1,
+      "keywords": [
+        "using claude find dwarf planet candidate public telescope data",
+        "claude dwarf planet",
+        "ai space discovery",
+        "anthropic claude",
+        "astronomy facts",
+        "dwarf planet candidate",
+        "nasa public data"
+      ],
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "pending": "20261209-132557-short",
+      "preview": "data/previews/20261209-132557-short.jpg",
+      "date": "2026-12-09T13:32:05+05:30"
     }
   ]
 }

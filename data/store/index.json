@@ -241,6 +241,31 @@
      "size": 514426
     }
    ]
+  },
+  {
+   "kind": "approval",
+   "id": "20261209-132557-short",
+   "title": "Using Claude to Find Dwarf Planet Candidate Public Telescope Data",
+   "mode": "short",
+   "duration": 79.13333333333334,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-12-09T13:31:54+05:30",
+   "release_id": 474849055,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/48255963748",
+   "description": "Discover how a Toronto student reportedly used Anthropic's Claude to scan public telescope data and spot a 700 to 900 km dwarf planet candidate in under five hours.\n\nWould you use AI to search for hidden worlds? Tell me in the comments!\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nImage credits:\n- \"Full Moon Luc Viatour.jpg\" by Luc Viatour, CC BY-SA 3.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Full_Moon_Luc_Viatour.jpg\n- \"Dwarfplanet.jpg\" by Pablo Carlos Budassi, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Dwarfplane",
+   "preview": "data/previews/20261209-132557-short.jpg",
+   "assets": [
+    {
+     "name": "20261209-132557-short-using-claude-to-find-dwarf-planet-candidate-public.mp4",
+     "id": 854369848,
+     "size": 35076202
+    },
+    {
+     "name": "thumbnail.png",
+     "id": 854369995,
+     "size": 1553856
+    }
+   ]
   }
  ]
 }

@@ -48,7 +48,8 @@
   "77dda86b385f",
   "df44a7f368b1",
   "9d337bbda087",
-  "135a6f19969c"
+  "135a6f19969c",
+  "a7f5f3d6178b"
  ],
  "recent": [
   {
@@ -638,6 +639,18 @@
     "accessory": "jacket"
    },
    "seed": "4 Extreme Size Comparisons That Will Ruin Your Sense of Scal"
+  },
+  {
+   "fp": "a7f5f3d6178b",
+   "look": {
+    "skin": "#B57850",
+    "hair": "#BDBDBD",
+    "hair_style": "curly",
+    "shirt": "#E53935",
+    "pants": "#311B92",
+    "accessory": "belt"
+   },
+   "seed": "Using Claude to find a new dwarf planet candidate in public "
   }
  ],
  "videos": []
