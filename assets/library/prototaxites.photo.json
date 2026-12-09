@@ -1,0 +1,22 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Prototaxites milwaukeensis",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=83524085",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "author": "Kennethgass",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Prototaxites",
+  "slug": "prototaxites",
+  "style": "photo",
+  "file": "prototaxites.photo.webp",
+  "aliases": [
+    "prototaxites giant mushroom"
+  ],
+  "created": "2026-12-09",
+  "size": [
+    173,
+    512
+  ]
+}

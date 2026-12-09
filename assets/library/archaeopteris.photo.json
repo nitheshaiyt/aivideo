@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Estonian Museum of Natural History - Archaeopteris.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Estonian_Museum_of_Natural_History_-_Archaeopteris.png",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Vladislav Egorov (3D model), Jaagup Metsalu (render)",
+  "cutout": "alpha",
+  "quality": 1.03,
+  "subject": "Archaeopteris",
+  "slug": "archaeopteris",
+  "style": "photo",
+  "file": "archaeopteris.photo.webp",
+  "aliases": [
+    "tall prehistoric tree species archeopteris"
+  ],
+  "created": "2026-12-09",
+  "size": [
+    331,
+    512
+  ]
+}

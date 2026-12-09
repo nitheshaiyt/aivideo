@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Cooksonia Artist's Impression.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Cooksonia_Artist%27s_Impression.png",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Tim Bertelink",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "Cooksonia",
+  "slug": "cooksonia",
+  "style": "card",
+  "file": "cooksonia.card.webp",
+  "aliases": [],
+  "created": "2026-12-09",
+  "size": [
+    512,
+    384
+  ]
+}

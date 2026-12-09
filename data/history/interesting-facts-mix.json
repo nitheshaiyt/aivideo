@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 0,
+  "category_index": 1,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1775,6 +1775,42 @@
       "preview": "data/previews/20261208-153206-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-08T15:42:47+05:30"
+    },
+    {
+      "topic": "The extinct colossal mushroom species that towered over prehistoric Earth before trees even existed",
+      "title": "20-Foot Mushrooms Ruled Earth Before Trees Existed",
+      "category": "unsolved history mysteries",
+      "hook": "MUSHROOMS RULED BEFORE TREES",
+      "subject": "prototaxites",
+      "score": 8.3,
+      "format": "standard",
+      "story": "mystery_of",
+      "kind": "general",
+      "mode": "short",
+      "duration": 86.5,
+      "keywords": [
+        "Prototaxites",
+        "giant mushrooms",
+        "prehistoric Earth",
+        "unsolved mysteries",
+        "ancient fungi",
+        "paleontology facts",
+        "earth history",
+        "prehistoric life"
+      ],
+      "publish_at": "2026-12-09T10:55:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "youtube_id": "_fY1fEZAUYU",
+      "facebook_id": "1174147121771851",
+      "ab_titles": [
+        "The Mystery of Earth's First Giant Towers"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261209-080917-short",
+      "preview": "data/previews/20261209-080917-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-09T08:19:51+05:30"
     }
   ]
 }

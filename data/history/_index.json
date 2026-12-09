@@ -1360,6 +1360,30 @@
         "Shorts",
         "science facts that sound fake"
       ]
+    },
+    {
+      "date": "2026-12-09T08:19:51+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The extinct colossal mushroom species that towered over prehistoric Earth before trees even existed",
+      "title": "20-Foot Mushrooms Ruled Earth Before Trees Existed",
+      "subject": "prototaxites",
+      "category": "unsolved history mysteries",
+      "youtube_id": "_fY1fEZAUYU",
+      "facebook_id": "1174147121771851",
+      "publish_at": "2026-12-09T10:55:00+05:30",
+      "ab_titles": [
+        "The Mystery of Earth's First Giant Towers"
+      ],
+      "duration": 86.5,
+      "item_id": "20261209-080917-short",
+      "story": "mystery_of",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261209-080917-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }
