@@ -1478,10 +1478,14 @@
       "item_id": "20261209-161037-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261209-161037-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-09T21:26+05:30",
+      "playlists": [
+        "Shorts",
+        "psychology and brain facts"
+      ]
     },
     {
       "date": "2026-12-09T20:53:55+05:30",
