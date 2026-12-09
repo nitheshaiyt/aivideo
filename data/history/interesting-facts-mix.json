@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 4,
+  "category_index": 5,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1913,6 +1913,46 @@
       "preview": "data/previews/20261209-140717-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-09T14:15:02+05:30"
+    },
+    {
+      "topic": "3 Bizarre Psychological Syndromes Where Patients Believe They Are Dead",
+      "title": "3 Bizarre Syndromes Where People Think They're Dead",
+      "category": "psychology and brain facts",
+      "hook": "YOU'RE ALREADY DEAD?",
+      "subject": "Cotard delusion",
+      "score": 8.05,
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "short",
+      "duration": 104.7,
+      "keywords": [
+        "Cotard syndrome",
+        "walking corpse syndrome",
+        "depersonalization",
+        "neurological delusion",
+        "death delusion",
+        "brain disorders",
+        "psychology facts",
+        "mental health",
+        "rare psychiatric syndromes",
+        "neuroscience"
+      ],
+      "publish_at": "2026-12-09T18:25:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "gOBrAj6jidM",
+      "facebook_id": "1665234141952907",
+      "ab_titles": [
+        "Dead Inside: The Strangest Psychological Delusions Explained"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261209-161037-short",
+      "preview": "data/previews/20261209-161037-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-09T16:26:03+05:30"
     }
   ]
 }

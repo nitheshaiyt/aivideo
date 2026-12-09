@@ -1,62 +1,36 @@
 {
-  "at": "2026-12-09T14:16+05:30",
+  "at": "2026-12-09T16:26+05:30",
   "verify_public": [],
   "playlists": [
     {
-      "id": "_fY1fEZAUYU",
+      "id": "rHriM6vp3C8",
       "playlists": [
         "Shorts",
-        "unsolved history mysteries"
-      ]
-    },
-    {
-      "id": "6kg6V-qXVKc",
-      "playlists": [
-        "Shorts",
-        "general mind-blowing facts"
+        "human body facts"
       ]
     }
   ],
   "log_channel": [
     {
-      "id": "_fY1fEZAUYU"
-    },
-    {
-      "id": "6kg6V-qXVKc"
+      "id": "rHriM6vp3C8"
     }
   ],
   "comments": [
     {
-      "id": "6kg6V-qXVKc",
-      "comment_id": "UgysQi2DlNmH4PISYGN4AaABAg"
+      "id": "rHriM6vp3C8",
+      "comment_id": "UgzUKbQoC8KIbZb1Xs94AaABAg"
     }
   ],
   "headsup": [],
-  "ab_titles": [],
-  "followups": [
+  "ab_titles": [
     {
-      "id": "20261204-180343-long",
-      "facebook": {
-        "id": "40889664763980112",
-        "type": "video",
-        "scheduled": false,
-        "upload": "chunked",
-        "chunks": 27,
-        "publish_at": null
-      }
-    },
-    {
-      "id": "20261202-191035-long",
-      "facebook": {
-        "id": "1160090970319497",
-        "type": "video",
-        "scheduled": false,
-        "upload": "chunked",
-        "chunks": 31,
-        "publish_at": null
-      }
+      "id": "j2FUduDE3JY",
+      "winner": "A",
+      "rate_a": 0.3,
+      "rate_b": 0.2
     }
   ],
+  "followups": [],
   "clips": [],
   "series": []
 }

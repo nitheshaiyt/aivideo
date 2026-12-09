@@ -360,12 +360,14 @@
     "winner": "B"
   },
   "j2FUduDE3JY": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Could You Survive a Plane Jump Without a Parachute on a Snowy Slope? #Shorts",
     "title_b": "How a Snowy Mountain Can Save a Free‑Faller From Certain Death",
     "views_a": 2,
     "rate_a": 0.3333333333333333,
-    "swapped_at": "2026-12-09T02:49:53.455421+00:00"
+    "swapped_at": "2026-12-09T02:49:53.455421+00:00",
+    "rate_b": 0.16666666666666666,
+    "winner": "A"
   },
   "_fY1fEZAUYU": {
     "phase": "A",
@@ -376,5 +378,10 @@
     "phase": "A",
     "title_a": "5 Extreme Size Comparisons That Break Your Brain #Shorts",
     "title_b": "How Big Is the Universe Compared to You?"
+  },
+  "rHriM6vp3C8": {
+    "phase": "A",
+    "title_a": "Why Sunburn Is Not Actually Your Skin Baking #Shorts",
+    "title_b": "The Hidden Truth About What Sunburn Really Is"
   }
 }

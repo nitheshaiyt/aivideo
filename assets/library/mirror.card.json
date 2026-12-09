@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Mirror.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mirror.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Cgs",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "mirror",
+  "slug": "mirror",
+  "style": "card",
+  "file": "mirror.card.webp",
+  "aliases": [],
+  "created": "2026-12-09",
+  "size": [
+    512,
+    384
+  ]
+}
