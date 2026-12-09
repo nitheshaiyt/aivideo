@@ -220,6 +220,31 @@
      "size": 1553856
     }
    ]
+  },
+  {
+   "kind": "approval",
+   "id": "20261209-202958-short",
+   "title": "റോമൻ ഡൊഡെകാഹെഡ്രന്റെ ദുരൂഹതയും അത്ഭുതപ്പെടുത്തുന്ന സത്യവും!",
+   "mode": "short",
+   "duration": 147.63333333333338,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-12-09T20:51:49+05:30",
+   "release_id": 475392324,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/48329654018",
+   "description": "പണ്ടത്തെ റോമാക്കാർ ഉണ്ടാക്കിയ ഈ വശ്യമുള്ള വസ്തുകൊണ്ട് അവർ എന്താണ് ചെയ്തിരുന്നതെന്ന് അറിയാമോ? പകിടയോ മെഴുകുതിരി ഹോൾഡറോ അല്ല, ഇതൊരു പുരാതന അളവുപാത്രമാണ്! ഇതിന്റെ പിന്നിലെ ശാസ്ത്രം നമുക്ക് നോക്കാം.\n\nDiscover the unexpected purpose of the enigmatic Roman dodecahedron. This short explains its design, archaeological finds, and the surprising theory that it served as an ancient angle‑measuring tool for engineers and surveyors.\n\nഇതുപോലുള്ള കൂടുതൽ വീഡിയോകൾക്കായി ഫോളോ ചെയ്യൂ, നിങ്ങളുടെ അഭിപ്രായങ്ങൾ കമന്റിൽ അറിയിക്കൂ.\n\nLanguage: Malayalam (മലയാളം)\n\nSources:\n- https://en.wikipedia.org/wiki/Roman_dodecahed",
+   "preview": "data/previews/20261209-202958-short.jpg",
+   "assets": [
+    {
+     "name": "20261209-202958-short-default.mp4",
+     "id": 855950941,
+     "size": 52210123
+    },
+    {
+     "name": "thumbnail.png",
+     "id": 855951138,
+     "size": 1273646
+    }
+   ]
   }
  ]
 }

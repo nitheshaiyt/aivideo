@@ -1482,6 +1482,20 @@
       "playlist_pending": true,
       "preview": "data/previews/20261209-161037-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-09T20:53:55+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "roman dodecahedron",
+      "title": "റോമൻ ഡൊഡെകാഹെഡ്രന്റെ ദുരൂഹതയും അത്ഭുതപ്പെടുത്തുന്ന സത്യവും!",
+      "category": "roman dodecahedron",
+      "duration": 147.6,
+      "pending": "20261209-202958-short",
+      "story": "surprising_reason",
+      "kind": "general",
+      "preview": "data/previews/20261209-202958-short.jpg"
     }
   ]
 }

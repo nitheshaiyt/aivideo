@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Roman dodecahedron.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Roman_dodecahedron.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "User:Itub",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Roman dodecahedron",
+  "slug": "roman-dodecahedron",
+  "style": "photo",
+  "file": "roman-dodecahedron.photo.webp",
+  "aliases": [],
+  "created": "2026-12-09",
+  "size": [
+    512,
+    502
+  ]
+}
