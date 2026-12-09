@@ -1,68 +1,129 @@
 {
-  "date": "2026-12-09",
-  "at": "2026-12-09T07:24+05:30",
-  "niche": "Interesting Facts Mix",
-  "sources_checked": 85,
-  "topics": [
+ "date": "2026-12-09",
+ "at": "2026-12-09T07:24+05:30",
+ "niche": "Interesting Facts Mix",
+ "sources_checked": 85,
+ "topics": [
+  {
+   "id": 1,
+   "topic": "Roman Space Telescope First Images",
+   "why": "Scientists are urging the public to explore the newly released debut images from NASA's Nancy Grace Roman Space Telescope.",
+   "angle": "Explore how next-generation space telescopes capture ultra-wide cosmic panoramas with hundreds of millions of stars in a single shot.",
+   "source": "Google News SCIENCE",
+   "source_title": "'Zoom in!' Scientists urge you to explore amazing 1st images from the Roman Space Telescope - Space",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPTlo1eUtIdmw3ZS1ENW5hejNVcUxPNTBWdTRsVVY2Q2cwaU9HWXFoNXc4cnRydkZzdGtuVll1bDBLWEh5QXU4Xy1XV2x5M3FwRG16Q3RyY01TcTZFOVlxeW5mU2pxdGhIbkd5c3pYVmRpRVdrbUhyNTFxR1dUMk9hUWRVcXFEM2dpTGtoU3pXbl9lMUNjU3ViM3ZDcnhldThjVmV0UldfX3pITzFCOENlVmxLMWVxSi1icEViVQ?oc=5"
+  },
+  {
+   "id": 2,
+   "topic": "Horse Stamina and Hydrogen Sulfide",
+   "why": "A new study revealed a genetic adaptation in horses that allows them to utilize hydrogen sulfide to boost muscle endurance.",
+   "angle": "Dive into the surprising bio-energetic mechanism that helps elite animal athletes harness unusual chemical compounds for stamina.",
+   "source": "Google News SCIENCE",
+   "source_title": "Genetic quirk allows horses to harness fart chemical for stamina, study finds - The Guardian",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPSkhMZHNBN2RHeWZSTm16TlBjODdzdmh6WklpaFc4ckNpU0U4TnduNmxuVThCVWVENWcxTGFTcWZfbnVUVmR4blhoMXl4WHFranNEWThpeXAwRVFwaEJBQ2hQY3Fid0wxeDRlOC1wQ2d3TWt0Qm9vQjZNa3Rmb1prb0paMUxybmVIb1FYS3BB?oc=5"
+  },
+  {
+   "id": 3,
+   "topic": "Velociraptor Species in the Gobi Desert",
+   "why": "Fossil findings in the Gobi Desert revealed multiple distinct species of velociraptors lived side-by-side.",
+   "angle": "Uncover how prehistoric apex predators evolved unique adaptations to hunt in harsh ancient desert ecosystems.",
+   "source": "Google News SCIENCE",
+   "source_title": "Gobi Desert fossils reveal multiple velociraptor species - Phys.org",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPLVRmMmo3THpSOUhEUlQ2cmdrMTJJUTM3LWNwZl8yOEloLXlPdlpaR19HZlQ5YW5pbllqVXdrY0F1cGRhRFc1VUJ3WlRaVGZQZmRMWkhVVm9CV1Y3ZTB4OUp6Uk1aazNSRXNzSERmdV9ReDBZdW91Qll5RWx3Y21ZNE1n?oc=5"
+  },
+  {
+   "id": 4,
+   "topic": "Human Cells Tuning Like Radios",
+   "why": "Researchers discovered that human cells communicate by tuning into specific biophysical frequency signals.",
+   "angle": "Explain the mind-blowing cellular mechanism where your body's stress and signal response operates similar to radio receivers.",
+   "source": "Google News SCIENCE",
+   "source_title": "Human Cells Tune Into Signals Like Radios, Scientists Discover - ScienceAlert",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWGZxZDAybWp6cGVxNEpXelBVbjBfY3RBNXUxUERkRVBwR3FRdk5TNTZTNjl2SXJObVFicU1OQkVuU0pZR2EwWFFEYjNZVjNuNnJvNkdod3daUFRfaVd1amI1REpkTTV0TmhqRTRjSEdoZDdNM3dmTXBsenZ3bzdtUU40NmNFMjBmOFotV0N0ZDdGbkd6?oc=5"
+  },
+  {
+   "id": 5,
+   "topic": "Sampling Earth's Quasi-Moon",
+   "why": "Spacecraft Tianwen-2 successfully initiated a mission to collect samples from Kamoʻoalewa, a mini quasi-moon orbiting Earth.",
+   "angle": "Examine Earth's secret cosmic companion and how sampling a quasi-moon could reveal the origin of the Moon itself.",
+   "source": "Google News SCIENCE",
+   "source_title": "China’s Tianwen-2 scoops up sample from Earth’s ‘quasi-moon’ - CNN",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZG03THVxak9obHhjTmE5WXlhakhZS1NrQ2dwMEJpS1FoNmZyMURqeEk1Y01ObDlZa2hxVmtFQTNGa2JtNnUzMTRRNWlnVVBPU2dsQVpwUlFpR1NjUThYekxlY1JCQ2VNeUEzRnR2YUcxSHgxN05hYU5uaUZ3bG1yUg?oc=5"
+  },
+  {
+   "id": 6,
+   "topic": "Deep-Sea Anglerfish Feeding Mechanics",
+   "why": "Rare footage captured an abyssal anglerfish utilizing its expandable jaw mechanism to consume prey underwater.",
+   "angle": "Discover the incredible physical adaptations deep-sea predators rely on to survive under immense pressure in pitch-black waters.",
+   "source": "Google News SCIENCE",
+   "source_title": "Captured deep-sea anglerfish slurps down prey with massive jaws in a 39-degree tank - Yahoo",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPUVpfY0FSdkVLWV81bE52ekVoRHRPaVNEWkZzcEFVODVQLUpMZFNXNFZkTHRtUk1GTTRodFN3bXlSYlJ2Q1B2cDhqNnkySnZVQ21TWmx4UUE5bmxBaHFRelF1SHc5NnY1UUtwZ002RzkzX3ZZTzVtdm9haE1ZODBWdHJWZE5vdm10MXhmV3VZRUFzTEtfY3dEZWZn?oc=5"
+  }
+ ],
+ "shuffles": [
+  {
+   "at": "2026-12-09T13:23",
+   "topics": [
     {
-      "id": 1,
-      "topic": "Roman Space Telescope First Images",
-      "why": "Scientists are urging the public to explore the newly released debut images from NASA's Nancy Grace Roman Space Telescope.",
-      "angle": "Explore how next-generation space telescopes capture ultra-wide cosmic panoramas with hundreds of millions of stars in a single shot.",
-      "source": "Google News SCIENCE",
-      "source_title": "'Zoom in!' Scientists urge you to explore amazing 1st images from the Roman Space Telescope - Space",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPTlo1eUtIdmw3ZS1ENW5hejNVcUxPNTBWdTRsVVY2Q2cwaU9HWXFoNXc4cnRydkZzdGtuVll1bDBLWEh5QXU4Xy1XV2x5M3FwRG16Q3RyY01TcTZFOVlxeW5mU2pxdGhIbkd5c3pYVmRpRVdrbUhyNTFxR1dUMk9hUWRVcXFEM2dpTGtoU3pXbl9lMUNjU3ViM3ZDcnhldThjVmV0UldfX3pITzFCOENlVmxLMWVxSi1icEViVQ?oc=5"
+     "id": 200,
+     "topic": "'Zoom in!' Scientists urge you to explore amazing 1st images from the Roman Space Telescope",
+     "why": "trending now on Google News Science",
+     "angle": "",
+     "source": "Google News Science",
+     "traffic": "",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPTlo1eUtIdmw3ZS1ENW5hejNVcUxPNTBWdTRsVVY2Q2cwaU9HWXFoNXc4cnRydkZzdGtuVll1bDBLWEh5QXU4Xy1XV2x5M3FwRG16Q3RyY01TcTZFOVlxeW5mU2pxdGhIbkd5c3pYVmRpRVdrbUhyNTFxR1dUMk9hUWRVcXFEM2dpTGtoU3pXbl9lMUNjU3ViM3ZDcnhldThjVmV0UldfX3pITzFCOENlVmxLMWVxSi1icEViVQ?oc=5"
     },
     {
-      "id": 2,
-      "topic": "Horse Stamina and Hydrogen Sulfide",
-      "why": "A new study revealed a genetic adaptation in horses that allows them to utilize hydrogen sulfide to boost muscle endurance.",
-      "angle": "Dive into the surprising bio-energetic mechanism that helps elite animal athletes harness unusual chemical compounds for stamina.",
-      "source": "Google News SCIENCE",
-      "source_title": "Genetic quirk allows horses to harness fart chemical for stamina, study finds - The Guardian",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPSkhMZHNBN2RHeWZSTm16TlBjODdzdmh6WklpaFc4ckNpU0U4TnduNmxuVThCVWVENWcxTGFTcWZfbnVUVmR4blhoMXl4WHFranNEWThpeXAwRVFwaEJBQ2hQY3Fid0wxeDRlOC1wQ2d3TWt0Qm9vQjZNa3Rmb1prb0paMUxybmVIb1FYS3BB?oc=5"
+     "id": 201,
+     "topic": "Sound waves may give solar wind its first burst of heat",
+     "why": "trending now on Google News Science",
+     "angle": "",
+     "source": "Google News Science",
+     "traffic": "",
+     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB2cW8wSmdFUTUxV255TjI1cXZlR2gyMXhTWGE3Z0p2bnFCTTlNaG1WZWVNSXRVTzBMNktMMzBwOHFuMWZyaUZzVzVUT3Z1Q0J1bXc?oc=5"
     },
     {
-      "id": 3,
-      "topic": "Velociraptor Species in the Gobi Desert",
-      "why": "Fossil findings in the Gobi Desert revealed multiple distinct species of velociraptors lived side-by-side.",
-      "angle": "Uncover how prehistoric apex predators evolved unique adaptations to hunt in harsh ancient desert ecosystems.",
-      "source": "Google News SCIENCE",
-      "source_title": "Gobi Desert fossils reveal multiple velociraptor species - Phys.org",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPLVRmMmo3THpSOUhEUlQ2cmdrMTJJUTM3LWNwZl8yOEloLXlPdlpaR19HZlQ5YW5pbllqVXdrY0F1cGRhRFc1VUJ3WlRaVGZQZmRMWkhVVm9CV1Y3ZTB4OUp6Uk1aazNSRXNzSERmdV9ReDBZdW91Qll5RWx3Y21ZNE1n?oc=5"
+     "id": 202,
+     "topic": "No recent long-lived habitable states on Venus due to spin–climate interaction",
+     "why": "trending now on Google News Science",
+     "angle": "",
+     "source": "Google News Science",
+     "traffic": "",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5TUlJKZnlYYjFmZzhTd01xWGY4YktsMHNVM0xodlZSSFRJZ2U3TVRpWGw5em9GbzNGVk05OWNNQ3A2bzVFLU9MejlOOVNvVm5oTnlucU5rNm1BeWI4dkZZ?oc=5"
     },
     {
-      "id": 4,
-      "topic": "Human Cells Tuning Like Radios",
-      "why": "Researchers discovered that human cells communicate by tuning into specific biophysical frequency signals.",
-      "angle": "Explain the mind-blowing cellular mechanism where your body's stress and signal response operates similar to radio receivers.",
-      "source": "Google News SCIENCE",
-      "source_title": "Human Cells Tune Into Signals Like Radios, Scientists Discover - ScienceAlert",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWGZxZDAybWp6cGVxNEpXelBVbjBfY3RBNXUxUERkRVBwR3FRdk5TNTZTNjl2SXJObVFicU1OQkVuU0pZR2EwWFFEYjNZVjNuNnJvNkdod3daUFRfaVd1amI1REpkTTV0TmhqRTRjSEdoZDdNM3dmTXBsenZ3bzdtUU40NmNFMjBmOFotV0N0ZDdGbkd6?oc=5"
+     "id": 203,
+     "topic": "The Mars Odyssey Orbiter Mission Ends While Perseverance Returns To Science",
+     "why": "trending now on Google News Science",
+     "angle": "",
+     "source": "Google News Science",
+     "traffic": "",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNRTY0VTVmYjRYQlB3eXZZWUl4dUNEZnd5TzhiMDlCUTI4VEdBOG5fY1dhYkJWanF4aUk1bXd3c3VrYU1fNF9JY0ZzZjMtMXpjT2dzekFCdGhvUzI5eFF1ODhXMF9odlRCekRXLWR4Y1NZamJacm9ZVXdEXzEtY3R6LVJCNHhXMkRIdUJ6V0xBX3QxSFNxVnZicGhJb0hLa09YV29qTjdvdDEwTDY5?oc=5"
     },
     {
-      "id": 5,
-      "topic": "Sampling Earth's Quasi-Moon",
-      "why": "Spacecraft Tianwen-2 successfully initiated a mission to collect samples from Kamoʻoalewa, a mini quasi-moon orbiting Earth.",
-      "angle": "Examine Earth's secret cosmic companion and how sampling a quasi-moon could reveal the origin of the Moon itself.",
-      "source": "Google News SCIENCE",
-      "source_title": "China’s Tianwen-2 scoops up sample from Earth’s ‘quasi-moon’ - CNN",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZG03THVxak9obHhjTmE5WXlhakhZS1NrQ2dwMEJpS1FoNmZyMURqeEk1Y01ObDlZa2hxVmtFQTNGa2JtNnUzMTRRNWlnVVBPU2dsQVpwUlFpR1NjUThYekxlY1JCQ2VNeUEzRnR2YUcxSHgxN05hYU5uaUZ3bG1yUg?oc=5"
+     "id": 204,
+     "topic": "Mistakenly Labeled Velociraptor Represents Whole New Genus",
+     "why": "trending now on Google News Science",
+     "angle": "",
+     "source": "Google News Science",
+     "traffic": "",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQekNzWnBPQUkwM1dKR3NsdjNQYzVUcnV6bXFQdkFzZG1uaUtieUktNDVRSXlCN095Y1V6R3NsbkxONVo2SGZub2FFTE9hbEh2b0dGdDJSQTBQY2xXSDJPT3JodENFRDMwTmhISC1yT2h2bFVrN1NDSExYWTYyOGgwRmswNWJsMTZwZVloc3RRZVFwRTVSbDJtQXRELWVwWEkz?oc=5"
     },
     {
-      "id": 6,
-      "topic": "Deep-Sea Anglerfish Feeding Mechanics",
-      "why": "Rare footage captured an abyssal anglerfish utilizing its expandable jaw mechanism to consume prey underwater.",
-      "angle": "Discover the incredible physical adaptations deep-sea predators rely on to survive under immense pressure in pitch-black waters.",
-      "source": "Google News SCIENCE",
-      "source_title": "Captured deep-sea anglerfish slurps down prey with massive jaws in a 39-degree tank - Yahoo",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPUVpfY0FSdkVLWV81bE52ekVoRHRPaVNEWkZzcEFVODVQLUpMZFNXNFZkTHRtUk1GTTRodFN3bXlSYlJ2Q1B2cDhqNnkySnZVQ21TWmx4UUE5bmxBaHFRelF1SHc5NnY1UUtwZ002RzkzX3ZZTzVtdm9haE1ZODBWdHJWZE5vdm10MXhmV3VZRUFzTEtfY3dEZWZn?oc=5"
+     "id": 205,
+     "topic": "Using Claude to find a new dwarf planet candidate in public telescope data",
+     "why": "trending now on Google News Science",
+     "angle": "",
+     "source": "Google News Science",
+     "traffic": "",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE00T3NmSHpsdzdIQzRzQWF5eml0bDAtdU1ETzI2YWluM0thcWE2QWFyUE01cmZablJLQkR0cE5BRmJ1SkFVSjRuMDlsVnhIQXVMZ0gxbkJqOXVpeHZtZno5R2hoZWFGRVJuRnFhRkN2XzMtczZNMXhSU0VtYl80UQ?oc=5"
     }
-  ]
+   ]
+  }
+ ]
 }
