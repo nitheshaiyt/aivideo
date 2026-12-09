@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "The Ominous Chamaeleon I Dark Cloud (noirlab2519a).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Ominous_Chamaeleon_I_Dark_Cloud_(noirlab2519a).jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "CTIO/NOIRLab/DOE/NSF/AURA Image Processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), M. Zamani &amp; D.",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "dark cloud",
+  "slug": "dark-cloud",
+  "style": "card",
+  "file": "dark-cloud.card.webp",
+  "aliases": [],
+  "created": "2026-12-09",
+  "size": [
+    512,
+    384
+  ]
+}
