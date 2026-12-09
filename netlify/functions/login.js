@@ -8,7 +8,10 @@ exports.handler = async (event) => {
   if (!sameOrigin(event)) return json(403, { error: "Bad origin" });
   if (!process.env.ADMIN_PASSWORD) return json(500, { error: "Set ADMIN_PASSWORD in Netlify env vars" });
   let pw = "";
-  try { pw = String(JSON.parse(event.body || "{}").password || ""); } catch { /* empty */ }
+  try {   // fix-8: Netlify may hand the body over base64-encoded
+    const raw = event.isBase64Encoded ? Buffer.from(event.body || "", "base64").toString("utf8") : (event.body || "{}");
+    pw = String(JSON.parse(raw || "{}").password || "");
+  } catch { /* empty */ }
   if (!checkPassword(pw)) {
     await new Promise((r) => setTimeout(r, 800)); // slow down guessing
     return json(401, { error: "Wrong password" });

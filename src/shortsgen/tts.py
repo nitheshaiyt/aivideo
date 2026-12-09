@@ -70,7 +70,7 @@ FALLBACK_VOICES = {
 # Probed 2026-11-30: en-US-AndrewMultilingualNeural returns NO audio for any rate < 0 or pitch < 0 (consistently),
 # while Brian/Ava Multilingual accept every prosody. Such voices are learned at run time (_NO_PROSODY) and seeded here.
 _NO_PROSODY: set[str] = {"en-US-AndrewMultilingualNeural"}
-_FEMALE = ("Ava", "Emma", "Jenny", "Aria", "Sonia", "Michelle", "Ana", "Libby", "Natasha", "Neerja")
+_FEMALE = ("Ava", "Emma", "Jenny", "Aria", "Sonia", "Michelle", "Ana", "Libby", "Natasha", "Neerja", "Sobhana")
 _DEAD: set[str] = set()          # voices that failed every try this run -> skip straight to a fallback next time
 # fix-6: ONE narrator voice per video. Once a voice has been chosen for the video (_LOCK), no other edge voice is
 # tried; if the locked voice cannot produce a line even after retries, the line is marked failed and the caller
@@ -127,6 +127,8 @@ def _to_mp3(wav: Path, out_mp3: Path) -> None:
 
 def _piper(text: str, out_mp3: Path, voice: str, rate: str) -> str:
     import wave
+    if voice.startswith("ml-"):
+        raise RuntimeError("no offline Piper voice for Malayalam")
     from piper import PiperVoice
     gender = "female" if any(n in voice for n in _FEMALE) else "male"
     name = os.getenv("PIPER_VOICE_" + gender.upper()) or PIPER_VOICES[gender]
@@ -153,6 +155,8 @@ def _espeak(text: str, out_mp3: Path, voice: str, rate: str) -> str:
     if not exe:
         raise RuntimeError("espeak-ng not installed")
     v = "en-us+f3" if any(n in voice for n in _FEMALE) else "en-us+m3"
+    if voice.startswith("ml-"):
+        v = "ml+f3" if any(n in voice for n in _FEMALE) else "ml"
     wav = out_mp3.with_suffix(".espeak.wav")
     subprocess.run([exe, "-v", v, "-s", str(int(165 * _rate_factor(rate))), "-w", str(wav), text], check=True,
                    capture_output=True)
@@ -172,7 +176,7 @@ def offline_synthesize(text: str, out_mp3: Path, voice: str, rate: str = "+0%") 
                 raise RuntimeError("empty audio")
             dur = ffprobe_duration(out_mp3)
             try:
-                words = _whisper_words(out_mp3)
+                words = [] if voice.startswith("ml-") else _whisper_words(out_mp3)   # whisper base.en: English only
             except Exception as e:
                 log.warning("whisper timings failed (%s); spreading words evenly", e)
                 words = []
@@ -201,6 +205,9 @@ def locked_voice() -> str | None:
 
 
 def voice_chain(voice: str) -> list[str]:
+    if voice.startswith("ml-"):                # fix-8 Malayalam: only Malayalam voices, never an English fallback
+        other = "ml-IN-SobhanaNeural" if "Midhun" in voice else "ml-IN-MidhunNeural"
+        return [v for v in (voice, other) if v not in _DEAD] or [voice, other]
     env = [v.strip() for v in os.getenv("TTS_FALLBACK_VOICES", "").split(",") if v.strip()]
     gender = "female" if any(n in voice for n in _FEMALE) else "male"
     chain = [voice] + env + FALLBACK_VOICES[gender]
@@ -263,9 +270,13 @@ def synthesize(text: str, out_mp3: Path, voice: str, rate: str = "+0%", pitch: s
                 if (r, p) != (rate, pitch):
                     words = _stretch(out_mp3, words, rate)      # keep the requested pace without SSML prosody
                 dur = ffprobe_duration(out_mp3)
-                if not words:
+                if not words and not v.startswith("ml-"):
                     log.warning("No word boundaries from edge-tts; using faster-whisper for timings")
                     words = _whisper_words(out_mp3)
+                if not words:                     # spread the words evenly (Malayalam / no timings at all)
+                    toks = text.split()
+                    step = dur / max(1, len(toks))
+                    words = [{"word": w, "start": i * step, "end": (i + 1) * step} for i, w in enumerate(toks)]
                 if v != voice:
                     log.warning("TTS used fallback voice %s (wanted %s)", v, voice)
                 return {"path": str(out_mp3), "duration": dur, "words": words, "voice": v}

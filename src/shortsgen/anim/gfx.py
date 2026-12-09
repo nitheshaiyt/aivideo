@@ -72,12 +72,15 @@ def baseline_for_center(font: skia.Font, cy: float) -> float:
 
 
 def measure(font, s: str) -> float:
+    """Text width; Malayalam (complex script) is measured shaped, as gfx.text draws it."""
+    if needs_shaping(s):
+        return shaped_width(s, font.getSize() * 0.82)
     return font.measureText(s)
 
 
 def fit_size(theme, kind: str, s: str, max_w: float, size: float, min_size: float = 18) -> float:
     f = theme.font(kind, size)
-    w = f.measureText(s)
+    w = measure(f, s)
     if w <= max_w:
         return size
     return max(min_size, size * max_w / max(1, w))
@@ -87,7 +90,7 @@ def wrap(font, s: str, max_w: float, max_lines: int = 4) -> list[str]:
     words, lines, cur = s.split(), [], ""
     for w in words:
         trial = f"{cur} {w}".strip()
-        if cur and font.measureText(trial) > max_w:
+        if cur and measure(font, trial) > max_w:
             lines.append(cur)
             cur = w
         else:
@@ -105,11 +108,89 @@ def fit_lines(make_font, s: str, max_w: float, max_lines: int, size: float, min_
     Returns (font, lines, size)."""
     f = make_font(size)
     lines = wrap(f, s, max_w, 99)
-    while (len(lines) > max_lines or any(f.measureText(ln) > max_w for ln in lines)) and size * step >= min_size:
+    while (len(lines) > max_lines or any(measure(f, ln) > max_w for ln in lines)) and size * step >= min_size:
         size *= step
         f = make_font(size)
         lines = wrap(f, s, max_w, 99)
     return f, wrap(f, s, max_w, max_lines), size
+
+
+# ----------------------------------------------------------------------------- fix-8: complex-script text
+# skia's drawString does no shaping, so Malayalam conjuncts (ക്ഷ, ശ്രീ, ...) would break. Such text goes through
+# SkParagraph (HarfBuzz shaping + ICU) with the bundled Noto Sans Malayalam font.
+ML_FAMILY = "Noto Sans Malayalam"
+LATIN_FALLBACK = ("Poppins", "Anton")
+import re as _re
+_SHAPE_RE = _re.compile("[\u0D00-\u0D7F\u0900-\u0DFF]")
+_FC = {}
+
+
+def needs_shaping(s: str) -> bool:
+    return bool(_SHAPE_RE.search(s or ""))
+
+
+def _collection():
+    if "fc" not in _FC:
+        from ..config import FONTS_DIR
+        tl = skia.textlayout
+        prov = tl.TypefaceFontProvider()
+        for f in sorted(FONTS_DIR.glob("*.ttf")):
+            tf = skia.Typeface.MakeFromFile(str(f))
+            if tf is not None:
+                prov.registerTypeface(tf)
+        fc = tl.FontCollection()
+        fc.setDefaultFontManager(prov)
+        _FC["fc"], _FC["u"] = fc, skia.Unicodes.ICU.Make()
+    return _FC["fc"], _FC["u"]
+
+
+def paragraph(s: str, size: float, paint: skia.Paint, family: str = "Noto Sans Malayalam", bold: bool = True,
+              width: float = 100000.0, align: str = "left", fallback_family: str | None = None):
+    tl = skia.textlayout
+    fc, uni = _collection()
+    ts = tl.TextStyle()
+    ts.setFontSize(size)
+    fams = [family] + ([fallback_family] if fallback_family else [])
+    if family == ML_FAMILY:                          # fix-8b: Noto Sans Malayalam has NO Latin letters (tofu boxes) -
+        fams += [f for f in LATIN_FALLBACK if f not in fams]   # Latin names / licences fall back to Poppins / Anton
+    ts.setFontFamilies(fams)
+    ts.setFontStyle(skia.FontStyle.Bold() if bold else skia.FontStyle.Normal())
+    ts.setForegroundPaint(paint)
+    ps = tl.ParagraphStyle()
+    ps.setTextStyle(ts)
+    ps.setTextAlign({"center": tl.TextAlign.kCenter, "right": tl.TextAlign.kRight}.get(align, tl.TextAlign.kLeft))
+    b = tl.ParagraphBuilder(ps, fc, uni)
+    b.pushStyle(ts)
+    b.addText(s)
+    p = b.Build()
+    p.layout(width)
+    return p
+
+
+def shaped_width(s: str, size: float, family: str = "Noto Sans Malayalam") -> float:
+    return paragraph(s, size, skia.Paint(), family).LongestLine
+
+
+def _shaped_text(canvas, theme, s, x, y, font, fill, align, stroke, stroke_w, glow, glow_color, shadow):
+    size = font.getSize() * 0.82                      # Malayalam glyphs are taller than Latin display fonts
+    col = lambda c: c if isinstance(c, int) else theme.color(c)
+    probe = paragraph(s, size, skia.Paint())
+    w, h = probe.LongestLine, probe.Height
+    bx = x - w / 2 if align == "center" else (x - w if align == "right" else x)
+    by = y - h / 2
+    layers = []
+    if shadow:
+        layers.append((skia.Paint(**AA, Color=theme.color(theme.stroke.get("shadow_color", "#00000040"))), shadow))
+    if glow:
+        layers.append((skia.Paint(**AA, Color=col(glow_color or "primary"),
+                                  MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, glow)), 0))
+    if stroke is not None and stroke_w > 0:
+        layers.append((skia.Paint(**AA, Color=col(stroke), Style=skia.Paint.kStroke_Style, StrokeWidth=stroke_w,
+                                  StrokeJoin=skia.Paint.kRound_Join), 0))
+    layers.append((skia.Paint(**AA, Color=col(fill if fill is not None else "text")), 0))
+    for paint, dy in layers:
+        paragraph(s, size, paint).paint(canvas, bx, by + dy)
+    return w
 
 
 def text(canvas, theme, s: str, x: float, y: float, font: skia.Font, fill=None, align: str = "center",
@@ -117,7 +198,9 @@ def text(canvas, theme, s: str, x: float, y: float, font: skia.Font, fill=None, 
     """Draw text vertically centred on y. fill/stroke are theme colour refs or skia colours."""
     if not s:
         return
-    w = font.measureText(s)
+    if needs_shaping(s):
+        return _shaped_text(canvas, theme, s, x, y, font, fill, align, stroke, stroke_w, glow, glow_color, shadow)
+    w = measure(font, s)
     bx = x - w / 2 if align == "center" else (x - w if align == "right" else x)
     by = baseline_for_center(font, y)
     col = lambda c: c if isinstance(c, int) else theme.color(c)

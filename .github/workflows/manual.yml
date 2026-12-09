@@ -31,6 +31,9 @@ on:
       links:
         description: "Optional source links (articles, posts, YouTube videos) - one per line; the script is written from them"
         default: ""
+      options:
+        description: 'fix-8 JSON: {"language":"en|ml","captions":"ml|en","voice":"male|female","script":"data/scripts/<id>.txt"} - the script itself is committed by the dashboard (inputs are size-limited)'
+        default: ""
       post:
         description: "direct = render + post now; verify = render, send to Telegram, wait for Approve & post"
         type: choice
@@ -81,6 +84,7 @@ jobs:
       IN_FORMAT: ${{ inputs.video_format }}
       IN_POST: ${{ inputs.post }}
       IN_LINKS: ${{ inputs.links }}
+      IN_OPTIONS: ${{ inputs.options }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
@@ -94,6 +98,7 @@ jobs:
           [ -n "$IN_SECONDS" ] && args+=(--seconds "$IN_SECONDS")
           [ -n "$IN_STYLE" ] && args+=(--theme "$IN_STYLE")
           [ -n "$IN_FORMAT" ] && args+=(--format "$IN_FORMAT")
+          [ -n "$IN_OPTIONS" ] && args+=(--options "$IN_OPTIONS")
           python generate.py "${args[@]}"
       - name: Upload video as artifact (3 days, then auto-deleted)
         if: always()
@@ -112,4 +117,4 @@ jobs:
         if: always()
         run: |
           find assets/library -type f -size +400k -print -delete 2>/dev/null || true
-          python scripts/commit_data.py "chore(data): manual video [skip ci]" data/history data/schedule data/quota data/analytics data/store data/control data/previews assets/library config/calendar.json
+          python scripts/commit_data.py "chore(data): manual video [skip ci]" data/history data/schedule data/quota data/analytics data/store data/control data/previews data/scripts assets/library config/calendar.json

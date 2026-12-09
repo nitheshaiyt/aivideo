@@ -48,9 +48,22 @@
     <section id="manual" class="card">
       <h2>Manual trigger</h2>
       <form id="manualForm">
+        <div class="seg lang-seg" role="radiogroup" aria-label="Video language">
+          <label><input type="radio" name="lang" value="en" checked> 🇬🇧 English video</label>
+          <label><input type="radio" name="lang" value="ml"> 🌴 മലയാളം Malayalam video</label>
+        </div>
         <div class="seg" role="radiogroup">
           <label><input type="radio" name="format" value="short" checked> Short (9:16)</label>
           <label><input type="radio" name="format" value="long"> Long (16:9)</label>
+        </div>
+        <div id="mlOptions" class="row ml-box" hidden>
+          <label>Malayalam voice
+            <select id="mVoice"><option value="male">Midhun (male)</option><option value="female">Sobhana (female)</option></select></label>
+          <label>Captions
+            <select id="mCaptions"><option value="ml">Malayalam (exactly the narration)</option><option value="en">English translation</option></select></label>
+          <p class="muted"><small>Fluent Malayalam narration (one voice for the whole video). Without a script the
+            app writes the Malayalam itself and checks it for broken spelling; title, description and thumbnail are
+            Malayalam / bilingual and the video is marked as Malayalam on YouTube. All on-screen writing is Malayalam (English captions are the only exception), the channel tag reads "NidhiVerse Simplified Malayalam", and the video ends with one Malayalam follow + comment call to action (no YouTube/Facebook subscribe cards).</small></p>
         </div>
         <div class="row">
           <label>Niche
@@ -64,6 +77,8 @@
           <label id="mCustomWrap" hidden>Niche <input id="mCustom" maxlength="120" placeholder="e.g. Deep sea creatures"></label>
         </div>
         <label>Topic (optional) <input id="mTopic" maxlength="200" placeholder="Empty = AI picks a unique, catchy topic"></label>
+        <label>Your script (optional) <small class="muted" id="mScriptCount"></small>
+          <textarea id="mScript" rows="5" maxlength="20000" placeholder="Paste your own narration - a fact script, a story, anything. If given it is used exactly as written (light clean-up only): split into scenes, and the title, visuals and thumbnail are made from it. Empty = the app writes the script."></textarea></label>
         <label>Source links (optional, up to 5) <textarea id="mLinks" rows="3" maxlength="2000" placeholder="One link per line: article, news, Reddit/X post or YouTube video about the topic. The script is written from these sources."></textarea></label>
         <div class="row">
           <label>Length <input id="mSeconds" type="number" min="10" max="3600" placeholder="Any length, 10 s - 60 min (empty = default)"></label>
@@ -98,7 +113,8 @@
 
     <!-- ======================= TRENDING RADAR (fix-7) ======================= -->
     <section id="trending" class="card">
-      <h2>Trending <small class="muted" id="trendingAt"></small> <button type="button" class="ghost small" id="refreshTrending">↻</button></h2>
+      <h2>Trending <small class="muted" id="trendingAt"></small> <button type="button" class="ghost small" id="refreshTrending">↻</button>
+        <button type="button" class="small" id="shuffleTrending" title="A fresh, different set of trending topics (no repeats)">🔀 Shuffle</button></h2>
       <p class="muted"><small>Daily radar (Google Trends, Wikipedia, Google News, YouTube most-popular) filtered for the channel niche.
         Pick a style / length below if you like, then press <b>Short</b> or <b>Long</b>: the video is made about exactly that topic
         (topic locked) and comes to you for approval before posting.</small></p>

@@ -49,7 +49,25 @@ def main() -> int:
     ap.add_argument("--links", default="", help="manual: one or more source links (articles/posts/videos), separated by "
                                                 "spaces, commas or new lines - the script is written from them")
     ap.add_argument("--theme", help="flat-cartoon | neon-space | vintage-history | auto | ai-cartoon (manual only)")
+    # fix-8: own script + Malayalam mode
+    ap.add_argument("--script-file", help="narrate this script as given (text file; e.g. data/scripts/<id>.txt)")
+    ap.add_argument("--language", choices=["en", "ml"], help="video language (ml = Malayalam)")
+    ap.add_argument("--captions", choices=["ml", "en"], help="Malayalam videos: ml = Malayalam captions, en = English")
+    ap.add_argument("--voice", help="Malayalam voice: male (ml-IN-MidhunNeural) | female (ml-IN-SobhanaNeural)")
+    ap.add_argument("--options", default="", help="JSON from the dashboard: {language, captions, voice, script}")
     args = ap.parse_args()
+    opts = {}
+    raw_opts = args.options or os.getenv("IN_OPTIONS", "")
+    if raw_opts.strip():
+        try:
+            opts = json.loads(raw_opts)
+        except ValueError:
+            print(f"ignoring malformed --options: {raw_opts[:120]!r}", file=sys.stderr)
+    from shortsgen.userscript import load as load_script
+    user_script = load_script(args.script_file or opts.get("script") or None)
+    language = args.language or opts.get("language") or None
+    captions = args.captions or opts.get("captions") or None
+    voice = args.voice or opts.get("voice") or None
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s", datefmt="%H:%M:%S")
     if args.mock:
@@ -64,14 +82,16 @@ def main() -> int:
         from shortsgen.sources import parse_links
         summary = runner.manual(args.mode, args.niche, args.topic, args.theme, args.format, args.seconds,
                                 args.post if upload else "none", trend=args.trend,
-                                links=parse_links(args.links or os.getenv("IN_LINKS", "")))
+                                links=parse_links(args.links or os.getenv("IN_LINKS", "")),
+                                user_script=user_script, language=language, captions=captions, voice=voice)
     else:
         summary = pipeline.run(mode=args.mode, niche_override=args.niche, topic=args.topic, upload=upload,
                                record_history=record, out=args.out, max_sections=args.max_sections, sfx=args.sfx,
                                music=args.music, keep_temp=not args.clean, visual_mode=args.visual_mode, theme=args.theme,
                                fmt=args.format, seconds=args.seconds, post=args.post if upload else "none",
                                publish_at=args.publish_at, series=args.series, part=args.part,
-                               make_clips=False if args.no_clips else None)
+                               make_clips=False if args.no_clips else None, user_script=user_script,
+                               language=language, captions=captions, voice=voice)
     print(json.dumps({k: v for k, v in summary.items() if k != "metadata"}, indent=2, default=str))
     errors = [k for k in (summary.get("uploads") or {}) if k.endswith("_error")]
     return 1 if errors else 0

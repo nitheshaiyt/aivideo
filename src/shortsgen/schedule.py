@@ -97,6 +97,16 @@ def next_slot(mode: str, settings: dict, now: datetime | None = None, horizon_h:
             if (day.weekday() in c["long_days"] and now + lead <= at <= now + timedelta(hours=horizon_h)
                     and not slot_done({"date": day.isoformat(), "slot": "long"})):
                 return {"date": day.isoformat(), "slot": "long", "publish_at": at.isoformat()}
+        # fix-8: a late cron run (GitHub delays scheduled runs, sometimes by hours) must not silently drop the long
+        # video of the day: until the catch-up deadline it still renders and publishes as soon as it is uploaded.
+        day = now.date()
+        deadline = datetime.combine(day, _t(str(c.get("long_catchup_until", "23:00"))), IST)
+        base = datetime.combine(day, _t(c["long_time"]), IST)
+        if (day.weekday() in c["long_days"] and base - lead < now <= deadline
+                and not slot_done({"date": day.isoformat(), "slot": "long"})):
+            log.warning("Long slot %s is late (now %s IST) - catching up, publishing on upload", day, now.strftime("%H:%M"))
+            return {"date": day.isoformat(), "slot": "long", "publish_at": (now + lead).replace(second=0, microsecond=0).isoformat(),
+                    "late": True}
         return None
     for d in range(0, 2):
         day = (now + timedelta(days=d)).date()

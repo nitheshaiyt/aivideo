@@ -6,13 +6,15 @@ name: Scheduled long video
 on:
   schedule:
     - cron: "30 11 * * *"   # 17:00 IST daily; the gate lets it run only on long-video days
+    - cron: "50 13 * * *"   # 19:20 IST backup (fix-8): if the 17:00 run was delayed/dropped by GitHub, catch up;
+                            # if the long video is already done the gate stops in seconds (~1 billed min)
   workflow_dispatch: {}
 
 permissions:
   contents: write
 
 concurrency:
-  group: long-${{ github.run_id }}
+  group: long-video          # fix-8: the backup run waits for a running one, then sees the slot done
   cancel-in-progress: false
 
 jobs:

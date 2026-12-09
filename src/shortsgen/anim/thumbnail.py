@@ -64,14 +64,18 @@ def draw_poster(c: skia.Canvas, th: Theme, icons: IconBank, W: int, H: int, titl
         stroke = skia.Paint(**AA, Style=skia.Paint.kStroke_Style, StrokeWidth=fs * 0.2, Color=th.color("ink"),
                             StrokeJoin=skia.Paint.kRound_Join)
         fill = th.color("accent") if i == len(lines) - 1 else skia.ColorWHITE
-        xx = x0 - f.measureText(line) / 2 if align == "center" else x0
+        if gfx.needs_shaping(line):                    # fix-8: Malayalam title, HarfBuzz-shaped
+            gfx.text(c, th, line, x0, y, f, fill=fill, align=align, stroke=th.color("ink"), stroke_w=fs * 0.2,
+                     shadow=fs * 0.07)
+            continue
+        xx = x0 - gfx.measure(f, line) / 2 if align == "center" else x0
         base = gfx.baseline_for_center(f, y)
         c.drawString(line, xx + fs * 0.05, base + fs * 0.07, f, skia.Paint(**AA, Color=skia.Color(0, 0, 0, 120)))
         c.drawString(line, xx, base, f, stroke)
         c.drawString(line, xx, base, f, skia.Paint(**AA, Color=fill))
     if badge:   # e.g. "PART 2", "QUIZ", "TOP 5"
         bf = th.font("title", 64 * u)
-        bw = bf.measureText(badge) + 60 * u
+        bw = gfx.measure(bf, badge) + 60 * u
         bx, by = (W - bw - 40 * u, 40 * u) if not port else (W / 2 - bw / 2, H * 0.08)
         gfx.card(c, th, skia.Rect.MakeXYWH(bx, by, bw, 100 * u), fill="primary", radius=26, u=u)
         gfx.text(c, th, badge, bx + bw / 2, by + 50 * u, bf, fill="text_on_primary")
@@ -168,6 +172,8 @@ def draw_cta(c: skia.Canvas, th: Theme, W: int, H: int, t: float, dur: float = 4
     Icons are original vector drawings in the platforms' colours (no logo image files)."""
     if t < 0 or t > dur:
         return
+    if (cfg or {}).get("lang") == "ml":                 # fix-8 (t183u): Malayalam-only CTA, no platform buttons
+        return draw_cta_ml(c, th, W, H, t, dur, (cfg or {}).get("ml_lines"))
     k = {**CTA_DEFAULTS, **(cfg or {})}
     if subscribed_label:
         k["youtube_done"] = subscribed_label
@@ -204,7 +210,7 @@ def draw_cta(c: skia.Canvas, th: Theme, W: int, H: int, t: float, dur: float = 4
     c.drawRRect(card, skia.Paint(**AA, Style=skia.Paint.kStroke_Style, StrokeWidth=7 * u, Color=th.color("accent")))
     # headline with a ringing bell
     hf = th.font("title", (64 if port else 52) * u)
-    hw = hf.measureText(k["headline"])
+    hw = gfx.measure(hf, k["headline"])
     ring_t = t - tap1
     ang = math.sin(ring_t * 26) * 24 * math.exp(-ring_t * 2.2) if ring_t > 0 else math.sin(t * 9) * 6
     bx = cx - hw / 2 - 52 * u
@@ -249,7 +255,7 @@ def draw_cta(c: skia.Canvas, th: Theme, W: int, H: int, t: float, dur: float = 4
         lf = th.font("title", fs)
         gfx.text(c, th, label, tx - (22 * u if done else 0), 0, lf, fill="#FFFFFF")
         if done:
-            _check(c, tx + lf.measureText(label) / 2 + 12 * u, 0, bh * 0.28)
+            _check(c, tx + gfx.measure(lf, label) / 2 + 12 * u, 0, bh * 0.28)
         c.restore()
         qq = t - tp
         if 0 < qq < 0.6:                                   # confetti burst on tap
@@ -269,6 +275,70 @@ def draw_cta(c: skia.Canvas, th: Theme, W: int, H: int, t: float, dur: float = 4
         hy = btn[0][1] + (btn[1][1] - btn[0][1]) * p + bh * 0.42 + 60 * u * (1 - clamp((t - 0.7) / 0.35)) + bob
         press = max(math.exp(-((t - tap1) / 0.09) ** 2), math.exp(-((t - tap2) / 0.09) ** 2))
         _hand(c, hx, hy, (150 if port else 120) * u, press)
+    c.restore()
+
+
+def _bubble(c, x, y, s, col):
+    """Speech bubble with three dots (comments) - original vector drawing."""
+    rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - s, y - s * 0.72, s * 2, s * 1.44), s * 0.5, s * 0.5)
+    c.drawRRect(rr, skia.Paint(**AA, Color=col))
+    tail = skia.Path(); tail.moveTo(x - s * 0.45, y + s * 0.6); tail.lineTo(x - s * 0.75, y + s * 1.05)
+    tail.lineTo(x - s * 0.05, y + s * 0.66); tail.close()
+    c.drawPath(tail, skia.Paint(**AA, Color=col))
+    for i in (-1, 0, 1):
+        c.drawCircle(x + i * s * 0.48, y, s * 0.15, skia.Paint(**AA, Color=skia.ColorWHITE))
+
+
+def draw_cta_ml(c: skia.Canvas, th: Theme, W: int, H: int, t: float, dur: float, lines=None) -> None:
+    """Malayalam end card: 'follow for more + share your thoughts in the comments' in Malayalam (HarfBuzz-shaped),
+    a ringing bell and a comment bubble. No YouTube/Facebook buttons or English words."""
+    from ..language import ML_CTA_LINES
+    lines = [x for x in (lines or ML_CTA_LINES) if x][:2]
+    u = min(W, H) / 1080
+    port = H > W
+    out = clamp((dur - t) / 0.4)
+    pop = easeOutBack(clamp(t / 0.55), 2.2) * (0.7 + 0.3 * out)
+    alpha = clamp(t / 0.2) * out
+    bob = math.sin(t * 3.0) * 5 * u * clamp((t - 0.6) / 0.4)
+    cw = W * (0.88 if port else 0.66)
+    fs0 = (92 if port else 60) * u
+    mk = lambda z: th.font("title", z)
+    fitted = [gfx.fit_lines(mk, ln, cw - 100 * u, 2 if port else 1, fs0, 30 * u) for ln in lines]
+    fs = min(f[2] for f in fitted) if fitted else fs0
+    rows = [(i, r) for i, ln in enumerate(lines) for r in gfx.wrap(mk(fs), ln, cw - 100 * u, 2 if port else 1)]
+    lh = fs * 1.5
+    icon = (84 if port else 64) * u
+    ch = 70 * u + icon + 30 * u + lh * len(rows) + 50 * u + 18 * u * (len(lines) - 1)
+    cx = W / 2
+    cy = H * 0.60 if port else H * 0.04 + ch / 2
+    c.saveLayerAlpha(None, int(255 * alpha))
+    c.save(); c.translate(cx, cy + bob); c.scale(pop, pop); c.translate(-cx, -cy)
+    card = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(cx - cw / 2, cy - ch / 2, cw, ch), 44 * u, 44 * u)
+    c.drawRRect(card.makeOffset(0, 14 * u), skia.Paint(**AA, Color=skia.Color(0, 0, 0, 90)))
+    c.drawRRect(card, skia.Paint(**AA, Color=skia.Color(255, 255, 255, 246)))
+    c.drawRRect(card, skia.Paint(**AA, Style=skia.Paint.kStroke_Style, StrokeWidth=7 * u, Color=th.color("accent")))
+    iy = cy - ch / 2 + 70 * u + icon / 2 - 20 * u
+    ring = clamp(1 - (t - 0.9) / 1.2) if t > 0.9 else 0
+    ang = math.sin((t - 0.9) * 26) * 22 * math.exp(-(t - 0.9) * 2.2) if t > 0.9 else 0
+    c.save(); c.translate(cx - icon * 0.9, iy); c.rotate(ang)
+    _bell(c, 0, 0, icon * 0.5, skia.Color(255, 176, 0), ring=ring)
+    c.restore()
+    bs = 1 + 0.12 * math.exp(-((t - 1.8) / 0.12) ** 2)
+    c.save(); c.translate(cx + icon * 0.9, iy); c.scale(bs, bs)
+    _bubble(c, 0, 0, icon * 0.48, th.color("accent"))
+    c.restore()
+    y = iy + icon / 2 + 30 * u + lh / 2
+    prev = 0
+    for i, ln in rows:
+        if i != prev:
+            y += 18 * u
+            prev = i
+        e = easeOutBack(clamp((t - 0.25 - 0.25 * i) / 0.45), 2.0)
+        c.save(); c.translate(cx, y); c.scale(e, e)
+        gfx.text(c, th, ln, 0, 0, mk(fs), fill=skia.Color(25, 25, 35) if i == 0 else skia.Color(20, 90, 200))
+        c.restore()
+        y += lh
+    c.restore()
     c.restore()
 
 

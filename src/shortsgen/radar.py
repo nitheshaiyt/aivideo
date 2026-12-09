@@ -104,7 +104,7 @@ sentence), and a suggested angle. Return JSON:
     return out
 
 
-def run(send: bool = True, max_out: int = 6) -> dict:
+def run(send: bool = True, max_out: int = 6, pool: int = 12) -> dict:
     from .trends import fetch_trends
     settings = load_settings()
     niche = load_niche()
@@ -119,16 +119,32 @@ def run(send: bool = True, max_out: int = 6) -> dict:
     except Exception as e:
         log.warning("YouTube popular failed: %s", e)
     items = _dedupe(items)
-    topics = pick_topics(niche, items, max_out) if items else []
+    # fix-8: ask for a bigger curated set; the first `max_out` are today's list, the rest is the "Shuffle" pool the
+    # dashboard / Telegram "More topics" button serves from without any GitHub Actions run.
+    picks = pick_topics(niche, items, max_out + pool) if items else []
+    topics, spare = picks[:max_out], picks[max_out:]
+    for i, t in enumerate(spare):
+        t["id"] = 100 + i            # pool ids never clash with the list ids (1..max_out) or shuffle ids (200+)
+    used = {re.sub(r"\W+", " ", str(t.get("source_title") or t["topic"]).lower()).strip() for t in picks}
+    raw = [{"topic": it["title"][:120], "source": it.get("source"), "url": it.get("url") or "", "traffic": it.get("traffic") or ""}
+           for it in items if re.sub(r"\W+", " ", it["title"].lower()).strip() not in used][:40]
     day = now_ist().date().isoformat()
     data = {"date": day, "at": now_ist().isoformat(timespec="minutes"), "niche": niche["niche"],
-            "sources_checked": len(items), "topics": topics}
+            "keywords": niche_keywords(niche), "sources_checked": len(items), "topics": topics, "pool": spare, "raw": raw}
     TRENDS_DIR.mkdir(parents=True, exist_ok=True)
     save_json(TRENDS_DIR / f"{day}.json", data)
     _update_index()
     if send:
         send_telegram(data)
     return data
+
+
+def niche_keywords(niche: dict) -> list[str]:
+    """Plain words of the niche + categories - the Netlify shuffle uses them to rank fresh (non-LLM) items."""
+    stop = {"and", "the", "of", "for", "with", "facts", "fact", "about", "from", "into", "your", "that", "this", "fun"}
+    txt = " ".join([niche.get("niche") or "", niche.get("description") or ""] + list(niche.get("categories") or []))
+    words = [w for w in re.findall(r"[a-z]{4,}", txt.lower()) if w not in stop]
+    return list(dict.fromkeys(words))[:40]
 
 
 def _update_index() -> None:
@@ -162,6 +178,9 @@ def telegram_buttons(data: dict) -> dict:
         label = t["topic"][:22]
         rows.append([{"text": f"\u25B6 Short: {label}", "callback_data": f"ts:{day}:{t['id']}"},
                      {"text": f"\U0001F3AC Long: {label}", "callback_data": f"tl:{day}:{t['id']}"}])
+        rows.append([{"text": f"\U0001F334 \u0D2E\u0D32\u0D2F\u0D3E\u0D33\u0D02 Short: {t['topic'][:18]}",   # fix-8: Malayalam Short
+                      "callback_data": f"tsm:{day}:{t['id']}"}])
+    rows.append([{"text": "\U0001F500 More topics", "callback_data": "tm"}])      # fix-8: shuffle (Netlify webhook)
     return {"inline_keyboard": rows}
 
 

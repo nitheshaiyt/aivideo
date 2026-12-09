@@ -18,7 +18,7 @@ from pathlib import Path
 
 import requests
 
-from . import notify, quota, store
+from . import notify, quota, schedule, store
 from .config import DATA_DIR, IST, OUTPUT_DIR, load_json, load_settings, now_ist, save_json, wiki_headers
 from .history import load_history, load_index, record, save_history, save_index
 from .uploaders import (facebook_enabled, facebook_keepalive, facebook_source_url, instagram_enabled, mock, update_video,
@@ -99,6 +99,10 @@ def health(send: bool = True) -> dict:
             r = synthesize("Health check.", OUTPUT_DIR / "health_tts.mp3", load_settings().get("voice", "en-US-BrianMultilingualNeural"), retries=2)
             return r["duration"] > 0.3, f"{r['duration']:.1f}s"
         checks.append(_ping("Edge TTS", tts))
+    try:                                       # fix-8: were the scheduled long videos of the last 7 days made?
+        checks.append(long_schedule_check())
+    except Exception as e:
+        log.warning("long schedule check failed: %s", e)
     checks.append({"name": "YouTube quota today", "ok": quota.remaining(load_settings()) > 2000,
                    "info": f"{quota.used()} / {quota.limit(load_settings())} units used (Pacific day {quota.pacific_now():%Y-%m-%d})"})
     rep = {"at": now_ist().isoformat(timespec="seconds"), "checks": checks, "ok": all(c["ok"] for c in checks
@@ -110,6 +114,31 @@ def health(send: bool = True) -> dict:
             f"{'\u2705' if c['ok'] else '\u274C'} {notify.esc(c['name'])}: {notify.esc(c.get('info'))}" for c in checks),
             silent=rep["ok"])
     return rep
+
+
+def long_schedule_check(now: datetime | None = None, days: int = 7) -> dict:
+    """Long-video days of the last `days` days (not today) whose slot was never done (missed / failed)."""
+    from datetime import timedelta as _td
+    now = now or now_ist()
+    settings = load_settings()
+    missed, due = [], 0
+    for k in range(1, days + 1):
+        d = (now - _td(days=k)).date()
+        c = schedule.cfg(settings, datetime.combine(d, datetime.min.time(), IST).replace(hour=12))
+        if d.weekday() not in c["long_days"]:
+            continue
+        due += 1
+        if not schedule.slot_done({"date": d.isoformat(), "slot": "long"}):
+            missed.append(d.strftime("%a %d %b"))
+    try:
+        from .control import automation_enabled
+        auto = automation_enabled(now)
+    except Exception:
+        auto = True
+    info = f"{due - len(missed)}/{due} long videos made in the last {days} days"
+    if missed:
+        info += " - MISSED: " + ", ".join(missed) + ("" if auto else " (automation is OFF)")
+    return {"name": "Scheduled long videos", "ok": not missed or not auto, "info": info, "missed": missed}
 
 
 # ------------------------------------------------------------------ stats + best times

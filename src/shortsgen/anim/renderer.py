@@ -55,6 +55,7 @@ class FrameDrawer:
             [skia.Point(0, 0), skia.Point(self.W * 0.3, self.H)], [self.th.color("bg_top"), self.th.color("bg_bottom")]))
         self.u = min(self.W, self.H) / 1080
         self.wseed = job.get("seed", 7)
+        self._init_motes(job)
         # animated Subscribe/Follow call-to-action windows [(start, dur)], and an optional thumbnail-style poster
         self.cta = [tuple(x) for x in job.get("cta", [])]
         self.cta_cfg = job.get("cta_cfg") or {}
@@ -66,6 +67,46 @@ class FrameDrawer:
         if job.get("poster") and job.get("f0", 0) < int((self.poster_hold + 0.3) * self.fps):
             from .thumbnail import poster_image
             self.poster = poster_image(self.th, self.icons, self.W, self.H, **job["poster"])
+
+    # ------------------------------------------------------------------ fix-8: light particles
+    def _init_motes(self, job):
+        """Soft floating light motes (bokeh dust) in 3 depth layers: they drift slowly, twinkle and move with the camera
+        at different speeds (parallax). ~20 sprite blits per frame (< 1 ms)."""
+        acfg = self.th.d.get("particles", {})
+        self.motes = []
+        if not acfg.get("enabled", job.get("particles", True)) or self.th.name in ("stickman",):
+            return
+        col = self.th.rgba(acfg.get("color", "#FFF6D8" if self.th.name != "neon-space" else "#7FF6FF"))
+        px = 96
+        surf = skia.Surface(px, px)
+        cc = surf.getCanvas()
+        cc.clear(skia.ColorTRANSPARENT)
+        cc.drawCircle(px / 2, px / 2, px / 2, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeRadial(
+            skia.Point(px / 2, px / 2), px / 2, [skia.Color(*col[:3], 255), skia.Color(*col[:3], 90), skia.Color(*col[:3], 0)],
+            [0.0, 0.25, 1.0])))
+        self.mote_img = surf.makeImageSnapshot()
+        rng = random.Random(job.get("seed", 7) * 31 + 3)
+        n = int(acfg.get("count", 16 if self.H > self.W else 22))
+        for k in range(n):
+            depth = (0.35, 0.6, 0.9)[k % 3]
+            self.motes.append(dict(x=rng.random(), y=rng.random(), r=rng.uniform(5, 15) * depth, d=depth,
+                                   vx=rng.uniform(-0.006, 0.006), vy=-rng.uniform(0.004, 0.012) * depth,
+                                   ph=rng.uniform(0, 6.28), a=rng.uniform(0.18, 0.42) * float(acfg.get("alpha", 1.0))))
+
+    def draw_motes(self, c, T, cam):
+        if not self.motes:
+            return
+        W, H, u = self.W, self.H, self.u
+        samp = skia.SamplingOptions(skia.FilterMode.kLinear)
+        p = skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kPlus if self.th.name == "neon-space" else skia.BlendMode.kSrcOver)
+        camx = (cam or {}).get("x", 0.0)
+        for m in self.motes:
+            x = ((m["x"] + m["vx"] * T) % 1.0) * W - camx * m["d"] * 0.6 + math.sin(T * 0.4 + m["ph"]) * 18 * u * m["d"]
+            y = ((m["y"] + m["vy"] * T) % 1.0) * H
+            tw = 0.65 + 0.35 * math.sin(T * 1.3 + m["ph"] * 2)
+            r = m["r"] * u * 2.2
+            p.setAlphaf(clamp(m["a"] * tw))
+            c.drawImageRect(self.mote_img, skia.Rect.MakeXYWH(x - r, y - r, r * 2, r * 2), samp, p)
 
     # ------------------------------------------------------------------ pieces
     def world(self, c, sc, T, cam):
@@ -80,11 +121,13 @@ class FrameDrawer:
                 x = ((a["x"] + T * a["sp"]) % 1.2 - 0.1) * self.W
                 y = (a["y"] + 0.03 * math.sin(T * 0.5 + a["ph"])) * self.H
                 self.icons.draw(c, a["e"], x, y, min(self.W, self.H) * a["s"], rot=T * 12 + a["ph"] * 30, alpha=0.16)
+            self.draw_motes(c, T, cam)
             return
         get_world(sc.bg, self.th, self.W, self.H, self.wseed).draw(c, T, cam)
         if sc.dim > 0:
             self.dim_paint.setAlphaf(sc.dim)
             c.drawRect(skia.Rect.MakeWH(self.W, self.H), self.dim_paint)
+        self.draw_motes(c, T, cam)
 
     def fg(self, c, sc, t, cam, dx=0.0, alpha=1.0):
         c.save()
@@ -254,7 +297,8 @@ class FrameDrawer:
 # and two neighbouring scene changes never use the same transition.
 CALM = {"whip": "whip", "slide": "whip", "zoom": "zoom", "glitch": "dissolve", "iris": "circle", "circle": "circle",
         "wipe": "wipe", "dissolve": "dissolve", "fade": "dissolve"}
-TDUR = {"match": 0.6, "dissolve": 0.55, "zoom": 0.6, "wipe": 0.6, "whip": 0.5, "circle": 0.55, "cut": 0.0}
+# fix-8: a touch longer = calmer, smoother scene changes (all eased in-out)
+TDUR = {"match": 0.7, "dissolve": 0.65, "zoom": 0.7, "wipe": 0.7, "whip": 0.55, "circle": 0.65, "cut": 0.0}
 
 
 def transition_plan(scenes, styles, world_on: bool = True) -> list[str]:
@@ -316,7 +360,8 @@ def collect_sfx(timeline: list[dict], theme: Theme, W: int, H: int, fps: int, wo
 
 def render_animation(timeline: list[dict], theme: Theme, W: int, H: int, fps: int, workdir: Path,
                      ambient: list[str] | None = None, workers: int | None = None, world: str | None = None,
-                     cta: list | None = None, poster: dict | None = None, watch_next: dict | None = None) -> Path:
+                     cta: list | None = None, poster: dict | None = None, watch_next: dict | None = None,
+                     cta_extra: dict | None = None) -> Path:
     """timeline: [{spec, start, end, frames, words (scene-local), text}] -> workdir/video_raw.mp4"""
     workdir = Path(workdir)
     segdir = workdir / "segments"
@@ -331,6 +376,7 @@ def render_animation(timeline: list[dict], theme: Theme, W: int, H: int, fps: in
         cta_cfg = {k: v for k, v in (load_settings().get("cta") or {}).items() if isinstance(v, str)}
     except Exception:
         cta_cfg = {}
+    cta_cfg.update(cta_extra or {})          # fix-8: {"lang": "ml", "ml_lines": [...]} -> the Malayalam CTA card
     jobs = []
     for k in range(nseg):
         if bounds[k + 1] <= bounds[k]:

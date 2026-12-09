@@ -899,3 +899,32 @@ field and "Add a date" picker share one aligned row; the "or every…" label sit
 ### Workflows / Actions minutes
 No new workflow or cron was added. Radar, best-time and weekly report ride on the existing Health + stats workflow
 (2 runs/day), adding only seconds per run, so the billed minutes stay the same (each job is billed rounded up to a minute).
+
+## Fix-8 (Dec 2026): your own script, designed thumbnails, real photos, Malayalam mode, Facebook 413, login race, long-video catch-up
+
+- **Your script (optional)** in the manual form: narrated exactly as written (light clean-up only: markdown, `[music]`,
+  `Narrator:` labels), split into scenes; title, visuals and thumbnail are derived from it. The text is committed to
+  `data/scripts/<id>.txt` by the Netlify function and only its path travels in the single `options` workflow input
+  (no 65 KB / 10-input dispatch limits). Old script files are pruned after 30 days.
+- **Designed thumbnails** (`anim/thumbdesign.py`): real licensed photo (Wikimedia Commons / Openverse; Pexels/Pixabay
+  only if `PEXELS_API_KEY` / `PIXABAY_API_KEY` exist) -> Pollinations fallback -> drawn world; framed photo or
+  cutout, 2-4 bold outlined words with a highlight slab, arrow or ring. 1280x720 (long) and 1080x1920 (Shorts, plus a
+  16:9 copy). The first verified topic photo of the video is used.
+- **Real photo scenes** (`anim/photos.py`, `PhotoScene`): framed card, soft shadow, Ken Burns, credit line on screen
+  and in the description when the licence needs it; cached in `assets/library`. Plain emoji are drawn as duotone
+  vector pictograms (never raw emoji).
+- **Malayalam mode** (dashboard language switch, Telegram "🌴 മലയാളം Short" button and `/ml <topic>`):
+  ml-IN-MidhunNeural / ml-IN-SobhanaNeural (one voice per video), fluent Malayalam with quality checks, Malayalam
+  captions (HarfBuzz-shaped, Noto Sans Malayalam, ASS letter spacing 0) or English captions timed to the speech,
+  Malayalam / bilingual title + description, YouTube `defaultLanguage`/`defaultAudioLanguage = ml`.
+  All on-screen writing is Malayalam (only English captions are the exception); channel tag
+  "NidhiVerse Simplified Malayalam"; no "Subscribe on YouTube / Follow on Facebook" cards, Watch-next card or
+  narration - one Malayalam call to action at the end (narrated + card), also in the description and first comment.
+  Malayalam videos use the standard format and make no teaser clips / heads-ups (those are English-packaged).
+  Settings: `malayalam.voice`, `malayalam.watermark`, `malayalam.description_footer`, `malayalam.bilingual_title`.
+- **Facebook 413**: Page videos and Reels now use the resumable chunked upload (start / transfer / finish), with
+  size checks and clear errors; one-shot upload is kept only as a fallback for small files.
+- **Dashboard login**: a stale cold-start `GET /api/login` no longer overrides a successful login.
+- **Long videos**: 19:20 IST backup cron + late-run catch-up until 22:30 IST, queued concurrency, missed-slot alert in
+  the daily health run. Health + stats now run once a day (06:00 IST, weekly report on Sundays).
+- **Trending Shuffle** button (dashboard + Telegram "More topics"): served by a Netlify function, no Actions minutes.

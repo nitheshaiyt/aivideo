@@ -19,7 +19,7 @@ def _wrap_fit(th, kind, text, max_w, size, lines=3, u=1.0):
     fs = size
     f = th.font(kind, fs)
     ls = gfx.wrap(f, text, max_w, lines)
-    while (len(ls) > lines or any(f.measureText(x) > max_w for x in ls)) and fs > 26 * u:
+    while (len(ls) > lines or any(gfx.measure(f, x) > max_w for x in ls)) and fs > 26 * u:
         fs *= 0.92
         f = th.font(kind, fs)
         ls = gfx.wrap(f, text, max_w, lines)

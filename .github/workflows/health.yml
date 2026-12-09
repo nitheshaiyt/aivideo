@@ -1,13 +1,13 @@
 name: Health + stats (daily)
 
-# 06:00 IST: token keep-alive (YouTube refresh + channels.list, Facebook debug_token) + free-service health -> Telegram
-# 22:00 IST: views/likes/top topics per niche -> dashboard + Telegram, learns best posting hours
-# fix-7: 06:00 IST also runs the trending-topic radar (no rendering); the 22:00 IST run sends the weekly performance
-# report on Sundays and refreshes the best-time-to-post analysis once a week. No new cron = no extra billed minutes.
+# fix-8: ONE run a day (was two: 06:00 health + 22:00 stats). 06:00 IST:
+#   token keep-alive (YouTube refresh + channels.list, Facebook debug_token) + free-service health + missed-long check
+#   -> views/likes/top topics snapshot (yesterday's day) -> dashboard + Telegram, learns best posting hours
+#   -> trending-topic radar (no rendering) -> best-time analysis (recomputed at most weekly)
+#   -> Sundays: weekly performance report
 on:
   schedule:
-    - cron: "30 0 * * *"    # 06:00 IST health
-    - cron: "30 16 * * *"   # 22:00 IST stats
+    - cron: "30 0 * * *"    # 06:00 IST, everything
   workflow_dispatch:
     inputs:
       job:
@@ -56,17 +56,17 @@ jobs:
         with:
           render: "false"
       - name: Health check + token keep-alive
-        if: github.event.schedule == '30 0 * * *' || inputs.job == 'both' || inputs.job == 'health'
+        if: github.event_name == 'schedule' || inputs.job == 'both' || inputs.job == 'health'
         run: python ops.py health
       - name: Stats
-        if: always() && (github.event.schedule == '30 16 * * *' || inputs.job == 'both' || inputs.job == 'stats')
+        if: always() && (github.event_name == 'schedule' || inputs.job == 'both' || inputs.job == 'stats')
         run: python ops.py stats
-      - name: Trending topic radar (fix-7, morning run)
-        if: always() && (github.event.schedule == '30 0 * * *' || inputs.job == 'both' || inputs.job == 'health')
+      - name: Trending topic radar (fix-7)
+        if: always() && (github.event_name == 'schedule' || inputs.job == 'both' || inputs.job == 'health')
         continue-on-error: true
         run: python ops.py radar
-      - name: Best time to post (fix-7, weekly) + weekly performance report (Sundays)
-        if: always() && (github.event.schedule == '30 16 * * *' || inputs.job == 'both' || inputs.job == 'stats')
+      - name: Best time to post (weekly) + weekly performance report (Sunday run)
+        if: always() && (github.event_name == 'schedule' || inputs.job == 'both' || inputs.job == 'stats')
         continue-on-error: true
         run: |
           python ops.py best-times

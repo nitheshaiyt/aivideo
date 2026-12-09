@@ -64,3 +64,10 @@ button.danger{background:#3a1f2a;color:var(--err)}button.small{padding:4px 9px;f
 .trend-day h3{margin:10px 0 6px;font-size:15px}
 .trend-day.older{opacity:.8}
 .trend-item .row{margin-top:6px;gap:8px}
+
+/* fix-8: Malayalam mode + script box */
+.lang-seg { margin-bottom: .5rem; }
+.ml-box { background: rgba(46, 160, 67, .08); border: 1px solid rgba(46, 160, 67, .35); border-radius: 12px; padding: .6rem .8rem; flex-wrap: wrap; }
+.ml-box p { flex-basis: 100%; margin: .2rem 0 0; }
+#mScript { font-family: "Noto Sans Malayalam", system-ui, sans-serif; line-height: 1.5; }
+.trend-day.shuffled { border-left: 4px solid #f5a623; padding-left: .6rem; }

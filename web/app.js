@@ -3,28 +3,76 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmtN = (n) => Number(n || 0).toLocaleString("en-IN");
 
+// fix-8 login race: the page used to (a) turn ANY 401 into "Please log in" - including the login POST's own reply -
+// and (b) let the slow cold-start GET /api/login that was started on page load (before the cookie existed) arrive
+// AFTER a successful login and switch back to the login page. Now every auth decision carries a sequence number,
+// stale answers are ignored, and a 401 while loading panels is re-checked before the login page is shown.
+let AUTH_SEQ = 0, AUTHED = false, RECHECK = null;
 async function api(path, opts = {}) {
-  const res = await fetch(`/api/${path}`, { credentials: "same-origin", ...opts,
-    headers: { ...(opts.body ? { "Content-Type": "application/json" } : {}), ...(opts.headers || {}) } });
+  const { auth = true, ...fopts } = opts;
+  const go = () => fetch(`/api/${path}`, { credentials: "same-origin", ...fopts,
+    headers: { ...(fopts.body ? { "Content-Type": "application/json" } : {}), ...(fopts.headers || {}) } });
+  let res = await go();
+  if (res.status === 401 && auth && AUTHED) {       // just logged in: give the new cookie / a cold function one more try
+    await new Promise((r) => setTimeout(r, 600));
+    res = await go();
+  }
   const data = await res.json().catch(() => ({}));
-  if (res.status === 401) { showLogin(); throw new Error("Please log in"); }
+  if (res.status === 401 && auth) { sessionLost(); throw new Error("Session expired - please log in again"); }
   if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
   return data;
 }
 const msg = (el, text, ok = true) => { el.textContent = text; el.className = "msg " + (ok ? "ok" : "err"); };
 
-function showLogin() { $("#login").hidden = false; $("#app").hidden = true; $("#nav").hidden = true; }
-function showApp() { $("#login").hidden = true; $("#app").hidden = false; $("#nav").hidden = false; loadAll(); }
+async function authState(tries = 3) {      // GET /api/login with retries: a cold start / network blip is NOT "logged out"
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch("/api/login", { credentials: "same-origin", cache: "no-store" });
+      if (r.ok) return !!(await r.json()).authed;
+    } catch { /* retry */ }
+    await new Promise((r) => setTimeout(r, 700 * (i + 1)));
+  }
+  return null;                              // unknown
+}
+function sessionLost() {                    // one re-check for all panels that got a 401 at the same time
+  if (RECHECK) return RECHECK;
+  const seq = AUTH_SEQ;
+  RECHECK = authState(2).then((ok) => {
+    RECHECK = null;
+    if (seq !== AUTH_SEQ) return;           // a login/logout happened meanwhile
+    if (ok === false) { AUTHED = false; showLogin("Your session expired - please log in again."); }
+  });
+  return RECHECK;
+}
+function showLogin(note = "") {
+  $("#login").hidden = false; $("#app").hidden = true; $("#nav").hidden = true;
+  const m = $("#loginMsg"); if (note) msg(m, note, false); else { m.textContent = ""; m.className = "msg"; }
+}
+function showApp() {
+  const m = $("#loginMsg"); m.textContent = ""; m.className = "msg";
+  $("#login").hidden = true; $("#app").hidden = false; $("#nav").hidden = false; loadAll();
+}
 
 $("#loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
+  const btn = e.target.querySelector("button"); btn.disabled = true;
+  const seq = ++AUTH_SEQ;                   // any older GET /api/login answer is now stale
+  msg($("#loginMsg"), "Checking…");
   try {
-    await api("login", { method: "POST", body: JSON.stringify({ password: $("#password").value }) });
+    await api("login", { method: "POST", body: JSON.stringify({ password: $("#password").value }), auth: false });
+    if (seq !== AUTH_SEQ) return;
     $("#password").value = "";
+    AUTHED = true;
     showApp();
-  } catch (err) { msg($("#loginMsg"), err.message, false); }
+  } catch (err) {
+    if (seq === AUTH_SEQ) msg($("#loginMsg"), err.message === "Wrong password" ? "Wrong password - try again." : err.message, false);
+  } finally { btn.disabled = false; }
 });
-$("#logout").addEventListener("click", async () => { await fetch("/api/login", { method: "DELETE" }); showLogin(); });
+$("#logout").addEventListener("click", async () => {
+  ++AUTH_SEQ; AUTHED = false;
+  await fetch("/api/login", { method: "DELETE", credentials: "same-origin" }).catch(() => {});
+  showLogin();
+});
 
 function loadAll() { loadStats(); loadNiche(); loadGlobal(); loadApprovals(); loadControl(); loadCalendar(); loadRuns(); loadTimeline(); loadTrending(); loadBestTimeInfo(); }
 
@@ -53,7 +101,22 @@ async function loadStats() {
   } catch (e) { $("#kpis").innerHTML = `<p class="msg err">${esc(e.message)}</p>`; }
 }
 
-// ---------------- manual
+// ---------------- manual (+ fix-8: own script, Malayalam mode)
+const curLang = () => (document.querySelector("input[name=lang]:checked") || {}).value || "en";
+function langUi() {
+  const ml = curLang() === "ml";
+  if ($("#mlOptions")) $("#mlOptions").hidden = !ml;
+  if ($("#mScript")) $("#mScript").placeholder = ml
+    ? "നിങ്ങളുടെ മലയാളം സ്ക്രിപ്റ്റ് (ഓപ്ഷണൽ) - a fact script, a story, anything in Malayalam. It is narrated exactly as written. Empty = the app writes fluent Malayalam itself."
+    : "Paste your own narration - a fact script, a story, anything. If given it is used exactly as written (light clean-up only): split into scenes, and the title, visuals and thumbnail are made from it. Empty = the app writes the script.";
+  document.body.classList.toggle("lang-ml", ml);
+}
+document.querySelectorAll("input[name=lang]").forEach((r) => r.addEventListener("change", langUi));
+if ($("#mScript")) $("#mScript").addEventListener("input", () => {
+  const n = $("#mScript").value.trim().length;
+  $("#mScriptCount").textContent = n ? `${n.toLocaleString("en-IN")} / 20,000 characters - narrated as written` : "";
+});
+langUi();
 $("#mNicheMode").addEventListener("change", () => {
   const v = $("#mNicheMode").value;
   $("#mPresetWrap").hidden = v !== "preset";
@@ -68,10 +131,12 @@ $("#manualForm").addEventListener("submit", async (e) => {
     niche_mode: nm, niche: nm === "preset" ? $("#mPreset").value : $("#mCustom").value,
     topic: $("#mTopic").value, seconds: $("#mSeconds").value, style: $("#mStyle").value,
     video_format: $("#mVFormat").value, post, links: $("#mLinks") ? $("#mLinks").value : "",
+    script: $("#mScript") ? $("#mScript").value : "", language: curLang(),
+    voice: $("#mVoice") ? $("#mVoice").value : "male", captions: $("#mCaptions") ? $("#mCaptions").value : "ml",
   };
   try {
     const r = await api("generate", { method: "POST", body: JSON.stringify(body) });
-    msg($("#manualMsg"), `Started (${r.inputs.mode}, ${post === "direct" ? "direct post" : "verify before post"}). Watch it in Runs below.`);
+    msg($("#manualMsg"), `Started (${r.inputs.mode}${body.language === "ml" ? ", Malayalam" : ""}${body.script.trim() ? ", your script" : ""}, ${post === "direct" ? "direct post" : "verify before post"}). Watch it in Runs below.`);
     setTimeout(loadRuns, 4000);
   } catch (err) { msg($("#manualMsg"), err.message, false); }
 });
@@ -224,7 +289,13 @@ async function loadRuns() {
 }
 $("#refreshRuns").addEventListener("click", loadRuns);
 
-fetch("/api/login").then((r) => r.json()).then((d) => (d.authed ? showApp() : showLogin())).catch(showLogin);
+(async () => {                              // initial check; ignored if the user logs in/out while it is in flight
+  const seq = AUTH_SEQ;
+  const ok = await authState(3);
+  if (seq !== AUTH_SEQ) return;
+  if (ok) { AUTHED = true; showApp(); }
+  else showLogin(ok === null ? "Server is waking up - if logging in fails, wait a few seconds and try again." : "");
+})();
 
 // Length limits follow the chosen format: Shorts 60-110 s, long videos 300-480 s (5-8 min)
 function lengthLimits() {
@@ -386,7 +457,14 @@ async function loadTimeline() {
 }
 $("#refreshTimeline") && $("#refreshTimeline").addEventListener("click", loadTimeline);
 
-// ---------------- fix-7: trending radar panel
+// ---------------- fix-7: trending radar panel (+ fix-8 Shuffle)
+const trendItem = (t) => `<div class="item trend-item">
+        <b>${esc(t.topic)}</b>${t.why ? `<br><small>${esc(t.why)}</small>` : ""}
+        <br><small class="muted">${esc(t.source || "")}${t.traffic ? ` · ${esc(t.traffic)}` : ""}${t.url ? ` · <a href="${esc(t.url)}" target="_blank" rel="noopener">source ↗</a>` : ""}</small>
+        <div class="row"><button type="button" class="small" data-trend="${esc(t.topic)}" data-mode="short">▶ Short</button>
+          <button type="button" class="small alt" data-trend="${esc(t.topic)}" data-mode="long">🎬 Long</button></div>
+      </div>`;
+let SHUFFLED = null;
 async function loadTrending() {
   const box = $("#trendingList");
   if (!box) return;
@@ -394,18 +472,28 @@ async function loadTrending() {
     const d = await api("trends");
     const days = d.days || [];
     $("#trendingAt").textContent = days.length ? `(latest ${days[0].date})` : "";
-    if (!days.length) { box.innerHTML = '<p class="muted">No trending list yet - the daily radar job fills this.</p>'; return; }
-    box.innerHTML = days.map((day, di) => `<div class="trend-day${di ? " older" : ""}">
+    const shuf = SHUFFLED || (days[0] && (days[0].shuffles || []).slice(-1)[0]) || null;
+    const top = shuf && (shuf.topics || []).length ? `<div class="trend-day shuffled"><h3>🔀 Shuffled set <small class="muted">${esc(shuf.at || "")} IST</small></h3>
+      ${shuf.topics.map(trendItem).join("")}</div>` : "";
+    if (!days.length && !top) { box.innerHTML = '<p class="muted">No trending list yet - the daily radar job fills this (or press Shuffle).</p>'; return; }
+    box.innerHTML = top + days.map((day, di) => `<div class="trend-day${di ? " older" : ""}">
       <h3>${di ? "Earlier: " : "Today / latest: "}${esc(day.date)}</h3>
-      ${(day.topics || []).map((t) => `<div class="item trend-item">
-        <b>${t.id}. ${esc(t.topic)}</b>${t.why ? `<br><small>${esc(t.why)}</small>` : ""}
-        <br><small class="muted">${esc(t.source || "")}${t.traffic ? ` · ${esc(t.traffic)}` : ""}${t.url ? ` · <a href="${esc(t.url)}" target="_blank" rel="noopener">source ↗</a>` : ""}</small>
-        <div class="row"><button type="button" class="small" data-trend="${esc(t.topic)}" data-mode="short">▶ Short</button>
-          <button type="button" class="small alt" data-trend="${esc(t.topic)}" data-mode="long">🎬 Long</button></div>
-      </div>`).join("") || '<p class="muted">No safe niche-fitting trends that day.</p>'}
+      ${(day.topics || []).map(trendItem).join("") || '<p class="muted">No safe niche-fitting trends that day.</p>'}
     </div>`).join("");
   } catch (e) { box.innerHTML = `<p class="msg err">${esc(e.message)}</p>`; }
 }
+if ($("#shuffleTrending")) $("#shuffleTrending").addEventListener("click", async (e) => {
+  const b = e.currentTarget; b.disabled = true;
+  msg($("#trendingMsg"), "Finding a fresh, different set of topics…");
+  try {
+    const r = await api("trends", { method: "POST", body: JSON.stringify({ action: "shuffle", n: 6 }) });
+    if (!r.topics || !r.topics.length) { msg($("#trendingMsg"), r.note || "No new topics right now.", false); return; }
+    SHUFFLED = { at: r.at, topics: r.topics };
+    await loadTrending();
+    msg($("#trendingMsg"), `${r.topics.length} new topics (never shown before). Press Shuffle again for more.`);
+  } catch (err) { msg($("#trendingMsg"), err.message, false); }
+  finally { b.disabled = false; }
+});
 document.addEventListener("click", async (e) => {
   const b = e.target.closest && e.target.closest("button[data-trend]");
   if (!b) return;

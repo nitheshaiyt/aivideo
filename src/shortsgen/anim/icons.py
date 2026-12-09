@@ -84,6 +84,15 @@ def _saturate(k: float) -> list:
     return [r + k, g, b, 0, 0, r, g + k, b, 0, 0, r, g, b + k, 0, 0, 0, 0, 0, 1, 0]
 
 
+def _duotone(dark, light) -> skia.ColorFilter:
+    """Luminance -> dark..light theme colours (keeps alpha): a raw emoji becomes a flat two-tone vector pictogram."""
+    rows = []
+    for d, l in zip(dark[:3], light[:3]):
+        k = (l - d) / 255.0
+        rows += [0.2126 * k, 0.7152 * k, 0.0722 * k, 0, d / 255.0]
+    return skia.ColorFilters.Matrix(rows + [0, 0, 0, 1, 0])
+
+
 class IconBank:
     """get(emoji, px) -> skia.Image of roughly px x px (plus styling padding), cached."""
 
@@ -147,6 +156,30 @@ class IconBank:
             c.drawCircle(px / 2, px / 2, px * 0.42, p)
         return surf.makeImageSnapshot()
 
+    def _vectorize(self, raw: skia.Image, px: int) -> skia.Image:
+        th = self.theme
+        plate = th.rgba(self.style.get("plate", "card"))
+        dark = th.rgba(self.style.get("ink", "primary"))
+        light = th.rgba(self.style.get("light", "#FFFFFF"))
+        ink = th.rgba("ink")
+        dark = tuple(int(a * 0.6 + b * 0.4) for a, b in zip(dark[:3], ink[:3])) + (255,)   # deeper tone = contrast
+        if sum(dark[:3]) > 560:                      # a very light "primary" -> use ink for contrast
+            dark = ink
+        surf = skia.Surface(px, px)
+        c = surf.getCanvas()
+        c.clear(skia.ColorTRANSPARENT)
+        r = px * 0.48
+        c.drawCircle(px / 2, px / 2 + px * 0.02, r, skia.Paint(AntiAlias=True, Color=skia.Color(0, 0, 0, 40),
+                     MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, px * 0.02)))
+        c.drawCircle(px / 2, px / 2, r, skia.Paint(AntiAlias=True, Color=skia.Color(*plate[:3], 255)))
+        c.drawCircle(px / 2, px / 2, r * 0.9, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=px * 0.025,
+                                                       Color=skia.Color(*dark[:3], 60)))
+        k = 0.66
+        p = skia.Paint(AntiAlias=True, ColorFilter=_duotone(dark, light))
+        c.drawImageRect(raw, skia.Rect.MakeXYWH(px * (1 - k) / 2, px * (1 - k) / 2, px * k, px * k),
+                        skia.SamplingOptions(skia.FilterMode.kLinear), p)
+        return surf.makeImageSnapshot()
+
     def get(self, e: str, px: float) -> skia.Image:
         bucket = int(min(1024, max(96, math.ceil(px / 96) * 96)))
         key = (e, bucket)
@@ -154,6 +187,10 @@ class IconBank:
             return self._img[key]
         raw = self._raw(e, bucket)
         st = self.style.get("style", "sticker")
+        # fix-8: never show a raw emoji. A plain emoji (no licensed cut-out, no drawn prop) is drawn as a flat two-tone
+        # vector pictogram in the theme colours on a soft round plate (theme icons.emoji = "color" restores emoji).
+        if not is_special(e) and self.style.get("emoji", "vector") == "vector":
+            raw = self._vectorize(raw, bucket)
         cut = e.startswith(IMG_PREFIX)
         pad = int(bucket * 0.16)
         size = bucket + pad * 2

@@ -7,6 +7,7 @@
 // Optional: TELEGRAM_WEBHOOK_SECRET (else derived from SESSION_SECRET / ADMIN_PASSWORD).
 const crypto = require("crypto");
 const { json, guard, dispatch, getJson } = require("../lib/github");
+const { shuffle, findTopic } = require("../lib/shuffle");
 
 const BOT = process.env.TELEGRAM_BOT_TOKEN;
 const CHAT = String(process.env.TELEGRAM_CHAT_ID || "");
@@ -74,24 +75,43 @@ exports.handler = async (event) => {
         await tg("editMessageReplyMarkup", { ...mid, reply_markup: { inline_keyboard: [[
           { text: op === "ap" ? "✅ Approved - posting…" : "🗑 Rejected", callback_data: "noop" }]] } });
         await tg("answerCallbackQuery", { callback_query_id: cq.id, text: text.slice(0, 190) });
-      } else if (op === "ts" || op === "tl") {   // fix-7 trending radar: Make Short / Make Long for a listed topic
+      } else if (op === "ts" || op === "tl" || op === "tsm") {   // fix-7 radar: Make Short / Long (fix-8: tsm = Malayalam Short)
         const day = String(rest[0] || "").replace(/\D/g, "").slice(0, 8);
         const n = parseInt(rest[1], 10);
         const iso = day.length === 8 ? `${day.slice(0, 4)}-${day.slice(4, 6)}-${day.slice(6, 8)}` : "";
         const data = iso ? await getJson(`data/trends/${iso}.json`, null) : null;
-        const t = data && (data.topics || []).find((x) => Number(x.id) === n);
+        const t = data && findTopic(data, n);      // fix-8: also pool / shuffled topics
         if (!t || !t.topic) {
           await tg("answerCallbackQuery", { callback_query_id: cq.id, text: "This topic list has expired" });
           return json(200, {});
         }
-        const mode = op === "ts" ? "short" : "long";
+        const mode = op === "tl" ? "long" : "short";
+        const ml = op === "tsm";
+        const what = ml ? "Malayalam Short" : (mode === "short" ? "Short" : "long video");
         await dispatch("manual.yml", { mode, niche: "", trend: "false", topic: String(t.topic).slice(0, 200), seconds: "",
-          style: "", video_format: "", post: "verify", links: "" });
-        await tg("answerCallbackQuery", { callback_query_id: cq.id,
-          text: `Started a ${mode === "short" ? "Short" : "long video"}: ${t.topic}`.slice(0, 190) });
+          style: "", video_format: "", post: "verify", links: "",
+          ...(ml ? { options: JSON.stringify({ language: "ml", captions: "ml", voice: "male" }) } : {}) });
+        await tg("answerCallbackQuery", { callback_query_id: cq.id, text: `Started a ${what}: ${t.topic}`.slice(0, 190) });
         await tg("sendMessage", { chat_id: cq.message.chat.id,
-          text: `\u{1F3AC} Started a ${mode === "short" ? "Short" : "long video"} about "${t.topic}" (topic locked). ` +
+          text: `\u{1F3AC} Started a ${what} about "${t.topic}" (topic locked). ` +
                 "It will arrive here for approval (verify before post)." });
+      } else if (op === "tm") {                 // fix-8 "More topics": a fresh, different set (no Actions minutes)
+        await tg("answerCallbackQuery", { callback_query_id: cq.id, text: "Finding fresh topics…" });
+        const r = await shuffle({ n: 6 });
+        const day = String(r.date).replace(/-/g, "");
+        const esc = (s) => String(s || "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+        if (!r.topics.length) {
+          await tg("sendMessage", { chat_id: cq.message.chat.id, text: "No new safe topics right now - try again later." });
+        } else {
+          const rows = r.topics.flatMap((t) => [[
+            { text: `▶ Short: ${t.topic.slice(0, 22)}`, callback_data: `ts:${day}:${t.id}` },
+            { text: `🎬 Long: ${t.topic.slice(0, 22)}`, callback_data: `tl:${day}:${t.id}` }],
+            [{ text: `🌴 മലയാളം Short: ${t.topic.slice(0, 18)}`, callback_data: `tsm:${day}:${t.id}` }]]);
+          rows.push([{ text: "🔀 More topics", callback_data: "tm" }]);
+          await tg("sendMessage", { chat_id: cq.message.chat.id, parse_mode: "HTML", disable_web_page_preview: true,
+            text: ["🔀 <b>More trending topics</b>", ...r.topics.map((t, i) => `${i + 1}. <b>${esc(t.topic)}</b> - ${esc(t.why)} <i>[${esc(t.source)}]</i>`)]
+              .join("\n").slice(0, 4000), reply_markup: { inline_keyboard: rows } });
+        }
       } else {
         await tg("answerCallbackQuery", { callback_query_id: cq.id });
       }
@@ -102,7 +122,12 @@ exports.handler = async (event) => {
       const [cmd, arg] = m.text.trim().split(/\s+/, 2);
       const c = cmd.split("@")[0].toLowerCase();
       let reply = null;
-      if (c === "/approve" || c === "/reject") {
+      if (c === "/ml" || c === "/malayalam") {     // fix-8: "/ml <topic>" = a Malayalam Short (verify before post)
+        const topic = m.text.trim().split(/\s+/).slice(1).join(" ").slice(0, 200);
+        await dispatch("manual.yml", { mode: "short", niche: "", trend: "false", topic, seconds: "", style: "",
+          video_format: "", post: "verify", links: "", options: JSON.stringify({ language: "ml", captions: "ml", voice: "male" }) });
+        reply = `\u{1F334} Started a Malayalam Short${topic ? ` about "${topic}"` : ""}. It will arrive here for approval.`;
+      } else if (c === "/approve" || c === "/reject") {
         const id = cleanId(arg);
         reply = id ? await act(id, c === "/approve" ? "approve" : "reject") : `Usage: ${c} <id> (see /pending)`;
       } else if (c === "/pending") {

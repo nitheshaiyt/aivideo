@@ -96,8 +96,10 @@ def youtube_body(meta: dict, settings: dict, publish_at: str | None) -> dict:
         status["publishAt"] = _rfc3339(publish_at)
     return {
         "snippet": {"title": meta["title"][:100], "description": meta["description"][:4990], "tags": meta["tags"],
-                    "categoryId": str(ycfg.get("category_id", "27")), "defaultLanguage": "en",
-                    "defaultAudioLanguage": "en"},
+                    "categoryId": str(ycfg.get("category_id", "27")),
+                    # fix-8: the video's real language (Malayalam videos are marked "ml" on YouTube)
+                    "defaultLanguage": meta.get("language") or "en",
+                    "defaultAudioLanguage": meta.get("language") or "en"},
         "status": status,
     }
 
@@ -326,44 +328,201 @@ def _fb_error_text(e) -> str:
     return txt
 
 
-def _fb_reel(video: Path, meta: dict, ts: int | None) -> dict:
-    page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
+FB_REEL_MAX_BYTES = 1024 ** 3          # Reels: 1 GB
+FB_VIDEO_MAX_BYTES = 10 * 1024 ** 3    # Page videos: 10 GB (chunked upload; 240 min)
+FB_SIMPLE_MAX_BYTES = 25 * 1024 ** 2   # a single multipart POST above this size can be refused with "413" -> chunked only
+FB_CHUNK_TRIES = 4
+
+
+def _fmt_mb(n: int) -> str:
+    return f"{n / 1024 ** 2:.1f} MB"
+
+
+def _fb_size_check(video: Path, limit: int, what: str) -> int:
     size = Path(video).stat().st_size
+    if size <= 0:
+        raise RuntimeError(f"{what}: the video file is empty ({video})")
+    if size > limit:
+        raise RuntimeError(f"{what}: file is {_fmt_mb(size)}, Facebook's limit is {_fmt_mb(limit)} - "
+                           f"lower the bitrate/length (render.crf) or turn off Facebook for long videos")
+    return size
+
+
+def _fb_explain(e) -> str:
+    """Readable error text; 413 means the request body was too large for a one-shot upload."""
+    txt = _fb_error_text(e)
+    if txt.startswith("413"):
+        txt += " - request too large for a single upload (payload too large)"
+    return txt
+
+
+def _fb_reel(video: Path, meta: dict, ts: int | None) -> dict:
+    """Reels Publishing API: start -> upload to rupload.facebook.com (resumable: on a broken transfer the status call
+    tells how many bytes arrived and the rest is sent from that offset) -> finish."""
+    page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
+    size = _fb_size_check(video, FB_REEL_MAX_BYTES, "Facebook Reel")
     start = retry(lambda: _fb_post(f"{GRAPH}/{page}/video_reels", data={"upload_phase": "start", "access_token": token},
                                    timeout=60), "fb reel start")
     vid, upload_url = start["video_id"], start["upload_url"]
 
-    def _up():
-        with open(video, "rb") as f:
-            return _fb_post(upload_url, data=f, timeout=900,
-                            headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)})
-    retry(_up, "fb reel upload")
+    def _sent() -> int:
+        try:
+            r = requests.get(f"{GRAPH}/{vid}", params={"fields": "status", "access_token": token}, timeout=30).json()
+            return int(((r.get("status") or {}).get("uploading_phase") or {}).get("bytes_transferred") or 0)
+        except Exception:
+            return 0
+
+    offset, last = 0, None
+    for attempt in range(FB_CHUNK_TRIES):
+        try:
+            with open(video, "rb") as f:
+                f.seek(offset)
+                _fb_post(upload_url, data=f, timeout=900,
+                         headers={"Authorization": f"OAuth {token}", "offset": str(offset), "file_size": str(size)})
+            last = None
+            break
+        except Exception as e:      # noqa: BLE001
+            last = e
+            code = getattr(getattr(e, "response", None), "status_code", None)
+            if code and 400 <= int(code) < 500 and int(code) not in (408, 429):
+                raise
+            offset = _sent()
+            log.warning("fb reel transfer failed (%s) - resuming at byte %d of %d", str(e)[:160], offset, size)
+            time.sleep(3 * (attempt + 1))
+    if last is not None:
+        raise last
     data = {"upload_phase": "finish", "video_id": vid, "description": meta["social_caption"], "access_token": token}
     data.update({"video_state": "SCHEDULED", "scheduled_publish_time": str(ts)} if ts else {"video_state": "PUBLISHED"})
     retry(lambda: _fb_post(f"{GRAPH}/{page}/video_reels", data=data, timeout=120), "fb reel finish")
-    log.info("Facebook Reel %s: video_id=%s", "scheduled" if ts else "published", vid)
+    log.info("Facebook Reel %s: video_id=%s (%s)", "scheduled" if ts else "published", vid, _fmt_mb(size))
     return {"id": vid, "type": "reel", "scheduled": bool(ts)}
 
 
-def _fb_page_video(video: Path, meta: dict, ts: int | None, thumbnail: Path | None) -> dict:
-    """Regular Page video. graph.facebook.com (Meta deprecated the graph-video.facebook.com upload host)."""
+def _fb_video_fields(meta: dict, ts: int | None, token: str) -> dict:
+    data = {"title": meta["plain_title"][:250], "description": meta["social_caption"], "access_token": token}
+    if ts:
+        data.update(published="false", scheduled_publish_time=str(ts))
+    return data
+
+
+def _fb_page_video_chunked(video: Path, meta: dict, ts: int | None, thumbnail: Path | None) -> dict:
+    """fix-8: chunked upload on the Page videos edge (upload_phase start -> transfer* -> finish) on graph.facebook.com
+    (Meta deprecated the graph-video.facebook.com host). Facebook decides each chunk's byte range
+    (start_offset/end_offset), so no single request is large -> no more '413 payload too large'."""
     page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
+    size = _fb_size_check(video, FB_VIDEO_MAX_BYTES, "Facebook Page video")
+    url = f"{GRAPH}/{page}/videos"
+    st = retry(lambda: _fb_post(url, data={"upload_phase": "start", "file_size": str(size), "access_token": token},
+                                timeout=60), "fb video start")
+    sess, vid = st["upload_session_id"], st.get("video_id")
+    start, end = int(st["start_offset"]), int(st["end_offset"])
+    chunks = 0
+    with open(video, "rb") as f:
+        while start < end:
+            f.seek(start)
+            blob = f.read(end - start)
+
+            def _transfer(blob=blob, start=start):
+                return _fb_post(url, timeout=600, data={"upload_phase": "transfer", "upload_session_id": sess,
+                                                        "start_offset": str(start), "access_token": token},
+                                files={"video_file_chunk": ("chunk.bin", blob, "application/octet-stream")})
+            r = retry(_transfer, f"fb video chunk @{start}", tries=FB_CHUNK_TRIES)
+            start, end = int(r["start_offset"]), int(r["end_offset"])
+            chunks += 1
+            if chunks > 10000:
+                raise RuntimeError("Facebook chunked upload did not converge")
+    data = {"upload_phase": "finish", "upload_session_id": sess, **_fb_video_fields(meta, ts, token)}
+    files = {}
+    if thumbnail and Path(thumbnail).exists():
+        files["thumb"] = (Path(thumbnail).name, Path(thumbnail).read_bytes(), "image/png")
+    r = retry(lambda: _fb_post(url, timeout=180, data=data, files=files or None), "fb video finish")
+    if r.get("success") is False:
+        raise RuntimeError(f"Facebook finish phase returned success=false: {str(r)[:200]}")
+    vid = vid or r.get("video_id") or r.get("id")
+    log.info("Facebook Page video %s (chunked, %d chunks, %s): %s", "scheduled" if ts else "published", chunks, _fmt_mb(size), vid)
+    return {"id": vid, "type": "video", "scheduled": bool(ts), "upload": "chunked", "chunks": chunks}
+
+
+def _fb_page_video_resumable(video: Path, meta: dict, ts: int | None, thumbnail: Path | None) -> dict:
+    """Second route: Resumable Upload API (/{app-id}/uploads -> upload:<session> with file_offset -> file handle),
+    then publish the handle with fbuploader_video_file_chunk. Needs FB_APP_ID; resumes from the server's file_offset."""
+    page, token, app = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"], os.environ["FB_APP_ID"]
+    size = _fb_size_check(video, FB_VIDEO_MAX_BYTES, "Facebook Page video")
+    sess = retry(lambda: _fb_post(f"{GRAPH}/{app}/uploads", timeout=60, params={
+        "file_name": Path(video).name, "file_length": str(size), "file_type": "video/mp4", "access_token": token}),
+        "fb resumable session")["id"]
+    offset, handle = 0, None
+    for attempt in range(FB_CHUNK_TRIES):
+        try:
+            with open(video, "rb") as f:
+                f.seek(offset)
+                handle = _fb_post(f"{GRAPH}/{sess}", data=f, timeout=1800,
+                                  headers={"Authorization": f"OAuth {token}", "file_offset": str(offset)})["h"]
+            break
+        except Exception as e:      # noqa: BLE001
+            code = getattr(getattr(e, "response", None), "status_code", None)
+            if code and 400 <= int(code) < 500 and int(code) not in (408, 429):
+                raise
+            try:
+                offset = int(requests.get(f"{GRAPH}/{sess}", headers={"Authorization": f"OAuth {token}"},
+                                          timeout=30).json().get("file_offset") or 0)
+            except Exception:
+                offset = 0
+            log.warning("fb resumable upload broke (%s) - resuming at byte %d", str(e)[:160], offset)
+            time.sleep(3 * (attempt + 1))
+    if not handle:
+        raise RuntimeError("Facebook resumable upload did not return a file handle")
+    files = {}
+    if thumbnail and Path(thumbnail).exists():
+        files["thumb"] = (Path(thumbnail).name, Path(thumbnail).read_bytes(), "image/png")
+    r = retry(lambda: _fb_post(f"{GRAPH}/{page}/videos", timeout=180, files=files or None,
+                               data={"fbuploader_video_file_chunk": handle, **_fb_video_fields(meta, ts, token)}),
+              "fb video publish handle")
+    log.info("Facebook Page video %s (resumable): %s", "scheduled" if ts else "published", r.get("id"))
+    return {"id": r.get("id"), "type": "video", "scheduled": bool(ts), "upload": "resumable"}
+
+
+def _fb_page_video_simple(video: Path, meta: dict, ts: int | None, thumbnail: Path | None) -> dict:
+    """Old one-shot multipart POST - only used for small files as a last resort (large ones get HTTP 413)."""
+    page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
+    size = Path(video).stat().st_size
+    if size > FB_SIMPLE_MAX_BYTES:
+        raise RuntimeError(f"one-shot upload skipped: {_fmt_mb(size)} is above {_fmt_mb(FB_SIMPLE_MAX_BYTES)}")
 
     def _video():
         files = {"source": (Path(video).name, open(video, "rb"), "video/mp4")}
         if thumbnail and Path(thumbnail).exists():
             files["thumb"] = (Path(thumbnail).name, open(thumbnail, "rb"), "image/png")
-        data = {"title": meta["plain_title"][:250], "description": meta["social_caption"], "access_token": token}
-        if ts:
-            data.update(published="false", scheduled_publish_time=str(ts))
         try:
-            return _fb_post(f"{GRAPH}/{page}/videos", timeout=1800, data=data, files=files)
+            return _fb_post(f"{GRAPH}/{page}/videos", timeout=1800, data=_fb_video_fields(meta, ts, token), files=files)
         finally:
             for f in files.values():
                 f[1].close()
     r = retry(_video, "fb page video")
-    log.info("Facebook Page video %s: %s", "scheduled" if ts else "published", r.get("id"))
-    return {"id": r.get("id"), "type": "video", "scheduled": bool(ts)}
+    log.info("Facebook Page video %s (one-shot): %s", "scheduled" if ts else "published", r.get("id"))
+    return {"id": r.get("id"), "type": "video", "scheduled": bool(ts), "upload": "simple"}
+
+
+def _fb_page_video(video: Path, meta: dict, ts: int | None, thumbnail: Path | None) -> dict:
+    """Page video: chunked upload first, then the Resumable Upload API (if FB_APP_ID is set), then a one-shot POST
+    for small files. Every failed route is listed in the error."""
+    routes = [("chunked", _fb_page_video_chunked)]
+    if os.getenv("FB_APP_ID"):
+        routes.append(("resumable", _fb_page_video_resumable))
+    routes.append(("one-shot", _fb_page_video_simple))
+    errs = []
+    for name, fn in routes:
+        try:
+            r = fn(video, meta, ts, thumbnail)
+            if errs:
+                r["fallback_errors"] = errs
+            return r
+        except Exception as e:      # noqa: BLE001
+            if str(e).startswith(("Facebook Page video: file is", "Facebook Page video: the video file is empty")):
+                raise          # size problem - no other route can help
+            errs.append(f"{name}: {_fb_explain(e)}")
+            log.warning("Facebook Page video %s upload failed: %s", name, errs[-1])
+    raise RuntimeError("; ".join(errs))
 
 
 def upload_facebook(video: Path, meta: dict, duration: float, mode: str, publish_at: str | None = None,
@@ -389,13 +548,13 @@ def upload_facebook(video: Path, meta: dict, duration: float, mode: str, publish
         try:
             return {**_fb_reel(video, meta, ts), "publish_at": publish_at}
         except Exception as e:
-            attempts.append("reel: " + _fb_error_text(e))
+            attempts.append("reel: " + _fb_explain(e))
             log.warning("Facebook Reel upload failed (%s) - retrying as a Page video", attempts[-1])
     try:
         return {**_fb_page_video(video, meta, ts, thumbnail), "publish_at": publish_at,
                 **({"reel_error": attempts[0]} if attempts else {})}
     except Exception as e:
-        attempts.append("page video: " + _fb_error_text(e))
+        attempts.append("page video: " + str(e))
         raise RuntimeError(" | ".join(attempts)) from e
 
 

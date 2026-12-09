@@ -93,6 +93,15 @@ def first_comment(script: dict, mode: str) -> str:
         q = m[0].strip() if m else "Which fact surprised you the most?"
     extra = {"quiz": " Drop your score: 0, 1, 2 or 3?", "myth_fact": " Which myth did you believe?",
              "top_list": " What should have been number 1?"}.get(script.get("format"), "")
+    if script.get("language") == "ml":           # t183u: Malayalam first comment = the Malayalam CTA (+ the question)
+        from .language import ML_CTA, ml_ratio
+        q2 = ""
+        for sc in reversed((script.get("scenes") or [])[-3:]):
+            m = [x.strip() for x in re.findall(r"[^.!?]*\?", sc.get("text", "")) if ml_ratio(x) > 0.5]
+            if m:
+                q2 = m[-1]
+                break
+        return (f"\U0001F447 {q2}\n\n" if q2 else "") + f"\U0001F514 {ML_CTA}"
     # no posting-frequency promise (the schedule can change from the dashboard)
     tail = "\n\n\U0001F514 Subscribe for more mind-blowing facts!" if mode in ("short", "clip") else \
         "\n\n\U0001F514 Subscribe for more deep dives like this!"
@@ -135,9 +144,17 @@ def build_metadata(script: dict, scenes: list[dict], mode: str, channel: str = C
         parts.append(ln)
     if cta:
         parts.append(cta)
-    parts.append(f"Subscribe to {channel} for daily mind-blowing facts!")
+    ml = script.get("language") == "ml"
+    if ml:                                       # t183u: Malayalam videos - only the Malayalam CTA, no "Subscribe"
+        from .language import ML_CTA
+        cta = ML_CTA
+        parts[-1:] = [p for p in parts[-1:] if p != scenes[-1]["text"]] if scenes and parts else parts[-1:]
+        if cta not in parts:
+            parts.append(cta)
+    else:
+        parts.append(f"Subscribe to {channel} for daily mind-blowing facts!")
     parts += [x for x in (extra or []) if x]
-    footer = "\n".join(description_footer(settings))
+    footer = "\n".join(x for x in description_footer(settings) if x.strip() != cta.strip())
     tail = "\n\n".join(x for x in (footer, " ".join(hashtags)) if x)
     body = "\n\n".join(p for p in parts if p)
     description = (body[:4900 - len(tail) - 2] + "\n\n" + tail) if tail else body[:4900]   # footer is never cut off

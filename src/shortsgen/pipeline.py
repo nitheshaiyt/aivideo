@@ -254,16 +254,49 @@ def series_links(series: str | None, part: int | None) -> tuple[list[str], dict 
 
 
 # ------------------------------------------------------------------ main
+def _lang_settings(settings: dict, lang: str, voice: str | None = None) -> dict:
+    """fix-8: Malayalam videos use ONE Malayalam edge-tts voice, no character voices, mixed-case captions."""
+    if lang != "ml":
+        return settings
+    import copy
+    from . import language as LG
+    s = copy.deepcopy(settings)
+    s["voice"] = LG.ml_voice(voice or (s.get("malayalam") or {}).get("voice"))
+    s["voice_pitch"] = "+0Hz"
+    s.setdefault("character_voices", {})["enabled"] = False
+    s.setdefault("captions", {})["uppercase"] = False
+    # t183u: Malayalam channel tag; no "Subscribe on YouTube / Follow on Facebook" anywhere - ONE Malayalam CTA at the
+    # end only (no mid-video card, no Watch-next card); description footer + first comment use the Malayalam CTA.
+    mcfg = s.get("malayalam") or {}
+    s.setdefault("watermark", {})["text"] = mcfg.get("watermark", LG.ML_WATERMARK)
+    s["description_footer"] = mcfg.get("description_footer", LG.ML_FOOTER)
+    s.setdefault("cta", {}).update(short_positions=["end"], long_positions=["end"])
+    s.setdefault("watch_next", {})["enabled"] = False
+    s.setdefault("clips", {})["enabled"] = False      # teaser clips/heads-ups are English-packaged - not for ML videos
+    s.setdefault("headsup", {})["enabled"] = False
+    return s
+
+
 def run(mode: str = "short", niche_override: str | None = None, topic: str | None = None, upload: bool = True,
         record_history: bool = True, out: str | None = None, max_sections: int | None = None,
         sfx: bool | None = None, music: str | None = None, keep_temp: bool = True,
         visual_mode: str | None = None, theme: str | None = None, fmt: str | None = None,
         seconds: float | None = None, post: str = "direct", publish_at: str | None = None, slot: dict | None = None,
         niche_obj: dict | None = None, series: str | None = None, part: int | None = None, make_clips: bool | None = None,
-        manual: bool = False, calendar_entry: dict | None = None, source_links: list[str] | None = None) -> dict:
+        manual: bool = False, calendar_entry: dict | None = None, source_links: list[str] | None = None,
+        user_script: str | None = None, language: str | None = None, captions: str | None = None,
+        voice: str | None = None) -> dict:
     """post: 'direct' (upload now / scheduled), 'verify' (store privately + Telegram + dashboard Approve & post),
-    'none' (render only)."""
+    'none' (render only).
+    fix-8: user_script = the user's own narration (authoritative, narrated as given); language 'en' | 'ml';
+    captions (Malayalam videos) 'ml' = exact Malayalam narration | 'en' = English translation timed to the speech;
+    voice (Malayalam) 'male' | 'female' | an edge-tts ml-IN voice."""
+    from . import language as LG
     settings = load_settings()
+    lang = LG.norm_lang(language)
+    if user_script and lang == "en" and LG.ml_ratio(user_script) > 0.5:
+        lang = "ml"                                  # a Malayalam script is a Malayalam video
+    settings = _lang_settings(settings, lang, voice)
     if niche_obj:
         niche = niche_obj
     else:
@@ -285,83 +318,115 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
     w, h, fps = cfg["width"], cfg["height"], cfg.get("fps", 30)
     fmt_explicit = bool(fmt)
     fmt = F.pick_format(settings, history, mode, fmt)
+    if lang == "ml" and fmt != "standard":
+        log.info("Malayalam video: format %s -> standard (all on-screen writing stays Malayalam)", fmt)
+        fmt = "standard"
     log.info("Mode=%s niche=%r (%s, %d past videos) format=%s%s", mode, niche["niche"], niche.get("provider", "default"),
              len(history["videos"]), fmt, "" if fmt_explicit else " (rotation)")
 
     # 1) topic + script (+ fact-check; a failed check retries once with a fresh script)
     links, prev_part = series_links(series, part)
-    forced = topic
-    if series and part and part > 1 and not forced:
-        forced = f"{series} - Part {part}" + (f" (continues '{prev_part['title']}')" if prev_part else "")
-    user_sources = None
-    links_in = list(source_links or [])           # fix-6: manual source links (NOT the series links above)
-    if links_in:                                     # fix-6: manual run with source links -> script grounded in them
-        from .sources import fetch_sources
-        user_sources = fetch_sources(links_in)
-        if not forced and user_sources.get("titles"):
-            forced = re.sub(r"\s+[-|–]\s+(Wikipedia|YouTube|Reddit).*$", "", user_sources["titles"][0]).strip() or None
-            log.info("Topic taken from the first readable link: %r", forced)
-    t = writer.pick_topic(niche, history, settings, mode, forced_topic=forced, fmt=fmt)
-    if forced and (manual or calendar_entry):     # fix-7: a user-given topic is authoritative (never diverted)
-        from .research import lock_user_topic
-        try:
-            t = lock_user_topic(t)
-        except Exception as e:
-            log.warning("user-topic lock skipped: %s", e)
-            t = {**t, "user_topic": True}
-    if user_sources and user_sources.get("context"):
-        t["user_sources"] = user_sources
-        t["context"] = ("SOURCES PROVIDED BY THE USER (the script must be based on these; do not add facts that "
-                        "contradict them or invent details they do not support):\n" + user_sources["context"]
-                        + ("\n\nOther background:\n" + t["context"] if t.get("context") else ""))
-        t["sources"] = list(dict.fromkeys(links_in + (t.get("sources") or [])))
-        r = t.get("research") or {}
-        t["research"] = {**r, "found": True}
-    fitted = F.fit_format(fmt, t.get("kind") or "general", fmt_explicit, mode)
-    if fitted != fmt:
-        log.info("Format %s does not suit a %s topic (%r) - using %s", fmt, t.get("kind"), t["topic"], fitted)
-        fmt = fitted
-    t["story"] = F.pick_story(history, t.get("kind") or "general", fmt=fmt) if (
-        not t.get("story") or fmt in ("top_list", "myth_fact", "what_if", "versus")
-        or (t.get("kind") in F.NAMED_KINDS and t["story"] not in F.NAMED_STORIES)) else t["story"]
-    log.info("Story angle: %s (%s)", t["story"], F.STORY_FORMATS.get(t["story"], ("?",))[0])
     sheets = {"character": None, "style": None}
-    try:                                       # dashboard character / style sheets for a period (fail-safe)
-        from .control import active_sheets
-        from .cast import sheet_notes
-        sheets = active_sheets(mode)
-        if sheets.get("character") or sheets.get("style"):
-            t["sheet_notes"] = sheet_notes(sheets)
-            log.info("Using sheets: character=%s style=%s", (sheets.get("character") or {}).get("name"),
-                     (sheets.get("style") or {}).get("name"))
-    except Exception as e:
-        log.warning("sheets ignored: %s", e)
-    from .factcheck import FactCheckError, check
-    for attempt in range(2):
-        if seconds:                               # manual length: honoured as asked (no 60-110 s / 5-8 min window)
-            seconds = clamp_seconds(seconds, mode, settings)
-            if mode == "short" and seconds > 180:
-                log.warning("Requested %.0fs Short is longer than YouTube's 3-minute Shorts limit - it will be a "
-                            "normal (vertical) video on YouTube", seconds)
+    if user_script:                                  # fix-8: the user's script is authoritative (no writer, no rewrite)
+        from .userscript import build as build_user_script
+        script = build_user_script(user_script, mode, lang, captions, topic_hint=topic)
+        lang = script.get("language", lang)
+        settings = _lang_settings(settings, lang, voice)
+        fmt = "standard"
+        t = {"topic": script["topic"], "category": "user script", "user_topic": True, "kind": "general",
+             "story": "user_script", "sources": list(source_links or [])}
+        script["sources"] = list(source_links or [])
         try:
-            script = writer.write_short(t, niche, settings, fmt, seconds) if mode == "short" else \
-                writer.write_long(t, niche, settings, max_sections, fmt, seconds)
-        except llm.LLMError as e:
-            if attempt == 1 or "All LLM providers failed" in str(e):
-                raise
-            # the angle/format made the model miss the shape: retry once with the plain explainer shape
-            log.warning("script writer failed (%s) - retrying with a plain explainer angle", str(e)[:160])
-            t["story"] = "real_story" if t.get("kind") in F.NAMED_KINDS else "how_it_works"
-            fmt = "standard" if not fmt_explicit else fmt
-            continue
-        try:
-            check(script, settings)
-            break
-        except FactCheckError as e:
-            log.warning("fact-check rejected the script (%s)%s", e, "; rewriting" if attempt == 0 else "")
-            if attempt == 1:
-                raise
+            from .control import active_sheets
+            sheets = active_sheets(mode)
+        except Exception:
+            pass
+    else:
+        forced = topic
+        if series and part and part > 1 and not forced:
+            forced = f"{series} - Part {part}" + (f" (continues '{prev_part['title']}')" if prev_part else "")
+        user_sources = None
+        links_in = list(source_links or [])           # fix-6: manual source links (NOT the series links above)
+        if links_in:                                     # fix-6: manual run with source links -> script grounded in them
+            from .sources import fetch_sources
+            user_sources = fetch_sources(links_in)
+            if not forced and user_sources.get("titles"):
+                forced = re.sub(r"\s+[-|–]\s+(Wikipedia|YouTube|Reddit).*$", "", user_sources["titles"][0]).strip() or None
+                log.info("Topic taken from the first readable link: %r", forced)
+        t = writer.pick_topic(niche, history, settings, mode, forced_topic=forced, fmt=fmt)
+        if forced and (manual or calendar_entry):     # fix-7: a user-given topic is authoritative (never diverted)
+            from .research import lock_user_topic
+            try:
+                t = lock_user_topic(t)
+            except Exception as e:
+                log.warning("user-topic lock skipped: %s", e)
+                t = {**t, "user_topic": True}
+        if user_sources and user_sources.get("context"):
+            t["user_sources"] = user_sources
+            t["context"] = ("SOURCES PROVIDED BY THE USER (the script must be based on these; do not add facts that "
+                            "contradict them or invent details they do not support):\n" + user_sources["context"]
+                            + ("\n\nOther background:\n" + t["context"] if t.get("context") else ""))
+            t["sources"] = list(dict.fromkeys(links_in + (t.get("sources") or [])))
+            r = t.get("research") or {}
+            t["research"] = {**r, "found": True}
+        fitted = F.fit_format(fmt, t.get("kind") or "general", fmt_explicit, mode)
+        if fitted != fmt:
+            log.info("Format %s does not suit a %s topic (%r) - using %s", fmt, t.get("kind"), t["topic"], fitted)
+            fmt = fitted
+        t["story"] = F.pick_story(history, t.get("kind") or "general", fmt=fmt) if (
+            not t.get("story") or fmt in ("top_list", "myth_fact", "what_if", "versus")
+            or (t.get("kind") in F.NAMED_KINDS and t["story"] not in F.NAMED_STORIES)) else t["story"]
+        log.info("Story angle: %s (%s)", t["story"], F.STORY_FORMATS.get(t["story"], ("?",))[0])
+        try:                                       # dashboard character / style sheets for a period (fail-safe)
+            from .control import active_sheets
+            from .cast import sheet_notes
+            sheets = active_sheets(mode)
+            if sheets.get("character") or sheets.get("style"):
+                t["sheet_notes"] = sheet_notes(sheets)
+                log.info("Using sheets: character=%s style=%s", (sheets.get("character") or {}).get("name"),
+                         (sheets.get("style") or {}).get("name"))
+        except Exception as e:
+            log.warning("sheets ignored: %s", e)
+        from .factcheck import FactCheckError, check
+        for attempt in range(2):
+            if seconds:                               # manual length: honoured as asked (no 60-110 s / 5-8 min window)
+                seconds = clamp_seconds(seconds, mode, settings)
+                if mode == "short" and seconds > 180:
+                    log.warning("Requested %.0fs Short is longer than YouTube's 3-minute Shorts limit - it will be a "
+                                "normal (vertical) video on YouTube", seconds)
+            try:
+                script = writer.write_short(t, niche, settings, fmt, seconds) if mode == "short" else \
+                    writer.write_long(t, niche, settings, max_sections, fmt, seconds)
+            except llm.LLMError as e:
+                if attempt == 1 or "All LLM providers failed" in str(e):
+                    raise
+                # the angle/format made the model miss the shape: retry once with the plain explainer shape
+                log.warning("script writer failed (%s) - retrying with a plain explainer angle", str(e)[:160])
+                t["story"] = "real_story" if t.get("kind") in F.NAMED_KINDS else "how_it_works"
+                fmt = "standard" if not fmt_explicit else fmt
+                continue
+            try:
+                check(script, settings)
+                break
+            except FactCheckError as e:
+                log.warning("fact-check rejected the script (%s)%s", e, "; rewriting" if attempt == 0 else "")
+                if attempt == 1:
+                    raise
+        if lang == "ml":                             # fix-8: fluent Malayalam from the fact-checked English script
+            script = LG.to_malayalam(script, mode)
     script["series"], script["part"] = series, part
+    script["language"] = lang
+    if lang == "ml":
+        script["scenes"] = LG.ensure_ml_cta(script["scenes"])     # t183u: the Malayalam CTA, narrated, at the end only
+        script["captions"] = "en" if str(captions or script.get("captions") or "ml").lower().startswith("en") else "ml"
+        if script["captions"] == "en" and any(not sc.get("text_en") for sc in script["scenes"]):
+            try:                                     # English captions need an English line per scene
+                ens = LG.translate_lines([sc["text"] for sc in script["scenes"]])
+                for sc, e in zip(script["scenes"], ens):
+                    sc.setdefault("text_en", e)
+            except Exception as e:
+                log.warning("English caption translation failed (%s) - using Malayalam captions", e)
+                script["captions"] = "ml"
     if series and part:
         script["title"] = (script["title"][:80] + f" (Part {part})") if "part" not in script["title"].lower() else script["title"]
     from .audio import pick_mood
@@ -381,16 +446,21 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
     rate = base_rate(settings)
     total = voice_scenes(scenes, workdir, settings, rate)
     lo, hi = duration_window(mode, settings, seconds)
-    if not max_sections and (total < lo or total > hi):
+    free_len = bool(max_sections) or bool(user_script)   # fix-8: a user script is narrated as given - any length
+    if user_script:
+        lo, hi = 0.0, 1e9
+        if mode == "short" and total > 180:
+            log.warning("The script runs %.0fs - longer than YouTube's 3-minute Shorts limit (vertical video)", total)
+    if not free_len and (total < lo or total > hi):
         target = (lo + 3) if total < lo else (hi - 3)
         new_pct = max(-15, min(30, _parse_rate(rate) + int(round((total / target - 1) * 100))))
         log.info("Duration %.1fs outside %.0f-%.0fs; re-voicing at rate %s", total, lo, hi, _rate_str(new_pct))
         total = voice_scenes(scenes, workdir, settings, _rate_str(new_pct))
-    if not max_sections and mode == "short" and total > hi:
+    if not free_len and mode == "short" and total > hi:
         total = trim_scenes(scenes, total, hi)       # hard cap (Shorts window), drop least important middle scenes
-    if not max_sections and total < lo and len(scenes) > 2:
+    if not free_len and total < lo and len(scenes) > 2:
         total = pad_pauses(scenes, total, lo + 1.0)  # still short after the slower voice: longer beats between lines
-    if not max_sections and (total < lo - 2 or total > hi + 2):
+    if not free_len and (total < lo - 2 or total > hi + 2):
         log.warning("Narration %.1fs is outside the %.0f-%.0fs window after re-voicing", total, lo, hi)
     log.info("Narration length: %.1fs", total)
 
@@ -410,7 +480,11 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
             log.warning("%s - falling back to flat-cartoon", e)
             theme_name = "flat-cartoon"
             anim_theme = Theme(theme_name)
-        specs, ambient = plan(script, niche)
+        # fix-8: the storyboard/labels are planned from English (Malayalam videos: the English line of each scene)
+        plan_script = script if lang == "en" else {**script, "hook_text": script.get("hook_text_en") or "",
+                                                     "scenes": [{**sc, "text": sc.get("text_en") or sc.get("image_prompt") or sc["text"]}
+                                                                for sc in scenes]}
+        specs, ambient = plan(plan_script, niche)
         try:                                   # item 9: new look every video, never a repeated combination
             from .cast import apply_style_sheet, choose as choose_cast
             roles = sorted({str(c.get("role") or "narrator") for sp in specs for c in (sp.get("characters") or [])})
@@ -429,9 +503,26 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         if settings.get("assets", {}).get("enabled", True):
             from .anim.subjects import resolve_subjects
             t_a = time.time()
-            asset_report = resolve_subjects(specs, script["topic"], [sc["text"] for sc in scenes], anim_theme,
+            asset_report = resolve_subjects(specs, script["topic"], [sc["text"] for sc in plan_script["scenes"]], anim_theme,
                                             max_subjects=settings.get("assets", {}).get("max_subjects", 6))
             asset_report["seconds"] = round(time.time() - t_a, 1)
+        if settings.get("photos", {}).get("enabled", True):      # fix-8: real licensed photos as framed scenes
+            try:
+                from .anim.photos import assign as assign_photos
+                pcred = assign_photos(specs, scenes, script["topic"], mode,
+                                      settings.get("photos", {}).get("max_" + mode),
+                                      texts_en=[sc["text"] for sc in plan_script["scenes"]])
+                if pcred:
+                    asset_report["credits"] = list(dict.fromkeys((asset_report.get("credits") or []) + pcred))
+                asset_report["photo_scenes"] = [i for i, sp in enumerate(specs) if sp.get("type") == "photo"]
+            except Exception as e:
+                log.warning("photo scenes skipped: %s", e)
+        if lang == "ml":                       # t183u: every on-screen word in Malayalam (labels, cards, hook, sections)
+            n_loc = LG.localize_specs(specs, scenes)
+            for sp in specs:
+                if sp.get("type") == "photo":
+                    sp["credit_prefix"] = "ചിത്രം"
+            log.info("Malayalam on-screen text: %d labels translated", n_loc)
         for sc, spec in zip(scenes, specs):
             sc["anim"] = spec
             sc["no_captions"] = spec.get("type") in FORMAT_SCENES
@@ -455,6 +546,11 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         sc["words"] = [{"word": x["word"], "start": t0 + x["start"], "end": t0 + x["end"]} for x in sc["words_rel"]]
         t0 = sc["end"]
     duration = t0
+    if lang == "ml" and script.get("captions") == "en":     # fix-8: English captions timed to the Malayalam speech
+        for sc in scenes:
+            sc["caption_text"] = sc.get("text_en") or ""
+            sc["caption_words"] = LG.timed_translation(sc)
+            sc["keywords"] = []
     cap_style = None
     if anim_theme is not None:
         c = anim_theme.d.get("caption", {})
@@ -464,11 +560,19 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
                      "outline": anim_theme.ass_colour(c.get("outline", "#000000")),
                      "outline_width": c.get("outline_width"), "y_ratio": c.get("y_ratio_short"),
                      "uppercase": c.get("uppercase", True)}
+    if lang == "ml" and script.get("captions") != "en":     # Malayalam captions: Noto Sans Malayalam (HarfBuzz-shaped)
+        cap_style = dict(cap_style or {})
+        base = cap_style.get("size") or (settings.get("captions", {}).get("short_font_size", 104) if mode == "short"
+                                          else settings.get("captions", {}).get("long_font_size", 70))
+        cap_style.update(font=LG.ML_FONT, uppercase=False, size=int(base * 0.74))
     # CTA windows + poster known before captions so captions avoid them
     cta_w = []
     if anim_theme is not None:
         from .anim.thumbnail import cta_windows      # Shorts: once (end); long: twice (mid + end) by default
         cta_w = cta_windows(settings, mode, duration, scenes[-1]["start"])
+        if lang == "ml" and scenes[-1].get("ml_cta"):   # t183u: Malayalam CTA card over the narrated CTA line only
+            st = scenes[-1]["start"] + 0.2
+            cta_w = [(round(st, 2), round(max(3.5, duration - st - 0.3), 2))]
     # fix-7: long videos - "Watch next" end card (best-performing video) in the last ~9 s, instead of the end CTA
     wn = None
     if mode == "long" and anim_theme is not None and (settings.get("watch_next") or {}).get("enabled", True):
@@ -512,12 +616,17 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         badge = {"quiz": "QUIZ", "myth_fact": "MYTH OR FACT?", "top_list": "TOP 5" if mode == "short" else None}.get(fmt)
         if part:
             badge = f"PART {part}"
-        poster = {"title": script["hook_text"], "emoji": hero, "env": world, "role": _hero_role(scenes),
+        poster_title = script["hook_text"]
+        if lang == "ml":                                  # t183u: Malayalam hook (HarfBuzz-shaped poster text)
+            poster_title = _thumb_title(script)
+            badge = LG.ml_badge(badge)
+        poster = {"title": poster_title, "emoji": hero, "env": world, "role": _hero_role(scenes),
                   "badge": badge, "seed": 7}
         use_poster = poster if use_poster_flag else None
         render_t0 = time.time()
         video_raw = render_animation(timeline, anim_theme, w, h, fps, workdir, ambient, world=world, cta=cta_w,
-                                     poster=use_poster, watch_next=wn)
+                                     poster=use_poster, watch_next=wn,
+                                     cta_extra={"lang": "ml", "ml_lines": list(LG.ML_CTA_LINES)} if lang == "ml" else None)
         events = collect_sfx(timeline, anim_theme, w, h, fps, world, cta_w, use_poster) if use_sfx else []
     else:
         render_t0 = time.time()
@@ -536,15 +645,32 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
     if anim_theme is None or not poster:
         log.warning("Thumbnail not rendered: theme=%s poster=%s", anim_theme is not None, bool(poster))
     if anim_theme is not None and poster:
-        from .anim.thumbnail import render_png
         tw, th_ = (1280, 720) if mode == "long" else (1080, 1920)
-        try:
-            thumb = render_png(workdir / "thumbnail.png", anim_theme, tw, th_,
-                               **{**poster, "title": _thumb_title(script)})
-            if out:
-                shutil.copy(thumb, Path(out).with_suffix(".thumbnail.png"))
+        try:                                              # fix-8: designed thumbnail (real photo + cut-out + big words)
+            from .anim.thumbdesign import design
+            from .anim.assets import LIB
+            # the first verified topic photo of the video (e.g. the real lighthouse) beats the hero prop
+            tphoto = next((str(LIB / sc["anim"]["photo"]) for sc in scenes if (sc.get("anim") or {}).get("type") == "photo"
+                           and sc["anim"].get("photo") and (LIB / sc["anim"]["photo"]).exists()), None)
+            tcut = None if tphoto else (hero if str(hero).startswith("img:") else None)
+            tinfo = design(workdir / "thumbnail.png", tw, th_, _thumb_title(script), script["topic"], anim_theme,
+                           cutout=tcut, photo=tphoto, lang=lang,
+                           badge=poster.get("badge"), ai_prompt=(scenes[0].get("image_prompt") if scenes else None))
+            thumb = workdir / "thumbnail.png"
+            if tinfo.get("credit"):
+                asset_report["credits"] = list(dict.fromkeys((asset_report.get("credits") or []) + [tinfo["credit"]]))
+            if mode == "short" and settings.get("thumbnail", {}).get("landscape_for_shorts", True):
+                design(workdir / "thumbnail_16x9.png", 1280, 720, _thumb_title(script), script["topic"], anim_theme,
+                       cutout=tcut, photo=tphoto, lang=lang, badge=poster.get("badge"))
         except Exception as e:
-            log.warning("thumbnail failed: %s", e)
+            log.warning("designed thumbnail failed (%s) - drawn poster thumbnail instead", e)
+            try:
+                from .anim.thumbnail import render_png
+                thumb = render_png(workdir / "thumbnail.png", anim_theme, tw, th_, **{**poster, "title": poster_title})
+            except Exception as e2:
+                log.warning("thumbnail failed: %s", e2)
+        if thumb and out:
+            shutil.copy(thumb, Path(out).with_suffix(".thumbnail.png"))
 
     # 7) metadata
     extra = []
@@ -562,7 +688,16 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         extra.append("Made with AI assistance: AI-written and AI-fact-checked script, AI narration voices, computer animation.")
     if wn:                                            # fix-7: best video link in the long-video description
         links = list(links or []) + [f"\u25B6 Watch next: {wn['title']} - {wn['url']}"]
+    if lang == "ml":                                  # fix-8: bilingual packaging for Malayalam videos
+        mcfg = settings.get("malayalam", {}) or {}
+        en_t = script.get("title_en")
+        if mcfg.get("bilingual_title", True) and en_t and "|" not in script["title"] and len(script["title"]) + len(en_t) + 3 <= 92:
+            script["title"] = f"{script['title']} | {en_t}"
+        if script.get("description_en") and script["description_en"] not in script.get("description", ""):
+            script["description"] = (script.get("description", "") + "\n\n" + script["description_en"]).strip()
+        extra.insert(0, "Language: Malayalam (മലയാളം)" + (" - English subtitles burned in" if script.get("captions") == "en" else ""))
     meta = build_metadata(script, scenes, mode, niche=niche, links=links, extra=extra, settings=settings)
+    meta["language"] = lang
     meta["synthetic"] = True
     meta["first_comment"] = first_comment(script, mode)
     if wn:
@@ -701,8 +836,14 @@ def _hero_role(scenes) -> str:
 
 
 def _thumb_title(script) -> str:
-    h = script.get("hook_text") or script["title"]
-    return " ".join(h.split()[:5])
+    """2-4 big words: the on-screen hook (Malayalam videos: the Malayalam hook, else the Malayalam title)."""
+    if script.get("language") == "ml":
+        from .language import ml_ratio                # never an English hook on a Malayalam thumbnail
+        h = next((x for x in (script.get("hook_text_ml"), script.get("hook_text")) if x and ml_ratio(x) > 0.5),
+                 str(script["title"]).split("|")[0].strip())
+    else:
+        h = script.get("hook_text") or script["title"]
+    return str(h)                                    # thumbdesign.pick_words keeps the 2-4 strongest words
 
 
 def _history_entry(script, mode, duration, fmt, niche, results, publish_at=None) -> dict:
@@ -711,7 +852,8 @@ def _history_entry(script, mode, duration, fmt, niche, results, publish_at=None)
          "trend": script.get("trend"), "format": fmt, "story": script.get("story"), "kind": script.get("kind"),
          "series": script.get("series"), "part": script.get("part"),
          "mode": mode, "duration": round(duration, 1), "keywords": script.get("tags", [])[:10], "publish_at": publish_at,
-         "niche": niche["niche"]}
+         "niche": niche["niche"], "language": script.get("language", "en"),
+         "user_script": bool(script.get("user_script"))}
     for platform in ("youtube", "facebook", "instagram"):
         if results and isinstance(results.get(platform), dict) and results[platform].get("id"):
             e[f"{platform}_id"] = results[platform]["id"]

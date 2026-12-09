@@ -30,7 +30,7 @@ def speech_bubble(canvas, th, text, x, y, t, start, u, tail_x, tail_y, max_w, fr
     if be["alpha"] <= 0:
         return
     f, lines, _ = gfx.fit_lines(lambda z: th.font("title", z), text, max_w * 0.82, 3, 78 * u, 36 * u)
-    bw = min(max_w, max(f.measureText(ln) for ln in lines) + 90 * u)
+    bw = min(max_w, max(gfx.measure(f, ln) for ln in lines) + 90 * u)
     bh = len(lines) * f.getSize() * 1.12 + 60 * u
     if frame_w:            # keep the whole bubble on screen (+ ~7% margin for the camera's slow zoom)
         m = 0.07 * frame_w + 16 * u
@@ -460,7 +460,7 @@ class StoryScene(Scene):
             canvas.restore()
         if o["label"]:
             f = self.th.font("body", 44 * u)
-            half = min(self.W * 0.21, f.measureText(o["label"].upper()) / 2 + 35 * u) * 1.3
+            half = min(self.W * 0.21, gfx.measure(f, o["label"].upper()) / 2 + 35 * u) * 1.3
             lx = clamp(x, half + 60 * u, self.W - half - 60 * u)
             self.pill(canvas, o["label"], lx, y - h / 2 - 50 * u, t, o["st"] + 0.25, max_w=self.W * 0.42, size=44)
 
@@ -491,6 +491,6 @@ class StoryScene(Scene):
             if ly > self.H * 0.66 or o["act"] in ("grow", "fall"):   # keep clear of the captions: label above
                 ly = y - size * 0.72
             f = self.th.font("body", 44 * self.u)
-            half = min(self.W * 0.21, f.measureText(o["label"].upper()) / 2 + 35 * self.u) * 1.3   # + camera zoom
+            half = min(self.W * 0.21, gfx.measure(f, o["label"].upper()) / 2 + 35 * self.u) * 1.3   # + camera zoom
             lx = clamp(x, half + 60 * self.u, self.W - half - 60 * self.u)   # keep the pill inside the frame
             self.pill(canvas, o["label"], lx, ly, t, o["st"] + 0.25, max_w=self.W * 0.42, size=44)

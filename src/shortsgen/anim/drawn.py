@@ -6,6 +6,8 @@ rack for "cloud infrastructure", a microchip for semiconductors, a Rubik's cube,
 and that no emoji depicts. Everything is plain vector drawing - free, offline, no licences involved."""
 from __future__ import annotations
 
+from . import gfx  # noqa: E402
+
 import math
 import re
 
@@ -164,10 +166,10 @@ def draw(c: skia.Canvas, key: str, px: int, font=None) -> None:
         f = font or skia.Font(skia.Typeface("DejaVu Sans", skia.FontStyle.Bold()), px * 0.2)
         size = px * 0.3
         f.setSize(size)
-        while f.measureText(txt) > r * 1.55 and size > px * 0.08:
+        while gfx.measure(f, txt) > r * 1.55 and size > px * 0.08:
             size *= 0.9
             f.setSize(size)
-        wdt = f.measureText(txt)
+        wdt = gfx.measure(f, txt)
         c.drawString(txt, px / 2 - wdt / 2, px / 2 + size * 0.36, f, skia.Paint(**AA, Color=_c("#FFFFFF")))
     else:                                     # unknown key: a calm neutral orb, never a random emoji
         c.drawCircle(px / 2, px / 2, px * 0.38, skia.Paint(**AA, Color=_c("#90A4AE")))

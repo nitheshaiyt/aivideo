@@ -5,6 +5,7 @@ key words in yellow, short 1-2 line phrases placed upper-middle, plus a big hook
 first ~3 seconds."""
 from __future__ import annotations
 
+import functools
 import re
 from pathlib import Path
 
@@ -23,7 +24,21 @@ def _ts(t: float) -> str:
 
 
 def _norm(w: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", w.lower())
+    return re.sub(r"[^a-z0-9\u0d00-\u0d7f]", "", w.lower())      # fix-8: Malayalam letters count too
+
+
+@functools.lru_cache(maxsize=4096)
+def _vlen(s: str) -> int:
+    """Visual length in 'Latin caption characters'. Malayalam is measured shaped (HarfBuzz via skia) - its glyphs
+    are ~2x wider than the condensed Latin caption font, so the old character count let lines run off screen."""
+    if not re.search("[\u0D00-\u0D7F]", s):
+        return len(s)
+    try:
+        from .anim.gfx import shaped_width
+        return max(1, round(shaped_width(s, 100) / 50))
+    except Exception:
+        import unicodedata
+        return round(1.6 * sum(0 if unicodedata.category(ch) in ("Mn", "Cf") else 1 for ch in s))
 
 
 def _esc(s: str) -> str:
@@ -54,11 +69,11 @@ FUNCTION_WORDS = {"a", "an", "the", "of", "to", "and", "or", "in", "on", "at", "
 def group_phrases(words: list[dict], max_words: int, max_chars: int) -> list[list[dict]]:
     phrases, cur = [], []
     for w in words:
-        cur_len = sum(len(x["display"]) + 1 for x in cur)
+        cur_len = sum(_vlen(x["display"]) + 1 for x in cur)
         dangling = bool(cur) and _norm(cur[-1]["display"]) in FUNCTION_WORDS
         limit_words = max_words + (1 if dangling else 0)
         limit_chars = max_chars + (6 if dangling else 0)
-        if cur and (len(cur) >= limit_words or cur_len + len(w["display"]) > limit_chars):
+        if cur and (len(cur) >= limit_words or cur_len + _vlen(w["display"]) > limit_chars):
             phrases.append(cur)
             cur = []
         cur.append(w)
@@ -79,13 +94,13 @@ def group_phrases(words: list[dict], max_words: int, max_chars: int) -> list[lis
 
 
 def _wrap_two_lines(tokens: list[str], line_chars: int) -> list[list[str]]:
-    total = sum(len(t) for t in tokens) + len(tokens) - 1
+    total = sum(_vlen(t) for t in tokens) + len(tokens) - 1
     if total <= line_chars or len(tokens) == 1:
         return [tokens]
     best, best_diff = 1, 10**9
     for k in range(1, len(tokens)):
-        a = sum(len(t) for t in tokens[:k]) + k - 1
-        b = sum(len(t) for t in tokens[k:]) + len(tokens) - k - 1
+        a = sum(_vlen(t) for t in tokens[:k]) + k - 1
+        b = sum(_vlen(t) for t in tokens[k:]) + len(tokens) - k - 1
         if abs(a - b) < best_diff:
             best, best_diff = k, abs(a - b)
     return [tokens[:best], tokens[best:]]
@@ -129,6 +144,14 @@ def build_ass(scenes: list[dict], out_path: Path, width: int, height: int, mode:
         outline = max(5, int(outline * 0.7))
     WHITE_, YELLOW_, BLACK_ = st.get("primary", WHITE), st.get("keyword", YELLOW), st.get("outline", BLACK)
     hook_fs = int(fs * 1.22) if short else int(fs * 1.9)
+    # fix-8: complex scripts (Malayalam) - libass only shapes conjuncts/vowel signs with letter spacing 0
+    # (Spacing 1 renders every sign separately on dotted circles), and Malayalam headings need a Malayalam font.
+    ml_re = re.compile("[\u0D00-\u0D7F]")
+    complex_ = "malayalam" in str(font).lower() or any(ml_re.search(str(sc.get("text", "")) + str(sc.get("section") or ""))
+                                                        for sc in scenes)
+    sp = 0 if complex_ else 1
+    if any(ml_re.search(str(sc.get("section") or "")) for sc in scenes) or ml_re.search(str(hook_text or "")):
+        title_font = "Noto Sans Malayalam"
 
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -140,9 +163,9 @@ YCbCr Matrix: TV.709
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Caption,{font},{fs},{WHITE_},{YELLOW_},{BLACK_},{SHADOW},0,0,0,0,100,100,1,0,1,{outline},3,5,60,60,60,1
-Style: Hook,{title_font},{hook_fs},{WHITE},{YELLOW},{BLACK},{SHADOW},0,0,0,0,100,100,1,0,1,{outline + 2},4,8,50,50,60,1
-Style: Section,{title_font},{int(fs * 1.7)},{YELLOW},{WHITE},{BLACK},{SHADOW},0,0,0,0,100,100,1,0,1,{outline + 2},4,5,80,80,60,1
+Style: Caption,{font},{fs},{WHITE_},{YELLOW_},{BLACK_},{SHADOW},0,0,0,0,100,100,{sp},0,1,{outline},3,5,60,60,60,1
+Style: Hook,{title_font},{hook_fs},{WHITE},{YELLOW},{BLACK},{SHADOW},0,0,0,0,100,100,{sp},0,1,{outline + 2},4,8,50,50,60,1
+Style: Section,{title_font},{int(fs * 1.7)},{YELLOW},{WHITE},{BLACK},{SHADOW},0,0,0,0,100,100,{sp},0,1,{outline + 2},4,5,80,80,60,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -180,7 +203,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     for sc in scenes:
         if sc.get("no_captions"):      # quiz / myth / rank cards already show their text on screen
             continue
-        words = align_display_words(sc["text"], sc.get("words") or [])
+        # fix-8: English captions for a Malayalam narration come pre-timed (language.timed_translation)
+        words = sc.get("caption_words") or align_display_words(sc["text"], sc.get("words") or [])
         if not words:
             continue
         keyset = set()

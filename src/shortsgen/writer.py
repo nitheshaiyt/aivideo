@@ -20,7 +20,7 @@ SYSTEM = ("You are an expert scriptwriter for 'NidhiVerse Simplified', a faceles
 
 
 def words(text: str) -> int:
-    return len(re.findall(r"[A-Za-z0-9']+", text or ""))
+    return len(re.findall(r"[A-Za-z0-9']+|[\u0D00-\u0D7F\u200C\u200D]+", text or ""))   # fix-8: Malayalam words count
 
 
 # --------------------------------------------------------------------------- topics
@@ -911,7 +911,7 @@ def _finalize(data: dict, topic: dict, mode: str, fmt: str = "standard") -> dict
         tags = tags.split()
     hashtags = []
     for h in tags:
-        h = "#" + re.sub(r"[^A-Za-z0-9]", "", str(h))
+        h = "#" + re.sub(r"[^A-Za-z0-9\u0D00-\u0D7F]", "", str(h))
         if len(h) > 1 and h.lower() not in [x.lower() for x in hashtags]:
             hashtags.append(h)
     if mode == "short" and "#shorts" not in [h.lower() for h in hashtags]:

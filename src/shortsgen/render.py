@@ -119,6 +119,20 @@ def render_video(scenes: list[dict], ass_path: Path, out_path: Path, workdir: Pa
                    extras={"size": (w, h), **(extras or {})})
 
 
+def _windows(scenes: list[dict], fps: int, pred) -> list[tuple[float, float]]:
+    """Merged [start, end] time windows of the scenes matching pred (scene lengths = frames / fps)."""
+    out, t = [], 0.0
+    for sc in scenes:
+        d = sc.get("frames", 0) / fps
+        if pred(sc):
+            if out and abs(out[-1][1] - t) < 0.05:
+                out[-1] = (out[-1][0], t + d)
+            else:
+                out.append((t, t + d))
+        t += d
+    return out
+
+
 def _esc(s: str) -> str:
     return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\u2019").replace("%", "\\%")
 
@@ -208,8 +222,21 @@ def _finish(scenes, ass_path, out_path, workdir, fps, settings, music_file, sfx,
         x = f"{W * 0.05:.0f}" if port else f"w-tw-{W * 0.025:.0f}"
         y = f"{H * 0.112:.0f}" if port else f"h-th-{H * 0.045:.0f}"     # 9:16: below the scene label pill
         op = float(wm.get("opacity", 0.38))
-        vf.append(f"drawtext=fontfile=fonts/{wm.get('font', 'Poppins-ExtraBold.ttf')}:text='{_esc(wm.get('text', 'NidhiVerse Simplified'))}'"
-                  f":fontsize={fs}:fontcolor=white@{op}:shadowcolor=black@{op * 0.6:.2f}:shadowx=2:shadowy=2:x={x}:y={y}")
+        base = (f"drawtext=fontfile=fonts/{wm.get('font', 'Poppins-ExtraBold.ttf')}:text='{_esc(wm.get('text', 'NidhiVerse Simplified'))}'"
+                f":fontsize={fs}:fontcolor=white@{op}")
+        shadow = f":shadowcolor=black@{op * 0.6:.2f}:shadowx=2:shadowy=2"
+        # fix-8b: framed photo cards reach up under the top-left watermark (9:16) - during those scenes the watermark
+        # moves into the free band at the bottom-left and gets a soft dark halo + outline so it stays readable.
+        photo = _windows(scenes, fps, lambda sc: (sc.get("anim") or {}).get("type") == "photo") if port else []
+        if photo:
+            en = "+".join(f"between(t,{a:.2f},{b:.2f})" for a, b in photo)
+            vf.append(f"{base}{shadow}:x={x}:y={y}:enable='not({en})'")
+            yb = f"h-th-{H * 0.035:.0f}"
+            readable = base.replace(f"fontcolor=white@{op}", f"fontcolor=white@{max(op, 0.85):.2f}")
+            vf.append(f"{readable}:borderw=3:bordercolor=black@0.45:shadowcolor=black@0.6:shadowx=3:shadowy=3"
+                      f":x={W * 0.05:.0f}:y={yb}:enable='{en}'")
+        else:
+            vf.append(f"{base}{shadow}:x={x}:y={y}")
     grade = settings.get("grade", {"saturation": 1.07, "contrast": 1.03, "sharpen": 0.35})
     if grade:                                    # light finishing grade + crisp lines (cheap: one pass, no LUT files)
         vf.append(f"eq=saturation={float(grade.get('saturation', 1.07)):.3f}:contrast={float(grade.get('contrast', 1.03)):.3f}")

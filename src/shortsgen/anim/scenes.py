@@ -137,7 +137,7 @@ class Scene:
         max_w = max_w or self.bw * 0.95
         fs = gfx.fit_size(self.th, "body", label.upper(), max_w - 70 * self.u, size * self.u)
         f = self.th.font("body", fs)
-        w = f.measureText(label.upper()) + 70 * self.u
+        w = gfx.measure(f, label.upper()) + 70 * self.u
         h = fs * 1.75
         with gfx.xform(canvas, x, y + e["dy"] * self.u, e["scale"], e["rot"] * 0.3, e["alpha"]):
             gfx.card(canvas, self.th, skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), fill=fill, radius=h / 2 / self.u, u=self.u)
@@ -171,8 +171,8 @@ class TitleScene(Scene):
         k = 0
         for li, line in enumerate(lines):
             words = line.split()
-            space = f.measureText(" ")
-            widths = [f.measureText(w) for w in words]
+            space = gfx.measure(f, " ")
+            widths = [gfx.measure(f, w) for w in words]
             x = self.cx - (sum(widths) + space * (len(words) - 1)) / 2
             for wi, w in enumerate(words):
                 st = 0.15 + k * self.stag
@@ -296,7 +296,7 @@ class BarsScene(Scene):
             frac = max(0.04, vals[k] / vmax)
             bh_ = rowh * 0.3
             vf = th.font("number", bh_ * 1.25)
-            room = max(vf.measureText(str(x.get("display") or f"{v:,.1f}")) for x, v in zip(items, vals)) + 22 * u
+            room = max(gfx.measure(vf, str(x.get("display") or f"{v:,.1f}")) for x, v in zip(items, vals)) + 22 * u
             w = (bar_wmax - room) * frac * gp          # leave room for the value after the bar
             rect = skia.Rect.MakeXYWH(bar_x, y + rowh * 0.02, max(bh_, w), bh_)
             col = th.series(k)
@@ -309,7 +309,7 @@ class BarsScene(Scene):
                 canvas.drawRect(skia.Rect.MakeXYWH(sx - 20 * u, rect.top(), 40 * u, bh_), skia.Paint(**AA, Color=skia.Color(255, 255, 255, 70)))
                 canvas.restore()
             vtxt = it.get("display") or f"{vals[k] * gp:,.{0 if vals[k] >= 10 or vals[k] == int(vals[k]) else 1}f}{it.get('unit', self.s.get('unit', ''))}"
-            vx = min(bar_x + max(bh_, w) + 16 * u, bar_x + bar_wmax - vf.measureText(str(vtxt)))
+            vx = min(bar_x + max(bh_, w) + 16 * u, bar_x + bar_wmax - gfx.measure(vf, str(vtxt)))
             gfx.text(canvas, th, str(vtxt), vx, y + rowh * 0.02 + bh_ / 2, vf, fill="text", align="left")
 
 
@@ -372,7 +372,7 @@ class GlobeScene(Scene):
                 self.ic.draw(canvas, self.s.get("pin_emoji") or "\U0001F4CD", x, y - 45 * u + drop, 100 * u, alpha=clamp(pe * 3))
                 if name:
                     f = th.font("body", 40 * u)
-                    w = f.measureText(name.upper()) + 40 * u
+                    w = gfx.measure(f, name.upper()) + 40 * u
                     rect = skia.Rect.MakeXYWH(x - w / 2, y + 22 * u, w, 64 * u)
                     with gfx.xform(canvas, 0, 0, 1, 0, clamp(pe * 2)):
                         gfx.card(canvas, th, rect, fill="card", radius=32, u=u)
@@ -754,6 +754,91 @@ SCENE_TYPES = {
     "versus": VersusScene,
 }
 
+
+# ============================================================================ fix-8: real photo scene
+class PhotoScene(Scene):
+    """A real, openly licensed photo as a framed card: soft drop shadow, white frame, slow Ken Burns move inside the
+    frame, a gentle float, the subject cut-out popping over the corner when there is one, label pill + credit."""
+    kind = "data"
+    _cache: dict = {}
+
+    def _img(self):
+        f = self.s.get("photo")
+        if f not in PhotoScene._cache:
+            img = None
+            try:
+                from .assets import LIB
+                img = skia.Image.MakeFromEncoded(skia.Data.MakeWithCopy((LIB / f).read_bytes()))
+            except Exception:
+                img = None
+            PhotoScene._cache[f] = img
+        return PhotoScene._cache[f]
+
+    def camera(self, t) -> dict:                      # slow push-in on the world behind the card (parallax)
+        z = 1.02 + 0.05 * ease("easeInOutSine", prog(t, 0, self.dur))
+        return dict(zoom=z, x=math.sin(t * 0.3 + self.i) * 10 * self.u, y=0.0, sx=0.0, sy=0.0, rot=0.0,
+                    fx=self.c.W / 2, fy=self.c.H * 0.4)
+
+    def sfx_events(self):
+        return [(0.12, "whoosh")]
+
+    def draw(self, canvas, t):
+        img, u, th = self._img(), self.u, self.th
+        if img is None:
+            return IconScene({**self.s, "emoji": "\u2728"}, self.c, self.dur, self.words, self.text, self.i).draw(canvas, t)
+        port = self.c.portrait
+        cw = self.bw * (0.96 if port else 0.66)
+        ch = cw * (1.2 if port else 0.62)
+        ch = min(ch, self.bh * 0.92)
+        cx, cy = self.cx, self.cy - (0 if port else self.bh * 0.02)
+        pin = clamp(t / 0.55)
+        e = easeOutBack(pin) if pin < 1 else 1.0
+        alpha = clamp(t / 0.25) * clamp((self.dur - t) / 0.3 + 0.0001)
+        float_y = math.sin(t * 1.1 + self.i) * 6 * u
+        tilt = (-2.2 if self.i % 2 else 2.0) * (1 - 0.35 * ease("easeInOutSine", prog(t, 0, self.dur)))
+        with gfx.xform(canvas, cx, cy + float_y + (1 - e) * 60 * u, 0.86 + 0.14 * e, tilt, alpha):
+            r = skia.Rect.MakeXYWH(-cw / 2, -ch / 2, cw, ch)
+            rad = 26 * u
+            sh = skia.Paint(AntiAlias=True, Color=skia.Color(0, 0, 0, 90),
+                            MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 22 * u))
+            canvas.drawRRect(skia.RRect.MakeRectXY(r.makeOffset(0, 18 * u), rad, rad), sh)      # soft shadow
+            canvas.drawRRect(skia.RRect.MakeRectXY(r, rad, rad), skia.Paint(AntiAlias=True, Color=skia.ColorWHITE))
+            inner = r.makeInset(14 * u, 14 * u)
+            canvas.save()
+            canvas.clipRRect(skia.RRect.MakeRectXY(inner, rad * 0.7, rad * 0.7), True)
+            # Ken Burns: slow zoom 1.0 -> 1.14 with a diagonal drift, alternating direction per scene
+            k = ease("easeInOutSine", prog(t, 0, self.dur))
+            zoom = 1.0 + 0.14 * k
+            iw, ih = img.width(), img.height()
+            scale = max(inner.width() / iw, inner.height() / ih) * zoom
+            dw, dh = iw * scale, ih * scale
+            dirx = 1 if self.i % 2 else -1
+            ox = inner.centerX() - dw / 2 + dirx * (dw - inner.width()) * 0.5 * (k - 0.5)
+            oy = inner.centerY() - dh / 2 + (dh - inner.height()) * 0.35 * (0.5 - k)
+            canvas.drawImageRect(img, skia.Rect.MakeXYWH(ox, oy, dw, dh),
+                                 skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear), skia.Paint(AntiAlias=True))
+            # soft top light + bottom vignette for depth
+            vg = skia.Paint(Shader=skia.GradientShader.MakeLinear(
+                [skia.Point(0, inner.top()), skia.Point(0, inner.bottom())],
+                [skia.Color(255, 255, 255, 26), skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 70)], [0.0, 0.55, 1.0]))
+            canvas.drawRect(inner, vg)
+            canvas.restore()
+            if self.s.get("credit"):
+                f = th.font("body", 20 * u)
+                gfx.text(canvas, th, f"{self.s.get('credit_prefix') or 'Photo'}: {self.s['credit']}"[:70], inner.right() - 10 * u, inner.bottom() - 18 * u, f,
+                         fill=skia.Color(255, 255, 255, 220), align="right", stroke=skia.Color(0, 0, 0, 150), stroke_w=3 * u)
+        cut = self.s.get("cutout")
+        if cut:                                        # the subject cut-out pops out over the corner
+            pc = clamp((t - 0.35) / 0.45)
+            if pc > 0:
+                sz = min(cw, ch) * 0.46 * (easeOutBack(pc) if pc < 1 else 1.0)
+                self.ic.draw(canvas, cut, cx + cw * 0.38, cy + ch * 0.36 + float_y, sz, rot=-5 + 3 * math.sin(t))
+        label = self.s.get("label")
+        if label:
+            self.pill(canvas, label, cx, cy - ch / 2 - (40 if port else 30) * u, t, 0.25, max_w=cw * 0.9, size=50)
+
+
+SCENE_TYPES["photo"] = PhotoScene
 
 POSE_FOR_EMOTION = {"surprised": "gasp", "scared": "gasp", "thinking": "think", "happy": "wave", "excited": "cheer"}
 
