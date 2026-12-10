@@ -1600,6 +1600,36 @@
       "playlist_pending": true,
       "preview": "data/previews/20261210-141900-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-10T16:20:25+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "How Human Cells Tune Into Signals Just Like Radios",
+      "title": "How Human Cells Tune Into Signals Like Radios – The Hidden Enzyme Antenna",
+      "subject": "Cell signaling",
+      "category": "amazing animal facts",
+      "youtube_id": "O92ezYMclX4",
+      "facebook_id": "1305120171822309",
+      "publish_at": "2026-12-10T18:05:00+05:30",
+      "ab_titles": [
+        "Cellular Radio Receivers: Enzymes That Tune Into Stress Signals"
+      ],
+      "duration": 77.3,
+      "trend": {
+        "title": "Human Cells Tune Into Signals Like Radios, Scientists Discover - ScienceAlert",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWGZxZDAybWp6cGVxNEpXelBVbjBfY3RBNXUxUERkRVBwR3FRdk5TNTZTNjl2SXJObVFicU1OQkVuU0pZR2EwWFFEYjNZVjNuNnJvNkdod3daUFRfaVd1amI1REpkTTV0TmhqRTRjSEdoZDdNM3dmTXBsenZ3bzdtUU40NmNFMjBmOFotV0N0ZDdGbkd6?oc=5"
+      },
+      "item_id": "20261210-161236-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261210-161236-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

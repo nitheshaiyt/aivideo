@@ -1,28 +1,18 @@
 {
-  "at": "2026-12-10T14:27+05:30",
+  "at": "2026-12-10T16:20+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "OONF--iV6rY",
-      "playlists": [
-        "Shorts",
-        "science facts that sound fake"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "OONF--iV6rY"
-    }
-  ],
-  "comments": [
-    {
-      "id": "OONF--iV6rY",
-      "comment_id": "UgzHFxB3aUUeYH-8GnB4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
-  "ab_titles": [],
+  "ab_titles": [
+    {
+      "id": "gOBrAj6jidM",
+      "winner": "A",
+      "rate_a": 0.5,
+      "rate_b": 0.0
+    }
+  ],
   "followups": [],
   "clips": [],
   "series": []

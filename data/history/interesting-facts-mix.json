@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 10,
+  "category_index": 11,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2133,6 +2133,52 @@
       "preview": "data/previews/20261210-141900-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-10T14:27:12+05:30"
+    },
+    {
+      "topic": "How Human Cells Tune Into Signals Just Like Radios",
+      "title": "How Human Cells Tune Into Signals Like Radios – The Hidden Enzyme Antenna",
+      "category": "amazing animal facts",
+      "hook": "CELLS RECEIVE SIGNALS LIKE RADIO",
+      "subject": "Cell signaling",
+      "score": 6.4,
+      "trend": {
+        "title": "Human Cells Tune Into Signals Like Radios, Scientists Discover - ScienceAlert",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWGZxZDAybWp6cGVxNEpXelBVbjBfY3RBNXUxUERkRVBwR3FRdk5TNTZTNjl2SXJObVFicU1OQkVuU0pZR2EwWFFEYjNZVjNuNnJvNkdod3daUFRfaVd1amI1REpkTTV0TmhqRTRjSEdoZDdNM3dmTXBsenZ3bzdtUU40NmNFMjBmOFotV0N0ZDdGbkd6?oc=5"
+      },
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "short",
+      "duration": 77.3,
+      "keywords": [
+        "cell signaling",
+        "enzyme antenna",
+        "cellular radio",
+        "stress signals",
+        "UCLA research",
+        "molecular frequency",
+        "biology facts",
+        "science short",
+        "how cells work",
+        "radio analogy"
+      ],
+      "publish_at": "2026-12-10T18:05:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "O92ezYMclX4",
+      "facebook_id": "1305120171822309",
+      "ab_titles": [
+        "Cellular Radio Receivers: Enzymes That Tune Into Stress Signals"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261210-161236-short",
+      "preview": "data/previews/20261210-161236-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-10T16:20:25+05:30"
     }
   ]
 }

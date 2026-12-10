@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Protein Structure of human NDNF.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Protein_Structure_of_human_NDNF.png",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Alpha Fold Team",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "protein",
+  "slug": "protein",
+  "style": "card",
+  "file": "protein.card.webp",
+  "aliases": [],
+  "created": "2026-12-10",
+  "size": [
+    512,
+    384
+  ]
+}

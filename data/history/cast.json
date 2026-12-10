@@ -60,21 +60,10 @@
   "3f357684afdf",
   "eec23a4d4082",
   "0a1fb9505e8b",
-  "7dea6e6e9fcc"
+  "7dea6e6e9fcc",
+  "c895ef2a0e54"
  ],
  "recent": [
-  {
-   "fp": "aa97103e35c5",
-   "look": {
-    "skin": "#FFDCC2",
-    "hair": "#7A4A24",
-    "hair_style": "bob",
-    "shirt": "#6D4C41",
-    "pants": "#311B92",
-    "accessory": "scarf"
-   },
-   "seed": "The deep-sea creature that essentially has a transparent hea"
-  },
   {
    "fp": "51389383bbfa",
    "look": {
@@ -782,6 +771,18 @@
     "accessory": "safari"
    },
    "seed": "The ancient Roman city that melted in seconds from a superhe"
+  },
+  {
+   "fp": "c895ef2a0e54",
+   "look": {
+    "skin": "#FFDCC2",
+    "hair": "#1E1B1A",
+    "hair_style": "bob",
+    "shirt": "#5C6BC0",
+    "pants": "#283149",
+    "accessory": "beard"
+   },
+   "seed": "How Human Cells Tune Into Signals Just Like Radios|2026-12-1"
   }
  ],
  "videos": []
