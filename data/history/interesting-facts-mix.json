@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 9,
+  "category_index": 10,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2094,6 +2094,45 @@
       "preview": "data/previews/20261210-110147-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-10T11:10:08+05:30"
+    },
+    {
+      "topic": "The ancient Roman city that melted in seconds from a superheated volcanic cloud",
+      "title": "The Roman City That Vaporized in Seconds",
+      "category": "ancient civilizations",
+      "hook": "POMPEII WAS NOT THE WORST",
+      "subject": "herculaneum destruction",
+      "score": 8.3,
+      "format": "standard",
+      "story": "real_story",
+      "kind": "general",
+      "mode": "short",
+      "duration": 80.5,
+      "keywords": [
+        "Herculaneum",
+        "Pompeii",
+        "Mount Vesuvius",
+        "ancient Rome history",
+        "pyroclastic surge",
+        "volcanic eruption",
+        "Roman city melted",
+        "archaeology facts",
+        "history facts"
+      ],
+      "publish_at": "2026-12-10T17:20:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "N9z6uYZd0h8",
+      "facebook_id": "2523748661490255",
+      "ab_titles": [
+        "Why Herculaneum Suffered Worse Than Pompeii"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261210-141900-short",
+      "preview": "data/previews/20261210-141900-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-10T14:27:12+05:30"
     }
   ]
 }

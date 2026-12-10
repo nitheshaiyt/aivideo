@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Ash cloud (49378762702).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ash_cloud_(49378762702).jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "ESA_events",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "volcanic ash cloud",
+  "slug": "volcanic-ash-cloud",
+  "style": "card",
+  "file": "volcanic-ash-cloud.card.webp",
+  "aliases": [],
+  "created": "2026-12-10",
+  "size": [
+    512,
+    384
+  ]
+}

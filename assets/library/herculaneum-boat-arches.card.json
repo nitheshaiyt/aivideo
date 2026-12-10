@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Barrel arches Herculaneum.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Barrel_arches_Herculaneum.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Jebulon",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "Herculaneum boat arches",
+  "slug": "herculaneum-boat-arches",
+  "style": "card",
+  "file": "herculaneum-boat-arches.card.webp",
+  "aliases": [
+    "stone arches"
+  ],
+  "created": "2026-12-10",
+  "size": [
+    512,
+    384
+  ]
+}

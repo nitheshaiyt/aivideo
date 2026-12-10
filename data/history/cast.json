@@ -59,21 +59,10 @@
   "fb4950dfde71",
   "3f357684afdf",
   "eec23a4d4082",
-  "0a1fb9505e8b"
+  "0a1fb9505e8b",
+  "7dea6e6e9fcc"
  ],
  "recent": [
-  {
-   "fp": "a575786f09a1",
-   "look": {
-    "skin": "#F6C9A7",
-    "hair": "#1E1B1A",
-    "hair_style": "curly",
-    "shirt": "#5C6BC0",
-    "pants": "#1B5E20",
-    "accessory": "mustache"
-   },
-   "seed": "Netflix Hunting Wives Season 2|2026-11-30T14:59:30.242754+05"
-  },
   {
    "fp": "aa97103e35c5",
    "look": {
@@ -781,6 +770,18 @@
     "accessory": "jacket"
    },
    "seed": "Mind-Blowing Facts About Velociraptors That Movies Got Wrong"
+  },
+  {
+   "fp": "7dea6e6e9fcc",
+   "look": {
+    "skin": "#C68A62",
+    "hair": "#7A4A24",
+    "hair_style": "short",
+    "shirt": "#00BFA5",
+    "pants": "#2E3A59",
+    "accessory": "safari"
+   },
+   "seed": "The ancient Roman city that melted in seconds from a superhe"
   }
  ],
  "videos": []

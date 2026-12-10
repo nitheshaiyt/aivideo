@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-10",
+  "run": "48507905339-1",
+  "used": 203,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-10T08:56:53+00:00",
+      "note": "The Roman City That Vaporized in Seconds #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T08:56:57+00:00",
+      "note": "N9z6uYZd0h8"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T08:57:13+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T08:57:14+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T08:57:15+00:00",
+      "note": "science facts that sound fake"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T08:57:16+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T08:57:17+00:00",
+      "note": "OONF--iV6rY"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T08:57:18+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

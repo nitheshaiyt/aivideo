@@ -1568,9 +1568,37 @@
       "item_id": "20261210-110147-short",
       "story": "fact_vs_fiction",
       "kind": "general",
+      "preview": "data/previews/20261210-110147-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-10T14:27+05:30",
+      "playlists": [
+        "Shorts",
+        "science facts that sound fake"
+      ]
+    },
+    {
+      "date": "2026-12-10T14:27:12+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The ancient Roman city that melted in seconds from a superheated volcanic cloud",
+      "title": "The Roman City That Vaporized in Seconds",
+      "subject": "herculaneum destruction",
+      "category": "ancient civilizations",
+      "youtube_id": "N9z6uYZd0h8",
+      "facebook_id": "2523748661490255",
+      "publish_at": "2026-12-10T17:20:00+05:30",
+      "ab_titles": [
+        "Why Herculaneum Suffered Worse Than Pompeii"
+      ],
+      "duration": 80.5,
+      "item_id": "20261210-141900-short",
+      "story": "real_story",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261210-110147-short.jpg",
+      "preview": "data/previews/20261210-141900-short.jpg",
       "style": "flat-cartoon"
     }
   ]
