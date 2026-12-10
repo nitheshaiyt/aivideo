@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-08T23:00+05:30",
+  "at": "2026-12-10T07:53+05:30",
   "videos": [
     {
       "id": null,
@@ -218,7 +218,7 @@
       "topic": "Could Humanity Survive if Earth Was Ejected from the Solar System?",
       "published": "2026-12-02T10:27:00+05:30",
       "privacy": "public",
-      "views": 825,
+      "views": 826,
       "likes": 19,
       "comments": 2
     },
@@ -270,7 +270,7 @@
       "topic": "The 'Eye of Africa' Secretly Recorded Pangea's Breakup",
       "published": "2026-12-02T20:00:00+05:30",
       "privacy": "public",
-      "views": 8,
+      "views": 9,
       "likes": 0,
       "comments": 1
     },
@@ -348,7 +348,7 @@
       "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
       "published": "2026-12-03T19:05:00+05:30",
       "privacy": "public",
-      "views": 1018,
+      "views": 1019,
       "likes": 19,
       "comments": 1
     },
@@ -387,9 +387,9 @@
       "topic": "How Pangea's Breakup Built The Eye Of Africa",
       "published": "2026-12-08T21:30+05:30",
       "privacy": "public",
-      "views": 2,
+      "views": 17,
       "likes": 1,
-      "comments": 0
+      "comments": 1
     },
     {
       "id": "7z1dRa-RVSA",
@@ -413,7 +413,7 @@
       "topic": "Sperm Whale Click vs. Saturn V Rocket: Which Sound Can Literally Vibrate You to Death?",
       "published": "2026-12-04T13:25:00+05:30",
       "privacy": "public",
-      "views": 22,
+      "views": 23,
       "likes": 2,
       "comments": 1
     },
@@ -660,7 +660,7 @@
       "topic": "5 Brain Glitches That Prove Your Reality Is an Illusion",
       "published": "2026-12-07T14:00:00+05:30",
       "privacy": "public",
-      "views": 25,
+      "views": 27,
       "likes": 0,
       "comments": 1
     },
@@ -699,33 +699,33 @@
       "topic": "The Sahara Desert Was Not Always Sand: Busting Modern Misconceptions",
       "published": "2026-12-08T10:40:00+05:30",
       "privacy": "public",
-      "views": 1,
+      "views": 2,
       "likes": 0,
       "comments": 1
     },
     {
       "id": "rPDTjlbv_TQ",
-      "title": "Why This Parasitic Fungus Turns Dead Insects Into Drones #Shorts",
+      "title": "The Zombie Fungus That Turns Cicadas Into Salt Shakers #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "standard",
       "topic": "The parasitic fungus that turns dead cicadas into flying salt shakers of death",
       "published": "2026-12-08T13:25:00+05:30",
       "privacy": "public",
-      "views": 3,
-      "likes": 0,
+      "views": 13,
+      "likes": 2,
       "comments": 1
     },
     {
       "id": "WPlKH62E5VQ",
-      "title": "How Do We Catch Dust From Asteroids in Space? #Shorts",
+      "title": "Snagging Space Rocks: The Engineering Behind Asteroid Catching #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "myth_fact",
       "topic": "Catching Space Dust: How We Snag Asteroids",
       "published": "2026-12-08T16:45:00+05:30",
       "privacy": "public",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 1
     },
@@ -738,17 +738,95 @@
       "topic": "Surviving a jump from an airplane without a parachute by landing on a steep snowy slope.",
       "published": "2026-12-08T18:20:00+05:30",
       "privacy": "public",
-      "views": 1,
+      "views": 5,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "id": "_fY1fEZAUYU",
+      "title": "The Mystery of Earth's First Giant Towers #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The extinct colossal mushroom species that towered over prehistoric Earth before trees even existed",
+      "published": "2026-12-09T10:55:00+05:30",
+      "privacy": "public",
+      "views": 6,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "6kg6V-qXVKc",
+      "title": "How Big Is the Universe Compared to You? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "4 Extreme Size Comparisons That Will Ruin Your Sense of Scale",
+      "published": "2026-12-09T12:30:00+05:30",
+      "privacy": "public",
+      "views": 14,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": null,
+      "title": "Using Claude to Find Dwarf Planet Candidate Public Telescope Data",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Using Claude to find a new dwarf planet candidate in public telescope data",
+      "published": "2026-12-09T13:32:05+05:30",
+      "privacy": null,
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "rHriM6vp3C8",
+      "title": "The Hidden Truth About What Sunburn Really Is #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "Sunburn is not caused by your skin being baked by heat",
+      "published": "2026-12-09T16:05:00+05:30",
+      "privacy": "public",
+      "views": 2,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "gOBrAj6jidM",
+      "title": "3 Bizarre Syndromes Where People Think They're Dead #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "3 Bizarre Psychological Syndromes Where Patients Believe They Are Dead",
+      "published": "2026-12-09T18:25:00+05:30",
+      "privacy": "public",
+      "views": 3,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": null,
+      "title": "റോമൻ ഡൊഡെകാഹെഡ്രന്റെ ദുരൂഹതയും അത്ഭുതപ്പെടുത്തുന്ന സത്യവും!",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "roman dodecahedron",
+      "published": "2026-12-09T20:53:55+05:30",
+      "privacy": null,
+      "views": 0,
+      "likes": 0,
+      "comments": 0
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 57,
-      "views": 7862,
-      "likes": 197,
-      "comments": 49
+      "videos": 63,
+      "views": 7924,
+      "likes": 199,
+      "comments": 54
     }
   },
   "top": [
@@ -774,7 +852,7 @@
       "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
       "published": "2026-12-03T19:05:00+05:30",
       "privacy": "public",
-      "views": 1018,
+      "views": 1019,
       "likes": 19,
       "comments": 1
     },
@@ -813,7 +891,7 @@
       "topic": "Could Humanity Survive if Earth Was Ejected from the Solar System?",
       "published": "2026-12-02T10:27:00+05:30",
       "privacy": "public",
-      "views": 825,
+      "views": 826,
       "likes": 19,
       "comments": 2
     },
@@ -949,31 +1027,31 @@
     }
   ],
   "totals": {
-    "views": 7862,
-    "likes": 197,
-    "comments": 49
+    "views": 7924,
+    "likes": 199,
+    "comments": 54
   },
-  "count": 57,
+  "count": 63,
   "by_format": {
     "what_if": {
       "videos": 9,
-      "views": 3240
+      "views": 3245
     },
     "top_list": {
-      "videos": 9,
-      "views": 770
+      "videos": 11,
+      "views": 790
     },
     "standard": {
-      "videos": 26,
-      "views": 3441
+      "videos": 29,
+      "views": 3473
     },
     "myth_fact": {
-      "videos": 8,
-      "views": 226
+      "videos": 9,
+      "views": 230
     },
     "versus": {
       "videos": 5,
-      "views": 185
+      "views": 186
     }
   }
 }
