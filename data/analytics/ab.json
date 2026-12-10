@@ -410,13 +410,29 @@
     "winner": "A"
   },
   "3nuu5RFkUoQ": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Stomach Acid vs. Razor Blades: Which Wins? #Shorts",
-    "title_b": "Can Your Stomach Actually Melt Steel?"
+    "title_b": "Can Your Stomach Actually Melt Steel?",
+    "views_a": 4,
+    "rate_a": 0.6666666666666666,
+    "swapped_at": "2026-12-10T15:59:33.741360+00:00"
   },
   "OONF--iV6rY": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Velociraptor Myths Busted: What Movies Got Wrong #Shorts",
-    "title_b": "The Real Velociraptor: Facts Movies Missed"
+    "title_b": "The Real Velociraptor: Facts Movies Missed",
+    "views_a": 7,
+    "rate_a": 1.1666666666666667,
+    "swapped_at": "2026-12-10T15:59:33.741360+00:00"
+  },
+  "N9z6uYZd0h8": {
+    "phase": "A",
+    "title_a": "The Roman City That Vaporized in Seconds #Shorts",
+    "title_b": "Why Herculaneum Suffered Worse Than Pompeii"
+  },
+  "O92ezYMclX4": {
+    "phase": "A",
+    "title_a": "How Human Cells Tune Into Signals Like Radios – The Hidden Enzyme Antenna #Shorts",
+    "title_b": "Cellular Radio Receivers: Enzymes That Tune Into Stress Signals"
   }
 }
