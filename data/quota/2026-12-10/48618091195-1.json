@@ -1,0 +1,70 @@
+{
+  "day": "2026-12-10",
+  "run": "48618091195-1",
+  "used": 205,
+  "calls": [
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T18:36:37+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T18:36:39+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T18:36:41+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T18:36:42+00:00",
+      "note": "E-WOc9omWaQ"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T18:36:43+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T18:36:43+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T18:36:44+00:00",
+      "note": "N9z6uYZd0h8"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T18:36:44+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T18:36:45+00:00",
+      "note": "O92ezYMclX4"
+    }
+  ]
+}

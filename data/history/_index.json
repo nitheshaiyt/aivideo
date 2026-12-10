@@ -1032,8 +1032,11 @@
       "publish_at": "2026-12-10T21:30+05:30",
       "parent": "0jJ9hiTnqIM",
       "headsup": 2,
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-12-11T00:06+05:30",
+      "playlists": [
+        "Shorts"
+      ]
     },
     {
       "date": "2026-12-06T10:32:16+05:30",
@@ -1603,9 +1606,7 @@
       "playlists": [
         "Shorts",
         "ancient civilizations"
-      ],
-      "log_pending": true,
-      "playlist_pending": true
+      ]
     },
     {
       "date": "2026-12-10T16:20:25+05:30",
@@ -1639,9 +1640,7 @@
       "playlists": [
         "Shorts",
         "amazing animal facts"
-      ],
-      "log_pending": true,
-      "playlist_pending": true
+      ]
     },
     {
       "date": "2026-12-10T21:31:19+05:30",
