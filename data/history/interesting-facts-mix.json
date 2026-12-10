@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 7,
+  "category_index": 8,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2019,6 +2019,35 @@
       "preview": "data/previews/20261210-084743-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-10T08:56:15+05:30"
+    },
+    {
+      "topic": "15 Postpartum Changes in Women",
+      "title": "15 Surprising Body & Mind Changes After Pregnancy 🤰",
+      "category": "user script",
+      "hook": "Postpartum Changes You Must Know",
+      "format": "standard",
+      "story": "user_script",
+      "kind": "general",
+      "mode": "short",
+      "duration": 288.2,
+      "keywords": [
+        "postpartum changes",
+        "after pregnancy body changes",
+        "motherhood reality",
+        "postpartum hair loss",
+        "postpartum recovery",
+        "new mom advice",
+        "postpartum emotions",
+        "pregnancy changes",
+        "womens health",
+        "postpartum journey"
+      ],
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": true,
+      "pending": "20261210-101522-short",
+      "preview": "data/previews/20261210-101522-short.jpg",
+      "date": "2026-12-10T10:39:48+05:30"
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Chicken Egg without Eggshell 5859.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_Egg_without_Eggshell_5859.jpg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "Biswarup Ganguly",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "egg",
+  "slug": "egg",
+  "style": "card",
+  "file": "egg.card.webp",
+  "aliases": [],
+  "created": "2026-12-10",
+  "size": [
+    512,
+    384
+  ]
+}

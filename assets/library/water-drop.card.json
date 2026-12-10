@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Water drop 001.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Water_drop_001.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "José Manuel Suárez from Spain",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "water drop",
+  "slug": "water-drop",
+  "style": "card",
+  "file": "water-drop.card.webp",
+  "aliases": [],
+  "created": "2026-12-10",
+  "size": [
+    512,
+    384
+  ]
+}

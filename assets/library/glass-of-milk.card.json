@@ -1,0 +1,20 @@
+{
+  "source": "openverse/flickr",
+  "title": "Glass of Milk",
+  "page": "https://www.flickr.com/photos/150669121@N05/38641303596",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Push Doctor",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "glass of milk",
+  "slug": "glass-of-milk",
+  "style": "card",
+  "file": "glass-of-milk.card.webp",
+  "aliases": [],
+  "created": "2026-12-10",
+  "size": [
+    512,
+    384
+  ]
+}

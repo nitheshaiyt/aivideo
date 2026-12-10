@@ -245,6 +245,31 @@
      "size": 1273646
     }
    ]
+  },
+  {
+   "kind": "approval",
+   "id": "20261210-101522-short",
+   "title": "15 Surprising Body & Mind Changes After Pregnancy 🤰",
+   "mode": "short",
+   "duration": 288.2,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-12-10T10:36:37+05:30",
+   "release_id": 476198906,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/48474153316",
+   "description": "Discover 15 physical, emotional, and hormonal changes women experience after pregnancy. From belly shape to new emotional identity, learn how postpartum recovery uniquely unfolds for every mother.\n\nSeek medical care for concerning or severe symptoms.\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nImage credits:\n- \"Newborn infant, Newborn baby girl, Moscow, Russia.jpg\" by Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Newborn_infant,_Newborn_baby_girl,_Moscow,_Russia.jpg\n- \"Glass of Milk\" by Push Doctor, CC BY 2.0, via Openver",
+   "preview": "data/previews/20261210-101522-short.jpg",
+   "assets": [
+    {
+     "name": "20261210-101522-short-15-surprising-body-mind-changes-after-pregnancy.mp4",
+     "id": 858767780,
+     "size": 92577452
+    },
+    {
+     "name": "thumbnail.png",
+     "id": 858767958,
+     "size": 1127628
+    }
+   ]
   }
  ]
 }
