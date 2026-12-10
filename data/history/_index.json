@@ -1603,7 +1603,9 @@
       "playlists": [
         "Shorts",
         "ancient civilizations"
-      ]
+      ],
+      "log_pending": true,
+      "playlist_pending": true
     },
     {
       "date": "2026-12-10T16:20:25+05:30",
@@ -1637,7 +1639,23 @@
       "playlists": [
         "Shorts",
         "amazing animal facts"
-      ]
+      ],
+      "log_pending": true,
+      "playlist_pending": true
+    },
+    {
+      "date": "2026-12-10T21:31:19+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "Washington Vs Ezhuthachan",
+      "title": "Washington vs Ezhuthachan: Surprising Truths of a Capital & a Poet",
+      "category": "Washington Vs Ezhuthachan",
+      "duration": 147.1,
+      "pending": "20261210-211639-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "preview": "data/previews/20261210-211639-short.jpg"
     }
   ]
 }

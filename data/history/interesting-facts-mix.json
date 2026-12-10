@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 11,
+  "category_index": 0,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2179,6 +2179,32 @@
       "preview": "data/previews/20261210-161236-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-10T16:20:25+05:30"
+    },
+    {
+      "topic": "Washington Vs Ezhuthachan",
+      "title": "Washington vs Ezhuthachan: Surprising Truths of a Capital & a Poet",
+      "category": "Washington Vs Ezhuthachan",
+      "hook": "CAPITAL vs POET",
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 147.1,
+      "keywords": [
+        "Washington DC",
+        "Ezhuthachan",
+        "Malayalam literature",
+        "US capital facts",
+        "Indian poets",
+        "comparative history",
+        "cultural legacy"
+      ],
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "pending": "20261210-211639-short",
+      "preview": "data/previews/20261210-211639-short.jpg",
+      "date": "2026-12-10T21:31:19+05:30"
     }
   ]
 }

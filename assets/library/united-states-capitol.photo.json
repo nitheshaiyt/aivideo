@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Capitol Building Full View.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Capitol_Building_Full_View.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Noclip",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "United States Capitol",
+  "slug": "united-states-capitol",
+  "style": "photo",
+  "file": "united-states-capitol.photo.webp",
+  "aliases": [
+    "capitol"
+  ],
+  "created": "2026-12-10",
+  "size": [
+    512,
+    285
+  ]
+}

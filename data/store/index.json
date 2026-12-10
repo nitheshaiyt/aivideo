@@ -270,6 +270,31 @@
      "size": 1127628
     }
    ]
+  },
+  {
+   "kind": "approval",
+   "id": "20261210-211639-short",
+   "title": "Washington vs Ezhuthachan: Surprising Truths of a Capital & a Poet",
+   "mode": "short",
+   "duration": 147.1,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-12-10T21:31:07+05:30",
+   "release_id": 476934513,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/48583565057",
+   "description": "Explore the surprising parallels between Washington, D.C., the US capital, and Thunchaththu Ezhuthachan, the father of modern Malayalam literature. From naming myths to lasting statues, discover how a city and a poet each shaped their nations.\n\nWhat do you think? Tell me in the comments!\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nSources:\n- https://en.wikipedia.org/wiki/Washington%2C_D.C.\n- https://en.wikipedia.org/wiki/Thunchaththu_Ezhuthachan\n\nImage credits:\n- \"Front view of Statue of Liberty with pedestal and base 2024.jpg\" by AskALotl, CC0, via Wikimedia Commons: ht",
+   "preview": "data/previews/20261210-211639-short.jpg",
+   "assets": [
+    {
+     "name": "20261210-211639-short-washington-vs-ezhuthachan-surprising-truths-of-a-c.mp4",
+     "id": 861130624,
+     "size": 47712889
+    },
+    {
+     "name": "thumbnail.png",
+     "id": 861130885,
+     "size": 1104646
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "America Smithsonian Institution Building 20240531.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:America_Smithsonian_Institution_Building_20240531.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "颐园居",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Smithsonian Institution",
+  "slug": "smithsonian-institution",
+  "style": "photo",
+  "file": "smithsonian-institution.photo.webp",
+  "aliases": [
+    "smithsonian"
+  ],
+  "created": "2026-12-10",
+  "size": [
+    252,
+    507
+  ]
+}

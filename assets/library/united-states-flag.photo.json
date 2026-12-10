@@ -1,0 +1,20 @@
+{
+  "source": "openverse/flickr",
+  "title": "United States Flag",
+  "page": "https://www.flickr.com/photos/35106989@N08/7898023080",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "robert.claypool",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "United States flag",
+  "slug": "united-states-flag",
+  "style": "photo",
+  "file": "united-states-flag.photo.webp",
+  "aliases": [],
+  "created": "2026-12-10",
+  "size": [
+    512,
+    503
+  ]
+}
