@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "A single white feather closeup.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_single_white_feather_closeup.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Joao Estevao Andrade de Freitas",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "feather",
+  "slug": "feather",
+  "style": "card",
+  "file": "feather.card.webp",
+  "aliases": [],
+  "created": "2026-12-10",
+  "size": [
+    512,
+    384
+  ]
+}

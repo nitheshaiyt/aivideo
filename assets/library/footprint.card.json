@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Elephant footprint, West Gonja (P1100394).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Elephant_footprint,_West_Gonja_(P1100394).jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+  "author": "Matti Blume",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "footprint",
+  "slug": "footprint",
+  "style": "card",
+  "file": "footprint.card.webp",
+  "aliases": [],
+  "created": "2026-12-10",
+  "size": [
+    512,
+    384
+  ]
+}

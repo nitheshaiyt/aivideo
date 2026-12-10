@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-09",
+  "run": "48479978257-1",
+  "used": 203,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-10T05:39:49+00:00",
+      "note": "Velociraptor Myths Busted: What Movies Got Wrong #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T05:39:53+00:00",
+      "note": "OONF--iV6rY"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T05:40:09+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T05:40:10+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T05:40:10+00:00",
+      "note": "'what if' scenarios"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T05:40:12+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T05:40:12+00:00",
+      "note": "3nuu5RFkUoQ"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T05:40:13+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

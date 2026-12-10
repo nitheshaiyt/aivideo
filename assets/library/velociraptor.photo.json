@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Velociraptor recon.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Velociraptor_recon.png",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Entelognathus",
+  "cutout": "alpha",
+  "quality": 1.08,
+  "subject": "Velociraptor",
+  "slug": "velociraptor",
+  "style": "photo",
+  "file": "velociraptor.photo.webp",
+  "aliases": [],
+  "created": "2026-12-10",
+  "size": [
+    512,
+    178
+  ]
+}

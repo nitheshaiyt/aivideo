@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 8,
+  "category_index": 9,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2048,6 +2048,52 @@
       "pending": "20261210-101522-short",
       "preview": "data/previews/20261210-101522-short.jpg",
       "date": "2026-12-10T10:39:48+05:30"
+    },
+    {
+      "topic": "Mind-Blowing Facts About Velociraptors That Movies Got Wrong",
+      "title": "Velociraptor Myths Busted: What Movies Got Wrong",
+      "category": "science facts that sound fake",
+      "hook": "RAPTORS ARE NOT WHAT YOU THINK",
+      "subject": "Velociraptor",
+      "score": 7.05,
+      "trend": {
+        "title": "There Were More Types of Velociraptors Than We Previously Thought - The New York Times",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9WYjJWSm9DQzR1Wk5Eb205ZUdEZUs5SE1udWtpelFGVGZEZnFlVzFpNGN1eFduSkMwVFJoR1N2b0FyNEgtUGtSMkxlc1Y3MzNhZ3hqVk1aT2ZOR0FlMUotUzFZRVZLLUVLcW5aOHdfcDMwLVlPYmVqQkE0dndvQQ?oc=5"
+      },
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 105.0,
+      "keywords": [
+        "Velociraptor facts",
+        "dinosaur myths",
+        "feathered dinosaurs",
+        "late Cretaceous",
+        "Gobi Desert fossils",
+        "dromaeosaurid",
+        "movie dinosaur errors",
+        "paleontology",
+        "prehistoric predators",
+        "science short"
+      ],
+      "publish_at": "2026-12-10T13:10:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "OONF--iV6rY",
+      "facebook_id": "2393532821500461",
+      "ab_titles": [
+        "The Real Velociraptor: Facts Movies Missed"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261210-110147-short",
+      "preview": "data/previews/20261210-110147-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-10T11:10:08+05:30"
     }
   ]
 }

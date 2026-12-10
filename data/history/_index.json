@@ -1520,10 +1520,14 @@
       "item_id": "20261210-084743-short",
       "story": "extreme_comparison",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261210-084743-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-10T11:10+05:30",
+      "playlists": [
+        "'what if' scenarios",
+        "Shorts"
+      ]
     },
     {
       "date": "2026-12-10T10:39:48+05:30",
@@ -1538,6 +1542,36 @@
       "story": "user_script",
       "kind": "general",
       "preview": "data/previews/20261210-101522-short.jpg"
+    },
+    {
+      "date": "2026-12-10T11:10:08+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "Mind-Blowing Facts About Velociraptors That Movies Got Wrong",
+      "title": "Velociraptor Myths Busted: What Movies Got Wrong",
+      "subject": "Velociraptor",
+      "category": "science facts that sound fake",
+      "youtube_id": "OONF--iV6rY",
+      "facebook_id": "2393532821500461",
+      "publish_at": "2026-12-10T13:10:00+05:30",
+      "ab_titles": [
+        "The Real Velociraptor: Facts Movies Missed"
+      ],
+      "duration": 105.0,
+      "trend": {
+        "title": "There Were More Types of Velociraptors Than We Previously Thought - The New York Times",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9WYjJWSm9DQzR1Wk5Eb205ZUdEZUs5SE1udWtpelFGVGZEZnFlVzFpNGN1eFduSkMwVFJoR1N2b0FyNEgtUGtSMkxlc1Y3MzNhZ3hqVk1aT2ZOR0FlMUotUzFZRVZLLUVLcW5aOHdfcDMwLVlPYmVqQkE0dndvQQ?oc=5"
+      },
+      "item_id": "20261210-110147-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261210-110147-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }
