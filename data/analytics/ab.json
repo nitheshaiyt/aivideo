@@ -370,32 +370,41 @@
     "winner": "A"
   },
   "_fY1fEZAUYU": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "20-Foot Mushrooms Ruled Earth Before Trees Existed #Shorts",
     "title_b": "The Mystery of Earth's First Giant Towers",
     "views_a": 4,
     "rate_a": 0.6666666666666666,
-    "swapped_at": "2026-12-09T15:56:52.337287+00:00"
+    "swapped_at": "2026-12-09T15:56:52.337287+00:00",
+    "rate_b": 0.3333333333333333,
+    "winner": "A"
   },
   "6kg6V-qXVKc": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "5 Extreme Size Comparisons That Break Your Brain #Shorts",
     "title_b": "How Big Is the Universe Compared to You?",
     "views_a": 11,
     "rate_a": 1.8333333333333333,
-    "swapped_at": "2026-12-09T15:56:52.337287+00:00"
+    "swapped_at": "2026-12-09T15:56:52.337287+00:00",
+    "rate_b": 0.5,
+    "winner": "A"
   },
   "rHriM6vp3C8": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Why Sunburn Is Not Actually Your Skin Baking #Shorts",
     "title_b": "The Hidden Truth About What Sunburn Really Is",
     "views_a": 2,
     "rate_a": 0.3333333333333333,
-    "swapped_at": "2026-12-09T18:28:53.301275+00:00"
+    "swapped_at": "2026-12-09T18:28:53.301275+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "gOBrAj6jidM": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "3 Bizarre Syndromes Where People Think They're Dead #Shorts",
-    "title_b": "Dead Inside: The Strangest Psychological Delusions Explained"
+    "title_b": "Dead Inside: The Strangest Psychological Delusions Explained",
+    "views_a": 3,
+    "rate_a": 0.5,
+    "swapped_at": "2026-12-10T03:26:17.060981+00:00"
   }
 }

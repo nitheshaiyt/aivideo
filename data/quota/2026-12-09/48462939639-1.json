@@ -1,0 +1,92 @@
+{
+  "day": "2026-12-09",
+  "run": "48462939639-1",
+  "used": 256,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-10T03:25:56+00:00",
+      "note": "Stomach Acid vs. Razor Blades: Which Wins? #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T03:25:59+00:00",
+      "note": "3nuu5RFkUoQ"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T03:26:16+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T03:26:17+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T03:26:17+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T03:26:18+00:00",
+      "note": "_fY1fEZAUYU"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T03:26:19+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T03:26:19+00:00",
+      "note": "6kg6V-qXVKc"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T03:26:20+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T03:26:21+00:00",
+      "note": "rHriM6vp3C8"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-10T03:26:22+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-10T03:26:22+00:00",
+      "note": "gOBrAj6jidM"
+    }
+  ],
+  "uploads": 1
+}

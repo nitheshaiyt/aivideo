@@ -1500,6 +1500,30 @@
       "story": "surprising_reason",
       "kind": "general",
       "preview": "data/previews/20261209-202958-short.jpg"
+    },
+    {
+      "date": "2026-12-10T08:56:15+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Your stomach acid vs. razor blades: Which one dissolves metal faster?",
+      "title": "Stomach Acid vs. Razor Blades: Which Wins?",
+      "subject": "Stomach acid",
+      "category": "'what if' scenarios",
+      "youtube_id": "3nuu5RFkUoQ",
+      "facebook_id": "1476140677284580",
+      "publish_at": "2026-12-10T10:46:00+05:30",
+      "ab_titles": [
+        "Can Your Stomach Actually Melt Steel?"
+      ],
+      "duration": 86.9,
+      "item_id": "20261210-084743-short",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261210-084743-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

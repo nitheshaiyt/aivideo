@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Hydrochloric acid 02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hydrochloric_acid_02.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Bartłomiej Bulicz",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "hydrochloric acid",
+  "slug": "hydrochloric-acid",
+  "style": "card",
+  "file": "hydrochloric-acid.card.webp",
+  "aliases": [],
+  "created": "2026-12-10",
+  "size": [
+    512,
+    384
+  ]
+}

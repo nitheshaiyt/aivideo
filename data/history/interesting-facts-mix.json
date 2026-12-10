@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 6,
+  "category_index": 7,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -1979,6 +1979,46 @@
       "pending": "20261209-202958-short",
       "preview": "data/previews/20261209-202958-short.jpg",
       "date": "2026-12-09T20:53:55+05:30"
+    },
+    {
+      "topic": "Your stomach acid vs. razor blades: Which one dissolves metal faster?",
+      "title": "Stomach Acid vs. Razor Blades: Which Wins?",
+      "category": "'what if' scenarios",
+      "hook": "STOMACH ACID VS RAZOR BLADES",
+      "subject": "Stomach acid",
+      "score": 7.6,
+      "format": "versus",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "mode": "short",
+      "duration": 86.9,
+      "keywords": [
+        "stomach acid vs razor blades",
+        "can stomach acid melt metal",
+        "human digestion facts",
+        "science experiments",
+        "extreme comparisons",
+        "body facts",
+        "hydrochloric acid",
+        "acid vs metal",
+        "interesting facts",
+        "mind blowing facts"
+      ],
+      "publish_at": "2026-12-10T10:46:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "3nuu5RFkUoQ",
+      "facebook_id": "1476140677284580",
+      "ab_titles": [
+        "Can Your Stomach Actually Melt Steel?"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261210-084743-short",
+      "preview": "data/previews/20261210-084743-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-10T08:56:15+05:30"
     }
   ]
 }
