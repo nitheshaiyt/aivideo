@@ -1743,10 +1743,14 @@
       "item_id": "20261211-140136-short",
       "story": "what_would_happen",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261211-140136-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-11T21:21+05:30",
+      "playlists": [
+        "Shorts",
+        "geography and strange places on Earth"
+      ]
     },
     {
       "date": "2026-12-11T16:14:35+05:30",
@@ -1767,10 +1771,14 @@
       "item_id": "20261211-160517-short",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261211-160517-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-11T21:21+05:30",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
     }
   ]
 }
