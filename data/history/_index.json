@@ -1655,6 +1655,36 @@
       "story": "fact_vs_fiction",
       "kind": "general",
       "preview": "data/previews/20261210-211639-short.jpg"
+    },
+    {
+      "date": "2026-12-11T08:51:05+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Secret Behind the Jellyfish That Can Live Forever",
+      "title": "The Secret Behind the Jellyfish That Can Live Forever",
+      "subject": "Immortal Jellyfish",
+      "category": "amazing animal facts",
+      "youtube_id": "3ccYntinFoc",
+      "facebook_id": "1382848817154938",
+      "publish_at": "2026-12-11T10:56:00+05:30",
+      "ab_titles": [
+        "How This Jellyfish Achieves Biological Immortality"
+      ],
+      "duration": 82.0,
+      "trend": {
+        "title": "Scientists Uncover How This Jellyfish Can Live Forever - Gizmodo",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMzZ0THllYzE5MDBEVUQ0LTFVYXFUUkRUWG14WkFOWnBHWjc5TnB1OXAwUUhKTXk5TXRjcjl4VnVFaGg4TjBMQ2FmQmEtX1V6WUoxSHNjbjM1Q2ZkcUg5NWZ6UmtpWUszR09XMWxkcjJ3ZEZTbU90cDVCUk1JMGY2TmNlRGZwWFFoZm5rUFRleklDaUdVZmFlSzdWZjNibE1nck1EcWtqTQ?oc=5"
+      },
+      "item_id": "20261211-084336-short",
+      "story": "before_after",
+      "kind": "news",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261211-084336-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

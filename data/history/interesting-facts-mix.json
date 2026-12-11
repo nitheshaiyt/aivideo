@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 0,
+  "category_index": 1,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2205,6 +2205,52 @@
       "pending": "20261210-211639-short",
       "preview": "data/previews/20261210-211639-short.jpg",
       "date": "2026-12-10T21:31:19+05:30"
+    },
+    {
+      "topic": "The Secret Behind the Jellyfish That Can Live Forever",
+      "title": "The Secret Behind the Jellyfish That Can Live Forever",
+      "category": "amazing animal facts",
+      "hook": "THIS JELLYFISH NEVER DIES",
+      "subject": "Immortal Jellyfish",
+      "score": 7.5,
+      "trend": {
+        "title": "Scientists Uncover How This Jellyfish Can Live Forever - Gizmodo",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMzZ0THllYzE5MDBEVUQ0LTFVYXFUUkRUWG14WkFOWnBHWjc5TnB1OXAwUUhKTXk5TXRjcjl4VnVFaGg4TjBMQ2FmQmEtX1V6WUoxSHNjbjM1Q2ZkcUg5NWZ6UmtpWUszR09XMWxkcjJ3ZEZTbU90cDVCUk1JMGY2TmNlRGZwWFFoZm5rUFRleklDaUdVZmFlSzdWZjNibE1nck1EcWtqTQ?oc=5"
+      },
+      "format": "standard",
+      "story": "before_after",
+      "kind": "news",
+      "mode": "short",
+      "duration": 82.0,
+      "keywords": [
+        "immortal jellyfish",
+        "Turritopsis dohrnii",
+        "ocean facts",
+        "marine biology",
+        "science facts",
+        "animal facts",
+        "aging",
+        "genetics",
+        "biology",
+        "deep sea"
+      ],
+      "publish_at": "2026-12-11T10:56:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "3ccYntinFoc",
+      "facebook_id": "1382848817154938",
+      "ab_titles": [
+        "How This Jellyfish Achieves Biological Immortality"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261211-084336-short",
+      "preview": "data/previews/20261211-084336-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-11T08:51:05+05:30"
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Lobster from Maine Trenton Lobster Pound.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lobster_from_Maine_Trenton_Lobster_Pound.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Michele Dorsey Walfred",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "lobster",
+  "slug": "lobster",
+  "style": "card",
+  "file": "lobster.card.webp",
+  "aliases": [],
+  "created": "2026-12-11",
+  "size": [
+    512,
+    384
+  ]
+}

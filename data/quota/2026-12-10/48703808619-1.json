@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-10",
+  "run": "48703808619-1",
+  "used": 154,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-11T03:20:53+00:00",
+      "note": "The Secret Behind the Jellyfish That Can Live Forever #Short"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-11T03:20:55+00:00",
+      "note": "3ccYntinFoc"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-11T03:21:06+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-11T03:21:07+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-11T03:21:07+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-11T03:21:08+00:00",
+      "note": "3nuu5RFkUoQ"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-11T03:21:09+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-11T03:21:09+00:00",
+      "note": "OONF--iV6rY"
+    }
+  ],
+  "uploads": 1
+}

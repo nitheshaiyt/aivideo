@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Turritopsisdohrnii.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Turritopsisdohrnii.jpeg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Dr. Karen J. Osborn",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "Turritopsis dohrnii",
+  "slug": "turritopsis-dohrnii",
+  "style": "card",
+  "file": "turritopsis-dohrnii.card.webp",
+  "aliases": [
+    "jellyfish"
+  ],
+  "created": "2026-12-11",
+  "size": [
+    512,
+    384
+  ]
+}
