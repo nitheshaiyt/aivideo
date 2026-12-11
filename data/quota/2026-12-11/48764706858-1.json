@@ -1,0 +1,57 @@
+{
+  "day": "2026-12-11",
+  "run": "48764706858-1",
+  "used": 153,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-11T10:44:17+00:00",
+      "note": "The Dark Truth Behind the Lemming Suicide Myth #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-11T10:44:21+00:00",
+      "note": "WZdhJtH_uW4"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-11T10:44:37+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-11T10:44:38+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-11T10:44:39+00:00",
+      "note": "space and astronomy facts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-11T10:44:42+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-11T10:44:43+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

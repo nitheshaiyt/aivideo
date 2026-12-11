@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Painted Cliffs.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Painted_Cliffs.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "cliff",
+  "slug": "cliff",
+  "style": "card",
+  "file": "cliff.card.webp",
+  "aliases": [],
+  "created": "2026-12-11",
+  "size": [
+    512,
+    384
+  ]
+}

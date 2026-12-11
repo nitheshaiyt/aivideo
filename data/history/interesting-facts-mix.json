@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 3,
+  "category_index": 4,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2335,6 +2335,45 @@
       "preview": "data/previews/20261211-140136-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-11T14:12:14+05:30"
+    },
+    {
+      "topic": "The Myth of Lemmings Committing Mass Suicide Off Cliffs",
+      "title": "The Dark Truth Behind the Lemming Suicide Myth",
+      "category": "amazing animal facts",
+      "hook": "LEMMINGS NEVER JUMPED OFF CLIFFS",
+      "subject": "lemmings mass suicide",
+      "score": 8.8,
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 90.0,
+      "keywords": [
+        "lemming myth",
+        "lemmings suicide",
+        "white wilderness disney",
+        "staged nature documentary",
+        "amazing animal facts",
+        "interesting facts",
+        "myth vs fact",
+        "arctic rodents",
+        "disney controversies"
+      ],
+      "publish_at": "2026-12-11T19:05:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "WZdhJtH_uW4",
+      "facebook_id": "1119202384487135",
+      "ab_titles": [
+        "Why Millions Believed This Tragic Disney Myth"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261211-160517-short",
+      "preview": "data/previews/20261211-160517-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-11T16:14:35+05:30"
     }
   ]
 }

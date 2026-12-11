@@ -1715,10 +1715,14 @@
       "item_id": "20261211-105449-short",
       "story": "nobody_expected",
       "kind": "news",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261211-105449-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-11T16:14+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
     },
     {
       "date": "2026-12-11T14:12:14+05:30",
@@ -1742,6 +1746,30 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261211-140136-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-11T16:14:35+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The Myth of Lemmings Committing Mass Suicide Off Cliffs",
+      "title": "The Dark Truth Behind the Lemming Suicide Myth",
+      "subject": "lemmings mass suicide",
+      "category": "amazing animal facts",
+      "youtube_id": "WZdhJtH_uW4",
+      "facebook_id": "1119202384487135",
+      "publish_at": "2026-12-11T19:05:00+05:30",
+      "ab_titles": [
+        "Why Millions Believed This Tragic Disney Myth"
+      ],
+      "duration": 90.0,
+      "item_id": "20261211-160517-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261211-160517-short.jpg",
       "style": "flat-cartoon"
     }
   ]

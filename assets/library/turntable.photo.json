@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Perrygrove railway's turntable, Coleford.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Perrygrove_railway%27s_turntable,_Coleford.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Rosser1954",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "turntable",
+  "slug": "turntable",
+  "style": "photo",
+  "file": "turntable.photo.webp",
+  "aliases": [
+    "turntable platform"
+  ],
+  "created": "2026-12-11",
+  "size": [
+    512,
+    260
+  ]
+}

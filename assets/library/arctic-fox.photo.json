@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Vulpes lagopus in Iceland (cropped 3).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland_(cropped_3).jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Jonatan Pie (unsplash.com/@r3dmax)",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Arctic fox",
+  "slug": "arctic-fox",
+  "style": "photo",
+  "file": "arctic-fox.photo.webp",
+  "aliases": [],
+  "created": "2026-12-11",
+  "size": [
+    375,
+    512
+  ]
+}

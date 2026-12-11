@@ -1,0 +1,24 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Lemming à collerette du Labrador ou lemming d'Ungava.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lemming_%C3%A0_collerette_du_Labrador_ou_lemming_d%27Ungava.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "FABRICE SIMON",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "lemming",
+  "slug": "lemming",
+  "style": "photo",
+  "file": "lemming.photo.webp",
+  "aliases": [
+    "lemming falling",
+    "lemming swimming",
+    "pushed lemming"
+  ],
+  "created": "2026-12-11",
+  "size": [
+    512,
+    425
+  ]
+}

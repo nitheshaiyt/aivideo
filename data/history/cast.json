@@ -65,21 +65,10 @@
   "a9e93c240b9b",
   "6c66635a46c7",
   "10312c668e2a",
-  "aede22ad1568"
+  "aede22ad1568",
+  "f6c6e76f301e"
  ],
  "recent": [
-  {
-   "fp": "da01b104c9a2",
-   "look": {
-    "skin": "#B57850",
-    "hair": "#5C3A6E",
-    "hair_style": "curly",
-    "shirt": "#7C4DFF",
-    "pants": "#311B92",
-    "accessory": "collar"
-   },
-   "seed": "The Giant Subterranean Tunnels Hidden Beneath the Lunar Surf"
-  },
   {
    "fp": "b604ebe0b80e",
    "look": {
@@ -787,6 +776,18 @@
     "accessory": "scarf"
    },
    "seed": "The terrifying Lake Natron turns animals into stone the mome"
+  },
+  {
+   "fp": "f6c6e76f301e",
+   "look": {
+    "skin": "#6B4226",
+    "hair": "#A23E2B",
+    "hair_style": "bob",
+    "shirt": "#FF3D7F",
+    "pants": "#311B92",
+    "accessory": "backpack"
+   },
+   "seed": "The Myth of Lemmings Committing Mass Suicide Off Cliffs|2026"
   }
  ],
  "videos": []
