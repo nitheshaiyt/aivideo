@@ -66,33 +66,11 @@
   "6c66635a46c7",
   "10312c668e2a",
   "aede22ad1568",
-  "f6c6e76f301e"
+  "f6c6e76f301e",
+  "49968a3d9a71",
+  "785dd8de41bb"
  ],
  "recent": [
-  {
-   "fp": "b604ebe0b80e",
-   "look": {
-    "skin": "#F6C9A7",
-    "hair": "#A23E2B",
-    "hair_style": "curly",
-    "shirt": "#FF9100",
-    "pants": "#311B92",
-    "accessory": "belt"
-   },
-   "seed": "The bizarre fungus that turns ants into brain-controlled zom"
-  },
-  {
-   "fp": "4dba7b747cbd",
-   "look": {
-    "skin": "#F6C9A7",
-    "hair": "#A23E2B",
-    "hair_style": "bob",
-    "shirt": "#FDD835",
-    "pants": "#283149",
-    "accessory": "mustache"
-   },
-   "seed": "Malayalam Bigg Boss Season 1|2026-12-01T15:33:32.068616+05:3"
-  },
   {
    "fp": "372844b70284",
    "look": {
@@ -788,6 +766,30 @@
     "accessory": "backpack"
    },
    "seed": "The Myth of Lemmings Committing Mass Suicide Off Cliffs|2026"
+  },
+  {
+   "fp": "49968a3d9a71",
+   "look": {
+    "skin": "#C68A62",
+    "hair": "#A23E2B",
+    "hair_style": "bob",
+    "shirt": "#43A047",
+    "pants": "#311B92",
+    "accessory": "glasses"
+   },
+   "seed": "Carrier Snails: The Mind-Blowing Ocean Mollusks That Deliber"
+  },
+  {
+   "fp": "785dd8de41bb",
+   "look": {
+    "skin": "#F6C9A7",
+    "hair": "#4A3B33",
+    "hair_style": "spiky",
+    "shirt": "#7C4DFF",
+    "pants": "#5D4037",
+    "accessory": "backpack"
+   },
+   "seed": "The Designer Snails That Collect Fashion|2026-12-11T18:47:04"
   }
  ],
  "videos": []

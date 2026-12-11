@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "IONIAN ABYSSAL PLAIN - panoramio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:IONIAN_ABYSSAL_PLAIN_-_panoramio.jpg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "---=XEON=---",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "abyssal plain",
+  "slug": "abyssal-plain",
+  "style": "card",
+  "file": "abyssal-plain.card.webp",
+  "aliases": [],
+  "created": "2026-12-11",
+  "size": [
+    512,
+    384
+  ]
+}

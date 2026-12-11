@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Coral reef fish swim above the coral slope.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Coral_reef_fish_swim_above_the_coral_slope.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "jadhav vikram",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "coral reef",
+  "slug": "coral-reef",
+  "style": "card",
+  "file": "coral-reef.card.webp",
+  "aliases": [],
+  "created": "2026-12-11",
+  "size": [
+    512,
+    384
+  ]
+}
