@@ -63,21 +63,10 @@
   "7dea6e6e9fcc",
   "c895ef2a0e54",
   "a9e93c240b9b",
-  "6c66635a46c7"
+  "6c66635a46c7",
+  "10312c668e2a"
  ],
  "recent": [
-  {
-   "fp": "e3317bd38958",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#BDBDBD",
-    "hair_style": "curly",
-    "shirt": "#7C4DFF",
-    "pants": "#283149",
-    "accessory": "plain"
-   },
-   "seed": "The Loneliest Object Made by Humans Is Now a Light-Day Away|"
-  },
   {
    "fp": "8ea103a2258c",
    "look": {
@@ -785,6 +774,18 @@
     "accessory": "scarf"
    },
    "seed": "The Secret Behind the Jellyfish That Can Live Forever|2026-1"
+  },
+  {
+   "fp": "10312c668e2a",
+   "look": {
+    "skin": "#B57850",
+    "hair": "#BDBDBD",
+    "hair_style": "bun",
+    "shirt": "#43A047",
+    "pants": "#311B92",
+    "accessory": "cap"
+   },
+   "seed": "The Unique Asteroid Origins of the Geminid Meteor Shower|202"
   }
  ],
  "videos": []

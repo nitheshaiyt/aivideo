@@ -1685,6 +1685,36 @@
       "playlist_pending": true,
       "preview": "data/previews/20261211-084336-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-11T11:03:19+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Unique Asteroid Origins of the Geminid Meteor Shower",
+      "title": "The Unique Asteroid Origins of the Geminid Meteor Shower",
+      "subject": "Geminids meteor shower",
+      "category": "space and astronomy facts",
+      "youtube_id": "TqvKYy46Bls",
+      "facebook_id": "2227916861441362",
+      "publish_at": "2026-12-11T14:05:00+05:30",
+      "ab_titles": [
+        "The Secret Rock Behind the Geminid Meteor Shower"
+      ],
+      "duration": 85.3,
+      "trend": {
+        "title": "The Geminid meteor shower will light up the sky this weekend. Here’s what to know - CNN",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9pVThHaFFkZmRpTUR4Wm5LRDVaQWlsanp5X0JxODFuanZNSmlCT1NjWFhRWUdUTEVaMGZIY3lLODhXSEdLcUxVbkQwVTYzdi1WR2RGY0FweEJNbmhCSjgwTmhLanVIQjNNRmNtTk5PM1hWeVRISDBjM05BczlhdWs?oc=5"
+      },
+      "item_id": "20261211-105449-short",
+      "story": "nobody_expected",
+      "kind": "news",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261211-105449-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

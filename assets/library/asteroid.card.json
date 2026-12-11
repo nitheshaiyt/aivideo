@@ -1,0 +1,20 @@
+{
+  "source": "openverse/flickr",
+  "title": "Webb Detects Extremely Small Main Belt Asteroid",
+  "page": "https://www.flickr.com/photos/50785054@N03/52672254127",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "James Webb Space Telescope",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "asteroid",
+  "slug": "asteroid",
+  "style": "card",
+  "file": "asteroid.card.webp",
+  "aliases": [],
+  "created": "2026-12-11",
+  "size": [
+    512,
+    384
+  ]
+}

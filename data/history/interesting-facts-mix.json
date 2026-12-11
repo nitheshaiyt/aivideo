@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 1,
+  "category_index": 2,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2251,6 +2251,50 @@
       "preview": "data/previews/20261211-084336-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-11T08:51:05+05:30"
+    },
+    {
+      "topic": "The Unique Asteroid Origins of the Geminid Meteor Shower",
+      "title": "The Unique Asteroid Origins of the Geminid Meteor Shower",
+      "category": "space and astronomy facts",
+      "hook": "NOT BORN FROM COMETS",
+      "subject": "Geminids meteor shower",
+      "score": 5.0,
+      "trend": {
+        "title": "The Geminid meteor shower will light up the sky this weekend. Here’s what to know - CNN",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9pVThHaFFkZmRpTUR4Wm5LRDVaQWlsanp5X0JxODFuanZNSmlCT1NjWFhRWUdUTEVaMGZIY3lLODhXSEdLcUxVbkQwVTYzdi1WR2RGY0FweEJNbmhCSjgwTmhLanVIQjNNRmNtTk5PM1hWeVRISDBjM05BczlhdWs?oc=5"
+      },
+      "format": "standard",
+      "story": "nobody_expected",
+      "kind": "news",
+      "mode": "short",
+      "duration": 85.3,
+      "keywords": [
+        "Geminid meteor shower",
+        "3200 Phaethon",
+        "asteroid origins",
+        "meteor shower facts",
+        "space facts",
+        "astronomy shorts",
+        "shooting stars",
+        "science facts"
+      ],
+      "publish_at": "2026-12-11T14:05:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "TqvKYy46Bls",
+      "facebook_id": "2227916861441362",
+      "ab_titles": [
+        "The Secret Rock Behind the Geminid Meteor Shower"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261211-105449-short",
+      "preview": "data/previews/20261211-105449-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-11T11:03:19+05:30"
     }
   ]
 }
