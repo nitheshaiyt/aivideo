@@ -68,33 +68,11 @@
   "aede22ad1568",
   "f6c6e76f301e",
   "49968a3d9a71",
-  "785dd8de41bb"
+  "785dd8de41bb",
+  "e0f2f8e34d70",
+  "22c90ed1acc8"
  ],
  "recent": [
-  {
-   "fp": "372844b70284",
-   "look": {
-    "skin": "#B57850",
-    "hair": "#1E1B1A",
-    "hair_style": "spiky",
-    "shirt": "#5C6BC0",
-    "pants": "#2E3A59",
-    "accessory": "mustache"
-   },
-   "seed": "Facts About America|2026-12-01T16:45:16.820347+05:30"
-  },
-  {
-   "fp": "02c6f9fec705",
-   "look": {
-    "skin": "#E3A87F",
-    "hair": "#7A4A24",
-    "hair_style": "bob",
-    "shirt": "#43A047",
-    "pants": "#2E3A59",
-    "accessory": "belt"
-   },
-   "seed": "Could Humanity Survive if Earth Was Ejected from the Solar S"
-  },
   {
    "fp": "2054678b0353",
    "look": {
@@ -790,6 +768,30 @@
     "accessory": "backpack"
    },
    "seed": "The Designer Snails That Collect Fashion|2026-12-11T18:47:04"
+  },
+  {
+   "fp": "e0f2f8e34d70",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#5C3A6E",
+    "hair_style": "short",
+    "shirt": "#5C6BC0",
+    "pants": "#1B5E20",
+    "accessory": "stripes"
+   },
+   "seed": "5 Body Parts That Are Evolutionary Leftovers and Do Nothing "
+  },
+  {
+   "fp": "22c90ed1acc8",
+   "look": {
+    "skin": "#FFDCC2",
+    "hair": "#4A3B33",
+    "hair_style": "curly",
+    "shirt": "#FDD835",
+    "pants": "#1B5E20",
+    "accessory": "backpack"
+   },
+   "seed": "5 Bizarre Body Parts That Reveal Our Evolutionary Past|2026-"
   }
  ],
  "videos": []

@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Vertebrae - lumbales (lateral view).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vertebrae_-_lumbales_(lateral_view).jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "MAKY.OREL",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "vertebrae",
+  "slug": "vertebrae",
+  "style": "card",
+  "file": "vertebrae.card.webp",
+  "aliases": [],
+  "created": "2026-12-11",
+  "size": [
+    512,
+    384
+  ]
+}
