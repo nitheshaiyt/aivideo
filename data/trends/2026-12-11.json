@@ -1,0 +1,444 @@
+{
+  "date": "2026-12-11",
+  "at": "2026-12-11T07:46+05:30",
+  "niche": "Interesting Facts Mix",
+  "keywords": [
+    "interesting",
+    "rotating",
+    "mind",
+    "blowing",
+    "curiosity",
+    "driven",
+    "topics",
+    "general",
+    "english",
+    "speaking",
+    "audience",
+    "every",
+    "video",
+    "should",
+    "make",
+    "viewer",
+    "wait",
+    "what",
+    "scenarios",
+    "space",
+    "astronomy",
+    "unsolved",
+    "history",
+    "mysteries",
+    "amazing",
+    "animal",
+    "science",
+    "sound",
+    "fake",
+    "human",
+    "body",
+    "ocean",
+    "deep",
+    "ancient",
+    "civilizations",
+    "geography",
+    "strange",
+    "places",
+    "earth",
+    "technology"
+  ],
+  "sources_checked": 80,
+  "topics": [
+    {
+      "id": 1,
+      "topic": "Thousands of New Solar System Objects",
+      "why": "Astronomers have discovered over 6,000 new small bodies traversing our solar system.",
+      "angle": "Explore how these newly discovered objects shift our understanding of asteroid belts and planetary defense.",
+      "source": "Google News SCIENCE",
+      "source_title": "More Than 6,000 Newfound Objects Are Cruising Through the Solar System - The New York Times",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbGd3dFhkS29fSC1EYmNEZTc4V2NtTzgzRnpLYjl4MFdkTTFDeURFWVA3TU52QS1aVmstbjlyVkFpLXpVZm1Id1hWTWFnT25CVDAyMjJZTl9kaDVEeE9EeE1FNVRBeThWbEpGVnFMYkJwcHh4MWVoRlB4M1lFRWhZb2pIdWRKU24z?oc=5"
+    },
+    {
+      "id": 2,
+      "topic": "Nancy Grace Roman Space Telescope First Images",
+      "why": "NASA's next-generation space telescope has begun releasing preliminary test images.",
+      "angle": "Examine how Roman's massive field of view compares to Hubble and Webb in dark energy research.",
+      "source": "Google News SCIENCE",
+      "source_title": "Roman Space Telescope Opens Eyes, Starts New Era - Hackaday",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPbXM4TE5MTVBueTI5bk45cFZlQXI0TVFHaGxJQ0ZVb0xZOFFJWks1eE1rZVh5ZmNKU0lZWnhUakhubkI0cGZvdWRMVS1VeFZZWVowNk91dmkyR0VQZlhvb3BTaDl3clhNWHd3ckY0YjlST0ZKdkFHelZXZWJRWUE2M3JSQ0tQZ00?oc=5"
+    },
+    {
+      "id": 3,
+      "topic": "The Geminid Meteor Shower",
+      "why": "The annual Geminid meteor shower is reaching its peak visibility.",
+      "angle": "Uncover the strange origin of the Geminids, which originate from an asteroid rather than a comet.",
+      "source": "Google News SCIENCE",
+      "source_title": "The Geminid meteor shower will light up the sky this weekend. Here’s what to know - CNN",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9pVThHaFFkZmRpTUR4Wm5LRDVaQWlsanp5X0JxODFuanZNSmlCT1NjWFhRWUdUTEVaMGZIY3lLODhXSEdLcUxVbkQwVTYzdi1WR2RGY0FweEJNbmhCSjgwTmhLanVIQjNNRmNtTk5PM1hWeVRISDBjM05BczlhdWs?oc=5"
+    },
+    {
+      "id": 4,
+      "topic": "BepiColombo Probe Arrives at Mercury",
+      "why": "A joint European-Japanese space mission reached Mercury after nearly a decade of spaceflight.",
+      "angle": "Detail the extreme thermal challenges and orbital mechanics involved in reaching the inner solar system.",
+      "source": "Google News SCIENCE",
+      "source_title": "Joint mission reaches Mercury after technical error, \"tense silence\" and nearly decade-long journey - CBS News",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPQWpSUzFvbFVPdVRuek83dS1sU0NfUnBKYkhmcFVkTHhlenMzbk9fcjV4dFlQb3JnWmV0eHFrelR5TmU5Mk1LdVJjemliTnk0YXBHZzl1cUUyQ3JoVWw0WHpWYkZlOGg1Y05zakpLYjBUUi1MTkFJWWhxSDdKZjVKMnNB?oc=5"
+    },
+    {
+      "id": 5,
+      "topic": "Record-Breaking Supermassive Black Hole Pair",
+      "why": "NASA's Chandra X-ray Observatory confirmed a record-setting pair of colliding black holes.",
+      "angle": "Explain the physics of galactic mergers and how supermassive black holes dance before combining.",
+      "source": "Google News SCIENCE",
+      "source_title": "Chandra confirms record-breaking black hole pair - Phys.org",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1NVFJCRHhUOF9oYkQtanlTanN2aU1sSG9zcXU0VE5qdjV6WlNvSFBRMENQWjh3Y0RiMFlpUlUzTlNtWWxnUGFhdmhBdVFvZ0h6bERraFJQZjVWbThmaDZGTVZYQkRkNWY2NEE?oc=5"
+    },
+    {
+      "id": 6,
+      "topic": "Exoplanets Flaring Like Stars",
+      "why": "The James Webb Space Telescope detected unexpected stellar-like flaring behaviors on distant planets.",
+      "angle": "Look at the bizarre magnetic interactions between extreme exoplanets and host stars.",
+      "source": "Google News SCIENCE",
+      "source_title": "James Webb Space Telescope discovers some planets might flare like stars: 'We're seeing a lot of things that we've never seen before' - Space",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQanAyQlFNNnNjSk5RdE9tLTJiVGlMLTlaWVRCUXJNT19ncndBMkR4QkpiOThZZ0RTbGpTUGV6dDdMTHo4Q3BmOTJKN3lKMEZjZW4xNjduSjBTenVWLW83UkRDVHFWWXhTYkVuNnlrVUF6aUROZVdjQ0dINnFrRVdSekJqbjNvck5jTGx6RXdaTUxEaGRXVFFEZ0d3dk1DaFZHOWhCaHg0RDd5V2hBNnF6ODl2c1BjeDkwUC1jSlgyUFRUa19pRzNyVDFHTWVVY2RhSzZLUXJzUFBrMGwzQkJXZGtTT0l6cFJGNDIyVy16LXFIS3ZSWmhxT2RrMDVGb1RG?oc=5"
+    }
+  ],
+  "pool": [
+    {
+      "id": 100,
+      "topic": "End of NASA's Mars Odyssey Mission",
+      "why": "NASA concluded the 25-year mission of Mars Odyssey, the longest-surviving Mars orbiter.",
+      "angle": "Highlight the major groundbreaking discoveries Mars Odyssey made about ice reservoirs on the Red Planet.",
+      "source": "Google News SCIENCE",
+      "source_title": "NASA ends Mars Odyssey mission after 25 years orbiting red planet - USA Today",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOOG5pOThneUQ4MXZSb0xwRjJHVEp1dEN1WlA5UUlWb2hfMk1Pa2FXVWpGMW5GLXVrZGxXSlRfWnBNNS0xaVh2ejUzYUZBSkRILUE4Zm5tUFZYYXZ4eFJRMWY0a1Bqb2tTclJXdVg5SnNBRWFqVGVyc3FWQm41YnF3cHBOS0xEcHViQ1hlTGpKQjZGNVV6UFlneFptTQ?oc=5"
+    },
+    {
+      "id": 101,
+      "topic": "Idaho Ancient Crocodilian Fossils",
+      "why": "Fossil discoveries in Idaho reveal historical land bridges and crocodilian migrations across prehistoric continents.",
+      "angle": "Investigate how ancient apex predators adapted to changing prehistoric global climates.",
+      "source": "Google News SCIENCE",
+      "source_title": "Rare Idaho crocodilian fossils reveal ancient links between continents - Phys.org",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE80UEFUNnUwSnJYaFhsRGhJU0U0VUJrYXlkVmlHLXJfZEtQNlFpbS0wRG80LVJVVklBa0NzbVNHWnR4TS1qMGZxTmM5MEZWVE9oVlp1UXc4dDJsdl9nYzZJcHlyTkNpdEZNU3l2Yk5nRDRQT2JpV3pqaV9zUHA?oc=5"
+    },
+    {
+      "id": 102,
+      "topic": "Habitable Windows on Ancient Venus",
+      "why": "New climate modeling suggests Venus had liquid water for a significantly shorter period than previously thought.",
+      "angle": "Dive into why Venus turned into a runaway greenhouse world while Earth became a haven for life.",
+      "source": "Google News SCIENCE",
+      "source_title": "Unlike on Earth, habitable conditions on Venus may have been brief - Reuters",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQRTdnSTQwQmw4WlowamdNM21EemRuNHVSYUxzdzhPcUJuSnYyQUR0QkVrQjFhcEtPNHN3aWUwdVFwS1k5VWNaM0dGQW9wd3NIQ1FPWDY4SjFXaThGS2dlX3dCZFNQdlAyQVZCaHZ6WnBDYVA5NzZzOEt1TUVPYWNYdUR6c1ZqaFMzSnVCR3FQLURwM1FLMjczeU52QmlKUlBzYkZVMzB3?oc=5"
+    },
+    {
+      "id": 103,
+      "topic": "Ancient Chemical Warfare in Saudi Arabia",
+      "why": "Archaeologists uncovered prehistoric weapons preserved with early chemical coating techniques in desert sands.",
+      "angle": "Explore the surprising technological sophistication of ancient human combat and chemistry.",
+      "source": "Google News SCIENCE",
+      "source_title": "Saudi Arabian Sands Yield Ancient Chemical-Coated Weapons - The New York Times",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOS1FHRk5MYnBXYmpFV2ZkcXY0Z2N6eHlsYTIxanNYNUdEcUZBQkNvbzBKRnUtZXljTmdUTF9FMVVfZWRQaVpBWHh5dVlISW8tSjZ4RU5LelpPb1pXajdVUWNVWjJzZnhjNFVfVlFYRDRuazh4cDRua2dIZUhJOTZuYU5nT2ZJV05PakMzWQ?oc=5"
+    },
+    {
+      "id": 104,
+      "topic": "Evolution of Hearing Airborne Sound",
+      "why": "A 270-million-year-old fossil skull offers the earliest evidence of land animals hearing sounds in the air.",
+      "angle": "Trace how sensory organs evolved as prehistoric life transitioned from water to land.",
+      "source": "Google News SCIENCE",
+      "source_title": "270-million-year-old skull holds earliest fossil evidence of land animals hearing airborne sound - Phys.org",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAzSTN6SHl2ek5OZGVVNEZITi1HOGFyOWJ2bDJ3NEZkU3lZMHVxWnNkdmRUeVk0dGNIWnJ3azR0M2NIeUxjTmw2Y2hfbEpjRVRTMnlrbmQyNGlEUWJYNXFzOVhhTkRRRy00QlFPRDlUeGp4MlBRemJzeA?oc=5"
+    },
+    {
+      "id": 105,
+      "topic": "Mysterious Boundary at Solar System Edge",
+      "why": "A space probe detected anomalous structures near the heliosphere's outer boundary.",
+      "angle": "Break down what happens at the boundary where solar winds collide with interstellar space.",
+      "source": "Google News SCIENCE",
+      "source_title": "A NASA Probe Has Detected a Mysterious Structure at The Edge of The Solar System - Yahoo Tech",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOcUVPOXQ3VVVnRy1rT01VN3VvdjVlSGlBWFdGVExMMWw3MDZna0dGTGdnZnBKRUxHd0c1TzJlNXdINnJoaXBsVFZUQlg1LUtuRkZlVDVBdThjeHp3ZzItam50ek1Eb1FpQUw3U0RHbmxyOWNkZlNfTjhreDVrbXNEbFp1dzVtQWNjakpxVnh2S2pOcFc3MUh1ZTVyYw?oc=5"
+    },
+    {
+      "id": 106,
+      "topic": "Humpback Whale Thermoregulation",
+      "why": "Researchers discovered novel thermal regulation mechanisms used by humpback whales in tropical waters.",
+      "angle": "Examine how massive marine mammals regulate internal heat without sweating.",
+      "source": "Google News SCIENCE",
+      "source_title": "Humpback Whales in Hawaii Stay Cool Using Unexpected Body Parts - Gizmodo",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQ3BLWWlzMnFIYV8zUXRkT3VtWXhDZHR0WGNHTkZrTnJqYWRZbVNNbkF2Nk9zaXVUWlM4QVFCdEpmVEZpTkZPNmgxRzN1V3VpRjNFdE8xdXdTMndsNEFudmlSUW9DbFNuR3pVWmdqT2lBSWdIRmlrYUNDVklXd2ZrODNmZnZDenNsb0lPOXhjM2IyUnVZRGZaSw?oc=5"
+    },
+    {
+      "id": 107,
+      "topic": "IMEI Tracking and Cell Network Mechanics",
+      "why": "Visual explanations of mobile network tracking technologies are trending online.",
+      "angle": "Explain the step-by-step physics and computing behind how cellular towers locate individual devices.",
+      "source": "YouTube trending IN",
+      "source_title": "How India Tracks Stolen Phones Using IMEI | 3D Animation",
+      "traffic": "4479634",
+      "url": "https://youtu.be/FrRpgXxf3lQ"
+    },
+    {
+      "id": 108,
+      "topic": "The Inventions and Science of Morse Code",
+      "why": "Interactive demonstrations of telegraphy and Morse code decoding are capturing modern interest.",
+      "angle": "Look at how telegraphy laid the fundamental mathematical groundwork for modern digital communications.",
+      "source": "YouTube trending US",
+      "source_title": "Learn Morse Code anywhere with this😍 Can you decode the message?👀 Comment below! #morsecode #stem",
+      "traffic": "10031585",
+      "url": "https://youtu.be/ZQUwlAjWKZA"
+    }
+  ],
+  "raw": [
+    {
+      "topic": "crystal dynamics",
+      "source": "Google Trends US",
+      "url": "https://www.tombraiderchronicles.com/headlines5920.html",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "jay leno",
+      "source": "Google Trends US",
+      "url": "https://autos.yahoo.com/new-vehicles-and-reviews/articles/jay-leno-calls-600-hp-151305704.html",
+      "traffic": "200+"
+    },
+    {
+      "topic": "larry david",
+      "source": "Google Trends US",
+      "url": "https://ew.com/larry-david-daughter-expects-horrid-reaction-from-dad-over-playboy-interview-12352786",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "metro 2039",
+      "source": "Google Trends US",
+      "url": "https://www.ign.com/articles/metro-2039s-bilyash-is-the-leader-of-a-childrens-underground-movement-ign-first",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "seinfeld",
+      "source": "Google Trends US",
+      "url": "https://nypost.com/2026/12/07/us-news/seinfeld-donates-major-money-and-iconic-show-items-to-alma-mater-queens-college/",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "jean smart",
+      "source": "Google Trends US",
+      "url": "https://editorial.rottentomatoes.com/article/2027-golden-globe-nominations/",
+      "traffic": "500+"
+    },
+    {
+      "topic": "পার্ক সারকার",
+      "source": "Google Trends IN",
+      "url": "https://www.anandabazar.com/west-bengal/kolkata/west-bengal-chief-minister-suvendu-adhikari-visited-park-circus-dgtl/cid/1732049",
+      "traffic": "200+"
+    },
+    {
+      "topic": "ఇషాంత్ శర్మ",
+      "source": "Google Trends IN",
+      "url": "https://www.ap7am.com/tn/889723/ishant-sharma-wife-pratima-singh-slams-delhi-selectors-for-lack-of-respect-after-cricketer-dropped-from-vijay-hazare-trophy",
+      "traffic": "100+"
+    },
+    {
+      "topic": "ప్రశాంత్ కిషోర్",
+      "source": "Google Trends IN",
+      "url": "https://www.eenadu.net/breaking-news/426014236",
+      "traffic": "100+"
+    },
+    {
+      "topic": "whether",
+      "source": "Google Trends IN",
+      "url": "https://www.bbc.com/news/articles/cv36g2y2pl0po",
+      "traffic": "100+"
+    },
+    {
+      "topic": "anil agarwal",
+      "source": "Google Trends IN",
+      "url": "https://manufacturing.economictimes.indiatimes.com/news/industry/vedanta-to-invest-80000-cr-in-rajasthan-for-hindustan-zinc-expansion/136622375",
+      "traffic": "100+"
+    },
+    {
+      "topic": "आज शाम का मौसम",
+      "source": "Google Trends IN",
+      "url": "https://hindi.newsbytesapp.com/news/india/the-warmest-december-morning-of-2024-in-delhi-temperature-was-13-degrees-celsius/tldr",
+      "traffic": "100+"
+    },
+    {
+      "topic": "ott release this week",
+      "source": "Google Trends IN",
+      "url": "https://dpiff.in/news/ott-releases-this-weekend-december-2026/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "dollar index",
+      "source": "Google Trends IN",
+      "url": "https://www.sc.com/ae/market-outlook/daily-navigator-8-12-2026/?mvog=1",
+      "traffic": "100+"
+    },
+    {
+      "topic": "kingdom hearts 4",
+      "source": "Google Trends GB",
+      "url": "https://www.thesixthaxis.com/2026/12/11/kingdom-hearts-iv-is-heading-to-the-haunted-mansion-with-final-fantasys-vincent-valentine/",
+      "traffic": "200+"
+    },
+    {
+      "topic": "lady gaga witcher 4",
+      "source": "Google Trends GB",
+      "url": "https://variety.com/2026/gaming/news/lady-gaga-the-witcher-4-2028-release-date-1236971421/",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "manni l perez",
+      "source": "Google Trends GB",
+      "url": "https://www.polygon.com/gta-6-lucia-manni-perez-actor-tga-2026-best-performance/",
+      "traffic": "500+"
+    },
+    {
+      "topic": "A 212-foot moon rocket core stage with two boosters strapped to its sides and nothing on top is set to roll out to its F",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQVWxkSl9HSjZOWEhlVXRnQ3FGV2g1OWVldnlfMmFmczJRMDJiNVRwN1Q3OXlKRkV4NWFTbHBab0FoelNmZEZIc3NlRzJ3SWtBdkFjRmRaMkp1NjdOcU53Yk1FOF9RX2R1T0lEUVEwZi1WUkw2YUlUcFBmNjBPelZfYlMzUW1EQlhsQllF?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "U.S. and Italy are going to build the first human habitat on the moon - The Washington Post",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbkwtdnFmZUVxdW9JWHdyZjlzUVlXdjdwQlBGUnBZNkFyX0FGR1l3c2JKVUsyemtXaURlSWNMRGNHX056eHRWWkc4T0NnbHVJbDRsUDN6cDUzbDBXSEZPWDZzS2pPbVd4aU12aXlBd2tRNVVKMUFjcGFEOWE5bVdZVnl6QmdOQWpDM3h2RVM4SE1HSmZTbUdtbDNn?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "As government shutdown clock ticks, Senate lawmakers shift focus to narrow spending bill - Reuters",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdlhsZDNoaXdfVVdNdWpRenp3N19jVXhnZGRoMEVyRkFzdkxYd3psYzhTOWdEZkhGdnFQMXdzaWNfSS0xcFRYekdiZC1Wek5qTDNPSlVONVUxYjhma1c2QXdvNVBuSk00eUo5QTlNakstbURQZ292V011Tm1zaGtYOEZfSEpxTEg4S2c3eWVKMzI4WnNIZTgtZXkyVVNNOEJTZjRDeHRZZ29kdFZUc0t0WW0zUHB5Zw?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "Author Salman Rushdie’s attacker gets 10 more years tacked onto prison time - AP News",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdWxGQ0xjeF9WS3FhekF0eFBVaXVCYWVzeC1nQm9NUGZKX3BKc24tLWgwRkU1aG5vT2hIM1Y0bG5qQ09ha25uV3YzVXUxN3JzVUZCMmtycXgyNm9YY1g4M3BESWxZV1I2UkxGazBoYWhadkZhRTFTd196Xy1DUmtZUDRnTV9VR3hqcXZNRldyZGhEMkdfRmhSTVlWOTBNVjBmenc?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "Luigi Mangione placed in special housing unit after attempting to smuggle flash drive, sources say - NBC News",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPWXIweGpsdGZibklpamZnREl0YkdxYzMybURFZndhcm9VYkR5TnJ6VTJHZ0lXczRIU0gtbmItMlhBaDR5U000U0NEOUFTcDNiVkNTUjJpSTM5RnYwVFFUTWdmTEpySk9sclZwazI1WE5Rd1JKaWktR1MzWTdDekhxbkg2LUZTdEprRERVZEZQakRvSVQ4SGJGYmdZT0xvNUpjNmtQaWdsMjdNeWpjUjh3VlhpbWV1NkxCR0E?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "WB গ্রাম পঞ্চায়েতে নিয়োগ গ্যাজেট প্রকাশিত হয়ে গেল #rijusir",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/AdGFGcMblAU",
+      "traffic": "18757"
+    },
+    {
+      "topic": "Dji osmo 7 Gimbal 😱Best offers 👀🔥 only ₹5,999 में Budget Gimbal | #gimbal #dji #shorts #review",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/4nn2ODl-d1s",
+      "traffic": "59218856"
+    },
+    {
+      "topic": "#smartphone #mobileaccessories #accessories",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/zZBAa6i12dw",
+      "traffic": "16268563"
+    },
+    {
+      "topic": "How to make an iPhone",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/hdKNxjHEf9A",
+      "traffic": "6874428"
+    },
+    {
+      "topic": "Gaming Projector Setup! Big Screen Fun #shorts #shortvideo #viral #trending #ytshorts #fyp #gaming",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/JGHb2RU7ITg",
+      "traffic": "12155546"
+    },
+    {
+      "topic": "Android Smartwatch V/S Smartphone Part 15😂 #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/7IwEP09N4Qo",
+      "traffic": "2022597"
+    },
+    {
+      "topic": "Top 3 Samsung OneUI Features *Secret* 🤫",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/URSlXg6ZT6U",
+      "traffic": "3117054"
+    },
+    {
+      "topic": "EXIDE 100 battery repairing full video #battery #restoration #exdebattery",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/lnMGeH2bSeM",
+      "traffic": "12359121"
+    },
+    {
+      "topic": "iPhone DUO से पूरी Team को दिया Surprise! 🔥#shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/wnZ4sUc6ggY",
+      "traffic": "6570776"
+    },
+    {
+      "topic": "Comparison of notification sounds between Samsung phones and iPhones. #ringintone#shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/eX9trFdTIao",
+      "traffic": "7212079"
+    },
+    {
+      "topic": "Hand Crank Phone Charger | Emergency Mobile Charger | Useful Gadgets",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/fKlwSivmCcM",
+      "traffic": "4874736"
+    },
+    {
+      "topic": "14 Pro MAX 😟!",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/IickfoeBmug",
+      "traffic": "7691876"
+    },
+    {
+      "topic": "iPhone Duo 100% Charge कब होगा? 🤯🔋 #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/vu8FrU9g0G0",
+      "traffic": "15477671"
+    },
+    {
+      "topic": "Vivo Y11 5G Unboxing & Review 🔥 | ₹15,999 में ₹19,000 वाले Features?  Best Camera & 6500mAh Battery!",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/WTxN04JUYBY",
+      "traffic": "1319418"
+    },
+    {
+      "topic": "iPhone Mocked Samsung… Until They Opened It 💀📱 #specswarfare",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/o3wIRdFTHHo",
+      "traffic": "6461362"
+    },
+    {
+      "topic": "PS5 or IPhone 17 ProMax🔥💸",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/Plz36j4uo_E",
+      "traffic": "877256"
+    },
+    {
+      "topic": "￼WORLD FASTEST PHONE CHARGER 😍😳",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/MJ54F4w-fQk",
+      "traffic": "872917"
+    },
+    {
+      "topic": "2,500 Budget-ல் பெரிய Soundbar வாங்கலாம்",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/cpOTBudjm6E",
+      "traffic": "3150794"
+    }
+  ]
+}
