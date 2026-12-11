@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Waves of Luputhana 11.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Waves_of_Luputhana_11.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Thomas Fuhrmann",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "water wave",
+  "slug": "water-wave",
+  "style": "card",
+  "file": "water-wave.card.webp",
+  "aliases": [],
+  "created": "2026-12-11",
+  "size": [
+    512,
+    384
+  ]
+}

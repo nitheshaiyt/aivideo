@@ -1681,10 +1681,14 @@
       "item_id": "20261211-084336-short",
       "story": "before_after",
       "kind": "news",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261211-084336-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-11T14:12+05:30",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
     },
     {
       "date": "2026-12-11T11:03:19+05:30",
@@ -1714,6 +1718,30 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261211-105449-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-11T14:12:14+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "The terrifying Lake Natron turns animals into stone the moment they touch its water",
+      "title": "Why This African Lake Turns Animals Into Stone",
+      "subject": "Lake Natron",
+      "category": "geography and strange places on Earth",
+      "youtube_id": "0coD5PrIiPg",
+      "facebook_id": "2441241076702811",
+      "publish_at": "2026-12-11T17:00:00+05:30",
+      "ab_titles": [
+        "The Deadly Lake That Calcifies Animals Alive"
+      ],
+      "duration": 104.8,
+      "item_id": "20261211-140136-short",
+      "story": "what_would_happen",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261211-140136-short.jpg",
       "style": "flat-cartoon"
     }
   ]

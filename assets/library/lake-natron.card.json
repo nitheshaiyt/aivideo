@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Lake Natron, Tanzania.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lake_Natron,_Tanzania.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Christoph Strässler",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "Lake Natron",
+  "slug": "lake-natron",
+  "style": "card",
+  "file": "lake-natron.card.webp",
+  "aliases": [
+    "deadly lake"
+  ],
+  "created": "2026-12-11",
+  "size": [
+    512,
+    384
+  ]
+}

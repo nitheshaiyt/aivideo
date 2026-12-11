@@ -64,21 +64,10 @@
   "c895ef2a0e54",
   "a9e93c240b9b",
   "6c66635a46c7",
-  "10312c668e2a"
+  "10312c668e2a",
+  "aede22ad1568"
  ],
  "recent": [
-  {
-   "fp": "8ea103a2258c",
-   "look": {
-    "skin": "#D9A27A",
-    "hair": "#7A4A24",
-    "hair_style": "curly",
-    "shirt": "#FF3D7F",
-    "pants": "#1B5E20",
-    "accessory": "belt"
-   },
-   "seed": "America|2026-12-01T11:00:32.987229+05:30"
-  },
   {
    "fp": "da01b104c9a2",
    "look": {
@@ -786,6 +775,18 @@
     "accessory": "cap"
    },
    "seed": "The Unique Asteroid Origins of the Geminid Meteor Shower|202"
+  },
+  {
+   "fp": "aede22ad1568",
+   "look": {
+    "skin": "#FFDCC2",
+    "hair": "#5C3A6E",
+    "hair_style": "spiky",
+    "shirt": "#FF3D7F",
+    "pants": "#311B92",
+    "accessory": "scarf"
+   },
+   "seed": "The terrifying Lake Natron turns animals into stone the mome"
   }
  ],
  "videos": []
