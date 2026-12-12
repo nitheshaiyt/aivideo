@@ -1,0 +1,414 @@
+{
+  "date": "2026-12-12",
+  "at": "2026-12-12T07:46+05:30",
+  "niche": "Interesting Facts Mix",
+  "keywords": [
+    "interesting",
+    "rotating",
+    "mind",
+    "blowing",
+    "curiosity",
+    "driven",
+    "topics",
+    "general",
+    "english",
+    "speaking",
+    "audience",
+    "every",
+    "video",
+    "should",
+    "make",
+    "viewer",
+    "wait",
+    "what",
+    "scenarios",
+    "space",
+    "astronomy",
+    "unsolved",
+    "history",
+    "mysteries",
+    "amazing",
+    "animal",
+    "science",
+    "sound",
+    "fake",
+    "human",
+    "body",
+    "ocean",
+    "deep",
+    "ancient",
+    "civilizations",
+    "geography",
+    "strange",
+    "places",
+    "earth",
+    "technology"
+  ],
+  "sources_checked": 68,
+  "topics": [
+    {
+      "id": 1,
+      "topic": "How to make an iPhone",
+      "why": "It is trending due to high search interest in smartphone manufacturing processes.",
+      "angle": "Explore the complex global supply chain and precision engineering required to build a modern smartphone.",
+      "source": "YouTube trending IN",
+      "source_title": "How to make an iPhone",
+      "traffic": "7364494",
+      "url": "https://youtu.be/hdKNxjHEf9A"
+    },
+    {
+      "id": 2,
+      "topic": "Morse Code communication",
+      "why": "It is trending due to viral social media challenges testing code decoding.",
+      "angle": "Explain the history of Morse code and how simple binary patterns revolutionized long-distance human communication.",
+      "source": "YouTube trending US",
+      "source_title": "Learn Morse Code anywhere with this😍 Can you decode the message?👀 Comment below! #morsecode #stem",
+      "traffic": "10246403",
+      "url": "https://youtu.be/ZQUwlAjWKZA"
+    },
+    {
+      "id": 3,
+      "topic": "High-speed mechanical typing",
+      "why": "It is trending due to viral videos showcasing specialized mechanical typing machines.",
+      "angle": "Explore the engineering mechanics behind high-speed mechanical output devices and early data entry systems.",
+      "source": "YouTube trending US",
+      "source_title": "This Machine Types A Sentence In 1 Second🤯",
+      "traffic": "2425020",
+      "url": "https://youtu.be/LWyrbsTHXF8"
+    },
+    {
+      "id": 4,
+      "topic": "Liquid cooling in computers",
+      "why": "It is trending due to popular DIY tech channels demonstrating extreme PC cooling setups.",
+      "angle": "Explain the physics of thermal conductivity and how specialized liquids are safely used to cool high-performance electronics.",
+      "source": "YouTube trending US",
+      "source_title": "Why Do People Pour Liquid Into Computers? 💻",
+      "traffic": "2723944",
+      "url": "https://youtu.be/VjGyVifv5Xg"
+    },
+    {
+      "id": 5,
+      "topic": "10Gbps high-speed data transfer",
+      "why": "It is trending due to consumer interest in next-generation network speeds and hardware.",
+      "angle": "Break down the technological marvel of transmitting massive amounts of data per second through fiber optics.",
+      "source": "YouTube trending US",
+      "source_title": "10Gbps!",
+      "traffic": "1586071",
+      "url": "https://youtu.be/E-LHnS-93Do"
+    },
+    {
+      "id": 6,
+      "topic": "PC build engineering",
+      "why": "It is trending as tech enthusiasts review modern computer assembly standards.",
+      "angle": "Examine how microprocessors and circuit boards are designed to fit together seamlessly in modern computing.",
+      "source": "YouTube trending US",
+      "source_title": "The Verge PC Build Guide 2.0 🔨",
+      "traffic": "4310893",
+      "url": "https://youtu.be/WGuu347uQb0"
+    }
+  ],
+  "pool": [
+    {
+      "id": 100,
+      "topic": "Extreme computer cooling systems",
+      "why": "It is trending due to creator experiments with multi-fan cooling arrays for high-end processors.",
+      "angle": "Discuss the thermodynamic challenges of modern silicon chips generating intense heat in tight spaces.",
+      "source": "YouTube trending US",
+      "source_title": "Gamer Builds A 30 Fan System To Cool His 5090",
+      "traffic": "2540814",
+      "url": "https://youtu.be/JfnwdLZoGpg"
+    },
+    {
+      "id": 101,
+      "topic": "Commercial drone technology",
+      "why": "It is trending due to new heavy-duty industrial drone releases and regulations.",
+      "angle": "Explore the advanced sensors, GPS systems, and aerodynamics that allow modern drones to fly autonomously.",
+      "source": "YouTube trending US",
+      "source_title": "This drone is illegal in the USA… for now. Meet the DJI Martice 5T #dji #matrice5t",
+      "traffic": "1669673",
+      "url": "https://youtu.be/6v1qeez49IQ"
+    },
+    {
+      "id": 102,
+      "topic": "Nvidia corporate history and textbooks",
+      "why": "It is trending due to viral executive retrospectives on early graphics processing development.",
+      "angle": "Look at how foundational mathematics and physics textbooks influenced the creation of modern GPU architecture.",
+      "source": "YouTube trending US",
+      "source_title": "How 3 Textbooks Saved Nvidia | Jensen Huang",
+      "traffic": "1102997",
+      "url": "https://youtu.be/0HQREjckGL8"
+    },
+    {
+      "id": 103,
+      "topic": "Hand-crank emergency chargers",
+      "why": "It is trending due to consumer interest in off-grid power generation gadgets.",
+      "angle": "Explain the principle of electromagnetic induction and how human mechanical energy can be converted into electrical power.",
+      "source": "YouTube trending IN",
+      "source_title": "Hand Crank Phone Charger | Emergency Mobile Charger | Useful Gadgets",
+      "traffic": "4887961",
+      "url": "https://youtu.be/fKlwSivmCcM"
+    },
+    {
+      "id": 104,
+      "topic": "Custom mechanical keyboards",
+      "why": "It is trending due to artisan tech communities customizing peripheral hardware.",
+      "angle": "Explore the acoustics, switch mechanisms, and tactile engineering behind customized mechanical keyboards.",
+      "source": "YouTube trending US",
+      "source_title": "I turned my keyboard into art!",
+      "traffic": "12134580",
+      "url": "https://youtu.be/uqp4MM76KP4"
+    },
+    {
+      "id": 105,
+      "topic": "AI language generation",
+      "why": "It is trending due to online discussions regarding unexpected outputs from machine learning models.",
+      "angle": "Explain how large language models process linguistic patterns and tokens without conscious intent.",
+      "source": "YouTube trending US",
+      "source_title": "Iphone Ai's Created Their Own Language!? ft. Jumpers Jump",
+      "traffic": "3220174",
+      "url": "https://youtu.be/66035ifcta4"
+    }
+  ],
+  "raw": [
+    {
+      "topic": "ncaa volleyball",
+      "source": "Google Trends US",
+      "url": "https://uwbadgers.com/news/2026/12/9/volleyball-no-7-badgers-prepare-for-ncaa-regionals",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "nebraska volleyball schedule",
+      "source": "Google Trends US",
+      "url": "https://www.ncaa.com/live-updates/volleyball-women/d1/ncaa-womens-volleyball-tournament-live-updates-bracket-scores-regionals",
+      "traffic": "500+"
+    },
+    {
+      "topic": "adam sandler",
+      "source": "Google Trends US",
+      "url": "https://www.yahoo.com/entertainment/movies/articles/avq-other-adam-sandler-movie-160032091.html",
+      "traffic": "500+"
+    },
+    {
+      "topic": "is tyson fury irish",
+      "source": "Google Trends US",
+      "url": "https://www.nytimes.com/athletic/7847417/2026/12/09/boxing-tyson-fury-travellers/",
+      "traffic": "200+"
+    },
+    {
+      "topic": "anthony joshua wife",
+      "source": "Google Trends US",
+      "url": "https://www.yahoo.com/entertainment/celebrity/articles/paris-fury-meet-tyson-fury-160014218.html",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "ప్రామిసరీ నోటు",
+      "source": "Google Trends IN",
+      "url": "https://www.eenadu.net/telugu-news/women/general/6211/126223076",
+      "traffic": "200+"
+    },
+    {
+      "topic": "ಗೌರಿ ಖಾನ್",
+      "source": "Google Trends IN",
+      "url": "https://kannada.asianetnews.com/entertainment/gauri-khan-restaurant-license-suspended-shah-rukh-khan-high-court/articleshow-w5e210i",
+      "traffic": "100+"
+    },
+    {
+      "topic": "accuweather",
+      "source": "Google Trends IN",
+      "url": "https://www.accuweather.com/en/winter-weather/major-mid-december-storm-brewing-heavy-rain-flooding-in-east-rain-and-accumulating-snow-for-midwest/1971956",
+      "traffic": "100+"
+    },
+    {
+      "topic": "విరమణ",
+      "source": "Google Trends IN",
+      "url": "https://www.sakshi.com/telugu-news/family/retired-air-chief-amar-preet-singh-aloo-paratha-making-2984439",
+      "traffic": "500+"
+    },
+    {
+      "topic": "અમદાવાદ",
+      "source": "Google Trends IN",
+      "url": "https://www.divyabhaskar.co.in/local/gujarat/vadodara/news/anand-vadodara-expressway-accident-traffic-jam-updates-139961627.html",
+      "traffic": "100+"
+    },
+    {
+      "topic": "prajavani",
+      "source": "Google Trends IN",
+      "url": "https://www.prajavani.net/news/cartoons/chinakuruli-cartoon-december-4456890",
+      "traffic": "100+"
+    },
+    {
+      "topic": "আবহাওয়া",
+      "source": "Google Trends IN",
+      "url": "https://banglatv.tv/news/2026/12/118745/",
+      "traffic": "5000+"
+    },
+    {
+      "topic": "आज शाम का मौसम",
+      "source": "Google Trends IN",
+      "url": "https://www.bhaskar.com/local/jharkhand/ranchi/news/jharkhand-weather-forecast-rain-fog-alert-december-cold-update-139951259.html",
+      "traffic": "200+"
+    },
+    {
+      "topic": "মোহাম্মদ শামি",
+      "source": "Google Trends IN",
+      "url": "",
+      "traffic": "100+"
+    },
+    {
+      "topic": "ben davison",
+      "source": "Google Trends GB",
+      "url": "https://www.thetimes.com/sport/boxing/article/the-traitor-who-saved-tyson-furys-life-is-now-plotting-his-downfall-bkw525q5d",
+      "traffic": "200+"
+    },
+    {
+      "topic": "tyson fury promoter",
+      "source": "Google Trends GB",
+      "url": "https://www.bbc.co.uk/sport/boxing/videos/c680824p1xvpo",
+      "traffic": "500+"
+    },
+    {
+      "topic": "anthony joshua losses",
+      "source": "Google Trends GB",
+      "url": "https://www.espn.co.uk/boxing/story/_/id/50730684/anthony-joshua-usyk-fury-diary-ceo",
+      "traffic": "100+"
+    },
+    {
+      "topic": "turki",
+      "source": "Google Trends GB",
+      "url": "https://www.turkiyetoday.com/business/turkiyes-apple-exports-reach-143m-as-favorable-weather-boosts-harvest-3234322",
+      "traffic": "100+"
+    },
+    {
+      "topic": "tyson fury dad",
+      "source": "Google Trends GB",
+      "url": "https://demokratis.co.id/en/tyson-fury-school-netball",
+      "traffic": "200+"
+    },
+    {
+      "topic": "his excellency turki alalshikh",
+      "source": "Google Trends GB",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cjdx1dl4zqgno",
+      "traffic": "200+"
+    },
+    {
+      "topic": "watford",
+      "source": "Google Trends GB",
+      "url": "https://www.bbc.co.uk/sport/football/live/cw5y1jlnrlvet",
+      "traffic": "200+"
+    },
+    {
+      "topic": "betfair",
+      "source": "Google Trends GB",
+      "url": "https://www.sportinglife.com/racing/news/the-ground-should-be-ideal-for-him-paul-nicholls-on-his-weekend-team-including-sans-bruit/235976",
+      "traffic": "500+"
+    },
+    {
+      "topic": "Wes Moore declares state of emergency in response to AI cyberattacks - Politico",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQQzVzVVpwQzBIQWdDcVRrUllZS3kzUDNUaW1NSFR3MFVWbldVSVFydlFFaFkwbGFIM01mVlI5TVN3Y0xnNnAtd2FPS3JrYzJkd1ZITGJMbjhCUDVoRmdKb0RZWV9JUUpXendjVVBhODF3STdOOENYRGpqUG1wbEx1a0RpWE9sTzMyVUdoSUxzcmVHNVNhZ3QwSDczVldyQ28yLURWNWRHRDJNcW94VTZSM21VOG1FWERRZHc?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "WB গ্রাম পঞ্চায়েতে নিয়োগ গ্যাজেট প্রকাশিত হয়ে গেল #rijusir",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/AdGFGcMblAU",
+      "traffic": "28157"
+    },
+    {
+      "topic": "Dji osmo 7 Gimbal 😱Best offers 👀🔥 only ₹5,999 में Budget Gimbal | #gimbal #dji #shorts #review",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/4nn2ODl-d1s",
+      "traffic": "59223651"
+    },
+    {
+      "topic": "#smartphone #mobileaccessories #accessories",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/zZBAa6i12dw",
+      "traffic": "25847259"
+    },
+    {
+      "topic": "Vivo Y11 5G Unboxing & Review 🔥 | ₹15,999 में ₹19,000 वाले Features?  Best Camera & 6500mAh Battery!",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/WTxN04JUYBY",
+      "traffic": "5963444"
+    },
+    {
+      "topic": "Android Smartwatch V/S Smartphone Part 15😂 #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/7IwEP09N4Qo",
+      "traffic": "2689037"
+    },
+    {
+      "topic": "Top 3 Samsung OneUI Features *Secret* 🤫",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/URSlXg6ZT6U",
+      "traffic": "5402185"
+    },
+    {
+      "topic": "Gaming Projector Setup! Big Screen Fun #shorts #shortvideo #viral #trending #ytshorts #fyp #gaming",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/JGHb2RU7ITg",
+      "traffic": "12240592"
+    },
+    {
+      "topic": "🚀 SIM Card Wali Smart Watch 😱 Camera Support 🔥 DW 89 Ultra Smart Watch #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/j2mfgpkiq5M",
+      "traffic": "2793553"
+    },
+    {
+      "topic": "PS5 or IPhone 17 ProMax🔥💸",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/Plz36j4uo_E",
+      "traffic": "1696404"
+    },
+    {
+      "topic": "iPhone DUO से पूरी Team को दिया Surprise! 🔥#shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/wnZ4sUc6ggY",
+      "traffic": "6626356"
+    },
+    {
+      "topic": "Samsung Galaxy S29 Ultra Silver Titanium Game IQ🎮🔥#noads #tiktok #usa",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/wF7M-k19SR0",
+      "traffic": "3064096"
+    },
+    {
+      "topic": "Comparison of notification sounds between Samsung phones and iPhones. #ringintone#shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/eX9trFdTIao",
+      "traffic": "8536015"
+    },
+    {
+      "topic": "Motorola G85 5G🔥Best Smartphone Under Budgets😍#trending #viral #shorts #motog85 #motog96 #foryou",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/mfOzF098bf8",
+      "traffic": "2749346"
+    },
+    {
+      "topic": "BEST SAMSUNG Z FOLD DEALS  🔥📱| 😱💸 #shortsfeed #shorts #trending #viral #samsung #zfold",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/Zp-q2T70ZjE",
+      "traffic": "10814517"
+    },
+    {
+      "topic": "14 Pro MAX 😟!",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/IickfoeBmug",
+      "traffic": "8707742"
+    },
+    {
+      "topic": "Realme Ka Heavy Charger😭 Punjab Se",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/7-Hz0hoxT44",
+      "traffic": "1161509"
+    },
+    {
+      "topic": "￼WORLD FASTEST PHONE CHARGER 😍😳",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/MJ54F4w-fQk",
+      "traffic": "1000288"
+    }
+  ]
+}

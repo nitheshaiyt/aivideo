@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11T07:45+05:30",
+  "at": "2026-12-12T07:46+05:30",
   "videos": [
     {
       "id": null,
@@ -751,7 +751,7 @@
       "topic": "The extinct colossal mushroom species that towered over prehistoric Earth before trees even existed",
       "published": "2026-12-09T10:55:00+05:30",
       "privacy": "public",
-      "views": 8,
+      "views": 9,
       "likes": 0,
       "comments": 1
     },
@@ -790,7 +790,7 @@
       "topic": "Sunburn is not caused by your skin being baked by heat",
       "published": "2026-12-09T16:05:00+05:30",
       "privacy": "public",
-      "views": 4,
+      "views": 3,
       "likes": 0,
       "comments": 1
     },
@@ -822,14 +822,14 @@
     },
     {
       "id": "3nuu5RFkUoQ",
-      "title": "Can Your Stomach Actually Melt Steel? #Shorts",
+      "title": "Stomach Acid vs. Razor Blades: Which Wins? #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "versus",
       "topic": "Your stomach acid vs. razor blades: Which one dissolves metal faster?",
       "published": "2026-12-10T10:46:00+05:30",
       "privacy": "public",
-      "views": 4,
+      "views": 7,
       "likes": 0,
       "comments": 1
     },
@@ -848,7 +848,7 @@
     },
     {
       "id": "OONF--iV6rY",
-      "title": "The Real Velociraptor: Facts Movies Missed #Shorts",
+      "title": "Velociraptor Myths Busted: What Movies Got Wrong #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "myth_fact",
@@ -881,7 +881,7 @@
       "topic": "How Human Cells Tune Into Signals Just Like Radios",
       "published": "2026-12-10T18:05:00+05:30",
       "privacy": "public",
-      "views": 0,
+      "views": 6,
       "likes": 0,
       "comments": 1
     },
@@ -897,14 +897,66 @@
       "views": 0,
       "likes": 0,
       "comments": 0
+    },
+    {
+      "id": "3ccYntinFoc",
+      "title": "How This Jellyfish Achieves Biological Immortality #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Secret Behind the Jellyfish That Can Live Forever",
+      "published": "2026-12-11T10:56:00+05:30",
+      "privacy": "public",
+      "views": 2,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "TqvKYy46Bls",
+      "title": "The Secret Rock Behind the Geminid Meteor Shower #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Unique Asteroid Origins of the Geminid Meteor Shower",
+      "published": "2026-12-11T14:05:00+05:30",
+      "privacy": "public",
+      "views": 7,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "0coD5PrIiPg",
+      "title": "The Deadly Lake That Calcifies Animals Alive #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "The terrifying Lake Natron turns animals into stone the moment they touch its water",
+      "published": "2026-12-11T17:00:00+05:30",
+      "privacy": "public",
+      "views": 3,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "WZdhJtH_uW4",
+      "title": "The Dark Truth Behind the Lemming Suicide Myth #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The Myth of Lemmings Committing Mass Suicide Off Cliffs",
+      "published": "2026-12-11T19:05:00+05:30",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 1
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 69,
-      "views": 7941,
+      "videos": 73,
+      "views": 7962,
       "likes": 199,
-      "comments": 59
+      "comments": 63
     }
   },
   "top": [
@@ -1105,31 +1157,31 @@
     }
   ],
   "totals": {
-    "views": 7941,
+    "views": 7962,
     "likes": 199,
-    "comments": 59
+    "comments": 63
   },
-  "count": 69,
+  "count": 73,
   "by_format": {
     "what_if": {
-      "videos": 9,
-      "views": 3245
+      "videos": 10,
+      "views": 3248
     },
     "top_list": {
       "videos": 12,
-      "views": 790
+      "views": 796
     },
     "standard": {
-      "videos": 31,
-      "views": 3477
+      "videos": 33,
+      "views": 3487
     },
     "myth_fact": {
-      "videos": 11,
-      "views": 239
+      "videos": 12,
+      "views": 238
     },
     "versus": {
       "videos": 6,
-      "views": 190
+      "views": 193
     }
   }
 }
