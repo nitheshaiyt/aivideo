@@ -73,21 +73,10 @@
   "22c90ed1acc8",
   "ef769425e04c",
   "55bb6176b2ab",
-  "aa7d5c6b3013"
+  "aa7d5c6b3013",
+  "22ded3029ffb"
  ],
  "recent": [
-  {
-   "fp": "7ab1c9909adf",
-   "look": {
-    "skin": "#FFDCC2",
-    "hair": "#3B2A20",
-    "hair_style": "bob",
-    "shirt": "#00B0FF",
-    "pants": "#37474F",
-    "accessory": "scarf"
-   },
-   "seed": "The 'Eye of Africa' Secretly Recorded Pangea's Breakup|2026-"
-  },
   {
    "fp": "95ab60626650",
    "look": {
@@ -795,6 +784,18 @@
     "accessory": "belt"
    },
    "seed": "How Engineers Fixed Voyager 1 from 15 Billion Miles Away|202"
+  },
+  {
+   "fp": "22ded3029ffb",
+   "look": {
+    "skin": "#6B4226",
+    "hair": "#7A4A24",
+    "hair_style": "bob",
+    "shirt": "#43A047",
+    "pants": "#5D4037",
+    "accessory": "glasses"
+   },
+   "seed": "3 Body Parts Humans Have Technically Outgrown But Still Carr"
   }
  ],
  "videos": []

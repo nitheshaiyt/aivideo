@@ -1833,10 +1833,14 @@
       "item_id": "20261212-103844-short",
       "story": "biggest_mistake",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261212-103844-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-12T15:53+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
     },
     {
       "date": "2026-12-12T13:57:50+05:30",
@@ -1866,6 +1870,30 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261212-134912-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-12T15:53:30+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "3 Body Parts Humans Have Technically Outgrown But Still Carry",
+      "title": "3 Human Body Parts We’re Still Carrying (But Don’t Need)",
+      "subject": "vestigial organs",
+      "category": "human body facts",
+      "youtube_id": "ASeTHfzxCqY",
+      "facebook_id": "1660425971715093",
+      "publish_at": "2026-12-12T19:45:00+05:30",
+      "ab_titles": [
+        "Why We Still Have Tailbone, Wisdom Teeth & Palmaris Longus"
+      ],
+      "duration": 80.1,
+      "item_id": "20261212-154346-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261212-154346-short.jpg",
       "style": "flat-cartoon"
     }
   ]

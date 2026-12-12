@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 7,
+  "category_index": 8,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2500,6 +2500,46 @@
       "preview": "data/previews/20261212-134912-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-12T13:57:50+05:30"
+    },
+    {
+      "topic": "3 Body Parts Humans Have Technically Outgrown But Still Carry",
+      "title": "3 Human Body Parts We’re Still Carrying (But Don’t Need)",
+      "category": "human body facts",
+      "hook": "YOU’RE CARRYING REDUNDANT BODY PARTS",
+      "subject": "vestigial organs",
+      "score": 7.5,
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "short",
+      "duration": 80.1,
+      "keywords": [
+        "tailbone",
+        "coccyx",
+        "wisdom teeth",
+        "palmaris longus",
+        "vestigial organs",
+        "human evolution",
+        "anatomy facts",
+        "body parts",
+        "evolutionary relics",
+        "why we have tailbone"
+      ],
+      "publish_at": "2026-12-12T19:45:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "ASeTHfzxCqY",
+      "facebook_id": "1660425971715093",
+      "ab_titles": [
+        "Why We Still Have Tailbone, Wisdom Teeth & Palmaris Longus"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261212-154346-short",
+      "preview": "data/previews/20261212-154346-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-12T15:53:30+05:30"
     }
   ]
 }

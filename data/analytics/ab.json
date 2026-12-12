@@ -480,16 +480,23 @@
     "winner": "A"
   },
   "WZdhJtH_uW4": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "The Dark Truth Behind the Lemming Suicide Myth #Shorts",
     "title_b": "Why Millions Believed This Tragic Disney Myth",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-12T03:12:20.192081+00:00"
+    "swapped_at": "2026-12-12T03:12:20.192081+00:00",
+    "rate_b": 0.0,
+    "winner": "B"
   },
   "ObxpJQ4kliU": {
     "phase": "A",
     "title_a": "5 Bizarre Animal Defenses That Sound Like Sci-Fi #Shorts",
     "title_b": "Animals With Real-Life Superhero Powers"
+  },
+  "nlShtUSOa64": {
+    "phase": "A",
+    "title_a": "Why It Takes 8 Years to Reach the Nearest Planet #Shorts",
+    "title_b": "The Brutal Physics of Dropping a Probe Into the Sun"
   }
 }
