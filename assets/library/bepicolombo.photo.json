@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "BepiColombo spacecraft model.png",
+  "page": "https://commons.wikimedia.org/wiki/File:BepiColombo_spacecraft_model.png",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "National Aeronautics and Space Administration (NASA)",
+  "cutout": "alpha",
+  "quality": 1.08,
+  "subject": "BepiColombo",
+  "slug": "bepicolombo",
+  "style": "photo",
+  "file": "bepicolombo.photo.webp",
+  "aliases": [],
+  "created": "2026-12-12",
+  "size": [
+    512,
+    498
+  ]
+}

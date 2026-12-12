@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Mercury in color - Prockter07 centered.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mercury_in_color_-_Prockter07_centered.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington. Edited version of Image:Mer",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Mercury",
+  "slug": "mercury",
+  "style": "photo",
+  "file": "mercury.photo.webp",
+  "aliases": [],
+  "created": "2026-12-12",
+  "size": [
+    427,
+    512
+  ]
+}

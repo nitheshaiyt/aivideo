@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "PIA23791-Venus-RealAndEnhancedContrastViews-20200608 (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:PIA23791-Venus-RealAndEnhancedContrastViews-20200608_(cropped).jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA/JPL-Caltech",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Venus",
+  "slug": "venus",
+  "style": "photo",
+  "file": "venus.photo.webp",
+  "aliases": [],
+  "created": "2026-12-12",
+  "size": [
+    477,
+    512
+  ]
+}

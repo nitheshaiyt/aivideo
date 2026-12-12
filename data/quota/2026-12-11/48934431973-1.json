@@ -1,0 +1,36 @@
+{
+  "day": "2026-12-11",
+  "run": "48934431973-1",
+  "used": 52,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-12T05:15:15+00:00",
+      "note": "Why It Takes 8 Years to Reach the Nearest Planet #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-12T05:15:18+00:00",
+      "note": "nlShtUSOa64"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-12T05:15:32+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-12T05:15:33+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

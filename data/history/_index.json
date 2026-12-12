@@ -1803,6 +1803,36 @@
       "playlist_pending": true,
       "preview": "data/previews/20261212-083401-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-12T10:45:31+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The 8-Year Journey to Mercury: Why Reaching the Nearest Planet to the Sun is So Difficult",
+      "title": "Why It Takes 8 Years to Reach the Nearest Planet",
+      "subject": "BepiColombo mission",
+      "category": "space and astronomy facts",
+      "youtube_id": "nlShtUSOa64",
+      "facebook_id": "1394317792642119",
+      "publish_at": "2026-12-12T14:05:00+05:30",
+      "ab_titles": [
+        "The Brutal Physics of Dropping a Probe Into the Sun"
+      ],
+      "duration": 79.8,
+      "trend": {
+        "title": "After 8-year journey, a pair of probes can start unlocking Mercury’s mysteries - The Washington Post",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUFQ1OV91R0Ixc2ZLYk1EenBCaXVNSkxkSUVlYTJyV25PTWoxVHYtYUl1MmE3ZkE1RGZ6RTRCSlBtMHNfZjNDRXZDajdkUllzSDN5VXliYVNkSWxVTDRSbnNEZmJQZ3BJRVhwYjgxTEYxMnRoMHhiY3N2cHdrdzZJNmlIVTRTTG4xSHhPZ1MyOGNNckU5N0h4SGxNQ2h0TkRBejBZbzhQLTdQTWI3blozMlZNaV9lWEE?oc=5"
+      },
+      "item_id": "20261212-103844-short",
+      "story": "biggest_mistake",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261212-103844-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

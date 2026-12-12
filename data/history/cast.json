@@ -71,21 +71,10 @@
   "785dd8de41bb",
   "e0f2f8e34d70",
   "22c90ed1acc8",
-  "ef769425e04c"
+  "ef769425e04c",
+  "55bb6176b2ab"
  ],
  "recent": [
-  {
-   "fp": "32a33439bf18",
-   "look": {
-    "skin": "#F6C9A7",
-    "hair": "#A23E2B",
-    "hair_style": "bun",
-    "shirt": "#43A047",
-    "pants": "#1B5E20",
-    "accessory": "backpack"
-   },
-   "seed": "Mantis Shrimp vs. Professional Boxer: Who Packs the Deadlier"
-  },
   {
    "fp": "02556c1ce87e",
    "look": {
@@ -793,6 +782,18 @@
     "accessory": "safari"
    },
    "seed": "5 Bizarre Animal Defenses That Sound Like Sci-Fi|2026-12-12T"
+  },
+  {
+   "fp": "55bb6176b2ab",
+   "look": {
+    "skin": "#F6C9A7",
+    "hair": "#A23E2B",
+    "hair_style": "curly",
+    "shirt": "#FDD835",
+    "pants": "#37474F",
+    "accessory": "plain"
+   },
+   "seed": "The 8-Year Journey to Mercury: Why Reaching the Nearest Plan"
   }
  ],
  "videos": []

@@ -1,35 +1,11 @@
 {
-  "at": "2026-12-12T08:42+05:30",
+  "at": "2026-12-12T10:45+05:30",
   "verify_public": [],
   "playlists": [],
   "log_channel": [],
   "comments": [],
   "headsup": [],
-  "ab_titles": [
-    {
-      "id": "3ccYntinFoc",
-      "winner": "B",
-      "rate_a": 0.2,
-      "rate_b": 0.2
-    },
-    {
-      "id": "TqvKYy46Bls",
-      "winner": "A",
-      "rate_a": 1.0,
-      "rate_b": 0.2
-    },
-    {
-      "id": "0coD5PrIiPg",
-      "winner": "A",
-      "rate_a": 0.5,
-      "rate_b": 0.0
-    },
-    {
-      "id": "WZdhJtH_uW4",
-      "swap": "A->B",
-      "rate_a": 0.0
-    }
-  ],
+  "ab_titles": [],
   "followups": [],
   "clips": [],
   "series": []
