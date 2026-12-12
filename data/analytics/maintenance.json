@@ -1,53 +1,11 @@
 {
-  "at": "2026-12-12T20:53+05:30",
+  "at": "2026-12-12T23:41+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "h4l5Pq93UDg",
-      "playlists": [
-        "Shorts",
-        "technology and invention origins"
-      ]
-    },
-    {
-      "id": "ASeTHfzxCqY",
-      "playlists": [
-        "Shorts",
-        "human body facts"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "h4l5Pq93UDg"
-    },
-    {
-      "id": "ASeTHfzxCqY"
-    }
-  ],
-  "comments": [
-    {
-      "id": "ASeTHfzxCqY",
-      "comment_id": "Ugzk5uerh94UMjT3kxZ4AaABAg"
-    },
-    {
-      "id": "h4l5Pq93UDg",
-      "comment_id": "Ugxgf4q1G8MKYVeoAZB4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
-  "ab_titles": [
-    {
-      "id": "ObxpJQ4kliU",
-      "swap": "A->B",
-      "rate_a": 0.0
-    },
-    {
-      "id": "nlShtUSOa64",
-      "swap": "A->B",
-      "rate_a": 0.7
-    }
-  ],
+  "ab_titles": [],
   "followups": [],
   "clips": [],
   "series": []
