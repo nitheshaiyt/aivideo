@@ -70,21 +70,10 @@
   "49968a3d9a71",
   "785dd8de41bb",
   "e0f2f8e34d70",
-  "22c90ed1acc8"
+  "22c90ed1acc8",
+  "ef769425e04c"
  ],
  "recent": [
-  {
-   "fp": "2054678b0353",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#3B2A20",
-    "hair_style": "bun",
-    "shirt": "#E53935",
-    "pants": "#5D4037",
-    "accessory": "backpack"
-   },
-   "seed": "Bulls reacting to the color red|2026-12-02T11:27:29.912060+0"
-  },
   {
    "fp": "32a33439bf18",
    "look": {
@@ -792,6 +781,18 @@
     "accessory": "backpack"
    },
    "seed": "5 Bizarre Body Parts That Reveal Our Evolutionary Past|2026-"
+  },
+  {
+   "fp": "ef769425e04c",
+   "look": {
+    "skin": "#F6C9A7",
+    "hair": "#A23E2B",
+    "hair_style": "bob",
+    "shirt": "#6D4C41",
+    "pants": "#263238",
+    "accessory": "safari"
+   },
+   "seed": "5 Bizarre Animal Defenses That Sound Like Sci-Fi|2026-12-12T"
   }
  ],
  "videos": []

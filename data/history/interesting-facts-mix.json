@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 4,
+  "category_index": 5,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2374,6 +2374,44 @@
       "preview": "data/previews/20261211-160517-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-11T16:14:35+05:30"
+    },
+    {
+      "topic": "5 Bizarre Animal Defenses That Sound Like Sci-Fi",
+      "title": "5 Bizarre Animal Defenses That Sound Like Sci-Fi",
+      "category": "science facts that sound fake",
+      "hook": "THEY BLEED ACID BLOOD",
+      "subject": "horned lizard blood",
+      "score": 8.7,
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "short",
+      "duration": 86.3,
+      "keywords": [
+        "bizarre animal defenses",
+        "animal superpowers",
+        "strange science facts",
+        "nature facts",
+        "weird animals",
+        "survival adaptations",
+        "biology facts",
+        "interesting facts mix"
+      ],
+      "publish_at": "2026-12-12T11:15:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "ObxpJQ4kliU",
+      "facebook_id": "2727169614407801",
+      "ab_titles": [
+        "Animals With Real-Life Superhero Powers"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261212-083401-short",
+      "preview": "data/previews/20261212-083401-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-12T08:42:18+05:30"
     }
   ]
 }

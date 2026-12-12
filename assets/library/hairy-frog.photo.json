@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Hairy frog (Trichobatrachus robustus) 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hairy_frog_(Trichobatrachus_robustus)_1.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Melvin TOULLEC",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "hairy frog",
+  "slug": "hairy-frog",
+  "style": "photo",
+  "file": "hairy-frog.photo.webp",
+  "aliases": [],
+  "created": "2026-12-12",
+  "size": [
+    512,
+    311
+  ]
+}

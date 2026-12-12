@@ -1,0 +1,78 @@
+{
+  "day": "2026-12-11",
+  "run": "48922764475-1",
+  "used": 205,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-12T03:12:02+00:00",
+      "note": "5 Bizarre Animal Defenses That Sound Like Sci-Fi #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-12T03:12:08+00:00",
+      "note": "ObxpJQ4kliU"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-12T03:12:19+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-12T03:12:20+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-12T03:12:21+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-12T03:12:22+00:00",
+      "note": "TqvKYy46Bls"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-12T03:12:23+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-12T03:12:23+00:00",
+      "note": "0coD5PrIiPg"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-12T03:12:24+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-12T03:12:25+00:00",
+      "note": "WZdhJtH_uW4"
+    }
+  ],
+  "uploads": 1
+}

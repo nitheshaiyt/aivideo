@@ -1779,6 +1779,30 @@
         "Shorts",
         "amazing animal facts"
       ]
+    },
+    {
+      "date": "2026-12-12T08:42:18+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "5 Bizarre Animal Defenses That Sound Like Sci-Fi",
+      "title": "5 Bizarre Animal Defenses That Sound Like Sci-Fi",
+      "subject": "horned lizard blood",
+      "category": "science facts that sound fake",
+      "youtube_id": "ObxpJQ4kliU",
+      "facebook_id": "2727169614407801",
+      "publish_at": "2026-12-12T11:15:00+05:30",
+      "ab_titles": [
+        "Animals With Real-Life Superhero Powers"
+      ],
+      "duration": 86.3,
+      "item_id": "20261212-083401-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261212-083401-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }
