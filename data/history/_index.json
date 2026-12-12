@@ -1867,10 +1867,14 @@
       "item_id": "20261212-134912-short",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261212-134912-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-12T20:52+05:30",
+      "playlists": [
+        "Shorts",
+        "technology and invention origins"
+      ]
     },
     {
       "date": "2026-12-12T15:53:30+05:30",
@@ -1891,10 +1895,14 @@
       "item_id": "20261212-154346-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261212-154346-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-12T20:52+05:30",
+      "playlists": [
+        "Shorts",
+        "human body facts"
+      ]
     }
   ]
 }
