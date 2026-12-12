@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 6,
+  "category_index": 7,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2456,6 +2456,50 @@
       "preview": "data/previews/20261212-103844-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-12T10:45:31+05:30"
+    },
+    {
+      "topic": "How Engineers Fixed Voyager 1 from 15 Billion Miles Away",
+      "title": "How NASA Fixed Voyager 1 from 15 Billion Miles Away",
+      "category": "technology and invention origins",
+      "hook": "REBOOTING NASA'S MOST DISTANT PROBE",
+      "subject": "Voyager 1 probe",
+      "score": 8.35,
+      "trend": {
+        "title": "Voyager 1 stopped communicating, so NASA tried turning it off and on again - Ars Technica",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOdkUtNHRXSFhFUXJHaUNQbUJVMTJKLW9ZaGtKb0pJYWN2UGp2MG5XUEFtYm9JY3k2bnJJS3ExNERLcVZnYXAyS3M3THZVU3FQNTcwMnZUa0RiOV9La2dzRlU2dFEtRF9sQ0pMaVdVRWhzUFJ1TnJkeENHR2hPbVI3SlNLSGJvbW9rS3ctRmZUd1l4b3ZlR1pJUEpQVGlJTkdiRjdabGFCT3BVZHdHWjdHR0VB?oc=5"
+      },
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 97.4,
+      "keywords": [
+        "Voyager 1",
+        "NASA fix Voyager 1",
+        "space probe fix",
+        "interstellar space",
+        "Voyager myth vs fact",
+        "NASA engineering",
+        "space exploration facts",
+        "1970s technology"
+      ],
+      "publish_at": "2026-12-12T17:50:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "h4l5Pq93UDg",
+      "facebook_id": "2921829401547385",
+      "ab_titles": [
+        "Fixing a Spacecraft with 1970s Code 15 Billion Miles Away"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261212-134912-short",
+      "preview": "data/previews/20261212-134912-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-12T13:57:50+05:30"
     }
   ]
 }

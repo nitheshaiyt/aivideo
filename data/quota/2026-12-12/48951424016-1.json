@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-12",
+  "run": "48951424016-1",
+  "used": 203,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-12T08:27:23+00:00",
+      "note": "How NASA Fixed Voyager 1 from 15 Billion Miles Away #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-12T08:27:29+00:00",
+      "note": "h4l5Pq93UDg"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-12T08:27:51+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-12T08:27:52+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-12T08:27:53+00:00",
+      "note": "science facts that sound fake"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-12T08:27:54+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-12T08:27:54+00:00",
+      "note": "ObxpJQ4kliU"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-12T08:27:55+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

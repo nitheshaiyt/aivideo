@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "EIZO Foris FG2421 VGA computer monitor displaying test pattern.png",
+  "page": "https://commons.wikimedia.org/wiki/File:EIZO_Foris_FG2421_VGA_computer_monitor_displaying_test_pattern.png",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Lucasbosch",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "computer monitor",
+  "slug": "computer-monitor",
+  "style": "card",
+  "file": "computer-monitor.card.webp",
+  "aliases": [],
+  "created": "2026-12-12",
+  "size": [
+    512,
+    384
+  ]
+}

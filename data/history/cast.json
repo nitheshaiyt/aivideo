@@ -72,21 +72,10 @@
   "e0f2f8e34d70",
   "22c90ed1acc8",
   "ef769425e04c",
-  "55bb6176b2ab"
+  "55bb6176b2ab",
+  "aa7d5c6b3013"
  ],
  "recent": [
-  {
-   "fp": "02556c1ce87e",
-   "look": {
-    "skin": "#F6C9A7",
-    "hair": "#BDBDBD",
-    "hair_style": "bun",
-    "shirt": "#5C6BC0",
-    "pants": "#1B5E20",
-    "accessory": "backpack"
-   },
-   "seed": "What Lies Hidden Beneath the Antarctic Ice Sheet|2026-12-02T"
-  },
   {
    "fp": "7ab1c9909adf",
    "look": {
@@ -794,6 +783,18 @@
     "accessory": "plain"
    },
    "seed": "The 8-Year Journey to Mercury: Why Reaching the Nearest Plan"
+  },
+  {
+   "fp": "aa7d5c6b3013",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#D9A441",
+    "hair_style": "spiky",
+    "shirt": "#8D6E63",
+    "pants": "#311B92",
+    "accessory": "belt"
+   },
+   "seed": "How Engineers Fixed Voyager 1 from 15 Billion Miles Away|202"
   }
  ],
  "videos": []

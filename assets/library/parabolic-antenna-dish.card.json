@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Erdfunkstelle Raisting 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Erdfunkstelle_Raisting_2.jpg",
+  "license": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "author": "Richard Bartz, Munich aka Makro Freak",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "parabolic antenna dish",
+  "slug": "parabolic-antenna-dish",
+  "style": "card",
+  "file": "parabolic-antenna-dish.card.webp",
+  "aliases": [],
+  "created": "2026-12-12",
+  "size": [
+    512,
+    384
+  ]
+}

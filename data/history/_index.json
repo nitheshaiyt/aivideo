@@ -1799,10 +1799,14 @@
       "item_id": "20261212-083401-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261212-083401-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-12T13:57+05:30",
+      "playlists": [
+        "Shorts",
+        "science facts that sound fake"
+      ]
     },
     {
       "date": "2026-12-12T10:45:31+05:30",
@@ -1832,6 +1836,36 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261212-103844-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-12T13:57:50+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "How Engineers Fixed Voyager 1 from 15 Billion Miles Away",
+      "title": "How NASA Fixed Voyager 1 from 15 Billion Miles Away",
+      "subject": "Voyager 1 probe",
+      "category": "technology and invention origins",
+      "youtube_id": "h4l5Pq93UDg",
+      "facebook_id": "2921829401547385",
+      "publish_at": "2026-12-12T17:50:00+05:30",
+      "ab_titles": [
+        "Fixing a Spacecraft with 1970s Code 15 Billion Miles Away"
+      ],
+      "duration": 97.4,
+      "trend": {
+        "title": "Voyager 1 stopped communicating, so NASA tried turning it off and on again - Ars Technica",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOdkUtNHRXSFhFUXJHaUNQbUJVMTJKLW9ZaGtKb0pJYWN2UGp2MG5XUEFtYm9JY3k2bnJJS3ExNERLcVZnYXAyS3M3THZVU3FQNTcwMnZUa0RiOV9La2dzRlU2dFEtRF9sQ0pMaVdVRWhzUFJ1TnJkeENHR2hPbVI3SlNLSGJvbW9rS3ctRmZUd1l4b3ZlR1pJUEpQVGlJTkdiRjdabGFCT3BVZHdHWjdHR0VB?oc=5"
+      },
+      "item_id": "20261212-134912-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261212-134912-short.jpg",
       "style": "flat-cartoon"
     }
   ]
