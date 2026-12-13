@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 8,
+  "category_index": 9,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2540,6 +2540,46 @@
       "preview": "data/previews/20261212-154346-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-12T15:53:30+05:30"
+    },
+    {
+      "topic": "The bizarre mechanism of pistol shrimp shooting plasma bubbles hotter than the surface of the Sun",
+      "title": "How a Shrimp Fires a Bubble Hotter Than the Sun",
+      "category": "amazing animal facts",
+      "hook": "BUBBLE HOTTER THAN SUN",
+      "subject": "Pistol Shrimp",
+      "score": 8.6,
+      "format": "standard",
+      "story": "hidden_truth",
+      "kind": "general",
+      "mode": "short",
+      "duration": 79.3,
+      "keywords": [
+        "pistol shrimp",
+        "snapping shrimp",
+        "cavitation bubble",
+        "sonoluminescence",
+        "marine biology",
+        "underwater heat",
+        "plasma",
+        "high speed",
+        "ocean facts",
+        "weird animals"
+      ],
+      "publish_at": "2026-12-13T10:23:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "Vo5XCejaj-k",
+      "facebook_id": "1463557135815219",
+      "ab_titles": [
+        "The Secret Weapon of Pistol Shrimp: Plasma Bubbles Explained"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261213-084838-short",
+      "preview": "data/previews/20261213-084838-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-13T08:55:48+05:30"
     }
   ]
 }

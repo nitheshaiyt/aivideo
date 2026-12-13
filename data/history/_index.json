@@ -1903,6 +1903,30 @@
         "Shorts",
         "human body facts"
       ]
+    },
+    {
+      "date": "2026-12-13T08:55:48+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The bizarre mechanism of pistol shrimp shooting plasma bubbles hotter than the surface of the Sun",
+      "title": "How a Shrimp Fires a Bubble Hotter Than the Sun",
+      "subject": "Pistol Shrimp",
+      "category": "amazing animal facts",
+      "youtube_id": "Vo5XCejaj-k",
+      "facebook_id": "1463557135815219",
+      "publish_at": "2026-12-13T10:23:00+05:30",
+      "ab_titles": [
+        "The Secret Weapon of Pistol Shrimp: Plasma Bubbles Explained"
+      ],
+      "duration": 79.3,
+      "item_id": "20261213-084838-short",
+      "story": "hidden_truth",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261213-084838-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

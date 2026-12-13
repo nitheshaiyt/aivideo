@@ -490,29 +490,39 @@
     "winner": "B"
   },
   "ObxpJQ4kliU": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "5 Bizarre Animal Defenses That Sound Like Sci-Fi #Shorts",
     "title_b": "Animals With Real-Life Superhero Powers",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-12T15:23:04.327873+00:00"
+    "swapped_at": "2026-12-12T15:23:04.327873+00:00",
+    "rate_b": 0.8333333333333334,
+    "winner": "B"
   },
   "nlShtUSOa64": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Why It Takes 8 Years to Reach the Nearest Planet #Shorts",
     "title_b": "The Brutal Physics of Dropping a Probe Into the Sun",
     "views_a": 4,
     "rate_a": 0.6666666666666666,
-    "swapped_at": "2026-12-12T15:23:04.327873+00:00"
+    "swapped_at": "2026-12-12T15:23:04.327873+00:00",
+    "rate_b": 0.16666666666666666,
+    "winner": "A"
   },
   "h4l5Pq93UDg": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "How NASA Fixed Voyager 1 from 15 Billion Miles Away #Shorts",
-    "title_b": "Fixing a Spacecraft with 1970s Code 15 Billion Miles Away"
+    "title_b": "Fixing a Spacecraft with 1970s Code 15 Billion Miles Away",
+    "views_a": 2,
+    "rate_a": 0.3333333333333333,
+    "swapped_at": "2026-12-13T03:25:49.711266+00:00"
   },
   "ASeTHfzxCqY": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "3 Human Body Parts We’re Still Carrying (But Don’t Need) #Shorts",
-    "title_b": "Why We Still Have Tailbone, Wisdom Teeth & Palmaris Longus"
+    "title_b": "Why We Still Have Tailbone, Wisdom Teeth & Palmaris Longus",
+    "views_a": 810,
+    "rate_a": 135.0,
+    "swapped_at": "2026-12-13T03:25:49.711266+00:00"
   }
 }

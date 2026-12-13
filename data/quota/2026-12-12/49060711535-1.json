@@ -1,0 +1,78 @@
+{
+  "day": "2026-12-12",
+  "run": "49060711535-1",
+  "used": 205,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-13T03:25:34+00:00",
+      "note": "How a Shrimp Fires a Bubble Hotter Than the Sun #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-13T03:25:37+00:00",
+      "note": "Vo5XCejaj-k"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-13T03:25:49+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-13T03:25:49+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-13T03:25:50+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-13T03:25:51+00:00",
+      "note": "nlShtUSOa64"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-13T03:25:52+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-13T03:25:52+00:00",
+      "note": "h4l5Pq93UDg"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-13T03:25:53+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-13T03:25:53+00:00",
+      "note": "ASeTHfzxCqY"
+    }
+  ],
+  "uploads": 1
+}
