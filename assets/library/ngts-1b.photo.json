@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "NGTS-1 b illustration.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:NGTS-1_b_illustration.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "ESO/University of Warwick/Mark Garlick",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "NGTS-1b",
+  "slug": "ngts-1b",
+  "style": "photo",
+  "file": "ngts-1b.photo.webp",
+  "aliases": [
+    "ngts-1b planet"
+  ],
+  "created": "2026-12-13",
+  "size": [
+    395,
+    386
+  ]
+}

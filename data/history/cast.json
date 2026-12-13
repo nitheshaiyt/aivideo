@@ -80,33 +80,11 @@
   "733e9df0226b",
   "9e150141bd54",
   "ec04c3001ad8",
-  "2b0853f2f29d"
+  "2b0853f2f29d",
+  "cee3aa64a46c",
+  "3dababdbb261"
  ],
  "recent": [
-  {
-   "fp": "267de6fc35b5",
-   "look": {
-    "skin": "#D9A27A",
-    "hair": "#5C3A6E",
-    "hair_style": "curly",
-    "shirt": "#FF9100",
-    "pants": "#5D4037",
-    "accessory": "stripes"
-   },
-   "seed": "The true sound of dinosaur roars|2026-12-04T08:47:16.094331+"
-  },
-  {
-   "fp": "2ba579601316",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#5C3A6E",
-    "hair_style": "spiky",
-    "shirt": "#7C4DFF",
-    "pants": "#5D4037",
-    "accessory": "belt"
-   },
-   "seed": "Sperm Whale Click vs. Saturn V Rocket: Which Sound Can Liter"
-  },
   {
    "fp": "ccb2d4429d7d",
    "look": {
@@ -802,6 +780,30 @@
     "accessory": "mustache"
    },
    "seed": "Could humanity survive if the Moon suddenly vanished from or"
+  },
+  {
+   "fp": "cee3aa64a46c",
+   "look": {
+    "skin": "#8D5A3B",
+    "hair": "#4A3B33",
+    "hair_style": "curly",
+    "shirt": "#43A047",
+    "pants": "#283149",
+    "accessory": "jacket"
+   },
+   "seed": "6 Mind-Blowing Astronomical Objects That Shouldn't Even Exis"
+  },
+  {
+   "fp": "3dababdbb261",
+   "look": {
+    "skin": "#6B4226",
+    "hair": "#7A4A24",
+    "hair_style": "spiky",
+    "shirt": "#E53935",
+    "pants": "#283149",
+    "accessory": "mustache"
+   },
+   "seed": "4 Extreme Animal Camouflages That Merge Living Tissue Direct"
   }
  ],
  "videos": []

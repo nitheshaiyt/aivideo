@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Neutron Star simulation.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Neutron_Star_simulation.png",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Raphael.concorde",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "neutron star",
+  "slug": "neutron-star",
+  "style": "photo",
+  "file": "neutron-star.photo.webp",
+  "aliases": [
+    "cosmic ghost star"
+  ],
+  "created": "2026-12-13",
+  "size": [
+    512,
+    224
+  ]
+}
