@@ -1985,10 +1985,14 @@
       "item_id": "20261213-140609-short",
       "story": "extreme_comparison",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261213-140609-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-13T20:57+05:30",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
     },
     {
       "date": "2026-12-13T16:04:41+05:30",
@@ -2009,10 +2013,14 @@
       "item_id": "20261213-155205-short",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261213-155205-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-13T20:57+05:30",
+      "playlists": [
+        "Shorts",
+        "ancient civilizations"
+      ]
     }
   ]
 }
