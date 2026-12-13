@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Artist’s impression of a gamma-ray burst.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Artist%E2%80%99s_impression_of_a_gamma-ray_burst.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "ESO/A. Roquette",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "gamma-ray burst",
+  "slug": "gamma-ray-burst",
+  "style": "card",
+  "file": "gamma-ray-burst.card.webp",
+  "aliases": [],
+  "created": "2026-12-13",
+  "size": [
+    512,
+    384
+  ]
+}

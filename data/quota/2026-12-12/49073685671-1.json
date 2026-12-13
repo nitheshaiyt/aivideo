@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-12",
+  "run": "49073685671-1",
+  "used": 203,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-13T06:03:15+00:00",
+      "note": "3 Cosmic Threats That Could Erase Earth in an Instant #Short"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-13T06:03:18+00:00",
+      "note": "D8PEt22Fgfs"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-13T06:03:34+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-13T06:03:34+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-13T06:03:35+00:00",
+      "note": "amazing animal facts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-13T06:03:36+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-13T06:03:37+00:00",
+      "note": "Vo5XCejaj-k"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-13T06:03:37+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

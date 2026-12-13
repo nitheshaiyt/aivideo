@@ -1923,9 +1923,37 @@
       "item_id": "20261213-084838-short",
       "story": "hidden_truth",
       "kind": "general",
+      "preview": "data/previews/20261213-084838-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-13T11:33+05:30",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
+    },
+    {
+      "date": "2026-12-13T11:33:33+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "3 Terrifying Cosmic Events That Could Destroy Earth Without Warning",
+      "title": "3 Cosmic Threats That Could Erase Earth in an Instant",
+      "subject": "cosmic hazards",
+      "category": "space and astronomy facts",
+      "youtube_id": "D8PEt22Fgfs",
+      "facebook_id": "1190683249966138",
+      "publish_at": "2026-12-13T13:10:00+05:30",
+      "ab_titles": [
+        "How the Universe Could End Us Without Warning"
+      ],
+      "duration": 103.7,
+      "item_id": "20261213-112325-short",
+      "story": "five_things",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261213-084838-short.jpg",
+      "preview": "data/previews/20261213-112325-short.jpg",
       "style": "flat-cartoon"
     }
   ]

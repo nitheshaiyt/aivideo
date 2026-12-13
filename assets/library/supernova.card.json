@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Supernova (CGI).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Supernova_(CGI).jpg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "MTV International on Youtube",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "supernova",
+  "slug": "supernova",
+  "style": "card",
+  "file": "supernova.card.webp",
+  "aliases": [],
+  "created": "2026-12-13",
+  "size": [
+    512,
+    384
+  ]
+}
