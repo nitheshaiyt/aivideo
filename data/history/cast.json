@@ -77,21 +77,10 @@
   "22ded3029ffb",
   "ccb02b74e37a",
   "666ae73613f9",
-  "733e9df0226b"
+  "733e9df0226b",
+  "9e150141bd54"
  ],
  "recent": [
-  {
-   "fp": "183de4769297",
-   "look": {
-    "skin": "#FFDCC2",
-    "hair": "#5C3A6E",
-    "hair_style": "bun",
-    "shirt": "#7C4DFF",
-    "pants": "#311B92",
-    "accessory": "beard"
-   },
-   "seed": "Madagascar and Kerala|2026-12-03T15:06:22.315317+05:30"
-  },
   {
    "fp": "67767e193cfc",
    "look": {
@@ -799,6 +788,18 @@
     "accessory": "backpack"
    },
    "seed": "The Prehistoric Era When Ancient Crocodiles Ran Fast on Land"
+  },
+  {
+   "fp": "9e150141bd54",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#4A3B33",
+    "hair_style": "bob",
+    "shirt": "#5C6BC0",
+    "pants": "#5D4037",
+    "accessory": "safari"
+   },
+   "seed": "Cleopatra Was Not Egyptian and Did Not Live in Desert Mud Br"
   }
  ],
  "videos": []

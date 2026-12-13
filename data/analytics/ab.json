@@ -510,20 +510,24 @@
     "winner": "A"
   },
   "h4l5Pq93UDg": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "How NASA Fixed Voyager 1 from 15 Billion Miles Away #Shorts",
     "title_b": "Fixing a Spacecraft with 1970s Code 15 Billion Miles Away",
     "views_a": 2,
     "rate_a": 0.3333333333333333,
-    "swapped_at": "2026-12-13T03:25:49.711266+00:00"
+    "swapped_at": "2026-12-13T03:25:49.711266+00:00",
+    "rate_b": 0.6666666666666666,
+    "winner": "B"
   },
   "ASeTHfzxCqY": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "3 Human Body Parts We’re Still Carrying (But Don’t Need) #Shorts",
     "title_b": "Why We Still Have Tailbone, Wisdom Teeth & Palmaris Longus",
     "views_a": 810,
     "rate_a": 135.0,
-    "swapped_at": "2026-12-13T03:25:49.711266+00:00"
+    "swapped_at": "2026-12-13T03:25:49.711266+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "Vo5XCejaj-k": {
     "phase": "A",

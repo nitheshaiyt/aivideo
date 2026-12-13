@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 11,
+  "category_index": 0,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2666,6 +2666,44 @@
       "preview": "data/previews/20261213-140609-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-13T14:16:20+05:30"
+    },
+    {
+      "topic": "Cleopatra Was Not Egyptian and Did Not Live in Desert Mud Bricks",
+      "title": "Cleopatra Was Not Egyptian: The Surprising Truth",
+      "category": "ancient civilizations",
+      "hook": "CLEOPATRA WAS NOT EGYPTIAN",
+      "subject": "Cleopatra heritage",
+      "score": 7.8,
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 79.5,
+      "keywords": [
+        "cleopatra",
+        "cleopatra facts",
+        "ancient egypt",
+        "ancient history",
+        "history myths",
+        "ptolemaic dynasty",
+        "alexandria",
+        "history shorts"
+      ],
+      "publish_at": "2026-12-13T18:25:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "C6-Ciz70aPM",
+      "facebook_id": "1539636961310581",
+      "ab_titles": [
+        "Why Everything You Picture About Cleopatra Is Wrong"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261213-155205-short",
+      "preview": "data/previews/20261213-155205-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-13T16:04:41+05:30"
     }
   ]
 }

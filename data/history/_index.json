@@ -1989,6 +1989,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261213-140609-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-13T16:04:41+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "Cleopatra Was Not Egyptian and Did Not Live in Desert Mud Bricks",
+      "title": "Cleopatra Was Not Egyptian: The Surprising Truth",
+      "subject": "Cleopatra heritage",
+      "category": "ancient civilizations",
+      "youtube_id": "C6-Ciz70aPM",
+      "facebook_id": "1539636961310581",
+      "publish_at": "2026-12-13T18:25:00+05:30",
+      "ab_titles": [
+        "Why Everything You Picture About Cleopatra Is Wrong"
+      ],
+      "duration": 79.5,
+      "item_id": "20261213-155205-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261213-155205-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }
