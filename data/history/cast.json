@@ -78,33 +78,11 @@
   "ccb02b74e37a",
   "666ae73613f9",
   "733e9df0226b",
-  "9e150141bd54"
+  "9e150141bd54",
+  "ec04c3001ad8",
+  "2b0853f2f29d"
  ],
  "recent": [
-  {
-   "fp": "67767e193cfc",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#3B2A20",
-    "hair_style": "bun",
-    "shirt": "#5C6BC0",
-    "pants": "#2E3A59",
-    "accessory": "stripes"
-   },
-   "seed": "The terrifying parasite that replaces a fish's tongue and li"
-  },
-  {
-   "fp": "a7d67368440f",
-   "look": {
-    "skin": "#F6C9A7",
-    "hair": "#7A4A24",
-    "hair_style": "bob",
-    "shirt": "#EC407A",
-    "pants": "#1B5E20",
-    "accessory": "scarf"
-   },
-   "seed": "Warren Buffett|2026-12-03T18:50:41.926795+05:30"
-  },
   {
    "fp": "267de6fc35b5",
    "look": {
@@ -800,6 +778,30 @@
     "accessory": "safari"
    },
    "seed": "Cleopatra Was Not Egyptian and Did Not Live in Desert Mud Br"
+  },
+  {
+   "fp": "ec04c3001ad8",
+   "look": {
+    "skin": "#FFDCC2",
+    "hair": "#7A4A24",
+    "hair_style": "curly",
+    "shirt": "#43A047",
+    "pants": "#2E3A59",
+    "accessory": "cap"
+   },
+   "seed": "3 Extreme Weather Events That Rained Down Bizarre Living Ani"
+  },
+  {
+   "fp": "2b0853f2f29d",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#1E1B1A",
+    "hair_style": "curly",
+    "shirt": "#00BFA5",
+    "pants": "#263238",
+    "accessory": "mustache"
+   },
+   "seed": "Could humanity survive if the Moon suddenly vanished from or"
   }
  ],
  "videos": []

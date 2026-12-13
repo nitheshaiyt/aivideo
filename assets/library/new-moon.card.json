@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "A New View of the Moon.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_New_View_of_the_Moon.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "new moon",
+  "slug": "new-moon",
+  "style": "card",
+  "file": "new-moon.card.webp",
+  "aliases": [],
+  "created": "2026-12-13",
+  "size": [
+    512,
+    384
+  ]
+}

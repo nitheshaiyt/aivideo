@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Cloud cumulonimbus at baltic sea(1).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cloud_cumulonimbus_at_baltic_sea(1).jpg",
+  "license": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "author": "Arnold Paul",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "storm cloud",
+  "slug": "storm-cloud",
+  "style": "card",
+  "file": "storm-cloud.card.webp",
+  "aliases": [],
+  "created": "2026-12-13",
+  "size": [
+    512,
+    384
+  ]
+}

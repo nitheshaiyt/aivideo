@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Giant Burrowing Frog (Heleioporus australiacus) tadpole.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Giant_Burrowing_Frog_(Heleioporus_australiacus)_tadpole.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Tnarg 12345 at English Wikipedia",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "tadpole",
+  "slug": "tadpole",
+  "style": "card",
+  "file": "tadpole.card.webp",
+  "aliases": [],
+  "created": "2026-12-13",
+  "size": [
+    512,
+    384
+  ]
+}

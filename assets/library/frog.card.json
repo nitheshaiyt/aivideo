@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Australia green tree frog (Litoria caerulea) crop.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Australia_green_tree_frog_(Litoria_caerulea)_crop.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "LiquidGhoul",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "frog",
+  "slug": "frog",
+  "style": "card",
+  "file": "frog.card.webp",
+  "aliases": [],
+  "created": "2026-12-13",
+  "size": [
+    512,
+    384
+  ]
+}
