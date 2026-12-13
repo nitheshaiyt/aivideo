@@ -1951,9 +1951,43 @@
       "item_id": "20261213-112325-short",
       "story": "five_things",
       "kind": "general",
+      "preview": "data/previews/20261213-112325-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-13T14:16+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
+    },
+    {
+      "date": "2026-12-13T14:16:20+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "The Prehistoric Era When Ancient Crocodiles Ran Fast on Land",
+      "title": "When Ancient Crocodiles Ran Like Dogs",
+      "subject": "Ancient crocodiles",
+      "category": "amazing animal facts",
+      "youtube_id": "mz-IcooJ5tg",
+      "facebook_id": "1904141327386719",
+      "publish_at": "2026-12-13T17:00:00+05:30",
+      "ab_titles": [
+        "The Prehistoric Era of Fast Land Crocs"
+      ],
+      "duration": 95.7,
+      "trend": {
+        "title": "Rare cat-sized crocodile roamed land in North America 100m years ago, study finds - The Guardian",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQVnVxMVZzS1pvR2RCNGZ0WnJDUnllODg5V0NTdUhZTUhIcUd6ZkFqYVVrT0NKTXg1bEZESlJIT2R5dXY3cUhSRnZ1RkxmWW5EVzc0R2ZfSGh0YlU0SXU0enZvTmZqV0t5ZV9TbjNRTUlYMXMyY3Fwb3VIMF83bUF2RFJKa1RxZjRFSkgwWkZlOA?oc=5"
+      },
+      "item_id": "20261213-140609-short",
+      "story": "extreme_comparison",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261213-112325-short.jpg",
+      "preview": "data/previews/20261213-140609-short.jpg",
       "style": "flat-cartoon"
     }
   ]

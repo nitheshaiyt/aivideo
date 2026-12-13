@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Hesperosuchus BW.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hesperosuchus_BW.jpg",
+  "license": "CC BY 2.5",
+  "license_url": "https://creativecommons.org/licenses/by/2.5",
+  "author": "Nobu Tamura (http://spinops.blogspot.com)",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Sphenosuchia",
+  "slug": "sphenosuchia",
+  "style": "photo",
+  "file": "sphenosuchia.photo.webp",
+  "aliases": [
+    "sphenosuchian upright crocodile"
+  ],
+  "created": "2026-12-13",
+  "size": [
+    512,
+    161
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Mugger crocodile (Crocodylus palustris) Gal Oya.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mugger_crocodile_(Crocodylus_palustris)_Gal_Oya.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Charles J. Sharp",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "crocodile",
+  "slug": "crocodile",
+  "style": "card",
+  "file": "crocodile.card.webp",
+  "aliases": [],
+  "created": "2026-12-13",
+  "size": [
+    512,
+    384
+  ]
+}

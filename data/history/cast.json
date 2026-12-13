@@ -76,21 +76,10 @@
   "aa7d5c6b3013",
   "22ded3029ffb",
   "ccb02b74e37a",
-  "666ae73613f9"
+  "666ae73613f9",
+  "733e9df0226b"
  ],
  "recent": [
-  {
-   "fp": "7facd6508736",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#3B2A20",
-    "hair_style": "bun",
-    "shirt": "#EC407A",
-    "pants": "#4E342E",
-    "accessory": "backpack"
-   },
-   "seed": "The Ultimate Survival Hack of Tardigrades|2026-12-03T14:47:0"
-  },
   {
    "fp": "183de4769297",
    "look": {
@@ -798,6 +787,18 @@
     "accessory": "plain"
    },
    "seed": "3 Terrifying Cosmic Events That Could Destroy Earth Without "
+  },
+  {
+   "fp": "733e9df0226b",
+   "look": {
+    "skin": "#E3A87F",
+    "hair": "#7A4A24",
+    "hair_style": "spiky",
+    "shirt": "#FF3D7F",
+    "pants": "#263238",
+    "accessory": "backpack"
+   },
+   "seed": "The Prehistoric Era When Ancient Crocodiles Ran Fast on Land"
   }
  ],
  "videos": []
