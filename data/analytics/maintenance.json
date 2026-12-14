@@ -1,46 +1,21 @@
 {
-  "at": "2026-12-14T21:34+05:30",
+  "at": "2026-12-15T00:03+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "Mx5HCz-2cbQ",
-      "playlists": [
-        "Shorts",
-        "geography and strange places on Earth"
-      ]
-    },
-    {
-      "id": "mqzdVDC9Pwg",
-      "playlists": [
-        "Shorts",
-        "psychology and brain facts"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "Mx5HCz-2cbQ"
-    },
-    {
-      "id": "mqzdVDC9Pwg"
-    }
-  ],
-  "comments": [
-    {
-      "id": "Mx5HCz-2cbQ",
-      "comment_id": "Ugy-je6GBqjL_30qJmJ4AaABAg"
-    },
-    {
-      "id": "mqzdVDC9Pwg",
-      "comment_id": "UgyiWVWPmZq77l2owwd4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
   "ab_titles": [
     {
-      "id": "Wgiz13u6qK0",
+      "id": "x0xCNrGdfpA",
+      "winner": "B",
+      "rate_a": 2.3,
+      "rate_b": 17.8
+    },
+    {
+      "id": "Mx5HCz-2cbQ",
       "swap": "A->B",
-      "rate_a": 0.0
+      "rate_a": 0.2
     }
   ],
   "followups": [],
