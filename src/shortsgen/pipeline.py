@@ -294,7 +294,7 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         niche_obj: dict | None = None, series: str | None = None, part: int | None = None, make_clips: bool | None = None,
         manual: bool = False, calendar_entry: dict | None = None, source_links: list[str] | None = None,
         user_script: str | None = None, language: str | None = None, captions: str | None = None,
-        voice: str | None = None, sheet_override: dict | None = None) -> dict:
+        voice: str | None = None, sheet_override: dict | None = None, story: dict | None = None) -> dict:
     """post: 'direct' (upload now / scheduled), 'verify' (store privately + Telegram + dashboard Approve & post),
     'none' (render only).
     fix-8: user_script = the user's own narration (authoritative, narrated as given); language 'en' | 'ml';
@@ -337,7 +337,14 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
     # 1) topic + script (+ fact-check; a failed check retries once with a fresh script)
     links, prev_part = series_links(series, part)
     sheets = {"character": None, "style": None}
-    if user_script:                                  # fix-8: the user's script is authoritative (no writer, no rewrite)
+    if story:                                        # fix-10: Story video (story.py built the lines, voices, looks)
+        script = story
+        lang = script.get("language", lang)
+        settings = _lang_settings(settings, lang, voice)
+        fmt = "standard"
+        t = {"topic": script["topic"], "category": "story", "user_topic": True, "kind": "story", "story": "story_video",
+             "sources": []}
+    elif user_script:                                  # fix-8: the user's script is authoritative (no writer, no rewrite)
         from .userscript import build as build_user_script
         script = build_user_script(user_script, mode, lang, captions, topic_hint=topic)
         lang = script.get("language", lang)
@@ -464,9 +471,13 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
     except Exception as e:
         log.warning("sheet voice ignored: %s", e)
     rate = base_rate(settings)
-    total = voice_scenes(scenes, workdir, settings, rate)
+    if story:                                  # fix-10: every line in its character's own voice
+        from .story import voice_lines
+        total = voice_lines(scenes, workdir, settings)
+    else:
+        total = voice_scenes(scenes, workdir, settings, rate)
     lo, hi = duration_window(mode, settings, seconds)
-    free_len = bool(max_sections) or bool(user_script)   # fix-8: a user script is narrated as given - any length
+    free_len = bool(max_sections) or bool(user_script) or bool(story)   # fix-8: a user script is narrated as given - any length
     if user_script:
         lo, hi = 0.0, 1e9
         if mode == "short" and total > 180:
@@ -504,49 +515,54 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         plan_script = script if lang == "en" else {**script, "hook_text": script.get("hook_text_en") or "",
                                                      "scenes": [{**sc, "text": sc.get("text_en") or sc.get("image_prompt") or sc["text"]}
                                                                 for sc in scenes]}
-        specs, ambient = plan(plan_script, niche)
+        if story:
+            specs, ambient = [sc["anim"] for sc in scenes], []
+            anim_theme.d["story_cast"] = story.get("story_cast") or {}
+        else:
+            specs, ambient = plan(plan_script, niche)
         host_cfg = None
-        try:                                   # item 9: new look every video, never a repeated combination
-            from . import sheets as SH
-            from .cast import apply_style_sheet, choose as choose_cast
-            from .control import sheet_images
-            char_sheet, style_sheet = sheets.get("character"), sheets.get("style")
-            ch_imgs = sheet_images(char_sheet)
-            if ch_imgs:                        # fix-9: portrait from the reference image = on-screen host (+ colour hints)
-                host_cfg = SH.prepare_host(char_sheet, ch_imgs, workdir / "sheet")
-            img_cols = SH.image_character_colors(host_cfg) if host_cfg else {}
-            roles = sorted({str(c.get("role") or "narrator") for sp in specs for c in (sp.get("characters") or [])})
-            main_set = next((s.get("bg") for s in specs if s.get("bg")), None)
-            cast = choose_cast(roles or ["narrator"], f"{script['topic']}|{now_ist().isoformat()}",
-                               sheet=char_sheet, record=record_history, env=main_set, image_colors=img_cols)
-            if cast:
-                anim_theme.d["cast"] = {k: v for k, v in cast.items() if not k.startswith("_")}
-                log.info("Cast look %s%s", cast.get("_fingerprint"), f" (sheet {cast['_sheet']})" if cast.get("_sheet") else "")
-                if cast.get("_sheet"):         # the sheet's character is THE host in every scene (one recognisable look)
-                    for sp in specs:
-                        for c in sp.get("characters") or []:
-                            c["role"] = "narrator"
-            changed = apply_style_sheet(anim_theme.d, style_sheet, images=sheet_images(style_sheet), workdir=workdir)
-            if changed:
-                anim_theme = Theme(data=anim_theme.d)
-                log.info("Style sheet applied: %s", ", ".join(changed))
-                sw = anim_theme.d.get("_sheet_world")
-                if sw:
-                    for sp in specs:
-                        if not sp.get("bg") or sp.get("bg") == "neutral":
-                            sp["bg"] = sw
-            if host_cfg:
-                anim_theme.d["host"] = host_cfg
-                log.info("Host portrait from the reference image: box %s face %s", host_cfg.get("box"), host_cfg.get("face"))
-        except Exception as e:
-            log.warning("cast/style step skipped: %s", e)
-        if settings.get("assets", {}).get("enabled", True):
+        if not story:
+            try:                                   # item 9: new look every video, never a repeated combination
+                from . import sheets as SH
+                from .cast import apply_style_sheet, choose as choose_cast
+                from .control import sheet_images
+                char_sheet, style_sheet = sheets.get("character"), sheets.get("style")
+                ch_imgs = sheet_images(char_sheet)
+                if ch_imgs:                        # fix-9: portrait from the reference image = on-screen host (+ colour hints)
+                    host_cfg = SH.prepare_host(char_sheet, ch_imgs, workdir / "sheet")
+                img_cols = SH.image_character_colors(host_cfg) if host_cfg else {}
+                roles = sorted({str(c.get("role") or "narrator") for sp in specs for c in (sp.get("characters") or [])})
+                main_set = next((s.get("bg") for s in specs if s.get("bg")), None)
+                cast = choose_cast(roles or ["narrator"], f"{script['topic']}|{now_ist().isoformat()}",
+                                   sheet=char_sheet, record=record_history, env=main_set, image_colors=img_cols)
+                if cast:
+                    anim_theme.d["cast"] = {k: v for k, v in cast.items() if not k.startswith("_")}
+                    log.info("Cast look %s%s", cast.get("_fingerprint"), f" (sheet {cast['_sheet']})" if cast.get("_sheet") else "")
+                    if cast.get("_sheet"):         # the sheet's character is THE host in every scene (one recognisable look)
+                        for sp in specs:
+                            for c in sp.get("characters") or []:
+                                c["role"] = "narrator"
+                changed = apply_style_sheet(anim_theme.d, style_sheet, images=sheet_images(style_sheet), workdir=workdir)
+                if changed:
+                    anim_theme = Theme(data=anim_theme.d)
+                    log.info("Style sheet applied: %s", ", ".join(changed))
+                    sw = anim_theme.d.get("_sheet_world")
+                    if sw:
+                        for sp in specs:
+                            if not sp.get("bg") or sp.get("bg") == "neutral":
+                                sp["bg"] = sw
+                if host_cfg:
+                    anim_theme.d["host"] = host_cfg
+                    log.info("Host portrait from the reference image: box %s face %s", host_cfg.get("box"), host_cfg.get("face"))
+            except Exception as e:
+                log.warning("cast/style step skipped: %s", e)
+        if settings.get("assets", {}).get("enabled", True) and not story:
             from .anim.subjects import resolve_subjects
             t_a = time.time()
             asset_report = resolve_subjects(specs, script["topic"], [sc["text"] for sc in plan_script["scenes"]], anim_theme,
                                             max_subjects=settings.get("assets", {}).get("max_subjects", 6))
             asset_report["seconds"] = round(time.time() - t_a, 1)
-        if settings.get("photos", {}).get("enabled", True):      # fix-8: real licensed photos as framed scenes
+        if settings.get("photos", {}).get("enabled", True) and not story:      # fix-8: real licensed photos as framed scenes
             try:
                 from .anim.photos import assign as assign_photos
                 pcred = assign_photos(specs, scenes, script["topic"], mode,
@@ -557,7 +573,7 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
                 asset_report["photo_scenes"] = [i for i, sp in enumerate(specs) if sp.get("type") == "photo"]
             except Exception as e:
                 log.warning("photo scenes skipped: %s", e)
-        if lang == "ml":                       # t183u: every on-screen word in Malayalam (labels, cards, hook, sections)
+        if lang == "ml" and not story:         # t183u: every on-screen word in Malayalam (labels, cards, hook, sections)
             n_loc = LG.localize_specs(specs, scenes)
             for sp in specs:
                 if sp.get("type") == "photo":
@@ -565,7 +581,7 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
             log.info("Malayalam on-screen text: %d labels translated", n_loc)
         for sc, spec in zip(scenes, specs):
             sc["anim"] = spec
-            sc["no_captions"] = spec.get("type") in FORMAT_SCENES
+            sc["no_captions"] = spec.get("type") in FORMAT_SCENES or (bool(story) and bool(sc.get("speaker")))
         world = next((s.get("bg") for s in specs if s.get("bg")), "sky")
         save_json(workdir / "animation_plan.json", {"theme": theme_name, "world": world, "ambient": ambient,
                                                     "assets": asset_report, "scenes": specs, "ai_subjects": ai_subjects})
@@ -586,6 +602,12 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         sc["words"] = [{"word": x["word"], "start": t0 + x["start"], "end": t0 + x["end"]} for x in sc["words_rel"]]
         t0 = sc["end"]
     duration = t0
+    if story:                                  # fix-10: the camera flows on across the lines of one story scene
+        first: dict = {}
+        for sc in scenes:
+            sp = sc.get("anim") or {}
+            first.setdefault(sp.get("scene_no"), sc["start"])
+            sp["t_off"] = round(sc["start"] - first[sp.get("scene_no")], 3)
     if lang == "ml" and script.get("captions") == "en":     # fix-8: English captions timed to the Malayalam speech
         for sc in scenes:
             sc["caption_text"] = sc.get("text_en") or ""
@@ -605,6 +627,8 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         base = cap_style.get("size") or (settings.get("captions", {}).get("short_font_size", 104) if mode == "short"
                                           else settings.get("captions", {}).get("long_font_size", 70))
         cap_style.update(font=LG.ML_FONT, uppercase=False, size=int(base * 0.74))
+    if story and cap_style is not None:           # fix-10: narration captions sit below the characters' name tags
+        cap_style["y_ratio"] = 0.86 if mode == "short" else 0.9
     # CTA windows + poster known before captions so captions avoid them
     cta_w = []
     if anim_theme is not None:

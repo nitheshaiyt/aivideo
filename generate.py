@@ -54,7 +54,7 @@ def main() -> int:
     ap.add_argument("--language", choices=["en", "ml"], help="video language (ml = Malayalam)")
     ap.add_argument("--captions", choices=["ml", "en"], help="Malayalam videos: ml = Malayalam captions, en = English")
     ap.add_argument("--voice", help="Malayalam voice: male (ml-IN-MidhunNeural) | female (ml-IN-SobhanaNeural)")
-    ap.add_argument("--options", default="", help="JSON from the dashboard: {language, captions, voice, script, character_sheet, style_sheet}")
+    ap.add_argument("--options", default="", help="JSON from the dashboard: {language, captions, voice, script, character_sheet, style_sheet, story, idea}")
     args = ap.parse_args()
     opts = {}
     raw_opts = args.options or os.getenv("IN_OPTIONS", "")
@@ -77,7 +77,12 @@ def main() -> int:
         os.environ.setdefault("NOTIFY_DRY_RUN", "1")
     upload = not (args.no_upload or args.dry_run)
     record = not (args.no_history or args.dry_run)
-    if args.scheduled:
+    if opts.get("story"):                             # fix-10: Story video (separate feature: story.py)
+        from shortsgen import story
+        summary = story.run(user_script, idea=opts.get("idea") or args.topic, language=language or "en",
+                            mode=args.mode, voice=voice, post=args.post if upload else "none", upload=upload,
+                            record_history=record, seconds=args.seconds)
+    elif args.scheduled:
         summary = runner.scheduled(args.mode, upload=upload, dry=not record)
     elif args.manual:
         from shortsgen.sources import parse_links

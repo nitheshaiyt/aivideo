@@ -6,7 +6,8 @@
 // Netlify env vars: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (same values as the GitHub secrets).
 // Optional: TELEGRAM_WEBHOOK_SECRET (else derived from SESSION_SECRET / ADMIN_PASSWORD).
 const crypto = require("crypto");
-const { json, guard, dispatch, getJson } = require("../lib/github");
+const { json, guard, dispatch, getJson, putFile } = require("../lib/github");
+const ST = require("../lib/story");
 const { shuffle, findTopic } = require("../lib/shuffle");
 const PRE = require("../lib/presets");
 
@@ -45,7 +46,8 @@ exports.handler = async (event) => {
     const r = await tg("setWebhook", { url: `https://${host}/api/telegram`, secret_token: hookSecret(),
       allowed_updates: ["message", "callback_query"], drop_pending_updates: true });
     await tg("setMyCommands", { commands: [{ command: "pending", description: "Videos waiting for approval" },
-      { command: "approve", description: "/approve <id> - post it" }, { command: "reject", description: "/reject <id> - delete it" }] });
+      { command: "approve", description: "/approve <id> - post it" }, { command: "reject", description: "/reject <id> - delete it" },
+      { command: "story", description: "/story <idea> - English story video" }, { command: "mlstory", description: "/mlstory <idea> - Malayalam story video" }] });
     return json(r.ok ? 200 : 502, { ok: !!r.ok, telegram: r.description || r });
   }
 
@@ -76,6 +78,16 @@ exports.handler = async (event) => {
         await tg("editMessageReplyMarkup", { ...mid, reply_markup: { inline_keyboard: [[
           { text: op === "ap" ? "✅ Approved - posting…" : "🗑 Rejected", callback_data: "noop" }]] } });
         await tg("answerCallbackQuery", { callback_query_id: cq.id, text: text.slice(0, 190) });
+      } else if (op === "tst") {               // fix-10: 📖 Story button on a topic -> a story video from that idea
+        const day = String(rest[0] || "").replace(/\D/g, "").slice(0, 8);
+        const iso = day.length === 8 ? `${day.slice(0, 4)}-${day.slice(4, 6)}-${day.slice(6, 8)}` : "";
+        const data = iso ? await getJson(`data/trends/${iso}.json`, null) : null;
+        const t = data && findTopic(data, parseInt(rest[1], 10));
+        if (!t || !t.topic) { await tg("answerCallbackQuery", { callback_query_id: cq.id, text: "This topic list has expired" }); return json(200, {}); }
+        const r = ST.storyOptions({ idea: `A short family story about: ${t.topic}`, language: rest[2] === "ml" ? "ml" : "en" });
+        await dispatch("manual.yml", { mode: "short", niche: "", trend: "false", topic: "", seconds: "", style: "flat-cartoon",
+          video_format: "", post: "verify", links: "", options: JSON.stringify(r.options) });
+        await tg("answerCallbackQuery", { callback_query_id: cq.id, text: `Started a story: ${t.topic}`.slice(0, 190) });
       } else if (op === "ts" || op === "tl" || op === "tsm") {   // fix-7 radar: Make Short / Long (fix-8: tsm = Malayalam Short)
         const day = String(rest[0] || "").replace(/\D/g, "").slice(0, 8);
         const n = parseInt(rest[1], 10);
@@ -107,7 +119,8 @@ exports.handler = async (event) => {
           const rows = r.topics.flatMap((t) => [[
             { text: `▶ Short: ${t.topic.slice(0, 22)}`, callback_data: `ts:${day}:${t.id}` },
             { text: `🎬 Long: ${t.topic.slice(0, 22)}`, callback_data: `tl:${day}:${t.id}` }],
-            [{ text: `🌴 മലയാളം Short: ${t.topic.slice(0, 18)}`, callback_data: `tsm:${day}:${t.id}` }]]);
+            [{ text: `🌴 മലയാളം Short: ${t.topic.slice(0, 18)}`, callback_data: `tsm:${day}:${t.id}` },
+             { text: "📖 Story", callback_data: `tst:${day}:${t.id}` }]]);
           rows.push([{ text: "🔀 More topics", callback_data: "tm" }]);
           await tg("sendMessage", { chat_id: cq.message.chat.id, parse_mode: "HTML", disable_web_page_preview: true,
             text: ["🔀 <b>More trending topics</b>", ...r.topics.map((t, i) => `${i + 1}. <b>${esc(t.topic)}</b> - ${esc(t.why)} <i>[${esc(t.source)}]</i>`)]
@@ -123,7 +136,25 @@ exports.handler = async (event) => {
       const [cmd, arg] = m.text.trim().split(/\s+/, 2);
       const c = cmd.split("@")[0].toLowerCase();
       let reply = null;
-      if (c === "/ml" || c === "/malayalam") {     // fix-8: "/ml <topic>" = a Malayalam Short (verify before post)
+      const sc = ST.parseStoryCommand(m.text);
+      if (sc) {                                   // fix-10: "/story <idea>" | "/mlstory <idea>" (or a script on new lines)
+        if (!sc.idea && !sc.script) {
+          reply = "\u{1F4D6} Story video: /story <idea> (English) or /mlstory <idea> (Malayalam). Or send a script after the command on new lines:\nName: line\nOther name: line";
+        } else {
+          const r = ST.storyOptions(sc);
+          if (r.error) reply = r.error;
+          else {
+            if (r.script) {
+              const path = `data/scripts/${Date.now()}-story.txt`;
+              await putFile(path, r.script + "\n", "Story script from Telegram");
+              r.options.script = path;
+            }
+            await dispatch("manual.yml", { mode: sc.mode, niche: "", trend: "false", topic: "", seconds: "", style: "flat-cartoon",
+              video_format: "", post: "verify", links: "", options: JSON.stringify(r.options) });
+            reply = `\u{1F4D6} Started a ${sc.language === "ml" ? "Malayalam " : ""}story ${sc.mode === "long" ? "video" : "Short"}${sc.idea ? ` about "${sc.idea}"` : " from your script"}. It will arrive here for approval.`;
+          }
+        }
+      } else if (c === "/ml" || c === "/malayalam") {     // fix-8: "/ml <topic>" = a Malayalam Short (verify before post)
         const topic = m.text.trim().split(/\s+/).slice(1).join(" ").slice(0, 200);
         await dispatch("manual.yml", { mode: "short", niche: "", trend: "false", topic, seconds: "", style: "",
           video_format: "", post: "verify", links: "", options: JSON.stringify({ language: "ml", captions: "ml", voice: "male" }) });

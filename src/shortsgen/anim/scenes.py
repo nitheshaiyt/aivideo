@@ -860,6 +860,9 @@ def character_to_story(spec: dict) -> dict:
 
 def make_scene(spec, ctx, dur, words, text, index) -> Scene:
     t = str(spec.get("type", "icon")).lower()
+    if t == "dialogue":                                   # fix-10: Story videos
+        from .dialogue import DialogueScene
+        return DialogueScene(spec, ctx, dur, words, text, index)
     if t in ("story", "character"):
         from .story import StoryScene
         return StoryScene(spec if t == "story" else character_to_story(spec), ctx, dur, words, text, index)

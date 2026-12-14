@@ -979,3 +979,43 @@ back to the old one-shot read.
 (a token + accepting terms is needed, the unauthenticated download returns 401) and are ~1-2 GB models that run (estimated - not measurable without the gated download) at roughly
 10-40× real time on 2-4 vCPU (≈ 15-60 Actions minutes for a 90 s Short vs ≈ 7 now; the monthly estimate above leaves only ≈ 425
 minutes); Meta MMS-TTS Malayalam is ungated but CC-BY-NC (non-commercial) and flat VITS quality. Not worth it for the cost.
+
+## Fix-10 (Dec 2026): Story videos (separate feature)
+A **Story video** is its own feature - dashboard section **📖 Story video** (`/api/story`), Telegram `/story <idea>`,
+`/mlstory <idea>` (a script may follow the command on new lines) and a **📖 Story** button on topic lists. Code:
+`src/shortsgen/story.py` (parsing, cast, voices, places, writing from an idea) + `anim/dialogue.py` (the scene) +
+`anim/kerala.py` (sets). It runs through the existing `manual.yml` with `options = {"story": true, ...}`; the Manual
+trigger and `/ml` are unchanged.
+
+**Script format** (everything optional - with only an idea the LLM writes the story in this format):
+```
+Title: അമ്മൂമ്മയുടെ വിളക്ക്
+Characters:
+അമ്മൂമ്മ - grandmother, kasavu saree, glasses
+ഉണ്ണി - 8 year old boy
+അച്ഛൻ - father, mundu, voice: Midhun -6% -20Hz
+[Scene: വീട്, വൈകുന്നേരം]
+Narrator: ഓണത്തിന് ഉണ്ണി തറവാട്ടിൽ എത്തി.
+ഉണ്ണി: അമ്മൂമ്മേ, ഒരു കഥ പറയാമോ?
+അമ്മൂമ്മ (ചിരിച്ചുകൊണ്ട്): വാ, ഇവിടെ ഇരിക്ക്.
+```
+- `Name: line` = dialogue; a line without a name (or `Narrator:` / `ആഖ്യാതാവ്:`) = narration (shown as captions; dialogue is
+  shown in speech bubbles). `(smiling)` / `(ചിരിച്ചുകൊണ്ട്)` sets the face.
+- Scene headers: `[Scene: beach, evening]`, `Scene 2: temple`, `രംഗം: അമ്പലം, രാത്രി`, `# പാടം`, a stage direction
+  `(at the river)`; `rain` / `മഴ` adds rain. Places (EN + ML words): house, kitchen, paddy field, temple, church, mosque,
+  beach, backwaters, river, market, school, road / bus stop, hills / tea estate, forest; times: morning, day, evening, night.
+  No header -> the place / time carry over (continuity); English stories without Kerala words use the generic sets
+  (home, city, classroom, street ...).
+- Characters: grandmother / grandfather / father / mother / boy / girl / "8 year old" (or അമ്മൂമ്മ, അപ്പൂപ്പൻ, അച്ഛൻ, അമ്മ, മോൻ,
+  മോൾ, ഉണ്ണി ...) pick a fixed cartoon look (grey bun + kasavu saree, mundu with gold border, kid proportions ...) and voice.
+  The same name always gets the same look; colours in the description ("red shirt") win.
+- Voices: English - a different edge-tts voice per character (Ana for children, Sonia / Ryan for grandparents, Prabhat /
+  Neerja Indian English for parents ...). Malayalam - only two free voices exist, so characters get distinct pitch / rate
+  presets on Sobhana / Midhun (grandmother -14 % / -24 Hz, child +6 % / +28-32 Hz, father -6 % / -20 Hz, narrator +12 Hz);
+  any two characters on the same voice are kept >= 12 Hz apart. `voice: …` in the description overrides.
+- Malayalam stories: Malayalam watermark, narrated Malayalam call to action at the end (all characters on screen), no English
+  CTA cards; English: the usual Follow card. Same place = seamless cut between lines (the camera keeps drifting); a new place
+  = a slow dissolve blend.
+Limits: max 3 characters on screen per scene (those who speak in it); the cartoon rig is one body type (kids are scaled);
+Malayalam character voices differ by pitch / speed only - two women or two men sound related; an LLM-written story needs a
+working LLM key (a script never does).

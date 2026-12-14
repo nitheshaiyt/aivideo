@@ -21,6 +21,8 @@ ENVS = ["city", "ocean", "space", "forest", "jungle", "desert", "mountains", "ru
         # fix-6: everyday / modern sets so a topic never lands in an unrelated place (Tetris was shown in a lab)
         "arcade", "home", "stadium", "kitchen", "street", "office", "classroom", "hospital", "farm", "beach", "studio",
         "tech", "neutral"]
+from .kerala import KL_ENVS, KeralaSets, split_env  # noqa: E402  fix-10: Kerala story sets + time/weather variants
+ENVS += KL_ENVS
 INDOOR = {"lab", "arcade", "home", "kitchen", "office", "classroom", "hospital", "studio", "tech", "neutral"}
 DEFAULT_ENV = "neutral"           # unknown / unmatched set -> calm neutral backdrop (was: sky, and often lab)
 ENV_ALIASES = {"underwater": "ocean", "sea": "ocean", "deep_sea": "ocean", "reef": "ocean", "beach": "beach",
@@ -103,6 +105,12 @@ def env_matches(env: str, text: str) -> bool:
 
 def norm_env(name, default=DEFAULT_ENV) -> str:
     n = str(name or "").lower().strip().replace(" ", "_").replace("-", "_")
+    if "@" in n or "+" in n:                          # fix-10: "kl_beach@evening+rain" keeps its time/weather variant
+        from .kerala import variant_suffix
+        base, tod, rain = split_env(n)
+        return norm_env(base, default) + variant_suffix(tod, rain)
+    if n == "kl_forest":
+        return "jungle"
     if n in ENVS:
         return n
     if n in ENV_ALIASES:
@@ -328,9 +336,11 @@ def pyramid(x, base, w, h):
 
 
 # ----------------------------------------------------------------------------- the world
-class World(Sets):
+class World(Sets, KeralaSets):
     def __init__(self, env: str, theme, W: int, H: int, seed: int = 1):
-        self.env, self.th, self.W, self.H = norm_env(env), theme, W, H
+        base, tod, rain = split_env(norm_env(env))       # fix-10: optional time-of-day / weather variant
+        self.env, self.th, self.W, self.H = base, theme, W, H
+        self.wash = None
         self.u = min(W, H) / 1080
         self.P = Painter(theme)
         self.margin = 0.36
@@ -342,6 +352,8 @@ class World(Sets):
         self.sky = ("#7FD3FF", "#D7F3FF")
         self.sun = None
         getattr(self, "_build_" + self.env)()
+        if tod or rain:
+            self._apply_variant(tod, rain)
         top, bot = self.sky
         if self.P.night:  # neon: dark sky from the theme with a horizon glow
             top, bot = theme.pal.get("bg_top", "#0B0221"), theme.pal.get("bg_bottom", "#1A0B3D")
@@ -923,6 +935,9 @@ class World(Sets):
                 obj(canvas, T, ox)  # live fns get the layer->screen offset (incl. parallax)
             if scaled or py:
                 canvas.restore()
+        if self.wash:                             # fix-10: evening / night / rain colour wash over the whole set
+            col, a = self.wash
+            canvas.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Color=self.P.col(col, a)))
 
 
 _CACHE: dict = {}
@@ -932,7 +947,7 @@ def get_world(env, theme, W, H, seed=1) -> World:
     key = (norm_env(env), theme.name, W, H, seed)
     w = _CACHE.get(key)
     if w is None:
-        if len(_CACHE) >= 4:
+        if len(_CACHE) >= 6:
             _CACHE.pop(next(iter(_CACHE)))
         w = _CACHE[key] = World(env, theme, W, H, seed)
     return w

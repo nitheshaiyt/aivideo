@@ -39,11 +39,11 @@ def test_style_schedule_rules(tmp_path, monkeypatch):
     p.write_text(json.dumps(ctl))
     monkeypatch.setattr(control, "path", lambda: p)
     tue = date(2026, 12, 8)
-    assert control.style_slots_for_day(tue, 4) == {1: "stickman"}          # 1 stickman + 3 usual
+    assert control.style_slots_for_day(tue, 4, datetime(2026, 12, 4, 9, 0)) == {1: "stickman"}          # 1 stickman + 3 usual
     fri = date(2026, 12, 11)                                              # clay rule expired (until exclusive)
-    assert control.style_slots_for_day(fri, 4) == {}
+    assert control.style_slots_for_day(fri, 4, datetime(2026, 12, 4, 9, 0)) == {}
     fri_prev = date(2026, 12, 4)
-    assert control.style_slots_for_day(fri_prev, 4) == {1: "clay", 2: "clay"}
+    assert control.style_slots_for_day(fri_prev, 4, datetime(2026, 12, 4, 9, 0)) == {1: "clay", 2: "clay"}
     assert control.style_for_slot({"date": "2026-12-08", "slot": 2}, "short") is None
     assert control.style_for_slot({"date": "2026-12-08", "slot": 1}, "short") == "stickman"
     assert control.style_for_slot({"date": "2026-12-08", "slot": "long"}, "long") is None

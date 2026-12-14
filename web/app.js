@@ -588,3 +588,31 @@ if ($("#bestTimeToggle")) $("#bestTimeToggle").addEventListener("click", async (
     renderBestTime();
   } catch (e) { msg($("#ctlMsg"), e.message, false); }
 });
+
+// ---------------------------------------------------------------- fix-10: Story video (separate from Manual trigger)
+(function storyForm() {
+  const f = document.getElementById("storyForm");
+  if (!f) return;
+  const lang = () => (f.querySelector("input[name=slang]:checked") || {}).value || "en";
+  f.addEventListener("change", () => {
+    const v = document.getElementById("stVoice");
+    v.options[0].text = lang() === "ml" ? "Male (Midhun)" : "Male (default voice)";
+    v.options[1].text = lang() === "ml" ? "Female (Sobhana)" : "Female";
+  });
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const el = document.getElementById("storyMsg");
+    const post = (e.submitter && e.submitter.value) || "verify";
+    const body = { language: lang(), format: (f.querySelector("input[name=sformat]:checked") || {}).value || "short",
+      idea: document.getElementById("stIdea").value.trim(), script: document.getElementById("stScript").value,
+      voice: document.getElementById("stVoice").value, post };
+    if (!body.idea && !body.script.trim()) { msg(el, "Type a story idea or a dialogue script first.", false); return; }
+    if (post === "direct" && !confirm("Render and post this story directly (no review)?")) return;
+    try {
+      msg(el, "Starting…");
+      const r = await api("story", { method: "POST", body: JSON.stringify(body) });
+      el.innerHTML = `📖 Story started (${esc(body.language === "ml" ? "Malayalam" : "English")}). <a href="${esc(r.runs_url)}" target="_blank" rel="noopener">See the run</a>`;
+      el.className = "msg ok";
+    } catch (err) { msg(el, err.message, false); }
+  });
+})();

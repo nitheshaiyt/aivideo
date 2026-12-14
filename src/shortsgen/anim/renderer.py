@@ -342,6 +342,11 @@ def transition_plan(scenes, styles, world_on: bool = True) -> list[str]:
     prev = None
     for i in range(1, len(scenes)):
         a, b = scenes[i - 1], scenes[i]
+        if a.kind == "dialogue" and b.kind == "dialogue":   # fix-10: same place = seamless cut, new place = blend
+            st = "cut" if a.bg == b.bg else "dissolve"
+            out.append(st)
+            prev = st
+            continue
         if world_on and a.kind == "story" and b.kind == "story" and a.bg == b.bg and prev != "match":
             st = "match"                          # same set: the camera glides on to the next shot
         else:

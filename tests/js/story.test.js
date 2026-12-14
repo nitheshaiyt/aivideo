@@ -1,0 +1,16 @@
+const assert = require("assert");
+const S = require("../../netlify/lib/story");
+assert.ok(S.isScript("Ammu: hi\nAchan: hello"));
+assert.ok(!S.isScript("just an idea about a fox"));
+let r = S.storyOptions({ language: "ml", idea: "a lamp at dusk" });
+assert.deepStrictEqual(r.options, { story: true, language: "ml", idea: "a lamp at dusk", voice: "male", captions: "ml" });
+r = S.storyOptions({ script: "A: hi\nB: hello" });
+assert.strictEqual(r.script, "A: hi\nB: hello");
+assert.ok(!r.options.idea);
+assert.ok(S.storyOptions({}).error);
+let c = S.parseStoryCommand("/mlstory അമ്മൂമ്മയുടെ കഥ");
+assert.strictEqual(c.language, "ml"); assert.strictEqual(c.idea, "അമ്മൂമ്മയുടെ കഥ");
+c = S.parseStoryCommand("/story long\nMaya: hi\nLeo: hello");
+assert.strictEqual(c.mode, "long"); assert.ok(c.script.startsWith("Maya"));
+assert.strictEqual(S.parseStoryCommand("/ml octopus"), null);
+console.log("story.test.js ok");

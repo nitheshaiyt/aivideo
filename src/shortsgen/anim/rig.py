@@ -121,7 +121,8 @@ def outfit_for(role: str, rng: random.Random, pal: dict) -> dict:
              beard=None, prop=None, head=1.0, scale=1.0, goggles=False, helmet=False, mask=False,
              collar=None, sash=None, cape=None, backpack=None, stripes=None, belt=None, eyepatch=False,
              tie=None, apron=None, headband=None, glasses=False, headphones=None,
-             skirt=None, plaid=None, offshoulder=False, freckles=False, flower=None, species=None, lashes=False)
+             skirt=None, plaid=None, offshoulder=False, freckles=False, flower=None, species=None, lashes=False,
+             skirt_long=False, skirt_border=None)
     if role == "narrator":
         o.update(shirt=pal.get("primary", "#3D5AFE"), pants="#283149", hair_style=rng.choice(["short", "spiky", "bob"]),
                  collar="#FFFFFF")
@@ -577,8 +578,17 @@ class Character:
             sw = lag * 0.8
             sk = skia.Path()
             sk.moveTo(-0.125, hip_y - 0.03); sk.lineTo(0.125, hip_y - 0.03)
-            sk.lineTo(0.205 + sw, hip_y + 0.19); sk.quadTo(0.0, hip_y + 0.23, -0.205 + sw, hip_y + 0.19); sk.close()
+            if o.get("skirt_long"):                   # fix-10: ankle-length mundu / saree / long skirt
+                hem = -0.035
+                sk.lineTo(0.16 + sw, hem); sk.quadTo(0.0, hem + 0.02, -0.16 + sw, hem); sk.close()
+            else:
+                sk.lineTo(0.205 + sw, hip_y + 0.19); sk.quadTo(0.0, hip_y + 0.23, -0.205 + sw, hip_y + 0.19); sk.close()
             self.fillp(c, sk, o["skirt"])
+            if o.get("skirt_border"):                 # kasavu (gold) border line near the hem
+                c.save(); c.clipPath(sk, True)
+                yb = -0.075 if o.get("skirt_long") else hip_y + 0.16
+                c.drawRect(skia.Rect.MakeLTRB(-0.3, yb, 0.3, yb + 0.022), skia.Paint(**AA, Color=self.C(o["skirt_border"])))
+                c.restore()
             if o.get("plaid") == "skirt":
                 c.save(); c.clipPath(sk, True)
                 self._plaid(c, o["skirt"], hip_y - 0.04, hip_y + 0.24, 0.23)

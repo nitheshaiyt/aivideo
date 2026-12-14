@@ -11,7 +11,7 @@
   <header>
     <h1>🎬 NidhiVerse Simplified <span>NS Control Panel</span></h1>
     <nav id="nav" hidden>
-      <a href="#overview">Overview</a><a href="#manual">Manual</a><a href="#trending">Trending</a><a href="#approvals">Approvals</a>
+      <a href="#overview">Overview</a><a href="#manual">Manual</a><a href="#story">📖 Story</a><a href="#trending">Trending</a><a href="#approvals">Approvals</a>
       <a href="#control">Schedule</a><a href="#sheets">Presets</a><a href="#niches">Niches</a><a href="#calendar">Calendar</a><a href="#runs">Runs</a>
       <button id="logout" class="ghost">Log out</button>
     </nav>
@@ -114,6 +114,55 @@
           privately on GitHub until you press <b>Approve &amp; post</b> below.</p>
       </form>
       <p id="manualMsg" class="msg"></p>
+    </section>
+
+    <!-- ======================= STORY VIDEO (fix-10) - a separate feature ======================= -->
+    <section id="story" class="card">
+      <h2>📖 Story video <span class="muted small">cartoon characters talking - English or Malayalam</span></h2>
+      <p class="muted help">Write a <b>dialogue script</b> (each line <code>Name: what they say</code>; lines without a name are
+        narration; <code>[Scene: beach, evening]</code> starts a new place) - or just type an <b>idea</b> and the story is written
+        for you. Every character keeps one cartoon look, one voice and a name tag for the whole video; places (house, paddy field,
+        temple, beach, school, market, backwaters…) and the time of day are recognised and blended between scenes.</p>
+      <form id="storyForm">
+        <div class="seg" role="radiogroup" aria-label="Story language">
+          <label><input type="radio" name="slang" value="en" checked> 🇬🇧 English story</label>
+          <label><input type="radio" name="slang" value="ml"> 🌴 മലയാളം കഥ</label>
+        </div>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="sformat" value="short" checked> Short (9:16)</label>
+          <label><input type="radio" name="sformat" value="long"> Long (16:9)</label>
+        </div>
+        <div class="row">
+          <label>Story idea (used when the script is empty)
+            <input id="stIdea" maxlength="300" placeholder="e.g. A grandmother teaches her grandson why we light the lamp at dusk"></label>
+          <label>Narrator voice
+            <select id="stVoice"><option value="male">Male (Midhun / default)</option><option value="female">Female (Sobhana)</option></select></label>
+        </div>
+        <label>Dialogue script (optional)
+          <textarea id="stScript" rows="9" placeholder="Title: അമ്മൂമ്മയുടെ വിളക്ക്
+Characters:
+അമ്മൂമ്മ - grandmother, kasavu saree, glasses
+ഉണ്ണി - 8 year old boy
+അച്ഛൻ - father, mundu
+[Scene: വീട്, വൈകുന്നേരം]
+Narrator: ഓണത്തിന് ഉണ്ണി തറവാട്ടിൽ എത്തി.
+ഉണ്ണി: അമ്മൂമ്മേ, ഒരു കഥ പറയാമോ?
+അമ്മൂമ്മ (ചിരിച്ചുകൊണ്ട്): വാ, ഇവിടെ ഇരിക്ക്."></textarea></label>
+        <details class="keys"><summary>Script format</summary>
+          <p class="muted small"><b>Characters:</b> block (optional) - <code>Name - who they are, clothes</code>; the words
+            grandmother / grandfather / father / mother / boy / girl / "8 year old" (or അമ്മൂമ്മ, അച്ഛൻ, മോൻ, മോൾ…) pick the look and
+            voice; <code>voice: Sobhana -10% -6Hz</code> or an edge-tts name overrides it. <b>Scenes:</b> <code>[Scene: place, time]</code>,
+            <code>Scene 2: …</code>, <code>രംഗം: അമ്പലം, രാത്രി</code> or <code># …</code>; add <code>rain</code> for rain. Without a header
+            the place and time carry over. <b>Lines:</b> <code>Name (smiling): text</code> - the word in brackets sets the face.
+            Malayalam has only two free voices, so characters are told apart by pitch and speed.</p></details>
+        <div class="row actions">
+          <button type="submit" name="post" value="direct">🚀 Direct post</button>
+          <button type="submit" name="post" value="verify" class="alt">👀 Verify before post</button>
+        </div>
+        <p class="muted">Telegram: <code>/story &lt;idea&gt;</code>, <code>/mlstory &lt;idea&gt;</code> or the 📖 Story button on a topic.
+          Malayalam stories end with the Malayalam call to action and the Malayalam watermark; English ones with the usual Follow card.</p>
+      </form>
+      <p id="storyMsg" class="msg"></p>
     </section>
 
     <!-- ======================= TRENDING RADAR (fix-7) ======================= -->
