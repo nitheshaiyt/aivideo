@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 2,
+  "category_index": 3,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2783,6 +2783,44 @@
       "preview": "data/previews/20261214-110447-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-14T11:15:47+05:30"
+    },
+    {
+      "topic": "Venice vs. Mexico City: Which Historic Metropolis Sinks Into the Mud Faster?",
+      "title": "Venice vs Mexico City: Which City Sinks Faster?",
+      "category": "geography and strange places on Earth",
+      "hook": "TWO FAMOUS CITIES ARE SINKING",
+      "subject": "sinking cities",
+      "score": 8.3,
+      "format": "versus",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "mode": "short",
+      "duration": 96.9,
+      "keywords": [
+        "Venice sinking",
+        "Mexico City sinking",
+        "geography facts",
+        "science shorts",
+        "subsidence",
+        "crazy comparisons",
+        "Venice vs Mexico City",
+        "geology facts"
+      ],
+      "publish_at": "2026-12-14T16:58:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "Mx5HCz-2cbQ",
+      "facebook_id": "3799579083528843",
+      "ab_titles": [
+        "Why One Historic City Is Sinking 100 Times Faster"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261214-144537-short",
+      "preview": "data/previews/20261214-144537-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-14T15:01:58+05:30"
     }
   ]
 }

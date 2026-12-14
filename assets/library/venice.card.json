@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Ponte di Rialto Venice 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ponte_di_Rialto_Venice_1.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "kallerna",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "Venice",
+  "slug": "venice",
+  "style": "card",
+  "file": "venice.card.webp",
+  "aliases": [],
+  "created": "2026-12-14",
+  "size": [
+    512,
+    384
+  ]
+}

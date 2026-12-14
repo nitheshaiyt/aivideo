@@ -84,21 +84,10 @@
   "cee3aa64a46c",
   "3dababdbb261",
   "05deb8ce2b85",
-  "a9793b0e0ef7"
+  "a9793b0e0ef7",
+  "e42cfc234f9c"
  ],
  "recent": [
-  {
-   "fp": "4d8854b9a330",
-   "look": {
-    "skin": "#D9A27A",
-    "hair": "#D9A441",
-    "hair_style": "curly",
-    "shirt": "#8D6E63",
-    "pants": "#1B5E20",
-    "accessory": "stripes"
-   },
-   "seed": "The Ancient Underground City of Derinkuyu Built to House 20,"
-  },
   {
    "fp": "4ed03eadacaf",
    "look": {
@@ -806,6 +795,18 @@
     "accessory": "scarf"
    },
    "seed": "Deep inside the Earth's mantle lies an ancient ocean of wate"
+  },
+  {
+   "fp": "e42cfc234f9c",
+   "look": {
+    "skin": "#6B4226",
+    "hair": "#7A4A24",
+    "hair_style": "bob",
+    "shirt": "#26C6DA",
+    "pants": "#263238",
+    "accessory": "stripes"
+   },
+   "seed": "Venice vs. Mexico City: Which Historic Metropolis Sinks Into"
   }
  ],
  "videos": []

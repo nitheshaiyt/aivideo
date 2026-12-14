@@ -2068,9 +2068,37 @@
       "item_id": "20261214-110447-short",
       "story": "what_would_happen",
       "kind": "general",
+      "preview": "data/previews/20261214-110447-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-14T15:01+05:30",
+      "playlists": [
+        "Shorts",
+        "ocean and deep-sea mysteries"
+      ]
+    },
+    {
+      "date": "2026-12-14T15:01:58+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Venice vs. Mexico City: Which Historic Metropolis Sinks Into the Mud Faster?",
+      "title": "Venice vs Mexico City: Which City Sinks Faster?",
+      "subject": "sinking cities",
+      "category": "geography and strange places on Earth",
+      "youtube_id": "Mx5HCz-2cbQ",
+      "facebook_id": "3799579083528843",
+      "publish_at": "2026-12-14T16:58:00+05:30",
+      "ab_titles": [
+        "Why One Historic City Is Sinking 100 Times Faster"
+      ],
+      "duration": 96.9,
+      "item_id": "20261214-144537-short",
+      "story": "extreme_comparison",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261214-110447-short.jpg",
+      "preview": "data/previews/20261214-144537-short.jpg",
       "style": "flat-cartoon"
     }
   ]

@@ -1,0 +1,78 @@
+{
+  "day": "2026-12-14",
+  "run": "49250763239-1",
+  "used": 254,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-14T09:31:38+00:00",
+      "note": "Venice vs Mexico City: Which City Sinks Faster? #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-14T09:31:42+00:00",
+      "note": "Mx5HCz-2cbQ"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-14T09:31:59+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-14T09:32:00+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-14T09:32:00+00:00",
+      "note": "ocean and deep-sea mysteries"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-14T09:32:01+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-14T09:32:02+00:00",
+      "note": "Wgiz13u6qK0"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-14T09:32:03+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-14T09:32:03+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-14T09:32:04+00:00",
+      "note": "C6-Ciz70aPM"
+    }
+  ],
+  "uploads": 1
+}

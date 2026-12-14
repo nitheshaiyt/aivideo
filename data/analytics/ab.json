@@ -560,16 +560,23 @@
     "winner": "A"
   },
   "C6-Ciz70aPM": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Cleopatra Was Not Egyptian: The Surprising Truth #Shorts",
     "title_b": "Why Everything You Picture About Cleopatra Is Wrong",
     "views_a": 5,
     "rate_a": 0.8333333333333334,
-    "swapped_at": "2026-12-14T03:19:58.568388+00:00"
+    "swapped_at": "2026-12-14T03:19:58.568388+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "x0xCNrGdfpA": {
     "phase": "A",
     "title_a": "4 Sky‑Raining Oddities That Defy Weather Logic #Shorts",
     "title_b": "When the Clouds Drop Fish, Frogs, Spiders & Red Rain"
+  },
+  "Wgiz13u6qK0": {
+    "phase": "A",
+    "title_a": "What if Earth Had a Hidden Ocean Inside It? #Shorts",
+    "title_b": "The Massive Ocean Trapped 400 Miles Underground"
   }
 }
