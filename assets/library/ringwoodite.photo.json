@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "BlueRingwoodite.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:BlueRingwoodite.jpg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "Jasperox",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "ringwoodite",
+  "slug": "ringwoodite",
+  "style": "photo",
+  "file": "ringwoodite.photo.webp",
+  "aliases": [
+    "ringwoodite mineral"
+  ],
+  "created": "2026-12-14",
+  "size": [
+    512,
+    448
+  ]
+}

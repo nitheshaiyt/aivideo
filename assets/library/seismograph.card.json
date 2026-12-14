@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Kinemetrics seismograph.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kinemetrics_seismograph.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "unknown",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "seismograph",
+  "slug": "seismograph",
+  "style": "card",
+  "file": "seismograph.card.webp",
+  "aliases": [],
+  "created": "2026-12-14",
+  "size": [
+    512,
+    384
+  ]
+}

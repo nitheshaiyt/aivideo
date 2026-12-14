@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Garnet inclusion in diamond.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Garnet_inclusion_in_diamond.jpg",
+  "license": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "author": "Stephen Richardson, University of Cape Town, South Africa",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "diamond inclusion",
+  "slug": "diamond-inclusion",
+  "style": "photo",
+  "file": "diamond-inclusion.photo.webp",
+  "aliases": [
+    "deep mantle diamond"
+  ],
+  "created": "2026-12-14",
+  "size": [
+    429,
+    423
+  ]
+}

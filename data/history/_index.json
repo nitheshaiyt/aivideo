@@ -2041,9 +2041,36 @@
       "item_id": "20261214-084158-short",
       "story": "five_things",
       "kind": "general",
+      "preview": "data/previews/20261214-084158-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-14T11:15+05:30",
+      "playlists": [
+        "Shorts",
+        "science facts that sound fake"
+      ]
+    },
+    {
+      "date": "2026-12-14T11:15:47+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "Deep inside the Earth's mantle lies an ancient ocean of water holding three times more liquid than all surface oceans combined",
+      "title": "What if Earth Had a Hidden Ocean Inside It?",
+      "subject": "ringwoodite mantle water",
+      "category": "ocean and deep-sea mysteries",
+      "youtube_id": "Wgiz13u6qK0",
+      "publish_at": "2026-12-14T12:50:00+05:30",
+      "ab_titles": [
+        "The Massive Ocean Trapped 400 Miles Underground"
+      ],
+      "duration": 77.4,
+      "item_id": "20261214-110447-short",
+      "story": "what_would_happen",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261214-084158-short.jpg",
+      "preview": "data/previews/20261214-110447-short.jpg",
       "style": "flat-cartoon"
     }
   ]

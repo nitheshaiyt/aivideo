@@ -83,21 +83,10 @@
   "2b0853f2f29d",
   "cee3aa64a46c",
   "3dababdbb261",
-  "05deb8ce2b85"
+  "05deb8ce2b85",
+  "a9793b0e0ef7"
  ],
  "recent": [
-  {
-   "fp": "6a40688bc28f",
-   "look": {
-    "skin": "#F6C9A7",
-    "hair": "#D9A441",
-    "hair_style": "spiky",
-    "shirt": "#00B0FF",
-    "pants": "#283149",
-    "accessory": "scarf"
-   },
-   "seed": "4 Bizarre Weather Phenomena That Look Like CGI|2026-12-04T15"
-  },
   {
    "fp": "4d8854b9a330",
    "look": {
@@ -805,6 +794,18 @@
     "accessory": "scarf"
    },
    "seed": "4 Strange Weather Events That Rain Down Bizarre Objects From"
+  },
+  {
+   "fp": "a9793b0e0ef7",
+   "look": {
+    "skin": "#6B4226",
+    "hair": "#D9A441",
+    "hair_style": "bun",
+    "shirt": "#EC407A",
+    "pants": "#311B92",
+    "accessory": "scarf"
+   },
+   "seed": "Deep inside the Earth's mantle lies an ancient ocean of wate"
   }
  ],
  "videos": []

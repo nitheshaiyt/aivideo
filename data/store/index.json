@@ -295,6 +295,29 @@
      "size": 1104646
     }
    ]
+  },
+  {
+   "kind": "followup",
+   "id": "20261214-110447-short",
+   "title": "What if Earth Had a Hidden Ocean Inside It?",
+   "mode": "short",
+   "duration": 77.43333333333334,
+   "publish_at": "2026-12-14T12:50:00+05:30",
+   "release_id": 481161982,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/49220258633",
+   "description": "Discover the mind-blowing science of Earth's hidden subterranean ocean trapped four hundred miles deep inside mantle rock, holding three times more water than all surface oceans combined.\n\nWould you want to explore a hidden ocean hundreds of miles beneath the surface? Tell me in the comments!\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nImage credits:\n- \"BlueRingwoodite.jpg\" by Jasperox, CC BY 3.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:BlueRingwoodite.jpg\n- \"Garnet inclusion in diamond.jpg\" by Stephen Richardson, University of Cape Town, South Afr",
+   "assets": [
+    {
+     "name": "20261214-110447-short-what-if-earth-had-a-hidden-ocean-inside-it.mp4",
+     "id": 878050543,
+     "size": 30639318
+    },
+    {
+     "name": "thumbnail.png",
+     "id": 878050712,
+     "size": 967231
+    }
+   ]
   }
  ]
 }

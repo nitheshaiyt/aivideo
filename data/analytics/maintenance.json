@@ -1,35 +1,28 @@
 {
-  "at": "2026-12-14T08:50+05:30",
+  "at": "2026-12-14T11:15+05:30",
   "verify_public": [],
-  "playlists": [],
-  "log_channel": [],
-  "comments": [],
-  "headsup": [],
-  "ab_titles": [
+  "playlists": [
     {
-      "id": "Vo5XCejaj-k",
-      "winner": "B",
-      "rate_a": 0.3,
-      "rate_b": 0.8
-    },
-    {
-      "id": "D8PEt22Fgfs",
-      "winner": "A",
-      "rate_a": 0.3,
-      "rate_b": 0.0
-    },
-    {
-      "id": "mz-IcooJ5tg",
-      "winner": "A",
-      "rate_a": 2.8,
-      "rate_b": 0.3
-    },
-    {
-      "id": "C6-Ciz70aPM",
-      "swap": "A->B",
-      "rate_a": 0.8
+      "id": "x0xCNrGdfpA",
+      "playlists": [
+        "Shorts",
+        "science facts that sound fake"
+      ]
     }
   ],
+  "log_channel": [
+    {
+      "id": "x0xCNrGdfpA"
+    }
+  ],
+  "comments": [
+    {
+      "id": "x0xCNrGdfpA",
+      "comment_id": "Ugx3ryxz-23i8Mrzzh14AaABAg"
+    }
+  ],
+  "headsup": [],
+  "ab_titles": [],
   "followups": [],
   "clips": [],
   "series": []
