@@ -2100,6 +2100,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261214-144537-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-14T16:38:32+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "4 Cosmic Disasters That Almost Destroyed Earth Entirely",
+      "title": "4 Times Earth Almost Ended in Cosmic Disasters",
+      "subject": "cosmic Earth near-misses",
+      "category": "psychology and brain facts",
+      "youtube_id": "mqzdVDC9Pwg",
+      "facebook_id": "3060168561017421",
+      "publish_at": "2026-12-14T19:00:00+05:30",
+      "ab_titles": [
+        "How Earth Narrowly Survived These 4 Space Disasters"
+      ],
+      "duration": 97.4,
+      "item_id": "20261214-162237-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261214-162237-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

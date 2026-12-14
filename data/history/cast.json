@@ -85,21 +85,10 @@
   "3dababdbb261",
   "05deb8ce2b85",
   "a9793b0e0ef7",
-  "e42cfc234f9c"
+  "e42cfc234f9c",
+  "24be6a69cd56"
  ],
  "recent": [
-  {
-   "fp": "4ed03eadacaf",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#BDBDBD",
-    "hair_style": "bob",
-    "shirt": "#00BFA5",
-    "pants": "#4E342E",
-    "accessory": "beard"
-   },
-   "seed": "How Octopus Brains Grew Entirely Outside Their Heads|2026-12"
-  },
   {
    "fp": "27fe53914041",
    "look": {
@@ -807,6 +796,18 @@
     "accessory": "stripes"
    },
    "seed": "Venice vs. Mexico City: Which Historic Metropolis Sinks Into"
+  },
+  {
+   "fp": "24be6a69cd56",
+   "look": {
+    "skin": "#6B4226",
+    "hair": "#A23E2B",
+    "hair_style": "bun",
+    "shirt": "#43A047",
+    "pants": "#37474F",
+    "accessory": "mustache"
+   },
+   "seed": "4 Cosmic Disasters That Almost Destroyed Earth Entirely|2026"
   }
  ],
  "videos": []

@@ -1,0 +1,50 @@
+{
+  "day": "2026-12-14",
+  "run": "49268361608-1",
+  "used": 103,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-14T11:08:11+00:00",
+      "note": "4 Times Earth Almost Ended in Cosmic Disasters #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-14T11:08:14+00:00",
+      "note": "mqzdVDC9Pwg"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-14T11:08:34+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-14T11:08:35+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-14T11:08:35+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-14T11:08:35+00:00",
+      "note": "x0xCNrGdfpA"
+    }
+  ],
+  "uploads": 1
+}
