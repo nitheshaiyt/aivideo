@@ -21,6 +21,11 @@ from shortsgen import pipeline, runner  # noqa: E402
 from shortsgen.formats import FORMATS  # noqa: E402
 
 
+def fatal_upload_errors(ups: dict) -> list[str]:
+    """fix-11: upload errors that should fail the run (no automatic retry queued for that platform)."""
+    return [k for k in (ups or {}) if k.endswith("_error") and not (ups or {}).get(k[: -len("_error")] + "_pending")]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Free automated faceless video generator")
     ap.add_argument("--mode", choices=["short", "long"], default="short")
@@ -100,8 +105,16 @@ def main() -> int:
                                make_clips=False if args.no_clips else None, user_script=user_script,
                                language=language, captions=captions, voice=voice, sheet_override=sheet_override)
     print(json.dumps({k: v for k, v in summary.items() if k != "metadata"}, indent=2, default=str))
-    errors = [k for k in (summary.get("uploads") or {}) if k.endswith("_error")]
-    return 1 if errors else 0
+    ups = summary.get("uploads") or {}
+    errors = [k for k in ups if k.endswith("_error")]
+    # fix-11: an upload that failed but is queued for an automatic retry (e.g. Facebook "facebook_pending" after a
+    # ProcessingFailedError) is not a failed run - the video is posted on YouTube and the retry happens in the
+    # maintenance pass. Only errors without a pending retry fail the step (and alert).
+    fatal = fatal_upload_errors(ups)
+    for k in errors:
+        if k not in fatal:
+            print(f"note: {k} - queued for an automatic retry, not failing the run", file=sys.stderr)
+    return 1 if fatal else 0
 
 
 if __name__ == "__main__":

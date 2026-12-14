@@ -124,6 +124,21 @@ def _wrap_title(text: str, line_chars: int) -> list[str]:
     return lines
 
 
+def _frame_size(width, height, mode: str) -> tuple[int, int]:
+    """Frame size as ints. A wrong type (fix-11: the long-video width arrived as a (start, dur) tuple) is logged
+    and replaced by the standard size for the mode instead of crashing after the whole render."""
+    try:
+        w, h = int(width), int(height)
+        if w > 0 and h > 0:
+            return w, h
+    except (TypeError, ValueError):
+        pass
+    import logging
+    w, h = (1080, 1920) if mode == "short" else (1920, 1080)
+    logging.getLogger("shortsgen.captions").error("build_ass got width=%r height=%r - using %dx%d", width, height, w, h)
+    return w, h
+
+
 def build_ass(scenes: list[dict], out_path: Path, width: int, height: int, mode: str, settings: dict,
               hook_text: str = "", hook_seconds: float = 3.0, total_duration: float | None = None,
               style: dict | None = None, delay: float = 0.0, blackout: list | None = None,
@@ -131,6 +146,7 @@ def build_ass(scenes: list[dict], out_path: Path, width: int, height: int, mode:
     """blackout: windows with no phrase captions; avoid: windows that chapter titles must not overlap (CTA)."""
     """delay: no captions before this time (poster first frame); blackout: [(t0, t1)] windows without captions
     (the animated Subscribe/Follow CTA sits where captions would be)."""
+    width, height = _frame_size(width, height, mode)     # fix-11: never crash on a bad size (was a tuple)
     """scenes: [{text, keywords, start, words:[{word,start,end}] (absolute times), section, section_start}]"""
     cap = settings.get("captions", {})
     st = style or {}

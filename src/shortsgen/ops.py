@@ -80,6 +80,9 @@ def health(send: bool = True) -> dict:
             def poll_balance():      # read-only, costs nothing; the token is only used by the cartoon style
                 r = requests.get("https://gen.pollinations.ai/account/balance", timeout=30,
                                  headers={"Authorization": f"Bearer {os.environ['POLLINATIONS_TOKEN']}"})
+                if r.status_code in (401, 403) and "permission" in r.text.lower():
+                    # fix-11: the key works for images but may not be allowed to read its balance - not a failure
+                    return True, "balance not readable (key lacks the 'account:usage' permission) - info only"
                 if not r.ok:
                     return False, f"HTTP {r.status_code} {r.text[:120]}"
                 bal = r.json().get("balance")
@@ -96,6 +99,7 @@ def health(send: bool = True) -> dict:
 
         def tts():
             from .tts import synthesize
+            OUTPUT_DIR.mkdir(parents=True, exist_ok=True)   # fix-11: a fresh checkout has no output/ (ENOENT)
             r = synthesize("Health check.", OUTPUT_DIR / "health_tts.mp3", load_settings().get("voice", "en-US-BrianMultilingualNeural"), retries=2)
             return r["duration"] > 0.3, f"{r['duration']:.1f}s"
         checks.append(_ping("Edge TTS", tts))

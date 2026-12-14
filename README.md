@@ -676,7 +676,7 @@ Any uploader whose secrets are missing is simply skipped.
 
 ### 6. Test it
 1. Repo → **Actions** → enable workflows if asked → **Daily Shorts** → **Run workflow** → untick *Upload* →
-   Run. Optionally pick a **theme** and **visual_mode** in the form. After ~5–10 min, open the run → **Artifacts** → download the MP4 and watch it.
+   Run. Optionally pick a **theme** and **visual_mode** in the form. After ~5–10 min, open the run → **Artifacts** → thumbnail / metadata / script (fix-11: MP4s are no longer kept as artifacts - storage quota; watch the video on YouTube / Telegram / the dashboard).
 2. Run again with *Upload* ticked → check YouTube Studio / your Page.
 3. Try **Long-form videos** the same way (20–40 min).
 From now on the cron schedule runs by itself.
@@ -1019,3 +1019,17 @@ Narrator: ഓണത്തിന് ഉണ്ണി തറവാട്ടിൽ �
 Limits: max 3 characters on screen per scene (those who speak in it); the cartoon rig is one body type (kids are scaled);
 Malayalam character voices differ by pitch / speed only - two women or two men sound related; an LLM-written story needs a
 working LLM key (a script never does).
+
+## Fix-11 (Dec 2026): long videos crashing, red Shorts runs, red health check, artifact quota
+
+- **Long videos (failing every run for ~a week)**: in `pipeline.run` the fix-7 "watch next" end-card block stored its
+  time window in `w`, which is also the video *width*. `build_ass` then got a tuple as width and crashed
+  (`TypeError: unsupported operand type(s) for //: 'tuple' and 'int'`). The window now lives in `win`, and
+  `captions.build_ass` coerces a bad width/height back to the mode's frame size (logged) instead of crashing.
+- **Shorts run red although the video posted**: `generate.py` exited 1 on *any* upload error. A Facebook error that is
+  queued for an automatic retry (`facebook_pending: true`, posted later by the maintenance job) no longer fails the run.
+- **Daily health check red**: the TTS test wrote to `output/` which does not exist on a fresh checkout (now created);
+  a Pollinations key without the `account:usage` permission is shown as info instead of a failure.
+- **"Artifact storage quota has been hit"**: run artifacts no longer include the MP4 (thumbnail/metadata/script only),
+  kept 1 day; the daily health job deletes artifacts older than 24 h (`scripts/prune_artifacts.py`,
+  `permissions: actions: write`). All artifact steps stay `continue-on-error`.

@@ -55,18 +55,17 @@ jobs:
       - name: Generate + schedule the long video (+ 2 heads-up Shorts)
         if: steps.gate.outputs.due == 'true'
         run: python generate.py --mode long --scheduled --clean
-      - name: Upload video as artifact (3 days, then auto-deleted)
+      - name: Upload run files as artifact (thumbnail + metadata + script, 1 day - fix-11, no MP4 for the storage quota)
         if: always() && steps.gate.outputs.due == 'true'
         continue-on-error: true   # artifact storage full/unavailable must never fail a posted video
         uses: actions/upload-artifact@v7
         with:
           name: long-${{ github.run_number }}
           path: |
-            output/runs/**/*.mp4
             output/runs/**/thumbnail.png
             output/runs/**/metadata.json
             output/runs/**/script.json
-          retention-days: 3
+          retention-days: 1
           if-no-files-found: ignore
       - name: Commit bot data (history, slots, quota ledger, assets)
         if: always() && steps.gate.outputs.due == 'true'

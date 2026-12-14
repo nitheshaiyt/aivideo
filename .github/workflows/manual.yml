@@ -100,18 +100,17 @@ jobs:
           [ -n "$IN_FORMAT" ] && args+=(--format "$IN_FORMAT")
           [ -n "$IN_OPTIONS" ] && args+=(--options "$IN_OPTIONS")
           python generate.py "${args[@]}"
-      - name: Upload video as artifact (3 days, then auto-deleted)
+      - name: Upload run files as artifact (thumbnail + metadata + script, 1 day - fix-11, no MP4 for the storage quota)
         if: always()
         continue-on-error: true   # artifact storage full/unavailable must never fail a posted video
         uses: actions/upload-artifact@v7
         with:
           name: manual-${{ github.run_number }}
           path: |
-            output/runs/**/*.mp4
             output/runs/**/thumbnail.png
             output/runs/**/metadata.json
             output/runs/**/script.json
-          retention-days: 3
+          retention-days: 1
           if-no-files-found: ignore
       - name: Commit bot data (history, slots, quota ledger, assets)
         if: always()

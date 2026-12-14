@@ -168,6 +168,7 @@ def _espeak(text: str, out_mp3: Path, voice: str, rate: str) -> str:
 def offline_synthesize(text: str, out_mp3: Path, voice: str, rate: str = "+0%") -> dict:
     """Piper (neural, offline) -> espeak-ng (robotic, always available). Word timings from faster-whisper."""
     out_mp3 = Path(out_mp3)
+    Path(out_mp3).parent.mkdir(parents=True, exist_ok=True)   # fix-11: health job has no output/ dir yet
     errs = []
     for eng in (_piper, _espeak):
         try:
@@ -245,6 +246,7 @@ def synthesize(text: str, out_mp3: Path, voice: str, rate: str = "+0%", pitch: s
     """Returns {"path", "duration", "words": [{word,start,end}], "voice"}.
     Per voice: `retries` tries with exponential backoff + jitter (2, 4, 8, 16 s ...); the last try of each voice
     resets rate/pitch (some SSML prosody values make the service return nothing). Then the next similar voice."""
+    Path(out_mp3).parent.mkdir(parents=True, exist_ok=True)   # fix-11: health job has no output/ dir yet
     out_mp3 = Path(out_mp3)
     if natural and voice.startswith("ml-"):      # fix-9: phrase-by-phrase Malayalam with natural pauses (+ optional Indic engine)
         try:

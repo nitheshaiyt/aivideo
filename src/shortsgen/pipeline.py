@@ -643,10 +643,10 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         try:
             from . import watchnext
             best = watchnext.best_video(exclude_topic=script.get("topic"))
-            w = watchnext.window(duration)
-            if best and w:
-                wn = {"t0": w[0], "dur": w[1], **best}
-                cta_w = [(a, d) for a, d in cta_w if a + d <= w[0] + 0.5]
+            win = watchnext.window(duration)       # fix-11: was `w = ...`, which overwrote the video WIDTH with a
+            if best and win:                       # (start, dur) tuple -> build_ass crashed on every long video
+                wn = {"t0": win[0], "dur": win[1], **best}
+                cta_w = [(a, d) for a, d in cta_w if a + d <= win[0] + 0.5]
                 log.info("Watch next end card: %s (%s)", best["title"], best["url"])
         except Exception as e:
             log.warning("watch-next skipped: %s", e)

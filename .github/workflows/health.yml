@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write        # fix-11: lets the job delete old artifacts (storage quota)
 
 concurrency:
   group: health
@@ -71,6 +72,12 @@ jobs:
         run: |
           python ops.py best-times
           python ops.py weekly
+      - name: Free artifact storage (delete artifacts older than 24 h) - fix-11
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/prune_artifacts.py
       - name: Commit bot data (history, slots, quota ledger, assets)
         if: always()
         run: |
