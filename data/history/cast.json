@@ -82,21 +82,10 @@
   "ec04c3001ad8",
   "2b0853f2f29d",
   "cee3aa64a46c",
-  "3dababdbb261"
+  "3dababdbb261",
+  "05deb8ce2b85"
  ],
  "recent": [
-  {
-   "fp": "ccb2d4429d7d",
-   "look": {
-    "skin": "#E3A87F",
-    "hair": "#D9A441",
-    "hair_style": "spiky",
-    "shirt": "#3D5AFE",
-    "pants": "#311B92",
-    "accessory": "collar"
-   },
-   "seed": "The Mind-Blowing Geology of the Eye of Africa|2026-12-04T13:"
-  },
   {
    "fp": "6a40688bc28f",
    "look": {
@@ -804,6 +793,18 @@
     "accessory": "mustache"
    },
    "seed": "4 Extreme Animal Camouflages That Merge Living Tissue Direct"
+  },
+  {
+   "fp": "05deb8ce2b85",
+   "look": {
+    "skin": "#F6C9A7",
+    "hair": "#BDBDBD",
+    "hair_style": "bob",
+    "shirt": "#FF9100",
+    "pants": "#283149",
+    "accessory": "scarf"
+   },
+   "seed": "4 Strange Weather Events That Rain Down Bizarre Objects From"
   }
  ],
  "videos": []

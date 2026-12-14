@@ -530,32 +530,41 @@
     "winner": "A"
   },
   "Vo5XCejaj-k": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "How a Shrimp Fires a Bubble Hotter Than the Sun #Shorts",
     "title_b": "The Secret Weapon of Pistol Shrimp: Plasma Bubbles Explained",
     "views_a": 2,
     "rate_a": 0.3333333333333333,
-    "swapped_at": "2026-12-13T15:27:55.562218+00:00"
+    "swapped_at": "2026-12-13T15:27:55.562218+00:00",
+    "rate_b": 0.8333333333333334,
+    "winner": "B"
   },
   "D8PEt22Fgfs": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "3 Cosmic Threats That Could Erase Earth in an Instant #Shorts",
     "title_b": "How the Universe Could End Us Without Warning",
     "views_a": 2,
     "rate_a": 0.3333333333333333,
-    "swapped_at": "2026-12-13T15:27:55.562218+00:00"
+    "swapped_at": "2026-12-13T15:27:55.562218+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "mz-IcooJ5tg": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "When Ancient Crocodiles Ran Like Dogs #Shorts",
     "title_b": "The Prehistoric Era of Fast Land Crocs",
     "views_a": 17,
     "rate_a": 2.8333333333333335,
-    "swapped_at": "2026-12-13T18:11:40.920872+00:00"
+    "swapped_at": "2026-12-13T18:11:40.920872+00:00",
+    "rate_b": 0.3333333333333333,
+    "winner": "A"
   },
   "C6-Ciz70aPM": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Cleopatra Was Not Egyptian: The Surprising Truth #Shorts",
-    "title_b": "Why Everything You Picture About Cleopatra Is Wrong"
+    "title_b": "Why Everything You Picture About Cleopatra Is Wrong",
+    "views_a": 5,
+    "rate_a": 0.8333333333333334,
+    "swapped_at": "2026-12-14T03:19:58.568388+00:00"
   }
 }

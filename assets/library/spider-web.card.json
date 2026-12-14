@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Spider web Luc Viatour.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spider_web_Luc_Viatour.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Luc Viatour",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "spider web",
+  "slug": "spider-web",
+  "style": "card",
+  "file": "spider-web.card.webp",
+  "aliases": [],
+  "created": "2026-12-14",
+  "size": [
+    512,
+    384
+  ]
+}

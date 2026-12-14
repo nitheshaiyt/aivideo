@@ -1,0 +1,78 @@
+{
+  "day": "2026-12-13",
+  "run": "49203310144-1",
+  "used": 205,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-14T03:19:34+00:00",
+      "note": "4 Sky‑Raining Oddities That Defy Weather Logic #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-14T03:19:38+00:00",
+      "note": "x0xCNrGdfpA"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-14T03:19:58+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-14T03:19:58+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-14T03:19:59+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-14T03:20:00+00:00",
+      "note": "D8PEt22Fgfs"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-14T03:20:01+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-14T03:20:01+00:00",
+      "note": "mz-IcooJ5tg"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-14T03:20:02+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-14T03:20:03+00:00",
+      "note": "C6-Ciz70aPM"
+    }
+  ],
+  "uploads": 1
+}

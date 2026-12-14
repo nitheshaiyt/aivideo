@@ -2021,6 +2021,30 @@
         "Shorts",
         "ancient civilizations"
       ]
+    },
+    {
+      "date": "2026-12-14T08:49:56+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "4 Strange Weather Events That Rain Down Bizarre Objects From the Sky",
+      "title": "4 Sky‑Raining Oddities That Defy Weather Logic",
+      "subject": "raining animals",
+      "category": "science facts that sound fake",
+      "youtube_id": "x0xCNrGdfpA",
+      "facebook_id": "1920668492233185",
+      "publish_at": "2026-12-14T10:05:00+05:30",
+      "ab_titles": [
+        "When the Clouds Drop Fish, Frogs, Spiders & Red Rain"
+      ],
+      "duration": 96.0,
+      "item_id": "20261214-084158-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261214-084158-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

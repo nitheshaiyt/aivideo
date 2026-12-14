@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 0,
+  "category_index": 1,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2704,6 +2704,46 @@
       "preview": "data/previews/20261213-155205-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-13T16:04:41+05:30"
+    },
+    {
+      "topic": "4 Strange Weather Events That Rain Down Bizarre Objects From the Sky",
+      "title": "4 Sky‑Raining Oddities That Defy Weather Logic",
+      "category": "science facts that sound fake",
+      "hook": "SKY FALLS OBJECTS",
+      "subject": "raining animals",
+      "score": 8.75,
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "short",
+      "duration": 96.0,
+      "keywords": [
+        "sky rain",
+        "fish rain",
+        "frog shower",
+        "spider snow",
+        "red rain",
+        "strange weather",
+        "weird phenomena",
+        "nature mysteries",
+        "meteorology",
+        "bizarre facts"
+      ],
+      "publish_at": "2026-12-14T10:05:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "x0xCNrGdfpA",
+      "facebook_id": "1920668492233185",
+      "ab_titles": [
+        "When the Clouds Drop Fish, Frogs, Spiders & Red Rain"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261214-084158-short",
+      "preview": "data/previews/20261214-084158-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-14T08:49:56+05:30"
     }
   ]
 }
