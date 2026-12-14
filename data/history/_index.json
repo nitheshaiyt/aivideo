@@ -2096,10 +2096,14 @@
       "item_id": "20261214-144537-short",
       "story": "extreme_comparison",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261214-144537-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-14T21:34+05:30",
+      "playlists": [
+        "Shorts",
+        "geography and strange places on Earth"
+      ]
     },
     {
       "date": "2026-12-14T16:38:32+05:30",
@@ -2120,10 +2124,14 @@
       "item_id": "20261214-162237-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261214-162237-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-14T21:34+05:30",
+      "playlists": [
+        "Shorts",
+        "psychology and brain facts"
+      ]
     }
   ]
 }
