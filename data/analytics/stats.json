@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-13T07:47+05:30",
+  "at": "2026-12-14T07:54+05:30",
   "videos": [
     {
       "id": null,
@@ -348,7 +348,7 @@
       "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
       "published": "2026-12-03T19:05:00+05:30",
       "privacy": "public",
-      "views": 1019,
+      "views": 1020,
       "likes": 19,
       "comments": 1
     },
@@ -933,7 +933,7 @@
       "topic": "The terrifying Lake Natron turns animals into stone the moment they touch its water",
       "published": "2026-12-11T17:00:00+05:30",
       "privacy": "public",
-      "views": 7,
+      "views": 8,
       "likes": 0,
       "comments": 1
     },
@@ -959,33 +959,33 @@
       "topic": "5 Bizarre Animal Defenses That Sound Like Sci-Fi",
       "published": "2026-12-12T11:15:00+05:30",
       "privacy": "public",
-      "views": 5,
+      "views": 7,
       "likes": 0,
       "comments": 1
     },
     {
       "id": "nlShtUSOa64",
-      "title": "The Brutal Physics of Dropping a Probe Into the Sun #Shorts",
+      "title": "Why It Takes 8 Years to Reach the Nearest Planet #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "standard",
       "topic": "The 8-Year Journey to Mercury: Why Reaching the Nearest Planet to the Sun is So Difficult",
       "published": "2026-12-12T14:05:00+05:30",
       "privacy": "public",
-      "views": 5,
+      "views": 10,
       "likes": 0,
       "comments": 1
     },
     {
       "id": "h4l5Pq93UDg",
-      "title": "How NASA Fixed Voyager 1 from 15 Billion Miles Away #Shorts",
+      "title": "Fixing a Spacecraft with 1970s Code 15 Billion Miles Away #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "myth_fact",
       "topic": "How Engineers Fixed Voyager 1 from 15 Billion Miles Away",
       "published": "2026-12-12T17:50:00+05:30",
       "privacy": "public",
-      "views": 2,
+      "views": 6,
       "likes": 0,
       "comments": 1
     },
@@ -998,17 +998,69 @@
       "topic": "3 Body Parts Humans Have Technically Outgrown But Still Carry",
       "published": "2026-12-12T19:45:00+05:30",
       "privacy": "public",
-      "views": 808,
+      "views": 814,
       "likes": 2,
+      "comments": 1
+    },
+    {
+      "id": "Vo5XCejaj-k",
+      "title": "The Secret Weapon of Pistol Shrimp: Plasma Bubbles Explained #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The bizarre mechanism of pistol shrimp shooting plasma bubbles hotter than the surface of the Sun",
+      "published": "2026-12-13T10:23:00+05:30",
+      "privacy": "public",
+      "views": 7,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "D8PEt22Fgfs",
+      "title": "How the Universe Could End Us Without Warning #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "3 Terrifying Cosmic Events That Could Destroy Earth Without Warning",
+      "published": "2026-12-13T13:10:00+05:30",
+      "privacy": "public",
+      "views": 2,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "mz-IcooJ5tg",
+      "title": "The Prehistoric Era of Fast Land Crocs #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "The Prehistoric Era When Ancient Crocodiles Ran Fast on Land",
+      "published": "2026-12-13T17:00:00+05:30",
+      "privacy": "public",
+      "views": 19,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "C6-Ciz70aPM",
+      "title": "Cleopatra Was Not Egyptian: The Surprising Truth #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "Cleopatra Was Not Egyptian and Did Not Live in Desert Mud Bricks",
+      "published": "2026-12-13T18:25:00+05:30",
+      "privacy": "public",
+      "views": 5,
+      "likes": 0,
       "comments": 1
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 77,
-      "views": 8795,
+      "videos": 81,
+      "views": 8847,
       "likes": 201,
-      "comments": 67
+      "comments": 71
     }
   },
   "top": [
@@ -1034,7 +1086,7 @@
       "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
       "published": "2026-12-03T19:05:00+05:30",
       "privacy": "public",
-      "views": 1019,
+      "views": 1020,
       "likes": 19,
       "comments": 1
     },
@@ -1086,7 +1138,7 @@
       "topic": "3 Body Parts Humans Have Technically Outgrown But Still Carry",
       "published": "2026-12-12T19:45:00+05:30",
       "privacy": "public",
-      "views": 808,
+      "views": 814,
       "likes": 2,
       "comments": 1
     },
@@ -1209,31 +1261,31 @@
     }
   ],
   "totals": {
-    "views": 8795,
+    "views": 8847,
     "likes": 201,
-    "comments": 67
+    "comments": 71
   },
-  "count": 77,
+  "count": 81,
   "by_format": {
     "what_if": {
       "videos": 10,
-      "views": 3253
+      "views": 3255
     },
     "top_list": {
-      "videos": 14,
-      "views": 1610
+      "videos": 15,
+      "views": 1620
     },
     "standard": {
-      "videos": 34,
-      "views": 3498
+      "videos": 35,
+      "views": 3510
     },
     "myth_fact": {
-      "videos": 13,
-      "views": 241
+      "videos": 14,
+      "views": 250
     },
     "versus": {
-      "videos": 6,
-      "views": 193
+      "videos": 7,
+      "views": 212
     }
   }
 }

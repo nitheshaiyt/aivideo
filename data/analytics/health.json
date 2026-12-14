@@ -1,68 +1,68 @@
 {
-  "at": "2026-12-13T07:47:33+05:30",
+  "at": "2026-12-14T07:54:02+05:30",
   "checks": [
     {
       "name": "YouTube OAuth",
       "ok": true,
       "info": "channel NidhiVerse Simplified, 20 subs",
-      "ms": 1097
+      "ms": 764
     },
     {
       "name": "Facebook Page token",
       "ok": true,
       "info": " never expires",
-      "ms": 847
+      "ms": 389
     },
     {
       "name": "LLM chain (Gemini -> Groq -> Pollinations)",
       "ok": true,
       "info": "order ['gemini', 'groq', 'pollinations']; skipped: none",
-      "ms": 735
+      "ms": 978
     },
     {
       "name": "Pollinations key (cartoon style)",
       "ok": false,
       "info": "HTTP 403 {\"success\":false,\"error\":{\"message\":\"API key does not have 'account:usage' permission. Allow it at https://enter.pollina",
-      "ms": 255
+      "ms": 228
     },
     {
       "name": "Wikipedia",
       "ok": true,
       "info": 200,
-      "ms": 74
+      "ms": 86
     },
     {
       "name": "Wikimedia Commons",
       "ok": true,
       "info": 200,
-      "ms": 140
+      "ms": 244
     },
     {
       "name": "Google Trends RSS",
       "ok": true,
       "info": 200,
-      "ms": 254
+      "ms": 136
     },
     {
       "name": "Edge TTS",
       "ok": false,
       "info": "offline TTS failed: _piper: [Errno 2] No such file or directory: '/home/runner/work/aivideo/aivideo/output/health_tts.piper.wav' | _espeak: espeak-ng not installed",
-      "ms": 17588
+      "ms": 19863
     },
     {
       "name": "Scheduled long videos",
       "ok": false,
-      "info": "0/3 long videos made in the last 7 days - MISSED: Fri 11 Dec, Wed 09 Dec, Sun 06 Dec",
+      "info": "0/3 long videos made in the last 7 days - MISSED: Sun 13 Dec, Fri 11 Dec, Wed 09 Dec",
       "missed": [
+        "Sun 13 Dec",
         "Fri 11 Dec",
-        "Wed 09 Dec",
-        "Sun 06 Dec"
+        "Wed 09 Dec"
       ]
     },
     {
       "name": "YouTube quota today",
       "ok": true,
-      "info": "813 / 10000 units used (Pacific day 2026-12-12)"
+      "info": "764 / 10000 units used (Pacific day 2026-12-13)"
     }
   ],
   "ok": false

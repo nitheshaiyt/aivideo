@@ -1,0 +1,444 @@
+{
+  "date": "2026-12-14",
+  "at": "2026-12-14T07:54+05:30",
+  "niche": "Interesting Facts Mix",
+  "keywords": [
+    "interesting",
+    "rotating",
+    "mind",
+    "blowing",
+    "curiosity",
+    "driven",
+    "topics",
+    "general",
+    "english",
+    "speaking",
+    "audience",
+    "every",
+    "video",
+    "should",
+    "make",
+    "viewer",
+    "wait",
+    "what",
+    "scenarios",
+    "space",
+    "astronomy",
+    "unsolved",
+    "history",
+    "mysteries",
+    "amazing",
+    "animal",
+    "science",
+    "sound",
+    "fake",
+    "human",
+    "body",
+    "ocean",
+    "deep",
+    "ancient",
+    "civilizations",
+    "geography",
+    "strange",
+    "places",
+    "earth",
+    "technology"
+  ],
+  "sources_checked": 86,
+  "topics": [
+    {
+      "id": 1,
+      "topic": "SpaceX Satellite Tracking Missions",
+      "why": "SpaceX is launching satellites designed for precise airborne target tracking.",
+      "angle": "Explore the mind-blowing technology behind modern satellite tracking networks and orbital mechanics.",
+      "source": "Google Trends US",
+      "source_title": "spacex launch",
+      "traffic": "500+",
+      "url": "https://spaceflightnow.com/2026/12/14/live-coverage-spacex-to-launch-satellites-for-the-space-force-to-aid-tracking-airborne-targets/"
+    },
+    {
+      "id": 2,
+      "topic": "Autonomous Driverless Vehicle Operations",
+      "why": "Waymo self-driving vehicles are increasingly operating fully autonomously on public roads without human passengers.",
+      "angle": "Examine how artificial intelligence and sensor fusion allow driverless cars to navigate complex city streets completely on their own.",
+      "source": "Google Trends US",
+      "source_title": "waymo",
+      "traffic": "1000+",
+      "url": "https://www.sfgate.com/tech/article/waymo-september-report-22569532.php"
+    },
+    {
+      "id": 3,
+      "topic": "Nancy Grace Roman Space Telescope",
+      "why": "Astronomers estimate NASA's upcoming telescope could discover over 100,000 new planets in the galactic center.",
+      "angle": "Discover how advanced space telescopes survey crowded galactic regions to uncover thousands of hidden alien worlds.",
+      "source": "Google News SCIENCE",
+      "source_title": "NASA's Roman telescope could find 100,000 new planets at the Milky Way's center (photos) - Live Science",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQeTM2MDFPcllwLU1Fb2VtQ1FCdmpncDF6SGRGQnBqdUFFRDZkeVdqYW93UVptNWhZNWVRUG9VcUY5NVlreXBXZ1hsMURWLTNnVXlQUy03Mkd3RlJLeHJrTzNldUM2a040YkNueFE1R3NJanVuLUl3NlM0blF2UGlCVVNMRVJqOGxOcnltZ3hWMWJLUG9EQUt1bjJMYzRRWmpYbUM4YnBPdG1WZC10TDdwVy1Bb0RUSXpfSk8ybmI0em40elpTc0U0QWt3M25EV0xKV1R6SnFPcFI5NHRDZnNBZw?oc=5"
+    },
+    {
+      "id": 4,
+      "topic": "Voyager 1 Deep Space Operations",
+      "why": "NASA's Voyager 1 spacecraft successfully resumed communications after undergoing a remote computer reset billions of miles away.",
+      "angle": "Unpack the incredible engineering behind maintaining contact with human-made objects traveling beyond our solar system.",
+      "source": "Google News SCIENCE",
+      "source_title": "Voyager 1 resumes talking to engineers after a computer reset - The Register",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZGZJeDZQZGRsTkNTcjh5YkM5Z1dkOVd1R2dJbVF1Nmg0UWtXeHZxcm1vZDY0aVRUQjNQcmc2NU1LWTMwc2x5UDQ5LXJ0QU93YVlKOUNGeC1DM19hSDlCTjJwa1NfdHA5VEgtTC1MbEVxamZHNlQyNG9pazFQRlR5U3MyT29hVDAycVZZWklISVl6aU1xbnMwdFlMQzN2bDQxZ1g1bkY2bmtIaURIazZZdUpHMHJDcEU?oc=5"
+    },
+    {
+      "id": 5,
+      "topic": "SpaceX Starship Super Heavy Booster",
+      "why": "The first Starship booster intended for orbital launch prep rolled out at Kennedy Space Center.",
+      "angle": "Look at the sheer scale and rocket physics required to build and launch the world's largest super-heavy boosters.",
+      "source": "Google News SCIENCE",
+      "source_title": "Watch live: First Starship booster bound for a Florida launch rolls off at Kennedy - Spaceflight Now",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQbTFKczExa2ExZDFBS01Ia0FkeUFsSXI0YWJhV2tpdkFtdTRvWUUwQWRZOEtqT3dXdVJZZkV5dlZVc2oxNGVtVUVFcWE2T1dJOUxHVFRhMmczVE4yMVdvOTN5LTRSdThXc3RLVXlHY2twbE0tMG54X3loWHpGXzVjRDRIakI5MHotNjNXbk83bWlXTEVoS3czSWVldFhDVUFNSER4WXhjRk9meURaUmxDM2pkejlpa1pCcnBBYw?oc=5"
+    },
+    {
+      "id": 6,
+      "topic": "Vera C. Rubin Observatory",
+      "why": "A new documentary special highlighted the Vera C. Rubin Telescope's unprecedented sky-mapping capabilities.",
+      "angle": "Explore how cosmic survey telescopes capture millions of astronomical events every night to map the dynamic universe.",
+      "source": "Google News SCIENCE",
+      "source_title": "Watch an exclusive clip from NOVA's new Vera C. Rubin Telescope special, 'Universe in Motion' (video) - Space",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNQ1pCSzMyeGlPNTBmWEhTeXZOLTlOR09yNmw1NnA1czVyaGN6TURUNFdGbTVVWThvNTQxc2hQdFBkU01WNXhLZzRIQ0h0a05CMXRGcVpaZFdjSFhtRy1jVXhOd1d0dURBV3NsTFY0bVBlcHV5R2VNNlZHMkd2QkJISkFyTU9id1pISXVzRzVXaGt5OGF4LVVQWFlvbHNRU3k3T21JOWVCbDlMRXdhb0Y1RHhQNlZYNjRXZmRnUEtfc3RFMEhI?oc=5"
+    }
+  ],
+  "pool": [
+    {
+      "id": 100,
+      "topic": "Supermassive Black Hole Mergers",
+      "why": "Astronomers detected two supermassive black holes on a collision course at the center of merging galaxies.",
+      "angle": "Discover what happens to space-time and gravitational waves when two giant black holes slowly spiral into one another.",
+      "source": "Google News SCIENCE",
+      "source_title": "Astronomers detect two supermassive black holes on a possible collision course - CNN",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNem5wNzZGVWtmczhZQjktendwOHMzb0pla0lBaHFScnVhc1JBMDkzbXp0MTdYLThoX3AzT1drLTNndGtudF91ckZ2N3Voc0lKZFh3OUlaUFRKWnFVeEJNNjhURU5HbzhQY0ktVjRJMkl3SXI3U0lyTTBxQ3ZxaUlOY1FMQUx6anBnOTZfeHNIQUpwcFE?oc=5"
+    },
+    {
+      "id": 101,
+      "topic": "Prehistoric Miniature Crocodilians",
+      "why": "Fossil evidence revealed a rare cat-sized crocodile roamed North America 100 million years ago.",
+      "angle": "Uncover how ancient evolutionary adaptations allowed small terrestrial reptiles to thrive alongside massive dinosaurs.",
+      "source": "Google News SCIENCE",
+      "source_title": "Rare cat-sized crocodile roamed land in North America 100m years ago, study finds - The Guardian",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQVnVxMVZzS1pvR2RCNGZ0WnJDUnllODg5V0NTdUhZTUhIcUd6ZkFqYVVrT0NKTXg1bEZESlJIT2R5dXY3cUhSRnZ1RkxmWW5EVzc0R2ZfSGh0YlU0SXU0enZvTmZqV0t5ZV9TbjNRTUlYMXMyY3Fwb3VIMF83bUF2RFJKa1RxZjRFSkgwWkZlOA?oc=5"
+    },
+    {
+      "id": 102,
+      "topic": "BepiColombo Mercury Mission",
+      "why": "The joint ESA-JAXA spacecraft orbiters successfully separated as they reached Mercury's orbit.",
+      "angle": "Learn about the extreme orbital maneuvers and heat shielding required to study the solar system's innermost planet.",
+      "source": "Google News SCIENCE",
+      "source_title": "BepiColombo orbiters successfully separate at Mercury - CNN",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOSVo0V2hlOHB6SGRkRk0tdUViQlJaZEtXQWlvZzNlMk9DcWNOZXRSOUI0OHpHWlpjRUFnNDR0clZPY3g4UEtCdmhOMVA3WTVtVGMtTE1PUlBmc3dacjl0Y1Y4SnBFRl9wdEgtcWM0M2lZUTRhR2xLSGxKZGJYLVhMVHdQODA?oc=5"
+    },
+    {
+      "id": 103,
+      "topic": "Discovery of Exomoons",
+      "why": "Astronomers using space telescopes may have detected the first confirmed moons orbiting exoplanets.",
+      "angle": "Investigate how scientists detect tiny moons orbiting giant planets light-years away from Earth.",
+      "source": "Google News SCIENCE",
+      "source_title": "We may have spotted the first exomoons - Ars Technica",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSUVyMjVyNi1ueTlXOHU5TVhERXVqUENVUi1UYXk3YkUzM2hkMm4wNkd2czVJOUlaQ1RJMllfRXh5YlZDR2FHc0stTUFhVk02T0x0QmEyaTloX2JodjJZNDJGZGRiUmlmNnhwcmFaYVdSRG90bGtReEhhaERrdGZOSHdZbkxYZw?oc=5"
+    },
+    {
+      "id": 104,
+      "topic": "Chang'e 2 Asteroid Flyby",
+      "why": "Space exploration history marks the anniversary of China's Chang'e 2 spacecraft flying by asteroid Toutatis.",
+      "angle": "Explore how planetary probes capture high-speed close-up photos of near-Earth asteroids in deep space.",
+      "source": "Google News SCIENCE",
+      "source_title": "On this day in space! Dec. 13, 2012: China's Chang'e-2 spacecraft flies by asteroid Toutatis - Space",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOb3ZnVnhVRHUxSHZ0Nzl2RXlqZWRpMzh6T09CbWE2U0tXcHpTRVJXdTVwRlNZRDRzeVRYRzRoYnVNV1c2a2tfWmxud253NWh4RHlkZVRwNk1pLUpSV0o1dXExXy1WUV9wbDBRSE56bksxUVBrSnlVc2NiZ2RMZ2lnRkxSWQ?oc=5"
+    },
+    {
+      "id": 105,
+      "topic": "Heliopause Boundary Dynamics",
+      "why": "A NASA space mission detected unexpected moving structures at the outer edge of our solar system.",
+      "angle": "Discover the mysterious outer protective bubble of our solar system where solar wind collides with interstellar space.",
+      "source": "Google News SCIENCE",
+      "source_title": "New NASA mission finds mysterious structure moving at the edge of the solar system - Live Science",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPSC1LQzdsWEp6eF83ejdfNF9IU2o0cml4TjhrbjhuazJ4NFFPNnczZGdJeHN5d25hRnFOMjlxR0VQc2hfVlFBd2h0NF8wbURLODdKY0NhQWR3VUxfdUo1YV8wdVpCcU5pOHV5SGw2XzVZM1BQOFVrSUlCYkx0YU8zY3ZkVE8tUmdyZ0xNOVloX3lJbXR3c1ZlTEdZWDRkWnFma0tyb2dKQ2pKb0tDV0hITHlCQkJrOWVpbjB4RlFMdTA5eS1LdXdaLXpMMWNJVk9iMXhVdW1yV0RVa2c1Y1d6OGNHMkRwVDJTSmhqOFVGSjBxN2Jza09J?oc=5"
+    },
+    {
+      "id": 106,
+      "topic": "Submersion Liquid Cooling in Computing",
+      "why": "Demonstrations of liquid submersion cooling for electronics have generated widespread curiosity online.",
+      "angle": "Explain the surprising chemistry and physics of non-conductive dielectric liquids used to keep supercomputers cool.",
+      "source": "YouTube trending US",
+      "source_title": "Why Do People Pour Liquid Into Computers? 💻",
+      "traffic": "3517365",
+      "url": "https://youtu.be/VjGyVifv5Xg"
+    },
+    {
+      "id": 107,
+      "topic": "Morse Code Communication History",
+      "why": "Interactive learning methods for Morse code are trending in STEM communities.",
+      "angle": "Delve into how telecommunications were revolutionized by a simple code of dots and dashes that saved lives at sea.",
+      "source": "YouTube trending US",
+      "source_title": "Learn Morse Code anywhere with this😍 Can you decode the message?👀 Comment below! #morsecode #stem",
+      "traffic": "10301815",
+      "url": "https://youtu.be/ZQUwlAjWKZA"
+    },
+    {
+      "id": 108,
+      "topic": "Synthetic AI Machine Languages",
+      "why": "Discussions surrounding modern AI models developing shorthand communications are sparking interest.",
+      "angle": "Explore how artificial neural networks sometimes generate efficient secret languages to communicate faster during deep learning.",
+      "source": "YouTube trending US",
+      "source_title": "Iphone Ai's Created Their Own Language!? ft. Jumpers Jump",
+      "traffic": "3441875",
+      "url": "https://youtu.be/66035ifcta4"
+    }
+  ],
+  "raw": [
+    {
+      "topic": "chivas game",
+      "source": "Google Trends US",
+      "url": "https://www.tudn.com/futbol/liga-mx/victor-velazquez-lamenta-que-la-final-de-chivas-vs-cruz-azul-no-sera-vista-en-todo-mexico",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "joel huiqui",
+      "source": "Google Trends US",
+      "url": "https://espndeportes.espn.com/futbol/mexico/nota/_/id/17633616/cruz-azul-tecnicos-bicampeones-liga-mx-partidos-dirigidos",
+      "traffic": "200+"
+    },
+    {
+      "topic": "matt lafleur",
+      "source": "Google Trends US",
+      "url": "https://www.nfl.com/videos/matt-lafleur-talks-about-the-difficulty-of-preparing-for-josh-allen",
+      "traffic": "500+"
+    },
+    {
+      "topic": "deportivo toluca fútbol club",
+      "source": "Google Trends US",
+      "url": "https://www.tudn.com/futbol/liga-mx/diego-alonso-principal-candidato-para-ser-entrenador-de-toluca-en-el-clausura-2027",
+      "traffic": "200+"
+    },
+    {
+      "topic": "martha stewart",
+      "source": "Google Trends US",
+      "url": "https://people.com/martha-stewart-on-posting-holiday-version-of-infamous-thirst-traps-exclusive-12367430",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "telemundo",
+      "source": "Google Trends US",
+      "url": "https://www.telemundo40.com/noticias/local/hallan-a-una-persona-sin-vida-tras-llamada-medica-en-san-juan/2564420/",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "kevin zeitler",
+      "source": "Google Trends US",
+      "url": "https://sports.yahoo.com/general/videos/three-players-could-fix-green-002424389.html",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "greg rousseau",
+      "source": "Google Trends US",
+      "url": "https://www.buffalobills.com/news/buffalo-bills-inactives-at-packers-snf-week-14",
+      "traffic": "500+"
+    },
+    {
+      "topic": "today holiday",
+      "source": "Google Trends IN",
+      "url": "https://www.theatlantic.com/culture/2026/12/snl-dysfuctional-family-holiday-song/689766/",
+      "traffic": "200+"
+    },
+    {
+      "topic": "மீன்",
+      "source": "Google Trends IN",
+      "url": "https://www.dinamalar.com/news/tamil-nadu-district-news-karur/fish-sale-picks-up-pace-at-mayanur-bar/4403035",
+      "traffic": "100+"
+    },
+    {
+      "topic": "వరంగల్",
+      "source": "Google Trends IN",
+      "url": "https://www.eenadu.net/videos/playvideo/raising-the-height-of-the-house-by-more-than-3-feet-using-jacks/1/83132",
+      "traffic": "100+"
+    },
+    {
+      "topic": "cmo",
+      "source": "Google Trends IN",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-10/openai-hires-uber-s-georgie-jeffreys-as-its-marketing-chief",
+      "traffic": "100+"
+    },
+    {
+      "topic": "निवेश",
+      "source": "Google Trends IN",
+      "url": "https://www.msn.com/hi-in/news/other/%E0%A4%AE%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A5%87%E0%A4%B6-%E0%A4%95-%E0%A4%B8%E0%A5%8D%E0%A4%9F-%E0%A4%B0%E0%A5%8D%E0%A4%9F%E0%A4%85%E0%A4%AA-%E0%A4%94%E0%A4%B0-%E0%A4%A8%E0%A4%B5-%E0%A4%9A-%E0%A4%B0-%E0%A4%95-%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A5%81%E0%A4%96-%E0%A4%95%E0%A5%87%E0%A4%82%E0%A4%A6%E0%A5%8D%E0%A4%B0-%E0%A4%AC%E0%A4%A8-%E0%A4%A8%E0%A5%87-%E0%A4%95%E0%A5%87-%E0%A4%B2-%E0%A4%8F-%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4-%E0%A4%AC%E0%A4%A6%E0%A5%8D%E0%A4%A7-%E0%A4%B0-%E0%A4%9C%E0%A5%8D%E0%A4%AF-%E0%A4%B8%E0%A4%B0%E0%A4%95-%E0%A4%B0-%E0%A4%AE-%E0%A4%B9%E0%A4%A8-%E0%A4%AF-%E0%A4%A6%E0%A4%B5/ar-AA2jsU5R?ocid=finance-verthp-feeds",
+      "traffic": "100+"
+    },
+    {
+      "topic": "today's weather",
+      "source": "Google Trends IN",
+      "url": "https://newsonair.gov.in/imd-issues-orange-alert-for-dense-to-very-dense-fog-in-punjab-uttar-pradesh/",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "ഫിഫ അണ്ടര് 17 ലോകകപ്പ്",
+      "source": "Google Trends IN",
+      "url": "https://www.madhyamam.com/gulf-news/qatar/under-17-world-cup-final-takes-place-today-1581464",
+      "traffic": "100+"
+    },
+    {
+      "topic": "कार",
+      "source": "Google Trends IN",
+      "url": "https://www.bbc.com/hindi/articles/cmrrgv7y0jggo",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "ब्याज",
+      "source": "Google Trends IN",
+      "url": "https://www.narendramodi.in/hi/prime-minister-meets-with-the-governor-general-of-canada-13-december-2026-",
+      "traffic": "500+"
+    },
+    {
+      "topic": "h",
+      "source": "Google Trends GB",
+      "url": "https://time.com/article/2026/12/13/jd-vance-has-a-warning-for-america-s-ceos-share-the-wealth-or-risk-socialism/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "azure storage",
+      "source": "Google Trends GB",
+      "url": "https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "julia roberts",
+      "source": "Google Trends GB",
+      "url": "https://www.buzzfeed.com/emmagkershaw/change-your-name-to-julia-roberts-dresses-feel-romcom-an",
+      "traffic": "200+"
+    },
+    {
+      "topic": "lilibet charlotte fast runners",
+      "source": "Google Trends GB",
+      "url": "https://www.marieclaire.com/celebrity/royals/meghan-markle-reveals-princess-lilibet-very-talented-special-skill-charlotte/",
+      "traffic": "200+"
+    },
+    {
+      "topic": "clavicular",
+      "source": "Google Trends GB",
+      "url": "",
+      "traffic": "100+"
+    },
+    {
+      "topic": "claudia schiffer",
+      "source": "Google Trends GB",
+      "url": "https://www.gala.de/beauty-fashion/fashion/fuer-tochter-deva--vincent-cassel-und-monica-bellucci-strahlen-bei-premierenfeier_23033836-20830138.html",
+      "traffic": "100+"
+    },
+    {
+      "topic": "Moon Joy: What Captivated the Artemis II Astronauts - The New York Times",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNWmJraXhyY19oM3FEM1VZSEhfQzQ4cmNseUVGZkM5cm12R1gzWjQtQjdfbzNFMTJzRDdORC1URnlQd2FJUzkyMXV5SzZTaGZGQWpuWThSdVdGcVZfVlF5RU80VEF6cGJpc1J1VE0tcFlJOUJVSXg2MmpydTF0dmN1czlMZDlMdw?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "Glowing Andromeda to a billion-pixel frame: These are the best astrophotography images this week - Yahoo",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxObmV0RU9RNUJlSmlUcFFwRTg4SVBBYUlCTVdqT2NITDJOUTlOcm1uNS1UWWJTZEZsVURfdEdaY1RSd0hQS0Y1dnhRVnpza3BBYlhiOHdMcDNNNXFrb0JVMHd4OTNHam84UTlpbUF5Rzk1S2JDMkdDdkZYNk1uakJHUkRCMTJIWnJibXlDUldVZ3Y3amxNVWtlbVZaQ2FMTlBrajQ2a1dnWQ?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "Why Scientists Are Fixated on a Nearby Planet That They Suspect May Contain Life - Futurism",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1GY3ZmZUJnS3ZKaDFpVGtscnB2N0h6alVwWEp0REV0LVhJZ2gwTlNjYTViVGpoTnQ3WjRwTllFT3g5dXNya0dyRC1HTjhnbXB5TTJLVkZjb3g5bGJsd1RLOFdWWFFSU2tzNHlMY1pVZ0RqUkxLRmxiV1E0ZzA?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "The Velociraptors Are Multiplying. Run. - The New York Times",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9WYjJWSm9DQzR1Wk5Eb205ZUdEZUs5SE1udWtpelFGVGZEZnFlVzFpNGN1eFduSkMwVFJoR1N2b0FyNEgtUGtSMkxlc1Y3MzNhZ3hqVk1aT2ZOR0FlMUotUzFZRVZLLUVLcW5aOHdfcDMwLVlPYmVqQkE0dndvQQ?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "Democrats Choose Philadelphia to Host 2028 National Convention - The New York Times",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPSjdab25EeEFUVWdvMWs2ekFKZ3hBRV8xUVl1bEUwTDRnSkdkbjZBYWtjRGZJNzJicGRYOF9LOXJJeFAwZTRYQlpTcnFNMF9yblRaUXlZN0djSVlxamRXRFdPU2JSMTdmQXN0Mzk4RmlCajVQNnB6LTYxbm90MDBQREVKWm9PbmZYZG1OQjhzd2tZRlBTNTdMbFpNNA?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "Democratic socialist Nithya Raman sworn in as Los Angeles mayor - AP News",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYkhEMExjX0ZTbTFOcjdiTUVQUGY5T0hUNU5qOHU0bkN2U0pmUnQ3Y0ZuNUNKWmhYaTZLdEtmdS1zekZ6NjRYZ2daOFpwaXE4NXBKZExVR09HRWFQbDdUX0Z6OTZPMFRpQlFOa3MycE1CbC1Ka3JOSTlJZUphSWdCa3BkdWxVVEZwcnRPblRsSHE4XzJiRnpyLU9YanU4dDJjWWc?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "WB গ্রাম পঞ্চায়েতে নিয়োগ গ্যাজেট প্রকাশিত হয়ে গেল #rijusir",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/AdGFGcMblAU",
+      "traffic": "31079"
+    },
+    {
+      "topic": "Dji osmo 7 Gimbal 😱Best offers 👀🔥 only ₹5,999 में Budget Gimbal | #gimbal #dji #shorts #review",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/4nn2ODl-d1s",
+      "traffic": "59227886"
+    },
+    {
+      "topic": "#smartphone #mobileaccessories #accessories",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/zZBAa6i12dw",
+      "traffic": "39257921"
+    },
+    {
+      "topic": "Motorola G85 5G🔥Best Smartphone Under Budgets😍#trending #viral #shorts #motog85 #motog96 #foryou",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/mfOzF098bf8",
+      "traffic": "20039612"
+    },
+    {
+      "topic": "Vivo Y11 5G Unboxing & Review 🔥 | ₹15,999 में ₹19,000 वाले Features?  Best Camera & 6500mAh Battery!",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/WTxN04JUYBY",
+      "traffic": "15532084"
+    },
+    {
+      "topic": "Android Smartwatch V/S Smartphone Part 15😂 #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/7IwEP09N4Qo",
+      "traffic": "6779316"
+    },
+    {
+      "topic": "🚀 SIM Card Wali Smart Watch 😱 Camera Support 🔥 DW 89 Ultra Smart Watch #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/j2mfgpkiq5M",
+      "traffic": "7967981"
+    },
+    {
+      "topic": "Top 3 Samsung OneUI Features *Secret* 🤫",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/URSlXg6ZT6U",
+      "traffic": "9374713"
+    },
+    {
+      "topic": "How to make an iPhone",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/hdKNxjHEf9A",
+      "traffic": "8517413"
+    },
+    {
+      "topic": "The unboxing of sarkaari tablet 📱~#viralvideo #minivlog #vlogvideo #youtubeshorts #shortvideo",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/f2XodFfeHbQ",
+      "traffic": "2093007"
+    },
+    {
+      "topic": "Gaming Projector Setup! Big Screen Fun #shorts #shortvideo #viral #trending #ytshorts #fyp #gaming",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/JGHb2RU7ITg",
+      "traffic": "12456069"
+    }
+  ]
+}
