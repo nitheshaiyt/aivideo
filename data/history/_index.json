@@ -2152,9 +2152,43 @@
       "item_id": "20261215-084125-short",
       "story": "untold_story",
       "kind": "general",
+      "preview": "data/previews/20261215-084125-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-15T11:08+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
+    },
+    {
+      "date": "2026-12-15T11:08:50+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The 47-Year-Old Machine Sending Signals from Interstellar Space",
+      "title": "The 47-Year-Old Machine Still Sending Signals",
+      "subject": "Voyager 1 spacecraft",
+      "category": "technology and invention origins",
+      "youtube_id": "UZpeXDeqaFA",
+      "facebook_id": "1190955123401493",
+      "publish_at": "2026-12-15T12:35:00+05:30",
+      "ab_titles": [
+        "How a 1970s Space Probe Still Phones Home"
+      ],
+      "duration": 82.5,
+      "trend": {
+        "title": "Voyager 1 resumes talking to engineers after a computer reset - The Register",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZGZJeDZQZGRsTkNTcjh5YkM5Z1dkOVd1R2dJbVF1Nmg0UWtXeHZxcm1vZDY0aVRUQjNQcmc2NU1LWTMwc2x5UDQ5LXJ0QU93YVlKOUNGeC1DM19hSDlCTjJwa1NfdHA5VEgtTC1MbEVxamZHNlQyNG9pazFQRlR5U3MyT29hVDAycVZZWklISVl6aU1xbnMwdFlMQzN2bDQxZ1g1bkY2bmtIaURIazZZdUpHMHJDcEU?oc=5"
+      },
+      "item_id": "20261215-110235-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261215-084125-short.jpg",
+      "preview": "data/previews/20261215-110235-short.jpg",
       "style": "flat-cartoon"
     }
   ]

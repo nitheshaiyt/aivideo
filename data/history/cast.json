@@ -87,21 +87,10 @@
   "a9793b0e0ef7",
   "e42cfc234f9c",
   "24be6a69cd56",
-  "eee880b5b514"
+  "eee880b5b514",
+  "2fd1156f9816"
  ],
  "recent": [
-  {
-   "fp": "5ffdd044ca7a",
-   "look": {
-    "skin": "#FFDCC2",
-    "hair": "#3B2A20",
-    "hair_style": "spiky",
-    "shirt": "#FF9100",
-    "pants": "#37474F",
-    "accessory": "backpack"
-   },
-   "seed": "The Nightmare Biology of the Deep-Sea Anglerfish|2026-12-05T"
-  },
   {
    "fp": "96fd187949b0",
    "look": {
@@ -809,6 +798,18 @@
     "accessory": "mustache"
    },
    "seed": "The untold story of the night the entire planet lost its sha"
+  },
+  {
+   "fp": "2fd1156f9816",
+   "look": {
+    "skin": "#8D5A3B",
+    "hair": "#1E1B1A",
+    "hair_style": "bob",
+    "shirt": "#5C6BC0",
+    "pants": "#283149",
+    "accessory": "belt"
+   },
+   "seed": "The 47-Year-Old Machine Sending Signals from Interstellar Sp"
   }
  ],
  "videos": []

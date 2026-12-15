@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 5,
+  "category_index": 6,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2901,6 +2901,52 @@
       "preview": "data/previews/20261215-084125-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-15T08:49:15+05:30"
+    },
+    {
+      "topic": "The 47-Year-Old Machine Sending Signals from Interstellar Space",
+      "title": "The 47-Year-Old Machine Still Sending Signals",
+      "category": "technology and invention origins",
+      "hook": "47 YEARS IN DEEP SPACE",
+      "subject": "Voyager 1 spacecraft",
+      "score": 7.95,
+      "trend": {
+        "title": "Voyager 1 resumes talking to engineers after a computer reset - The Register",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZGZJeDZQZGRsTkNTcjh5YkM5Z1dkOVd1R2dJbVF1Nmg0UWtXeHZxcm1vZDY0aVRUQjNQcmc2NU1LWTMwc2x5UDQ5LXJ0QU93YVlKOUNGeC1DM19hSDlCTjJwa1NfdHA5VEgtTC1MbEVxamZHNlQyNG9pazFQRlR5U3MyT29hVDAycVZZWklISVl6aU1xbnMwdFlMQzN2bDQxZ1g1bkY2bmtIaURIazZZdUpHMHJDcEU?oc=5"
+      },
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 82.5,
+      "keywords": [
+        "Voyager 1",
+        "NASA space probe",
+        "interstellar space",
+        "space exploration",
+        "astronomy facts",
+        "science facts",
+        "deep space",
+        "historic spacecraft",
+        "technology origins",
+        "universe facts"
+      ],
+      "publish_at": "2026-12-15T12:35:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "UZpeXDeqaFA",
+      "facebook_id": "1190955123401493",
+      "ab_titles": [
+        "How a 1970s Space Probe Still Phones Home"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261215-110235-short",
+      "preview": "data/previews/20261215-110235-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-15T11:08:50+05:30"
     }
   ]
 }
