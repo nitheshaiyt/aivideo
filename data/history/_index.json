@@ -2186,9 +2186,37 @@
       "item_id": "20261215-110235-short",
       "story": "fact_vs_fiction",
       "kind": "general",
+      "preview": "data/previews/20261215-110235-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-15T14:24+05:30",
+      "playlists": [
+        "Shorts",
+        "technology and invention origins"
+      ]
+    },
+    {
+      "date": "2026-12-15T14:24:48+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Could a Solar Superstorm Permanently Wipe Out the Global Internet?",
+      "title": "Could a Solar Superstorm Permanently Wipe Out the Global Internet?",
+      "subject": "solar internet apocalypse",
+      "category": "'what if' scenarios",
+      "youtube_id": "YWrURW_OfgU",
+      "facebook_id": "2431208640960380",
+      "publish_at": "2026-12-15T16:25:00+05:30",
+      "ab_titles": [
+        "Will a Solar Superstorm Destroy the Internet?"
+      ],
+      "duration": 89.8,
+      "item_id": "20261215-141320-short",
+      "story": "changed_over_time",
+      "kind": "news",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261215-110235-short.jpg",
+      "preview": "data/previews/20261215-141320-short.jpg",
       "style": "flat-cartoon"
     }
   ]

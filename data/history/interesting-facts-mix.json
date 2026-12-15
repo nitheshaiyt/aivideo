@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 6,
+  "category_index": 7,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2947,6 +2947,46 @@
       "preview": "data/previews/20261215-110235-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-15T11:08:50+05:30"
+    },
+    {
+      "topic": "Could a Solar Superstorm Permanently Wipe Out the Global Internet?",
+      "title": "Could a Solar Superstorm Permanently Wipe Out the Global Internet?",
+      "category": "'what if' scenarios",
+      "hook": "WIPE OUT THE INTERNET",
+      "subject": "solar internet apocalypse",
+      "score": 8.15,
+      "format": "standard",
+      "story": "changed_over_time",
+      "kind": "news",
+      "mode": "short",
+      "duration": 89.8,
+      "keywords": [
+        "solar superstorm",
+        "internet apocalypse",
+        "carrington event",
+        "fiber optic cables",
+        "geomagnetic storm",
+        "space weather",
+        "undersea cables",
+        "power grid failure",
+        "science facts",
+        "what if scenarios"
+      ],
+      "publish_at": "2026-12-15T16:25:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "YWrURW_OfgU",
+      "facebook_id": "2431208640960380",
+      "ab_titles": [
+        "Will a Solar Superstorm Destroy the Internet?"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261215-141320-short",
+      "preview": "data/previews/20261215-141320-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-15T14:24:48+05:30"
     }
   ]
 }

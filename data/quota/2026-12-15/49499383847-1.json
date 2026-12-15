@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-15",
+  "run": "49499383847-1",
+  "used": 203,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-15T08:54:30+00:00",
+      "note": "Could a Solar Superstorm Permanently Wipe Out the Global Int"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-15T08:54:32+00:00",
+      "note": "YWrURW_OfgU"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-15T08:54:49+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-15T08:54:50+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-15T08:54:50+00:00",
+      "note": "technology and invention origins"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-15T08:54:51+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-15T08:54:52+00:00",
+      "note": "UZpeXDeqaFA"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-15T08:54:52+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}
