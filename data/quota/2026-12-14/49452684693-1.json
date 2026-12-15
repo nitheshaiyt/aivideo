@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-14",
+  "run": "49452684693-1",
+  "used": 154,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-15T03:19:01+00:00",
+      "note": "The Night Earth Nearly Lost Its Shadows #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-15T03:19:05+00:00",
+      "note": "VeCi2b8AvHg"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-15T03:19:16+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-15T03:19:16+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-15T03:19:17+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-15T03:19:18+00:00",
+      "note": "Mx5HCz-2cbQ"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-15T03:19:19+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-15T03:19:19+00:00",
+      "note": "mqzdVDC9Pwg"
+    }
+  ],
+  "uploads": 1
+}

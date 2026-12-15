@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Frying pan pan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Frying_pan_pan.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Superspidey33",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "frying pan",
+  "slug": "frying-pan",
+  "style": "card",
+  "file": "frying-pan.card.webp",
+  "aliases": [],
+  "created": "2026-12-15",
+  "size": [
+    512,
+    384
+  ]
+}

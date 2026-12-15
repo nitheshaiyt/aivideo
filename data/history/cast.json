@@ -86,21 +86,10 @@
   "05deb8ce2b85",
   "a9793b0e0ef7",
   "e42cfc234f9c",
-  "24be6a69cd56"
+  "24be6a69cd56",
+  "eee880b5b514"
  ],
  "recent": [
-  {
-   "fp": "27fe53914041",
-   "look": {
-    "skin": "#B57850",
-    "hair": "#7A4A24",
-    "hair_style": "bob",
-    "shirt": "#FF3D7F",
-    "pants": "#5D4037",
-    "accessory": "backpack"
-   },
-   "seed": "The Bird That Deliberately Starts Wildfires to Flush Out Pre"
-  },
   {
    "fp": "5ffdd044ca7a",
    "look": {
@@ -808,6 +797,18 @@
     "accessory": "mustache"
    },
    "seed": "4 Cosmic Disasters That Almost Destroyed Earth Entirely|2026"
+  },
+  {
+   "fp": "eee880b5b514",
+   "look": {
+    "skin": "#8D5A3B",
+    "hair": "#5C3A6E",
+    "hair_style": "bun",
+    "shirt": "#5C6BC0",
+    "pants": "#2E3A59",
+    "accessory": "mustache"
+   },
+   "seed": "The untold story of the night the entire planet lost its sha"
   }
  ],
  "videos": []

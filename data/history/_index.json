@@ -2132,6 +2132,30 @@
         "Shorts",
         "psychology and brain facts"
       ]
+    },
+    {
+      "date": "2026-12-15T08:49:15+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The untold story of the night the entire planet lost its shadow",
+      "title": "The Night Earth Nearly Lost Its Shadows",
+      "subject": "Carrington Event",
+      "category": "space and astronomy facts",
+      "youtube_id": "VeCi2b8AvHg",
+      "facebook_id": "30024047210526059",
+      "publish_at": "2026-12-15T09:05:00+05:30",
+      "ab_titles": [
+        "How a Massive Solar Storm Lit Up Midnight in 1859"
+      ],
+      "duration": 95.1,
+      "item_id": "20261215-084125-short",
+      "story": "untold_story",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261215-084125-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

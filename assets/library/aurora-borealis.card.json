@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Aurora borealis over Eielson Air Force Base, Alaska.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Eielson_Air_Force_Base,_Alaska.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "United States Air Force photo by Senior Airman Joshua Strang",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "aurora borealis",
+  "slug": "aurora-borealis",
+  "style": "card",
+  "file": "aurora-borealis.card.webp",
+  "aliases": [],
+  "created": "2026-12-15",
+  "size": [
+    512,
+    384
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Wallace Study-Telegraph.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wallace_Study-Telegraph.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "John Schanlaub from Lafayette,IN, USA",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "telegraph",
+  "slug": "telegraph",
+  "style": "card",
+  "file": "telegraph.card.webp",
+  "aliases": [],
+  "created": "2026-12-15",
+  "size": [
+    512,
+    384
+  ]
+}

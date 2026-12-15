@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 4,
+  "category_index": 5,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2861,6 +2861,46 @@
       "preview": "data/previews/20261214-162237-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-14T16:38:32+05:30"
+    },
+    {
+      "topic": "The untold story of the night the entire planet lost its shadow",
+      "title": "The Night Earth Nearly Lost Its Shadows",
+      "category": "space and astronomy facts",
+      "hook": "MIDNIGHT TURNED INTO BRIGHT NOON",
+      "subject": "Carrington Event",
+      "score": 8.75,
+      "format": "standard",
+      "story": "untold_story",
+      "kind": "general",
+      "mode": "short",
+      "duration": 95.1,
+      "keywords": [
+        "Carrington Event",
+        "solar storm 1859",
+        "space facts",
+        "astronomy shorts",
+        "solar flare",
+        "coronal mass ejection",
+        "geomagnetic storm",
+        "aurora borealis history",
+        "sun facts",
+        "science history"
+      ],
+      "publish_at": "2026-12-15T09:05:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "VeCi2b8AvHg",
+      "facebook_id": "30024047210526059",
+      "ab_titles": [
+        "How a Massive Solar Storm Lit Up Midnight in 1859"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261215-084125-short",
+      "preview": "data/previews/20261215-084125-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-15T08:49:15+05:30"
     }
   ]
 }
