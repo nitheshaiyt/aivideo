@@ -2214,10 +2214,14 @@
       "item_id": "20261215-141320-short",
       "story": "changed_over_time",
       "kind": "news",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261215-141320-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-15T21:23+05:30",
+      "playlists": [
+        "'what if' scenarios",
+        "Shorts"
+      ]
     },
     {
       "date": "2026-12-15T16:19:54+05:30",
@@ -2244,10 +2248,14 @@
       "item_id": "20261215-160711-short",
       "story": "how_it_works",
       "kind": "news",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261215-160711-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-15T21:23+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
     }
   ]
 }
