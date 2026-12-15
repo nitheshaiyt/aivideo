@@ -600,17 +600,22 @@
     "winner": "A"
   },
   "mqzdVDC9Pwg": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "4 Times Earth Almost Ended in Cosmic Disasters #Shorts",
     "title_b": "How Earth Narrowly Survived These 4 Space Disasters",
     "views_a": 5,
     "rate_a": 0.8333333333333334,
-    "swapped_at": "2026-12-15T03:19:16.704687+00:00"
+    "swapped_at": "2026-12-15T03:19:16.704687+00:00",
+    "rate_b": 0.16666666666666666,
+    "winner": "A"
   },
   "VeCi2b8AvHg": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "The Night Earth Nearly Lost Its Shadows #Shorts",
-    "title_b": "How a Massive Solar Storm Lit Up Midnight in 1859"
+    "title_b": "How a Massive Solar Storm Lit Up Midnight in 1859",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-15T10:49:55.734169+00:00"
   },
   "UZpeXDeqaFA": {
     "phase": "A",

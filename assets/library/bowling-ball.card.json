@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Bowling with red ball.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bowling_with_red_ball.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Unknown (publicdomainarchive.com)",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "bowling ball",
+  "slug": "bowling-ball",
+  "style": "card",
+  "file": "bowling-ball.card.webp",
+  "aliases": [],
+  "created": "2026-12-15",
+  "size": [
+    512,
+    384
+  ]
+}

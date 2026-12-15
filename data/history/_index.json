@@ -2218,6 +2218,36 @@
       "playlist_pending": true,
       "preview": "data/previews/20261215-141320-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-15T16:19:54+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Mysterious Planet Hiding Beyond Neptune That Scientists Are Tracking",
+      "title": "The Mysterious Planet Hiding Beyond Neptune That Scientists Are Tracking",
+      "subject": "Undiscovered Planets",
+      "category": "space and astronomy facts",
+      "youtube_id": "J2p3AJEeWi4",
+      "facebook_id": "1697707455320289",
+      "publish_at": "2026-12-15T20:35:00+05:30",
+      "ab_titles": [
+        "Why Scientists Think a Huge Planet Is Hiding Beyond Neptune"
+      ],
+      "duration": 86.4,
+      "trend": {
+        "title": "A planet up to twice Earth’s mass may be hiding beyond Neptune - Science Daily",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA1em1VU2ljZ0dhYmMyZzZhS3JLcTZ5dXR6elhqNDdJc1J6VTFwRXhVV3NpaXZzT3NJdWdKeU5fVXh4QjQtblpaYTFKMEhVeFRoX1pDWGEzclNhbVRCaXNiMXV2WU16YkRlRkJCbWJJUQ?oc=5"
+      },
+      "item_id": "20261215-160711-short",
+      "story": "how_it_works",
+      "kind": "news",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261215-160711-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

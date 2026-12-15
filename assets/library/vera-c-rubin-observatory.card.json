@@ -1,0 +1,22 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Vera C. Rubin Observatory, iotw2229a - Night Light",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=126700308",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Rubin Observatory/NOIRLab/NSF/AURA/B. Quint",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "Vera C. Rubin Observatory",
+  "slug": "vera-c-rubin-observatory",
+  "style": "card",
+  "file": "vera-c-rubin-observatory.card.webp",
+  "aliases": [
+    "vera c. rubin observatory telescope"
+  ],
+  "created": "2026-12-15",
+  "size": [
+    512,
+    384
+  ]
+}

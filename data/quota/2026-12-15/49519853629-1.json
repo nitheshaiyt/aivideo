@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-15",
+  "run": "49519853629-1",
+  "used": 154,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-15T10:49:37+00:00",
+      "note": "The Mysterious Planet Hiding Beyond Neptune That Scientists "
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-15T10:49:39+00:00",
+      "note": "J2p3AJEeWi4"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-15T10:49:55+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-15T10:49:56+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-15T10:49:56+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-15T10:49:57+00:00",
+      "note": "mqzdVDC9Pwg"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-15T10:49:58+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-15T10:49:58+00:00",
+      "note": "VeCi2b8AvHg"
+    }
+  ],
+  "uploads": 1
+}

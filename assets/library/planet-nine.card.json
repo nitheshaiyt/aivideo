@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Planet nine artistic plain.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Planet_nine_artistic_plain.png",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "nagualdesign; Tom Ruen, background taken from File:ESO - Milky Way.jpg",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "Planet Nine",
+  "slug": "planet-nine",
+  "style": "card",
+  "file": "planet-nine.card.webp",
+  "aliases": [],
+  "created": "2026-12-15",
+  "size": [
+    512,
+    384
+  ]
+}

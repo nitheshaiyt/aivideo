@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 7,
+  "category_index": 8,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -2987,6 +2987,52 @@
       "preview": "data/previews/20261215-141320-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-15T14:24:48+05:30"
+    },
+    {
+      "topic": "The Mysterious Planet Hiding Beyond Neptune That Scientists Are Tracking",
+      "title": "The Mysterious Planet Hiding Beyond Neptune That Scientists Are Tracking",
+      "category": "space and astronomy facts",
+      "hook": "A HIDDEN PLANET BEYOND NEPTUNE",
+      "subject": "Undiscovered Planets",
+      "score": 7.05,
+      "trend": {
+        "title": "A planet up to twice Earth’s mass may be hiding beyond Neptune - Science Daily",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA1em1VU2ljZ0dhYmMyZzZhS3JLcTZ5dXR6elhqNDdJc1J6VTFwRXhVV3NpaXZzT3NJdWdKeU5fVXh4QjQtblpaYTFKMEhVeFRoX1pDWGEzclNhbVRCaXNiMXV2WU16YkRlRkJCbWJJUQ?oc=5"
+      },
+      "format": "standard",
+      "story": "how_it_works",
+      "kind": "news",
+      "mode": "short",
+      "duration": 86.4,
+      "keywords": [
+        "planet beyond neptune",
+        "planet x",
+        "ninth planet",
+        "solar system facts",
+        "outer solar system",
+        "space mysteries",
+        "astronomy facts",
+        "percival lowell",
+        "science facts",
+        "neptune"
+      ],
+      "publish_at": "2026-12-15T20:35:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "J2p3AJEeWi4",
+      "facebook_id": "1697707455320289",
+      "ab_titles": [
+        "Why Scientists Think a Huge Planet Is Hiding Beyond Neptune"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261215-160711-short",
+      "preview": "data/previews/20261215-160711-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-15T16:19:54+05:30"
     }
   ]
 }
