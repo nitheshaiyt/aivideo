@@ -610,12 +610,14 @@
     "winner": "A"
   },
   "VeCi2b8AvHg": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "The Night Earth Nearly Lost Its Shadows #Shorts",
     "title_b": "How a Massive Solar Storm Lit Up Midnight in 1859",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-15T10:49:55.734169+00:00"
+    "swapped_at": "2026-12-15T10:49:55.734169+00:00",
+    "rate_b": 0.0,
+    "winner": "B"
   },
   "UZpeXDeqaFA": {
     "phase": "B",
@@ -626,9 +628,12 @@
     "swapped_at": "2026-12-15T15:53:15.833553+00:00"
   },
   "YWrURW_OfgU": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Could a Solar Superstorm Permanently Wipe Out the Global Internet? #Shorts",
-    "title_b": "Will a Solar Superstorm Destroy the Internet?"
+    "title_b": "Will a Solar Superstorm Destroy the Internet?",
+    "views_a": 2,
+    "rate_a": 0.3333333333333333,
+    "swapped_at": "2026-12-15T18:29:47.211318+00:00"
   },
   "J2p3AJEeWi4": {
     "phase": "A",

@@ -1,46 +1,21 @@
 {
-  "at": "2026-12-15T21:23+05:30",
+  "at": "2026-12-15T23:59+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "YWrURW_OfgU",
-      "playlists": [
-        "'what if' scenarios",
-        "Shorts"
-      ]
-    },
-    {
-      "id": "J2p3AJEeWi4",
-      "playlists": [
-        "Shorts",
-        "space and astronomy facts"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "YWrURW_OfgU"
-    },
-    {
-      "id": "J2p3AJEeWi4"
-    }
-  ],
-  "comments": [
-    {
-      "id": "J2p3AJEeWi4",
-      "comment_id": "UgxkdXmb4Uz6J5qHOi54AaABAg"
-    },
-    {
-      "id": "YWrURW_OfgU",
-      "comment_id": "UgxCkmHgSiMKBXGrRkF4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
   "ab_titles": [
     {
-      "id": "UZpeXDeqaFA",
+      "id": "VeCi2b8AvHg",
+      "winner": "B",
+      "rate_a": 0.0,
+      "rate_b": 0.0
+    },
+    {
+      "id": "YWrURW_OfgU",
       "swap": "A->B",
-      "rate_a": 0.0
+      "rate_a": 0.3
     }
   ],
   "followups": [],
