@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T07:54+05:30",
+  "at": "2026-12-15T07:44+05:30",
   "videos": [
     {
       "id": null,
@@ -62,7 +62,7 @@
       "topic": "The deep-sea creature that essentially has a transparent head with barrels for eyes",
       "published": "2026-11-30T16:11:00+05:30",
       "privacy": "public",
-      "views": 907,
+      "views": 908,
       "likes": 14,
       "comments": 1
     },
@@ -959,7 +959,7 @@
       "topic": "5 Bizarre Animal Defenses That Sound Like Sci-Fi",
       "published": "2026-12-12T11:15:00+05:30",
       "privacy": "public",
-      "views": 7,
+      "views": 10,
       "likes": 0,
       "comments": 1
     },
@@ -972,7 +972,7 @@
       "topic": "The 8-Year Journey to Mercury: Why Reaching the Nearest Planet to the Sun is So Difficult",
       "published": "2026-12-12T14:05:00+05:30",
       "privacy": "public",
-      "views": 10,
+      "views": 11,
       "likes": 0,
       "comments": 1
     },
@@ -998,7 +998,7 @@
       "topic": "3 Body Parts Humans Have Technically Outgrown But Still Carry",
       "published": "2026-12-12T19:45:00+05:30",
       "privacy": "public",
-      "views": 814,
+      "views": 994,
       "likes": 2,
       "comments": 1
     },
@@ -1011,33 +1011,33 @@
       "topic": "The bizarre mechanism of pistol shrimp shooting plasma bubbles hotter than the surface of the Sun",
       "published": "2026-12-13T10:23:00+05:30",
       "privacy": "public",
-      "views": 7,
+      "views": 8,
       "likes": 0,
       "comments": 1
     },
     {
       "id": "D8PEt22Fgfs",
-      "title": "How the Universe Could End Us Without Warning #Shorts",
+      "title": "3 Cosmic Threats That Could Erase Earth in an Instant #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "top_list",
       "topic": "3 Terrifying Cosmic Events That Could Destroy Earth Without Warning",
       "published": "2026-12-13T13:10:00+05:30",
       "privacy": "public",
-      "views": 2,
+      "views": 4,
       "likes": 0,
       "comments": 1
     },
     {
       "id": "mz-IcooJ5tg",
-      "title": "The Prehistoric Era of Fast Land Crocs #Shorts",
+      "title": "When Ancient Crocodiles Ran Like Dogs #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "versus",
       "topic": "The Prehistoric Era When Ancient Crocodiles Ran Fast on Land",
       "published": "2026-12-13T17:00:00+05:30",
       "privacy": "public",
-      "views": 19,
+      "views": 21,
       "likes": 0,
       "comments": 1
     },
@@ -1050,17 +1050,69 @@
       "topic": "Cleopatra Was Not Egyptian and Did Not Live in Desert Mud Bricks",
       "published": "2026-12-13T18:25:00+05:30",
       "privacy": "public",
-      "views": 5,
+      "views": 6,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "x0xCNrGdfpA",
+      "title": "When the Clouds Drop Fish, Frogs, Spiders & Red Rain #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "4 Strange Weather Events That Rain Down Bizarre Objects From the Sky",
+      "published": "2026-12-14T10:05:00+05:30",
+      "privacy": "public",
+      "views": 123,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "Wgiz13u6qK0",
+      "title": "The Massive Ocean Trapped 400 Miles Underground #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "Deep inside the Earth's mantle lies an ancient ocean of water holding three times more liquid than all surface oceans combined",
+      "published": "2026-12-14T12:50:00+05:30",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "Mx5HCz-2cbQ",
+      "title": "Why One Historic City Is Sinking 100 Times Faster #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Venice vs. Mexico City: Which Historic Metropolis Sinks Into the Mud Faster?",
+      "published": "2026-12-14T16:58:00+05:30",
+      "privacy": "public",
+      "views": 1,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "mqzdVDC9Pwg",
+      "title": "4 Times Earth Almost Ended in Cosmic Disasters #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "4 Cosmic Disasters That Almost Destroyed Earth Entirely",
+      "published": "2026-12-14T19:00:00+05:30",
+      "privacy": "public",
+      "views": 6,
       "likes": 0,
       "comments": 1
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 81,
-      "views": 8847,
+      "videos": 85,
+      "views": 9168,
       "likes": 201,
-      "comments": 71
+      "comments": 75
     }
   },
   "top": [
@@ -1091,6 +1143,19 @@
       "comments": 1
     },
     {
+      "id": "ASeTHfzxCqY",
+      "title": "3 Human Body Parts We’re Still Carrying (But Don’t Need) #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "3 Body Parts Humans Have Technically Outgrown But Still Carry",
+      "published": "2026-12-12T19:45:00+05:30",
+      "privacy": "public",
+      "views": 994,
+      "likes": 2,
+      "comments": 1
+    },
+    {
       "id": "fyNXLGDxA88",
       "title": "Why South America Is Not Where You Think #Shorts",
       "niche": "Interesting Facts Mix",
@@ -1112,7 +1177,7 @@
       "topic": "The deep-sea creature that essentially has a transparent head with barrels for eyes",
       "published": "2026-11-30T16:11:00+05:30",
       "privacy": "public",
-      "views": 907,
+      "views": 908,
       "likes": 14,
       "comments": 1
     },
@@ -1128,19 +1193,6 @@
       "views": 826,
       "likes": 19,
       "comments": 2
-    },
-    {
-      "id": "ASeTHfzxCqY",
-      "title": "3 Human Body Parts We’re Still Carrying (But Don’t Need) #Shorts",
-      "niche": "Interesting Facts Mix",
-      "mode": "short",
-      "format": "top_list",
-      "topic": "3 Body Parts Humans Have Technically Outgrown But Still Carry",
-      "published": "2026-12-12T19:45:00+05:30",
-      "privacy": "public",
-      "views": 814,
-      "likes": 2,
-      "comments": 1
     },
     {
       "id": "84BOrgG1MaM",
@@ -1261,31 +1313,31 @@
     }
   ],
   "totals": {
-    "views": 8847,
+    "views": 9168,
     "likes": 201,
-    "comments": 71
+    "comments": 75
   },
-  "count": 81,
+  "count": 85,
   "by_format": {
     "what_if": {
-      "videos": 10,
-      "views": 3255
+      "videos": 11,
+      "views": 3256
     },
     "top_list": {
-      "videos": 15,
-      "views": 1620
+      "videos": 17,
+      "views": 1934
     },
     "standard": {
       "videos": 35,
-      "views": 3510
+      "views": 3512
     },
     "myth_fact": {
       "videos": 14,
-      "views": 250
+      "views": 251
     },
     "versus": {
-      "videos": 7,
-      "views": 212
+      "videos": 8,
+      "views": 215
     }
   }
 }
