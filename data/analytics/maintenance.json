@@ -1,38 +1,18 @@
 {
-  "at": "2026-12-16T13:19+05:30",
+  "at": "2026-12-16T15:31+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "Pwy52AIxF_c",
-      "playlists": [
-        "Shorts",
-        "science facts that sound fake"
-      ]
-    },
-    {
-      "id": "JFgX7w4ZH4A",
-      "playlists": [
-        "Shorts",
-        "unsolved history mysteries"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "Pwy52AIxF_c"
-    },
-    {
-      "id": "JFgX7w4ZH4A"
-    }
-  ],
-  "comments": [
-    {
-      "id": "JFgX7w4ZH4A",
-      "comment_id": "Ugxa755qN2Bi5YjhVmd4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
-  "ab_titles": [],
+  "ab_titles": [
+    {
+      "id": "J2p3AJEeWi4",
+      "winner": "B",
+      "rate_a": 0.0,
+      "rate_b": 0.0
+    }
+  ],
   "followups": [],
   "clips": [],
   "series": []

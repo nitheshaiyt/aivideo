@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "View from Forest Canyon Overlook, Rocky Mountains National Park 20110824 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:View_from_Forest_Canyon_Overlook,_Rocky_Mountains_National_Park_20110824_1.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "DXR",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Colorado Rocky Mountains",
+  "slug": "colorado-rocky-mountains",
+  "style": "photo",
+  "file": "colorado-rocky-mountains.photo.webp",
+  "aliases": [],
+  "created": "2026-12-16",
+  "size": [
+    512,
+    108
+  ]
+}

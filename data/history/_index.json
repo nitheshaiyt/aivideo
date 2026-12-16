@@ -2342,6 +2342,36 @@
       "playlist_pending": true,
       "preview": "data/previews/20261216-130825-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-16T15:31:50+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "The Surprise New Mammal Discovered in North America",
+      "title": "The Surprise New Mammal Discovered in North America",
+      "subject": "Mammal discovery",
+      "category": "amazing animal facts",
+      "youtube_id": "aac62Sv58uQ",
+      "facebook_id": "2634399360320612",
+      "publish_at": "2026-12-16T19:05:00+05:30",
+      "ab_titles": [
+        "How Scientists Found US's First New Mammal in 80 Years"
+      ],
+      "duration": 74.6,
+      "trend": {
+        "title": "First new land mammal from the US in eight decades discovered in Colorado's mountains - Phys.org",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1JYkdrYURiOEI4dXhlT0ZGR3ExUTlraVFpLTN0LUFPbWxTOU9BemkxaFo0cUQyRjVNOGdnRnBsUnNiS3czQnRSZ1A1ckJ6RVNjYlZNOTJtaXNIZ0ZvaEk2ZU5ZQlhSdnRBaDVQa3ZEa3RBWWV5Sm93?oc=5"
+      },
+      "item_id": "20261216-151733-short",
+      "story": "five_things",
+      "kind": "news",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261216-151733-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

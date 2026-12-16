@@ -1,0 +1,36 @@
+{
+  "day": "2026-12-16",
+  "run": "49766780772-1",
+  "used": 52,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-16T10:01:28+00:00",
+      "note": "The Surprise New Mammal Discovered in North America #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-16T10:01:32+00:00",
+      "note": "aac62Sv58uQ"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-16T10:01:52+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-16T10:01:53+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

@@ -93,21 +93,10 @@
   "a33b8fea6dcf",
   "81faddf54586",
   "6645df76c09a",
-  "ec15e76d1a5e"
+  "ec15e76d1a5e",
+  "6507e6967c2b"
  ],
  "recent": [
-  {
-   "fp": "18be3fd3943a",
-   "look": {
-    "skin": "#B57850",
-    "hair": "#5C3A6E",
-    "hair_style": "bob",
-    "shirt": "#3D5AFE",
-    "pants": "#5D4037",
-    "accessory": "mustache"
-   },
-   "seed": "The strange psychological condition where patients lose the "
-  },
   {
    "fp": "83fff019065e",
    "look": {
@@ -815,6 +804,18 @@
     "accessory": "collar"
    },
    "seed": "The parasitic wasp that forces host spiders to build protect"
+  },
+  {
+   "fp": "6507e6967c2b",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#1E1B1A",
+    "hair_style": "bun",
+    "shirt": "#8D6E63",
+    "pants": "#4E342E",
+    "accessory": "backpack"
+   },
+   "seed": "The Surprise New Mammal Discovered in North America|2026-12-"
   }
  ],
  "videos": []

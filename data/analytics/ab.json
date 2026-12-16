@@ -640,12 +640,14 @@
     "winner": "A"
   },
   "J2p3AJEeWi4": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "The Mysterious Planet Hiding Beyond Neptune That Scientists Are Tracking #Shorts",
     "title_b": "Why Scientists Think a Huge Planet Is Hiding Beyond Neptune",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-16T02:26:47.570125+00:00"
+    "swapped_at": "2026-12-16T02:26:47.570125+00:00",
+    "rate_b": 0.0,
+    "winner": "B"
   },
   "Pwy52AIxF_c": {
     "phase": "A",

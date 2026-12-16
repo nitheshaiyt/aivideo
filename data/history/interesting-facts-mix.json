@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 11,
+  "category_index": 0,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -3158,6 +3158,50 @@
       "preview": "data/previews/20261216-130825-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-16T13:19:15+05:30"
+    },
+    {
+      "topic": "The Surprise New Mammal Discovered in North America",
+      "title": "The Surprise New Mammal Discovered in North America",
+      "category": "amazing animal facts",
+      "hook": "FIRST NEW US MAMMAL IN 80",
+      "subject": "Mammal discovery",
+      "score": 7.4,
+      "trend": {
+        "title": "First new land mammal from the US in eight decades discovered in Colorado's mountains - Phys.org",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1JYkdrYURiOEI4dXhlT0ZGR3ExUTlraVFpLTN0LUFPbWxTOU9BemkxaFo0cUQyRjVNOGdnRnBsUnNiS3czQnRSZ1A1ckJ6RVNjYlZNOTJtaXNIZ0ZvaEk2ZU5ZQlhSdnRBaDVQa3ZEa3RBWWV5Sm93?oc=5"
+      },
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "news",
+      "mode": "short",
+      "duration": 74.6,
+      "keywords": [
+        "The Surprise New Mammal Discovered in North America",
+        "new mammal species colorado",
+        "first new US land mammal",
+        "university of colorado discovery",
+        "mammal facts",
+        "amazing animal facts",
+        "science news",
+        "colorado wildlife"
+      ],
+      "publish_at": "2026-12-16T19:05:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "aac62Sv58uQ",
+      "facebook_id": "2634399360320612",
+      "ab_titles": [
+        "How Scientists Found US's First New Mammal in 80 Years"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261216-151733-short",
+      "preview": "data/previews/20261216-151733-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-16T15:31:50+05:30"
     }
   ]
 }
