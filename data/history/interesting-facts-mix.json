@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 9,
+  "category_index": 10,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -3079,6 +3079,45 @@
       "preview": "data/previews/20261216-074929-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-16T07:56:46+05:30"
+    },
+    {
+      "topic": "Chameleons Do Not Change Color to Blend into Their Surroundings",
+      "title": "Why Chameleons Actually Change Color",
+      "category": "unsolved history mysteries",
+      "hook": "CHAMELEONS CANNOT COPY SURROUNDINGS",
+      "subject": "Chameleon Color",
+      "score": 8.25,
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 100.1,
+      "keywords": [
+        "chameleon color change",
+        "how chameleons change color",
+        "chameleon camouflage myth",
+        "panther chameleon",
+        "reptile facts",
+        "animal science",
+        "nature myths",
+        "nanocrystals chameleon",
+        "why do chameleons change color"
+      ],
+      "publish_at": "2026-12-16T12:45:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "JFgX7w4ZH4A",
+      "facebook_id": "1193129403277789",
+      "ab_titles": [
+        "The Camouflage Myth About Chameleons"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261216-100505-short",
+      "preview": "data/previews/20261216-100505-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-16T10:13:22+05:30"
     }
   ]
 }

@@ -2286,6 +2286,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261216-074929-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-16T10:13:22+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "Chameleons Do Not Change Color to Blend into Their Surroundings",
+      "title": "Why Chameleons Actually Change Color",
+      "subject": "Chameleon Color",
+      "category": "unsolved history mysteries",
+      "youtube_id": "JFgX7w4ZH4A",
+      "facebook_id": "1193129403277789",
+      "publish_at": "2026-12-16T12:45:00+05:30",
+      "ab_titles": [
+        "The Camouflage Myth About Chameleons"
+      ],
+      "duration": 100.1,
+      "item_id": "20261216-100505-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261216-100505-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

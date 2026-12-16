@@ -1,0 +1,43 @@
+{
+  "day": "2026-12-15",
+  "run": "49718825302-1",
+  "used": 102,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-16T04:43:10+00:00",
+      "note": "Why Chameleons Actually Change Color #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-16T04:43:13+00:00",
+      "note": "JFgX7w4ZH4A"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-16T04:43:24+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-16T04:43:24+00:00",
+      "note": "Pwy52AIxF_c"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-16T04:43:25+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}
