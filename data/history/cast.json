@@ -90,21 +90,10 @@
   "eee880b5b514",
   "2fd1156f9816",
   "41a040168877",
-  "a33b8fea6dcf"
+  "a33b8fea6dcf",
+  "81faddf54586"
  ],
  "recent": [
-  {
-   "fp": "6be4896d5150",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#5C3A6E",
-    "hair_style": "curly",
-    "shirt": "#7C4DFF",
-    "pants": "#2E3A59",
-    "accessory": "collar"
-   },
-   "seed": "Hunting Wives Season 2|2026-12-05T17:31:33.227932+05:30"
-  },
   {
    "fp": "b834c24724fc",
    "look": {
@@ -812,6 +801,18 @@
     "accessory": "plain"
    },
    "seed": "The Mysterious Planet Hiding Beyond Neptune That Scientists "
+  },
+  {
+   "fp": "81faddf54586",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#A23E2B",
+    "hair_style": "bun",
+    "shirt": "#26C6DA",
+    "pants": "#311B92",
+    "accessory": "plain"
+   },
+   "seed": "The Mysterious Structure Found at the Edge of Our Solar Syst"
   }
  ],
  "videos": []

@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-15",
+  "run": "49700099628-1",
+  "used": 154,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-16T02:26:26+00:00",
+      "note": "Mysterious Filament at the Edge of Our Solar System Revealed"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-16T02:26:29+00:00",
+      "note": "Pwy52AIxF_c"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-16T02:26:47+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-16T02:26:47+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-16T02:26:48+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-16T02:26:48+00:00",
+      "note": "YWrURW_OfgU"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-16T02:26:49+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-16T02:26:50+00:00",
+      "note": "J2p3AJEeWi4"
+    }
+  ],
+  "uploads": 1
+}

@@ -2256,6 +2256,36 @@
         "Shorts",
         "space and astronomy facts"
       ]
+    },
+    {
+      "date": "2026-12-16T07:56:46+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Mysterious Structure Found at the Edge of Our Solar System",
+      "title": "Mysterious Filament at the Edge of Our Solar System Revealed",
+      "subject": "Heliosphere Edge",
+      "category": "science facts that sound fake",
+      "youtube_id": "Pwy52AIxF_c",
+      "facebook_id": "1410959877583626",
+      "publish_at": "2026-12-16T10:05:00+05:30",
+      "ab_titles": [
+        "The Real Story Behind the Solar System’s Hidden Boundary Structure"
+      ],
+      "duration": 91.2,
+      "trend": {
+        "title": "NASA Probe Detects Giant Wispy Structure at the Edge of the Solar System - Gizmodo",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWUs3N0RyQUlmQU5qdW8xN2YwSHNaNmhmSDBzMUZaMlV6YWF5SnpCX2Z3UHNtQjNzV0I5R210N1lKRVNpRFFCNVU5aWR4cmc2Mk5CU0JaUkN6eUZHQ1E5NzAzV0dHMDdJNEhFbGNvbHhZOUtpbXVSLVo2ZmdqR0otQzczSVBJcFM5LXpLNE9wTjNab2NnY08wX0hXZjJhRkZVZ0FNN2xB?oc=5"
+      },
+      "item_id": "20261216-074929-short",
+      "story": "real_story",
+      "kind": "media",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261216-074929-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

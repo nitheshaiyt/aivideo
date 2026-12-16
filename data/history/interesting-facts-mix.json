@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 8,
+  "category_index": 9,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -3033,6 +3033,52 @@
       "preview": "data/previews/20261215-160711-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-15T16:19:54+05:30"
+    },
+    {
+      "topic": "The Mysterious Structure Found at the Edge of Our Solar System",
+      "title": "Mysterious Filament at the Edge of Our Solar System Revealed",
+      "category": "science facts that sound fake",
+      "hook": "UNKNOWN FILAMENT FOUND",
+      "subject": "Heliosphere Edge",
+      "score": 6.55,
+      "trend": {
+        "title": "NASA Probe Detects Giant Wispy Structure at the Edge of the Solar System - Gizmodo",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWUs3N0RyQUlmQU5qdW8xN2YwSHNaNmhmSDBzMUZaMlV6YWF5SnpCX2Z3UHNtQjNzV0I5R210N1lKRVNpRFFCNVU5aWR4cmc2Mk5CU0JaUkN6eUZHQ1E5NzAzV0dHMDdJNEhFbGNvbHhZOUtpbXVSLVo2ZmdqR0otQzczSVBJcFM5LXpLNE9wTjNab2NnY08wX0hXZjJhRkZVZ0FNN2xB?oc=5"
+      },
+      "format": "standard",
+      "story": "real_story",
+      "kind": "media",
+      "mode": "short",
+      "duration": 91.2,
+      "keywords": [
+        "heliosphere",
+        "IMAP",
+        "filament",
+        "solar wind",
+        "heliopause",
+        "NASA",
+        "space weather",
+        "Voyager",
+        "cosmic rays",
+        "interstellar medium"
+      ],
+      "publish_at": "2026-12-16T10:05:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "Pwy52AIxF_c",
+      "facebook_id": "1410959877583626",
+      "ab_titles": [
+        "The Real Story Behind the Solar System’s Hidden Boundary Structure"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261216-074929-short",
+      "preview": "data/previews/20261216-074929-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-16T07:56:46+05:30"
     }
   ]
 }

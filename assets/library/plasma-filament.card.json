@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Plasma-filaments",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=1821346",
+  "license": "CC BY 2.5",
+  "license_url": "https://creativecommons.org/licenses/by/2.5/",
+  "author": "The original uploader was Iantresman at English Wikipedia.",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "plasma filament",
+  "slug": "plasma-filament",
+  "style": "card",
+  "file": "plasma-filament.card.webp",
+  "aliases": [],
+  "created": "2026-12-16",
+  "size": [
+    512,
+    384
+  ]
+}
