@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 10,
+  "category_index": 11,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -3118,6 +3118,46 @@
       "preview": "data/previews/20261216-100505-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-16T10:13:22+05:30"
+    },
+    {
+      "topic": "The parasitic wasp that forces host spiders to build protective cocoons before consuming them",
+      "title": "The Wasp That Makes Spiders Build Its Own Coffin",
+      "category": "science facts that sound fake",
+      "hook": "SPIDERS BUILD COCOONS?",
+      "subject": "parasitic wasp",
+      "score": 8.8,
+      "format": "standard",
+      "story": "most_extraordinary",
+      "kind": "general",
+      "mode": "short",
+      "duration": 80.5,
+      "keywords": [
+        "parasitic wasp",
+        "spider behavior",
+        "mind control insects",
+        "emerald jewel wasp",
+        "cocoon building",
+        "nature facts",
+        "biology",
+        "arachnid",
+        "insect venom",
+        "neural manipulation"
+      ],
+      "publish_at": "2026-12-16T16:25:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "_gCAoJgclKY",
+      "facebook_id": "1202595385628044",
+      "ab_titles": [
+        "How a Parasitic Wasp Turns Spiders Into Living Builders"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261216-130825-short",
+      "preview": "data/previews/20261216-130825-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-16T13:19:15+05:30"
     }
   ]
 }

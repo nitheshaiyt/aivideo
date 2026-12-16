@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Common wasp larva.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Common_wasp_larva.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Richerman",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "wasp larva",
+  "slug": "wasp-larva",
+  "style": "card",
+  "file": "wasp-larva.card.webp",
+  "aliases": [],
+  "created": "2026-12-16",
+  "size": [
+    512,
+    384
+  ]
+}

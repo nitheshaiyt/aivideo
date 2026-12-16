@@ -92,21 +92,10 @@
   "41a040168877",
   "a33b8fea6dcf",
   "81faddf54586",
-  "6645df76c09a"
+  "6645df76c09a",
+  "ec15e76d1a5e"
  ],
  "recent": [
-  {
-   "fp": "1c0b4b51a8d5",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#D9A441",
-    "hair_style": "spiky",
-    "shirt": "#43A047",
-    "pants": "#311B92",
-    "accessory": "glasses"
-   },
-   "seed": "The Incredible Fungi That Eat Radiation for Energy|2026-12-0"
-  },
   {
    "fp": "18be3fd3943a",
    "look": {
@@ -814,6 +803,18 @@
     "accessory": "collar"
    },
    "seed": "Chameleons Do Not Change Color to Blend into Their Surroundi"
+  },
+  {
+   "fp": "ec15e76d1a5e",
+   "look": {
+    "skin": "#B57850",
+    "hair": "#BDBDBD",
+    "hair_style": "bob",
+    "shirt": "#E53935",
+    "pants": "#283149",
+    "accessory": "collar"
+   },
+   "seed": "The parasitic wasp that forces host spiders to build protect"
   }
  ],
  "videos": []

@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Dark Cool Optical Microscope.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Dark_Cool_Optical_Microscope.png",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Rouibi Dhia Eddine Nadjm",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "microscope",
+  "slug": "microscope",
+  "style": "card",
+  "file": "microscope.card.webp",
+  "aliases": [],
+  "created": "2026-12-16",
+  "size": [
+    512,
+    384
+  ]
+}
