@@ -74,7 +74,7 @@ $("#logout").addEventListener("click", async () => {
   showLogin();
 });
 
-function loadAll() { loadStats(); loadNiche(); loadGlobal(); loadApprovals(); loadControl(); loadCalendar(); loadRuns(); loadTimeline(); loadTrending(); loadBestTimeInfo(); }
+function loadAll() { loadStats(); loadNiche(); loadGlobal(); loadApprovals(); loadControl(); loadCalendar(); loadRuns(); loadTimeline(); loadTrending(); loadBestTimeInfo(); loadAnim(); }
 
 // ---------------- overview
 async function loadStats() {
@@ -134,6 +134,7 @@ $("#manualForm").addEventListener("submit", async (e) => {
     script: $("#mScript") ? $("#mScript").value : "", language: curLang(),
     voice: $("#mVoice") ? $("#mVoice").value : "male", captions: $("#mCaptions") ? $("#mCaptions").value : "ml",
     character_sheet: $("#mChar") ? $("#mChar").value : "", style_sheet: $("#mStylePreset") ? $("#mStylePreset").value : "",
+    lipsync: $("#mLip") ? $("#mLip").value : "", scene_art: $("#mArt") && $("#mArt").checked ? true : "",   // fix-12
   };
   try {
     const r = await api("generate", { method: "POST", body: JSON.stringify(body) });
@@ -605,7 +606,9 @@ if ($("#bestTimeToggle")) $("#bestTimeToggle").addEventListener("click", async (
     const post = (e.submitter && e.submitter.value) || "verify";
     const body = { language: lang(), format: (f.querySelector("input[name=sformat]:checked") || {}).value || "short",
       idea: document.getElementById("stIdea").value.trim(), script: document.getElementById("stScript").value,
-      voice: document.getElementById("stVoice").value, post };
+      voice: document.getElementById("stVoice").value, post,
+      lipsync: (document.getElementById("stLip") || {}).value || "",                          // fix-12
+      scene_art: (document.getElementById("stArt") || {}).checked ? true : "" };
     if (!body.idea && !body.script.trim()) { msg(el, "Type a story idea or a dialogue script first.", false); return; }
     if (post === "direct" && !confirm("Render and post this story directly (no review)?")) return;
     try {
@@ -614,5 +617,35 @@ if ($("#bestTimeToggle")) $("#bestTimeToggle").addEventListener("click", async (
       el.innerHTML = `📖 Story started (${esc(body.language === "ml" ? "Malayalam" : "English")}). <a href="${esc(r.runs_url)}" target="_blank" rel="noopener">See the run</a>`;
       el.className = "msg ok";
     } catch (err) { msg(el, err.message, false); }
+  });
+})();
+
+
+// ---------------- fix-12: animation quality defaults (config/animation.json)
+let ANIM = null;
+async function loadAnim() {
+  const f = document.getElementById("animForm");
+  if (!f) return;
+  try {
+    ANIM = (await api("config?file=animation")).data;
+    for (const k of ["lipsync", "camera", "transitions", "word_captions"]) if (f.elements[k]) f.elements[k].value = ANIM[k];
+    for (const k of ["blinks", "gestures", "living_world", "parallax_foreground"]) if (f.elements[k]) f.elements[k].checked = !!ANIM[k];
+    f.elements.scene_art.checked = !!(ANIM.scene_art && ANIM.scene_art.enabled);
+  } catch (err) { msg(document.getElementById("animMsg"), err.message, false); }
+}
+(function () {
+  const f = document.getElementById("animForm");
+  if (!f) return;
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const d = Object.assign({}, ANIM || {});
+    for (const k of ["lipsync", "camera", "transitions", "word_captions"]) d[k] = f.elements[k].value;
+    for (const k of ["blinks", "gestures", "living_world", "parallax_foreground"]) d[k] = f.elements[k].checked;
+    d.scene_art = Object.assign({}, d.scene_art || {}, { enabled: f.elements.scene_art.checked });
+    try {
+      await api("config?file=animation", { method: "PUT", body: JSON.stringify({ data: d }) });
+      msg(document.getElementById("animMsg"), "Saved - used from the next video.");
+      loadAnim();
+    } catch (err) { msg(document.getElementById("animMsg"), err.message, false); }
   });
 })();

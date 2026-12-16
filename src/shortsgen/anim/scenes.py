@@ -56,6 +56,18 @@ class Scene:
         self.dim = float(wcfg.get("dim_data", 0.42)) if self.kind == "data" else (0.18 if self.kind == "title" else 0.0)
 
     kind = "data"
+    env: list | None = None          # fix-12: this scene's voice loudness envelope (lipsync.RATE per second)
+
+    def mouth_at(self, t) -> tuple[float, float]:
+        """fix-12: (open, round) for the speaking character - from the voice envelope (any language), else words."""
+        from .lipsync import mouth
+        from .quality import of
+        return mouth(self.env, self.words, t, of(self.th.d)["lipsync"])
+
+    def voice_at(self, t) -> float:
+        from .lipsync import level
+        from .host import speaking_level
+        return level(self.env, t) if self.env else 0.6 * speaking_level(self.words, t)
 
     def camera(self, t) -> dict:
         """Default camera for data scenes: theme preset (drift / push / pan) with gentle parallax."""
@@ -63,10 +75,24 @@ class Scene:
         cz = m.get("camera_zoom", 0.05)
         k = m.get("camera", "drift")
         u, W = self.u, self.c.W
+        from .quality import of as _quality
+        if _quality(self.th.d).get("camera") == "cinematic":
+            # fix-12: every scene gets a slow, eased camera move - push-in, lateral pan or gentle pull-back in turn
+            p = ease("easeInOutSine", prog(t, 0, self.dur))
+            d = 1 if self.i % 2 else -1
+            move = self.i % 3
+            if move == 0:
+                z, x = 1 + cz * (0.3 + 1.1 * p), d * (p - 0.5) * 0.012 * W
+            elif move == 1:
+                z, x = 1 + cz * 0.8, d * (p - 0.5) * 0.045 * W
+            else:
+                z, x = 1 + cz * (1.4 - 1.0 * p), -d * (p - 0.5) * 0.02 * W
+            return dict(zoom=z, x=x, y=math.sin(t * 0.4 + self.i) * 7 * u, sx=0.0, sy=0.0, rot=0.0,
+                        fx=self.c.W / 2, fy=self.c.H * 0.4)
         if k == "push":
             z, x = 1 + cz * ease("easeInOutSine", prog(t, 0, self.dur)), 0.0
-        elif k == "pan":
-            z, x = 1 + cz, (0.5 - prog(t, 0, self.dur)) * cz * W * (1 if self.i % 2 else -1)
+        elif k == "pan":                                  # fix-12: eased (was linear)
+            z, x = 1 + cz, (0.5 - ease("easeInOutSine", prog(t, 0, self.dur))) * cz * W * (1 if self.i % 2 else -1)
         else:
             z = 1 + cz * 0.5 * (0.5 + 0.5 * math.sin(t * 0.6 + self.i))
             x = math.sin(t * 0.5 + self.i) * 14 * u

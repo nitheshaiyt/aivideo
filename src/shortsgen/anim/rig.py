@@ -209,6 +209,21 @@ class Character:
         self.blush = cfg.get("blush", True)
         self.blink_ph = rng.uniform(0, 3)
         self.blink_per = rng.uniform(2.6, 4.2)
+        from .quality import of as _quality
+        q = _quality(theme.d)
+        self.gestures = bool(q.get("gestures", True))
+        self.voice = 0.0                      # fix-12: current loudness of this character's voice (0 = silent)
+        # fix-12: natural blinks - irregular gaps (2-6 s) and an occasional double blink, precomputed per character
+        # (stateless lookups -> identical in every parallel render segment)
+        self._blinks: list[float] = []
+        if q.get("blinks", True):
+            br = random.Random(seed * 131 + 17)
+            bt = br.uniform(0.4, 2.5)
+            while bt < 900:
+                self._blinks.append(bt)
+                if br.random() < 0.16:
+                    self._blinks.append(bt + 0.24)
+                bt += br.uniform(2.0, 6.0)
         self.hand_R = (0.0, 0.0)
         self.hand_L = (0.0, 0.0)
         self.head_top = (0.0, -1.0)
@@ -338,6 +353,19 @@ class Character:
         self.fillp(c, p, col, outline)
 
     # -- pose solver ---------------------------------------------------------
+    def blink_amount(self, t: float) -> float:
+        """1 = eyes open, 0 = closed. fix-12: irregular blink times; the old fixed period is the fallback."""
+        if self._blinks:
+            import bisect
+            i = bisect.bisect_right(self._blinks, t) - 1
+            if i >= 0:
+                d = t - self._blinks[i]
+                if d < 0.16:
+                    return 1.0 - math.sin(clamp(d / 0.16) * math.pi)
+            return 1.0
+        bt = (t + self.blink_ph) % self.blink_per
+        return 1.0 - (math.sin(clamp(bt / 0.16) * math.pi) if bt < 0.16 else 0.0)
+
     def solve(self, t: float, enter: float = 0.0) -> dict:
         """Joint targets (unit space, facing right) for time t (scene-local); `enter` = when the pose starts."""
         pose = self.pose
@@ -434,6 +462,19 @@ class Character:
                 J["L"] = (lx - 0.03 * k, ly - 0.07 * k)
                 if k > 0.25:
                     J["hand_L"] = "open"
+        v = self.voice if self.gestures else 0.0
+        if v > 0.05:
+            # fix-12: the voice drives small head bobs and a soft free-hand beat (louder = a touch more), always eased
+            J["head_tilt"] += 1.6 * v * math.sin(t * 4.3 + self.blink_ph)
+            J["head_nod"] = J.get("head_nod", 0.0) + 0.006 * v * (0.5 + 0.5 * math.sin(t * 6.1))
+            if self.talking_hand and self.pose in ("idle", "present", "hold", "think"):
+                lx, ly = J["L"]
+                J["L"] = (lx - 0.02 * v, ly - 0.05 * v * (0.6 + 0.4 * math.sin(t * 3.7)))
+                if v > 0.45:
+                    J["hand_L"] = "open"
+        elif self.gestures and not self.talking_hand:
+            # listeners: an occasional slow nod while someone else talks
+            J["head_tilt"] += 1.2 * max(0.0, math.sin(t * 0.9 + self.blink_ph * 3)) ** 8
         # slow look-around every few seconds (eyes lead, head follows a little)
         look = math.sin(t * 0.55 + self.blink_ph * 2)
         if abs(look) > 0.85 and J["gaze"] == (0.0, 0.0):
@@ -712,8 +753,7 @@ class Character:
         c.drawCircle(0, -0.02, r, skia.Paint(**AA, Color=skia.ColorWHITE))
         c.drawCircle(0, -0.02, r, ink)
         gx, gy = J["gaze"]
-        bt = (t + self.blink_ph) % self.blink_per
-        blink = bt < 0.12
+        blink = self.blink_amount(t) < 0.35
         for side in (-1, 1):
             ex, ey = side * 0.052, -0.05
             if blink:
@@ -802,8 +842,7 @@ class Character:
         gx, gy = J["gaze"]
         surprised = self.expr == "surprised" or self.pose == "gasp"
         er = 0.04 * (1.22 if surprised else 1.0)
-        bt = (t + self.blink_ph) % self.blink_per
-        blink = 1.0 - (math.sin(clamp(bt / 0.16) * math.pi) if bt < 0.16 else 0.0)
+        blink = self.blink_amount(t)
         if sp:
             self._animal_face(c, sp, skin, face)
         for side in (-1, 1):

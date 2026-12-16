@@ -8,6 +8,7 @@
 // workflow_dispatch inputs are size-limited (and max 10 inputs), so a script is committed to data/scripts/<id>.txt
 // first and only its path travels in the single JSON "options" input.
 const crypto = require("crypto");
+const { animOptions } = require("../lib/anim");
 const { json, guard, dispatch, clean, putFile, REPO } = require("../lib/github");
 const MAX_SCRIPT = 20000;
 
@@ -37,6 +38,8 @@ exports.handler = async (event) => {
       options.captions = b.captions === "en" ? "en" : "ml";
       options.voice = b.voice === "female" ? "female" : "male";
     }
+    const anim = animOptions(b);                         // fix-12: per-run animation toggles
+    if (anim) options.anim = anim;
     const PID = /^(ch|st)-[a-z0-9-]{1,60}$/;
     if (PID.test(String(b.character_sheet || "")) && b.character_sheet.startsWith("ch-")) options.character_sheet = b.character_sheet;
     if (PID.test(String(b.style_sheet || "")) && b.style_sheet.startsWith("st-")) options.style_sheet = b.style_sheet;

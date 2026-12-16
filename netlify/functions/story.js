@@ -4,6 +4,7 @@
 const crypto = require("crypto");
 const { json, guard, dispatch, putFile, REPO } = require("../lib/github");
 const { storyOptions } = require("../lib/story");
+const { animOptions } = require("../lib/anim");
 
 exports.handler = async (event) => {
   const denied = guard(event);
@@ -14,6 +15,8 @@ exports.handler = async (event) => {
     const mode = b.format === "long" ? "long" : "short";
     const r = storyOptions(b);
     if (r.error) return json(400, { error: r.error });
+    const anim = animOptions(b);                         // fix-12: per-run animation toggles
+    if (anim) r.options.anim = anim;
     if (r.script) {
       const ist = new Date(Date.now() + 5.5 * 3600e3).toISOString().replace(/[-:]/g, "").replace("T", "-").slice(0, 15);
       const path = `data/scripts/${ist}-story-${crypto.randomBytes(3).toString("hex")}.txt`;

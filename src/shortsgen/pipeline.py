@@ -583,6 +583,13 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
             sc["anim"] = spec
             sc["no_captions"] = spec.get("type") in FORMAT_SCENES or (bool(story) and bool(sc.get("speaker")))
         world = next((s.get("bg") for s in specs if s.get("bg")), "sky")
+        # fix-12: animation quality switches (settings < config/animation.json < this run's dashboard options)
+        from .anim.quality import resolve as resolve_quality
+        quality = resolve_quality(settings)
+        anim_theme.d["quality"] = quality
+        if quality["scene_art"]["enabled"]:            # AI scene art with motion (falls back to the drawn sets)
+            from .anim.sceneart import prepare as prepare_art
+            asset_report["scene_art"] = prepare_art(specs, plan_script["scenes"], script["topic"], mode, w, h, workdir, quality)
         save_json(workdir / "animation_plan.json", {"theme": theme_name, "world": world, "ambient": ambient,
                                                     "assets": asset_report, "scenes": specs, "ai_subjects": ai_subjects})
         prefetch(_collect_emojis(specs) + ambient)
@@ -676,6 +683,12 @@ def run(mode: str = "short", niche_override: str | None = None, topic: str | Non
         from .anim.renderer import collect_sfx, render_animation
         timeline = [{"spec": sc["anim"], "start": sc["start"], "end": sc["end"], "frames": sc["frames"],
                      "words": sc["words_rel"], "text": sc["text"]} for sc in scenes]
+        if (anim_theme.d.get("quality") or {}).get("lipsync", "audio") == "audio":   # fix-12: voice-driven mouths
+            from .anim.lipsync import envelope
+            t_env = time.time()
+            for item, sc in zip(timeline, scenes):
+                item["env"] = envelope(sc["audio"]) if sc.get("audio") else []
+            log.info("Lip-sync envelopes for %d scenes in %.1fs", len(timeline), time.time() - t_env)
         hero = _hero(scenes)
         badge = {"quiz": "QUIZ", "myth_fact": "MYTH OR FACT?", "top_list": "TOP 5" if mode == "short" else None}.get(fmt)
         if part:

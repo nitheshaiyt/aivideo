@@ -1,0 +1,14 @@
+const assert = require("assert");
+const A = require("../../netlify/lib/anim");
+assert.strictEqual(A.animOptions({}), null);
+assert.deepStrictEqual(A.animOptions({ scene_art: true, lipsync: "words" }), { scene_art: true, lipsync: "words" });
+assert.deepStrictEqual(A.animOptions({ scene_art: "false", lipsync: "bogus" }), { scene_art: false });
+const c = A.cleanConfig({ lipsync: "off", camera: "zoomy", living_world: "false", scene_art: { enabled: "on", max_short: 99 }, evil: 1 });
+assert.strictEqual(c.lipsync, "off");
+assert.strictEqual(c.camera, "cinematic");
+assert.strictEqual(c.living_world, false);
+assert.strictEqual(c.scene_art.enabled, true);
+assert.strictEqual(c.scene_art.max_short, 8);
+assert.ok(!("evil" in c));
+assert.deepStrictEqual(A.cleanConfig(null), A.DEFAULTS);
+console.log("anim.test.js ok");

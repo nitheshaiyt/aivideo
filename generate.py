@@ -59,7 +59,7 @@ def main() -> int:
     ap.add_argument("--language", choices=["en", "ml"], help="video language (ml = Malayalam)")
     ap.add_argument("--captions", choices=["ml", "en"], help="Malayalam videos: ml = Malayalam captions, en = English")
     ap.add_argument("--voice", help="Malayalam voice: male (ml-IN-MidhunNeural) | female (ml-IN-SobhanaNeural)")
-    ap.add_argument("--options", default="", help="JSON from the dashboard: {language, captions, voice, script, character_sheet, style_sheet, story, idea}")
+    ap.add_argument("--options", default="", help="JSON from the dashboard: {language, captions, voice, script, character_sheet, style_sheet, story, idea, anim}")
     args = ap.parse_args()
     opts = {}
     raw_opts = args.options or os.getenv("IN_OPTIONS", "")
@@ -73,6 +73,8 @@ def main() -> int:
     language = args.language or opts.get("language") or None
     captions = args.captions or opts.get("captions") or None
     voice = args.voice or opts.get("voice") or None
+    if isinstance(opts.get("anim"), dict):           # fix-12: per-run animation toggles from the dashboard
+        os.environ["ANIM_OPTIONS"] = json.dumps(opts["anim"])[:2000]
     sheet_override = {k: str(opts[o]) for k, o in (("character", "character_sheet"), ("style", "style_sheet")) if opts.get(o)} or None
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s", datefmt="%H:%M:%S")

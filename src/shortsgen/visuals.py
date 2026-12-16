@@ -38,7 +38,7 @@ def _fit(img: Image.Image, w: int, h: int, crop_watermark: bool) -> Image.Image:
     return img
 
 
-def _pollinations(prompt: str, w: int, h: int, seed: int) -> Image.Image:
+def _pollinations(prompt: str, w: int, h: int, seed: int, timeout: float = 180) -> Image.Image:
     params = {"width": w, "height": h, "seed": seed, "nologo": "true", "private": "true", "enhance": "false"}
     model = os.getenv("POLLINATIONS_IMAGE_MODEL")
     if model:
@@ -50,7 +50,7 @@ def _pollinations(prompt: str, w: int, h: int, seed: int) -> Image.Image:
     if wait > 0:
         time.sleep(wait)
     _last_request[0] = time.time()
-    r = requests.get(url, params=params, headers=headers, timeout=180)
+    r = requests.get(url, params=params, headers=headers, timeout=timeout)   # fix-12: scene art passes a shorter one
     if r.status_code in (402, 429, 503):
         ra = r.headers.get("Retry-After")
         try:

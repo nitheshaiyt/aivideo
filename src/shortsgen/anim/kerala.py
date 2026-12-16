@@ -62,12 +62,18 @@ class KeralaSets:
     # ------------------------------------------------------------------ shared pieces
     def _kl_palms(self, c, n, base, hmin, hmax, rng, cols=("#7A5236", "#3F8F3A")):
         from .world import palm_tree
+        live = (getattr(self, "q", None) or {}).get("living_world", False)
         for k in range(n):
             x = self.X((k + rng.uniform(0.1, 0.9)) / n)
             h = rng.uniform(hmin, hmax)
-            tr, lv = palm_tree(x, base, h, rng.uniform(-0.5, 0.5), rng)
+            lean = rng.uniform(-0.5, 0.5)
+            tr, lv = palm_tree(x, base, h, lean, rng)
             self.P.fill(c, tr, cols[0], u=self.u)
-            self.P.fill(c, lv, cols[1], u=self.u)
+            if live:                                  # fix-12: the crown sways live around the top of the trunk
+                from .living import palm_crown
+                palm_crown(self, x + lean * h * 0.25, base - h * 0.85, lv, cols[1])
+            else:
+                self.P.fill(c, lv, cols[1], u=self.u)
 
     def _kl_far_hills(self, c, base, col, amp=60, rng=None):
         from .world import wave_path

@@ -1,7 +1,9 @@
-// GET /api/config?file=niches|calendar  -> JSON;  PUT /api/config?file=niches|calendar {data} -> commit
+// GET /api/config?file=niches|calendar|animation  -> JSON;  PUT /api/config?file=... {data} -> commit
+// fix-12: animation = config/animation.json (Animation quality toggles; cleaned by lib/anim.cleanConfig)
 const { json, guard, getFile, putFile } = require("../lib/github");
+const { cleanConfig, DEFAULTS: ANIM_DEFAULTS } = require("../lib/anim");
 
-const FILES = { niches: "config/niches.json", calendar: "config/calendar.json" };
+const FILES = { niches: "config/niches.json", calendar: "config/calendar.json", animation: "config/animation.json" };
 
 function validate(kind, d) {
   if (kind === "niches") {
@@ -23,10 +25,11 @@ exports.handler = async (event) => {
   if (denied) return denied;
   const kind = (event.queryStringParameters || {}).file;
   const path = FILES[kind];
-  if (!path) return json(400, { error: "file must be niches or calendar" });
+  if (!path) return json(400, { error: "file must be niches, calendar or animation" });
   try {
     const f = await getFile(path);
     if (event.httpMethod === "GET") {
+      if (kind === "animation") return json(200, { data: cleanConfig(f ? JSON.parse(f.content) : ANIM_DEFAULTS) });
       const empty = kind === "niches" ? { short: [], long: [] } : { entries: [] };
       return json(200, { data: f ? JSON.parse(f.content) : empty });
     }
@@ -34,7 +37,8 @@ exports.handler = async (event) => {
       const body = JSON.parse(event.body || "{}");
       const err = validate(kind, body.data || {});
       if (err) return json(400, { error: err });
-      const text = JSON.stringify(body.data, null, 2);
+      const data = kind === "animation" ? cleanConfig(body.data) : body.data;
+      const text = JSON.stringify(data, null, 2);
       if (text.length > 200000) return json(400, { error: "too large" });
       await putFile(path, text + "\n", `chore(${kind}): update from dashboard [skip ci]`, f && f.sha);
       return json(200, { ok: true });

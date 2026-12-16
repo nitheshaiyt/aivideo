@@ -11,7 +11,7 @@
   <header>
     <h1>🎬 NidhiVerse Simplified <span>NS Control Panel</span></h1>
     <nav id="nav" hidden>
-      <a href="#overview">Overview</a><a href="#manual">Manual</a><a href="#story">📖 Story</a><a href="#trending">Trending</a><a href="#approvals">Approvals</a>
+      <a href="#overview">Overview</a><a href="#manual">Manual</a><a href="#story">📖 Story</a><a href="#animq">🎬 Animation</a><a href="#trending">Trending</a><a href="#approvals">Approvals</a>
       <a href="#control">Schedule</a><a href="#sheets">Presets</a><a href="#niches">Niches</a><a href="#calendar">Calendar</a><a href="#runs">Runs</a>
       <button id="logout" class="ghost">Log out</button>
     </nav>
@@ -106,6 +106,10 @@
               <option value="what_if">What if</option><option value="versus">Versus (Shorts)</option>
             </select></label>
         </div>
+        <div class="row anim-pick">
+          <label>Lip-sync <select id="mLip"><option value="">Default (Animation quality)</option><option value="audio">Voice-driven (mouth follows the voice)</option><option value="words">Word timing (lighter)</option><option value="off">Off</option></select></label>
+          <label class="check"><input type="checkbox" id="mArt"> AI scene art <small class="muted">(beta: free AI backdrops with Ken Burns motion, adds ~30-90 s; falls back to drawn sets)</small></label>
+        </div>
         <div class="row actions">
           <button type="submit" name="post" value="direct">🚀 Direct post</button>
           <button type="submit" name="post" value="verify" class="alt">👀 Verify before post</button>
@@ -155,6 +159,10 @@ Narrator: ഓണത്തിന് ഉണ്ണി തറവാട്ടിൽ �
             <code>Scene 2: …</code>, <code>രംഗം: അമ്പലം, രാത്രി</code> or <code># …</code>; add <code>rain</code> for rain. Without a header
             the place and time carry over. <b>Lines:</b> <code>Name (smiling): text</code> - the word in brackets sets the face.
             Malayalam has only two free voices, so characters are told apart by pitch and speed.</p></details>
+        <div class="row anim-pick">
+          <label>Lip-sync <select id="stLip"><option value="">Default (Animation quality)</option><option value="audio">Voice-driven (mouth follows the voice)</option><option value="words">Word timing (lighter)</option><option value="off">Off</option></select></label>
+          <label class="check"><input type="checkbox" id="stArt"> AI scene art <small class="muted">(beta: free AI backdrops with Ken Burns motion, adds ~30-90 s; falls back to drawn sets)</small></label>
+        </div>
         <div class="row actions">
           <button type="submit" name="post" value="direct">🚀 Direct post</button>
           <button type="submit" name="post" value="verify" class="alt">👀 Verify before post</button>
@@ -166,6 +174,24 @@ Narrator: ഓണത്തിന് ഉണ്ണി തറവാട്ടിൽ �
     </section>
 
     <!-- ======================= TRENDING RADAR (fix-7) ======================= -->
+    <section id="animq" class="card">
+      <h2>🎬 Animation quality <span class="muted small">defaults for every video (scheduled + manual)</span></h2>
+      <form id="animForm" class="grid2">
+        <label>Lip-sync <select name="lipsync"><option value="audio">Voice-driven (default)</option><option value="words">Word timing</option><option value="off">Off</option></select></label>
+        <label>Camera <select name="camera"><option value="cinematic">Cinematic push-ins / pans (default)</option><option value="classic">Classic (theme preset)</option></select></label>
+        <label>Transitions <select name="transitions"><option value="smooth">Smooth: zoom / wipe / push / match cut (default)</option><option value="classic">Classic</option></select></label>
+        <label>Word captions <select name="word_captions"><option value="pop">Pop + highlight each spoken word (default)</option><option value="highlight">Highlight only</option><option value="off">Off</option></select></label>
+        <label class="check"><input type="checkbox" name="blinks"> Natural blinks</label>
+        <label class="check"><input type="checkbox" name="gestures"> Voice-driven head / hand gestures</label>
+        <label class="check"><input type="checkbox" name="living_world"> Living backgrounds (palms, water shimmer, light rays, clouds)</label>
+        <label class="check"><input type="checkbox" name="parallax_foreground"> Foreground parallax layer</label>
+        <label class="check"><input type="checkbox" name="scene_art"> AI scene art on every video <small class="muted">(off by default: slower, needs the free image service)</small></label>
+        <div class="row actions"><button type="submit">💾 Save animation defaults</button></div>
+      </form>
+      <p class="muted small">Heavier switches cost render minutes: AI scene art adds about 30-90 s per video (network), voice-driven lip-sync about 1 s.
+        Automated runs never use the AI cartoon style.</p>
+      <p id="animMsg" class="msg"></p>
+    </section>
     <section id="trending" class="card">
       <h2>Trending <small class="muted" id="trendingAt"></small> <button type="button" class="ghost small" id="refreshTrending">↻</button>
         <button type="button" class="small" id="shuffleTrending" title="A fresh, different set of trending topics (no repeats)">🔀 Shuffle</button></h2>

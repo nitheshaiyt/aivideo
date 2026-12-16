@@ -340,6 +340,9 @@ class World(Sets, KeralaSets):
     def __init__(self, env: str, theme, W: int, H: int, seed: int = 1):
         base, tod, rain = split_env(norm_env(env))       # fix-10: optional time-of-day / weather variant
         self.env, self.th, self.W, self.H = base, theme, W, H
+        self.tod, self.rain, self.front = tod, rain, None
+        from .quality import of as _quality
+        self.q = _quality(theme.d)                       # fix-12: living world / foreground parallax switches
         self.wash = None
         self.u = min(W, H) / 1080
         self.P = Painter(theme)
@@ -375,11 +378,18 @@ class World(Sets, KeralaSets):
             bc.drawCircle(x, y, r * 1.35, skia.Paint(**AA, Color=self.P.col(glow, 0.35)))
             bc.drawCircle(x, y, r, skia.Paint(**AA, Color=self.P.col(col)))
         self.backdrop = bs.makeImageSnapshot()
+        try:                                             # fix-12: living backgrounds + foreground parallax layer
+            from .living import enhance
+            enhance(self, self.q)
+        except Exception as e:                           # noqa: BLE001 - never lose the set over a decoration
+            import logging
+            logging.getLogger("shortsgen.anim").warning("living world skipped (%s): %s", self.env, e)
         self.items = sorted([(d, "img", im) for im, d in self.layers] + [(d, "live", fn) for d, fn in self.live],
                             key=lambda x: x[0])
 
     # -- layer helpers
     def layer(self, depth: float, fn):
+        self._cur_depth = depth                          # fix-12: palms drawn in this layer sway at its depth
         arr = np.zeros((self.H, self.LW, 4), np.uint8)
         surf = skia.Surface(arr, colorType=skia.ColorType.kRGBA_8888_ColorType, alphaType=skia.AlphaType.kPremul_AlphaType)
         c = surf.getCanvas()
@@ -429,6 +439,7 @@ class World(Sets, KeralaSets):
         self.sun = (x, y, r, col, glow)
 
     def _clouds_live(self, n=4, y0=0.06, y1=0.3, col="#FFFFFF", alpha=0.9, depth=0.15):
+        self._has_clouds = True
         rng = random.Random(self.rng.random())
         items = [(rng.random(), rng.uniform(y0, y1), rng.uniform(0.09, 0.16), rng.uniform(0.006, 0.016)) for _ in range(n)]
         W, H, LW = self.W, self.H, self.LW

@@ -55,13 +55,19 @@ class FrameDrawer:
         self.scenes = [make_scene(s["spec"], self.ctx, s["end"] - s["start"], s["words"], s["text"], i)
                        for i, s in enumerate(job["scenes"])]
         self.starts = [s["start"] for s in job["scenes"]]
+        from .quality import of as _quality
+        self.q = _quality(self.th.d)                     # fix-12: animation quality switches
+        for sc, s_ in zip(self.scenes, job["scenes"]):
+            sc.env = s_.get("env") or None               # fix-12: voice loudness envelope -> lip-sync / gestures
+            sc.t0 = s_["start"]
         self.ambient = [a for a in job.get("ambient", []) if isinstance(a, str)][:3]
         rng = random.Random(5)
         self.amb = [dict(e=self.ambient[k % len(self.ambient)], x=rng.random(), y=rng.random(), s=rng.uniform(0.12, 0.2),
                          sp=rng.uniform(0.02, 0.05), ph=rng.uniform(0, 6.28)) for k in range(6)] if self.ambient else []
         tr = self.th.d.get("transition", {})
         self.tdur, self.tcol = max(0.5, float(tr.get("duration", 0.4))), tr.get("color", "accent")
-        self.trans = transition_plan(self.scenes, tr.get("styles") or [tr.get("style", "circle")], self.world_on)
+        self.trans = transition_plan(self.scenes, tr.get("styles") or [tr.get("style", "circle")], self.world_on,
+                                     smooth=self.q.get("transitions") == "smooth")
         self.dim_paint = skia.Paint(Shader=skia.GradientShader.MakeLinear(
             [skia.Point(0, 0), skia.Point(self.W * 0.3, self.H)], [self.th.color("bg_top"), self.th.color("bg_bottom")]))
         self.u = min(self.W, self.H) / 1080
@@ -134,6 +140,19 @@ class FrameDrawer:
                 self.icons.draw(c, a["e"], x, y, min(self.W, self.H) * a["s"], rot=T * 12 + a["ph"] * 30, alpha=0.16)
             self.draw_motes(c, T, cam)
             return
+        art = sc.s.get("art") if isinstance(getattr(sc, "s", None), dict) else None
+        if art:                                         # fix-12: AI scene art with Ken Burns + parallax
+            from . import sceneart
+            img = sceneart.image(art)
+            if img is not None:
+                from .world import ground_y
+                sceneart.draw(c, img, self.W, self.H, T - getattr(sc, "t0", 0.0), sc.dur, cam, sc.i,
+                              ground_y(self.W, self.H))
+                if sc.dim > 0:
+                    self.dim_paint.setAlphaf(sc.dim)
+                    c.drawRect(skia.Rect.MakeWH(self.W, self.H), self.dim_paint)
+                self.draw_motes(c, T, cam)
+                return
         get_world(sc.bg, self.th, self.W, self.H, self.wseed).draw(c, T, cam)
         self.draw_texture(c, T)
         if sc.dim > 0:
@@ -177,7 +196,17 @@ class FrameDrawer:
         c.translate(cam.get("sx", 0), cam.get("sy", 0))
         self.world(c, sc, T, cam)
         self.fg(c, sc, t, cam)
+        self.front(c, sc, T, cam)
         c.restore()
+
+    def front(self, c, sc, T, cam):
+        """fix-12: blurred foreground layer in front of the characters (moves faster -> depth / parallax)."""
+        if not self.world_on or getattr(self, "style", "default") == "stickman" or sc.kind == "data":
+            return
+        if not self.q.get("parallax_foreground", True):
+            return
+        from .living import draw_front
+        draw_front(get_world(sc.bg, self.th, self.W, self.H, self.wseed), c, T, cam)
 
     # ------------------------------------------------------------------ frame
     def draw(self, c, fi):
@@ -212,7 +241,8 @@ class FrameDrawer:
             if not title_card or t > sc.dur - 0.01:
                 from .host import speaking_level
                 appear = 1.0 if idx > 0 else clamp(t / 0.4)
-                self.host.draw_avatar(c, self.th, self.W, self.H, T, speaking_level(sc.words, t), appear)
+                lvl = sc.voice_at(t) if sc.env else speaking_level(sc.words, t)     # fix-12: pulses with the voice
+                self.host.draw_avatar(c, self.th, self.W, self.H, T, lvl, appear)
         if self.cta:
             from .thumbnail import draw_cta
             for (t0, d) in self.cta:
@@ -273,6 +303,7 @@ class FrameDrawer:
             pc = dict(prev.camera(tp))
             self.fg(c, prev, tp, pc, dx=-e * W * FG_DEPTH * 0.55, alpha=1 - e)
             self.fg(c, cur, tc, cur.camera(tc), dx=(1 - e) * W * FG_DEPTH * 0.55, alpha=e)
+            self.front(c, cur, T, cam)
         elif st == "whip":                         # gentle whip pan with a light horizontal motion blur
             e = ease("easeInOutSine", p)
             speed = math.sin(p * math.pi)               # 0 -> 1 -> 0
@@ -282,6 +313,17 @@ class FrameDrawer:
             c.translate((1 - e) * W * 0.6, 0); self.scene(c, cur, tc, T)
             c.restore()
             c.restore()
+        elif st == "push":                         # fix-12: camera push - both shots glide together (eased, no gap)
+            e = ease("easeInOutCubic", p)
+            d = 1 if cur.i % 2 else -1
+            s = 1 - 0.035 * math.sin(math.pi * p)        # a slight pull-back mid-move, like a real camera
+            fx, fy = W / 2, H * 0.45
+            for scn, tt, off in ((prev, tp, -e * W * d), (cur, tc, (1 - e) * W * d)):
+                c.save()
+                c.translate(fx, fy); c.scale(s, s); c.translate(-fx, -fy)
+                c.translate(off, 0)
+                self.scene(c, scn, tt, T)
+                c.restore()
         elif st == "zoom":                         # smooth zoom-through: push into the old shot, the new one settles
             e = ease("easeInOutCubic", p)
             fx, fy = W / 2, H * 0.42
@@ -326,18 +368,23 @@ class FrameDrawer:
 
 # fix-6: calm, varied transitions. Theme styles are mapped onto the calm set (glitch / hard iris -> dissolve / circle),
 # and two neighbouring scene changes never use the same transition.
-CALM = {"whip": "whip", "slide": "whip", "zoom": "zoom", "glitch": "dissolve", "iris": "circle", "circle": "circle",
+CALM = {"push": "push", "whip": "whip", "slide": "whip", "zoom": "zoom", "glitch": "dissolve", "iris": "circle", "circle": "circle",
         "wipe": "wipe", "dissolve": "dissolve", "fade": "dissolve"}
 # fix-8: a touch longer = calmer, smoother scene changes (all eased in-out)
-TDUR = {"match": 0.7, "dissolve": 0.65, "zoom": 0.7, "wipe": 0.7, "whip": 0.55, "circle": 0.65, "cut": 0.0}
+TDUR = {"match": 0.7, "dissolve": 0.65, "zoom": 0.7, "wipe": 0.7, "whip": 0.55, "circle": 0.65, "push": 0.6, "cut": 0.0}
 
 
-def transition_plan(scenes, styles, world_on: bool = True) -> list[str]:
+def transition_plan(scenes, styles, world_on: bool = True, smooth: bool = False) -> list[str]:
+    """smooth (fix-12): adds the eased camera "push", and data scenes on the same set glide on with a match cut."""
     pool = []
-    for st in list(styles or []) + ["dissolve", "wipe", "zoom", "whip"]:
+    base = ["dissolve", "wipe", "zoom", "push"] if smooth else ["dissolve", "wipe", "zoom", "whip"]
+    for st in list(styles or []) + base:
         m = CALM.get(str(st).lower())
+        if smooth and m == "whip":                 # smooth: the eased camera push replaces the blurred whip pan
+            m = "push"
         if m and m not in pool:
             pool.append(m)
+    step = 3 if len(pool) % 3 else (5 if len(pool) % 5 else 1)     # visit every transition in the pool
     out = ["cut"]
     prev = None
     for i in range(1, len(scenes)):
@@ -347,10 +394,11 @@ def transition_plan(scenes, styles, world_on: bool = True) -> list[str]:
             out.append(st)
             prev = st
             continue
-        if world_on and a.kind == "story" and b.kind == "story" and a.bg == b.bg and prev != "match":
+        same_set = a.bg == b.bg and prev != "match" and not (a.s.get("art") or b.s.get("art"))
+        if world_on and same_set and (a.kind == "story" and b.kind == "story" or smooth and a.kind == b.kind == "data"):
             st = "match"                          # same set: the camera glides on to the next shot
         else:
-            k = (i * 3) % len(pool)
+            k = (i * step) % len(pool)
             st = pool[k]
             if st == prev:
                 st = pool[(k + 1) % len(pool)]
@@ -406,7 +454,8 @@ def render_animation(timeline: list[dict], theme: Theme, W: int, H: int, fps: in
     workers = workers or int(os.getenv("RENDER_WORKERS") or 0) or max(1, min(8, (os.cpu_count() or 2)))
     nseg = max(1, workers * 2)
     bounds = [round(total * k / nseg) for k in range(nseg + 1)]
-    scenes = [{"spec": s["spec"], "start": s["start"], "end": s["end"], "words": s["words"], "text": s["text"]} for s in timeline]
+    scenes = [{"spec": s["spec"], "start": s["start"], "end": s["end"], "words": s["words"], "text": s["text"],
+               "env": s.get("env")} for s in timeline]
     try:
         from ..config import load_settings
         cta_cfg = {k: v for k, v in (load_settings().get("cta") or {}).items() if isinstance(v, str)}

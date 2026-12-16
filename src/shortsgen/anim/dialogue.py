@@ -90,7 +90,8 @@ class DialogueScene(Scene):
         for k, cd in enumerate(self.chars):
             x, alpha = self._motion(cd, t)
             ch = cd["ch"]
-            mouth = viseme(self.words, t) if k == sp else (0.0, 0.0)
+            mouth = self.mouth_at(t) if k == sp else (0.0, 0.0)     # fix-12: audio-driven, only the speaker
+            ch.voice = self.voice_at(t) if k == sp else 0.0
             if sp is not None and k != sp:
                 gx = clamp((self.chars[sp]["x"] - x) / (W * 0.3)) * ch.facing
                 gaze = (gx, 0.05)

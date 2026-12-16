@@ -1033,3 +1033,24 @@ working LLM key (a script never does).
 - **"Artifact storage quota has been hit"**: run artifacts no longer include the MP4 (thumbnail/metadata/script only),
   kept 1 day; the daily health job deletes artifacts older than 24 h (`scripts/prune_artifacts.py`,
   `permissions: actions: write`). All artifact steps stay `continue-on-error`.
+
+## Fix-12 (Dec 2026): animation quality upgrades
+
+All switches live in `config/animation.json` (also the dashboard's **🎬 Animation quality** card); the Manual and Story
+forms can override lip-sync and AI scene art for one video (`options.anim` -> `ANIM_OPTIONS`). Defaults:
+
+| switch | default | what it does |
+| --- | --- | --- |
+| `lipsync` | `audio` | the speaking character's mouth follows the edge-tts loudness envelope (any language, Malayalam too); vowel shape (round o/u vs open a/e) from the word timings. `words` = the old word-timing visemes, `off` |
+| `blinks` | on | irregular natural blinks (2-6 s, sometimes a double blink) |
+| `gestures` | on | the voice drives small head bobs and a free-hand beat; listeners nod now and then |
+| `camera` | `cinematic` | eased push-in / pan / pull-back on every scene (`classic` = theme preset) |
+| `parallax_foreground` | on | blurred grass / leaf layer in front of the characters, moving faster than them (background -> characters -> foreground parallax) |
+| `transitions` | `smooth` | eased zoom / wipe / camera push / dissolve / circle, match cuts between shots on the same set (`classic` = with the whip pan) |
+| `living_world` | on | swaying coconut palms, water shimmer, soft light rays, drifting clouds on Kerala sets (dust motes as before) |
+| `word_captions` | `pop` | each spoken word pops (114%) and glows as it is spoken, from edge-tts word boundaries (Malayalam too). `highlight` = colour only, `off` |
+| `scene_art.enabled` | **off** | free Pollinations backdrops (anonymous endpoint; never the paid token or the ai-cartoon style) for title / character / story scenes, animated with Ken Burns + parallax + particles. Max 3 per Short / 6 per long, 45 s per image, 120 s budget; any failure keeps the drawn set |
+
+Cost: see the fix-12 report (render time per Short / long, measured on 2 render workers like a GitHub runner).
+Only the speaking character lip-syncs in Story videos. Malayalam rules (watermark, no subscribe/follow cards,
+Malayalam closing call to action) are unchanged.

@@ -124,6 +124,22 @@ def _wrap_title(text: str, line_chars: int) -> list[str]:
     return lines
 
 
+def word_tag(t: str, key: bool, w0: int, anim: str, white: str = WHITE, yellow: str = YELLOW) -> str:
+    """One caption word with its timed animation (w0 = ms after the line appears when the word is spoken).
+    pop (fix-12): the word scales up 114% and glows warm white (key words stay yellow) as it is spoken, then settles.
+    highlight: colour glow only (the fix-6 look). off: static colours. {\\r} stops tags leaking to later words."""
+    if anim == "pop":
+        hl, back = ("", "") if key else ("\\c&HB0F3FF&", f"\\c{white}")
+        base = f"\\c{yellow}" if key else ""
+        return (f"{{{base}\\t({w0},{w0 + 80},\\fscx114\\fscy114{hl})"
+                f"\\t({w0 + 80},{w0 + 240},\\fscx100\\fscy100{back})}}{t}{{\\r}}")
+    if key:
+        return f"{{\\c{yellow}}}{t}{{\\r}}"
+    if anim == "highlight":
+        return f"{{\\t({w0},{w0 + 90},\\c&HB0F3FF&)\\t({w0 + 260},{w0 + 520},\\c{white})}}{t}{{\\r}}"
+    return t
+
+
 def _frame_size(width, height, mode: str) -> tuple[int, int]:
     """Frame size as ints. A wrong type (fix-11: the long-video width arrived as a (start, dur) tuple) is logged
     and replaced by the standard size for the mode instead of crashing after the whole render."""
@@ -190,6 +206,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     cx = width // 2
     cy = int(height * (st.get("y_ratio") or cap.get("short_y_ratio", 0.40))) if short else int(height * 0.86)
     max_words, max_chars, line_chars = (4, 24, 15) if short else (7, 42, 42)
+    # fix-12: animated word-by-word captions (edge-tts word boundaries; Malayalam too): pop | highlight | off
+    word_anim = st.get("word_anim")
+    if word_anim is None:
+        try:
+            from .anim.quality import resolve
+            word_anim = resolve(settings)["word_captions"]
+        except Exception:                                   # noqa: BLE001
+            word_anim = "pop"
 
     # ---- hook title (first ~3 s)
     if hook_text:
@@ -261,12 +285,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     # fix-6: the word being spoken glows a soft warm white, then settles (gentle karaoke feel;
                     # colour only, so the line never jiggles). {\\r} stops the highlight leaking to later words.
                     w0 = int(max(0.0, ph[idx]["start"] - start) * 1000) if idx < len(ph) else 0
-                    if key:
-                        seg.append(f"{{\\c{YELLOW_}}}{t}{{\\r}}")
-                    elif short:
-                        seg.append(f"{{\\t({w0},{w0 + 90},\\c&HB0F3FF&)\\t({w0 + 260},{w0 + 520},\\c{WHITE_})}}{t}{{\\r}}")
-                    else:
-                        seg.append(t)
+                    seg.append(word_tag(t, key, w0, word_anim, WHITE_, YELLOW_))
                     idx += 1
                 out_lines.append(" ".join(seg))
             pop = "{\\fad(110,70)}"

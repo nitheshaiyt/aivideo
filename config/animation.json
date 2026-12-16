@@ -1,0 +1,18 @@
+{
+  "_comment": "fix-12: animation quality toggles (also editable in the dashboard: Animation quality). scene_art = free AI backdrops (slower, off by default).",
+  "lipsync": "audio",
+  "blinks": true,
+  "gestures": true,
+  "camera": "cinematic",
+  "parallax_foreground": true,
+  "living_world": true,
+  "transitions": "smooth",
+  "word_captions": "pop",
+  "scene_art": {
+    "enabled": false,
+    "max_short": 3,
+    "max_long": 6,
+    "timeout": 45,
+    "budget": 120
+  }
+}

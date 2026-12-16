@@ -91,3 +91,7 @@ button.danger{background:#3a1f2a;color:var(--err)}button.small{padding:4px 9px;f
 .preset-pick{flex-wrap:wrap}.preset-pick p{flex-basis:100%;margin:0}
 .help{margin:.2rem 0 .4rem}
 [hidden]{display:none!important}
+
+/* fix-12: animation toggles */
+label.check{display:flex;align-items:center;gap:8px}label.check input{width:auto;margin:0}
+#animForm{gap:10px 18px}

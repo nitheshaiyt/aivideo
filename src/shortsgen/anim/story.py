@@ -213,7 +213,8 @@ class StoryScene(Scene):
         for k, cd in enumerate(self.chars):
             ch = cd["ch"]
             x, extra_y, sq, alpha = self._char_motion(cd, t)
-            mouth = viseme(self.words, t) if k == self.speaker else (0.0, 0.0)
+            mouth = self.mouth_at(t) if k == self.speaker else (0.0, 0.0)     # fix-12: audio-driven, only the speaker
+            ch.voice = self.voice_at(t) if k == self.speaker else 0.0
             ch.expr = cd["expr0"]
             if self.objs and k == self.speaker and cd["expr0"] in ("happy", "thinking"):
                 q = t - self.objs[0]["st"]
