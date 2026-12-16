@@ -94,21 +94,10 @@
   "81faddf54586",
   "6645df76c09a",
   "ec15e76d1a5e",
-  "6507e6967c2b"
+  "6507e6967c2b",
+  "889a098f6439"
  ],
  "recent": [
-  {
-   "fp": "83fff019065e",
-   "look": {
-    "skin": "#E3A87F",
-    "hair": "#1E1B1A",
-    "hair_style": "short",
-    "shirt": "#00BFA5",
-    "pants": "#4E342E",
-    "accessory": "backpack"
-   },
-   "seed": "4 Wild Earth Scenarios: What If Oxygen Doubled Right Now?|20"
-  },
   {
    "fp": "2737e7473b1a",
    "look": {
@@ -816,6 +805,18 @@
     "accessory": "backpack"
    },
    "seed": "The Surprise New Mammal Discovered in North America|2026-12-"
+  },
+  {
+   "fp": "889a098f6439",
+   "look": {
+    "skin": "#FFDCC2",
+    "hair": "#D9A441",
+    "hair_style": "bob",
+    "shirt": "#00BFA5",
+    "pants": "#2E3A59",
+    "accessory": "glasses"
+   },
+   "seed": "5 Bizarre Medical Anomalies That Defied Modern Science|2026-"
   }
  ],
  "videos": []

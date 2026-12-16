@@ -2372,6 +2372,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261216-151733-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-16T18:35:15+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "long",
+      "format": "top_list",
+      "topic": "5 Bizarre Medical Anomalies That Defied Modern Science",
+      "title": "5 Bizarre Medical Anomalies That Defied Science",
+      "subject": "human biological anomalies",
+      "category": "human body facts",
+      "youtube_id": "L0yYcX-tu9M",
+      "facebook_id": "1172691125623852",
+      "publish_at": "2026-12-16T20:00:00+05:30",
+      "ab_titles": [
+        "How 5 People Broke the Rules of Human Biology"
+      ],
+      "duration": 403.9,
+      "item_id": "20261216-174535-long",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261216-174535-long.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "day": "2026-12-16",
+  "run": "49793150144-1",
+  "used": 50,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-16T12:53:16+00:00",
+      "note": "5 Bizarre Medical Anomalies That Defied Science"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-16T12:53:19+00:00",
+      "note": "L0yYcX-tu9M"
+    }
+  ],
+  "uploads": 1
+}

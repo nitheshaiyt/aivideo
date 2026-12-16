@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 0,
+  "category_index": 1,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -3202,6 +3202,46 @@
       "preview": "data/previews/20261216-151733-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-16T15:31:50+05:30"
+    },
+    {
+      "topic": "5 Bizarre Medical Anomalies That Defied Modern Science",
+      "title": "5 Bizarre Medical Anomalies That Defied Science",
+      "category": "human body facts",
+      "hook": "BIOLOGY BROKE ITS OWN RULES",
+      "subject": "human biological anomalies",
+      "score": 7.9,
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "long",
+      "duration": 403.9,
+      "keywords": [
+        "medical anomalies",
+        "unexplained medical cases",
+        "human body facts",
+        "bizarre science",
+        "man who never slept",
+        "man without a brain",
+        "biology mysteries",
+        "medical history",
+        "weird science facts",
+        "science anomalies"
+      ],
+      "publish_at": "2026-12-16T20:00:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "L0yYcX-tu9M",
+      "facebook_id": "1172691125623852",
+      "ab_titles": [
+        "How 5 People Broke the Rules of Human Biology"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261216-174535-long",
+      "preview": "data/previews/20261216-174535-long.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-16T18:35:15+05:30"
     }
   ]
 }

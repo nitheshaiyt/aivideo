@@ -295,6 +295,62 @@
      "size": 1104646
     }
    ]
+  },
+  {
+   "kind": "headsup",
+   "id": "20261216-174535-long-h1",
+   "title": "The Soldier Who Never Slept Again",
+   "mode": "clip",
+   "duration": 76.67,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-12-16T18:35:07+05:30",
+   "release_id": 484813234,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/49793150144",
+   "parent_item": "20261216-174535-long",
+   "description": "👉 FULL VIDEO: https://youtu.be/L0yYcX-tu9M\nCheck out the link in the description for the full video!\n\nExplore 5 bizarre medical anomalies that broke every known rule of human physiology. From a man who lived decades without sleep to a frozen survival story, these real cases left doctors speechless.\n\n▶ Full video: 5 Bizarre Medical Anomalies That Defied Science - https://youtu.be/L0yYcX-tu9M\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nSubscribe us on Youtube :- https://www.youtube.com/@NidhiVerseSimplified\nFollow us on Facebook :- https://www.facebook.com/NidhiVerseSimpli",
+   "base_date": "2026-12-16",
+   "n": 1,
+   "publish_after_days": 3,
+   "assets": [
+    {
+     "name": "clip1-the-soldier-who-never-slept-again.mp4",
+     "id": 890517152,
+     "size": 28662360
+    },
+    {
+     "name": "poster.png",
+     "id": 890517264,
+     "size": 270911
+    }
+   ]
+  },
+  {
+   "kind": "headsup",
+   "id": "20261216-174535-long-h2",
+   "title": "The Man Who Turned Bright Blue",
+   "mode": "clip",
+   "duration": 81.63,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-12-16T18:35:11+05:30",
+   "release_id": 484813319,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/49793150144",
+   "parent_item": "20261216-174535-long",
+   "description": "👉 FULL VIDEO: https://youtu.be/L0yYcX-tu9M\nCheck out the link in the description for the full video!\n\nExplore 5 bizarre medical anomalies that broke every known rule of human physiology. From a man who lived decades without sleep to a frozen survival story, these real cases left doctors speechless.\n\n▶ Full video: 5 Bizarre Medical Anomalies That Defied Science - https://youtu.be/L0yYcX-tu9M\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nSubscribe us on Youtube :- https://www.youtube.com/@NidhiVerseSimplified\nFollow us on Facebook :- https://www.facebook.com/NidhiVerseSimpli",
+   "base_date": "2026-12-16",
+   "n": 2,
+   "publish_after_days": 6,
+   "assets": [
+    {
+     "name": "clip2-the-man-who-turned-bright-blue.mp4",
+     "id": 890517337,
+     "size": 28955774
+    },
+    {
+     "name": "poster.png",
+     "id": 890517470,
+     "size": 268526
+    }
+   ]
   }
  ]
 }
