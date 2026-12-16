@@ -2338,10 +2338,14 @@
       "item_id": "20261216-130825-short",
       "story": "most_extraordinary",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261216-130825-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-16T20:32+05:30",
+      "playlists": [
+        "Shorts",
+        "science facts that sound fake"
+      ]
     },
     {
       "date": "2026-12-16T15:31:50+05:30",
@@ -2368,10 +2372,14 @@
       "item_id": "20261216-151733-short",
       "story": "five_things",
       "kind": "news",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261216-151733-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-16T20:32+05:30",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
     },
     {
       "date": "2026-12-16T18:35:15+05:30",
@@ -2392,10 +2400,14 @@
       "item_id": "20261216-174535-long",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261216-174535-long.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-16T20:32+05:30",
+      "playlists": [
+        "Full Videos",
+        "human body facts"
+      ]
     }
   ]
 }
