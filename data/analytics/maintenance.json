@@ -1,63 +1,13 @@
 {
-  "at": "2026-12-16T20:32+05:30",
+  "at": "2026-12-16T23:15+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "_gCAoJgclKY",
-      "playlists": [
-        "Shorts",
-        "science facts that sound fake"
-      ]
-    },
-    {
-      "id": "aac62Sv58uQ",
-      "playlists": [
-        "Shorts",
-        "amazing animal facts"
-      ]
-    },
-    {
-      "id": "L0yYcX-tu9M",
-      "playlists": [
-        "Full Videos",
-        "human body facts"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "_gCAoJgclKY"
-    },
-    {
-      "id": "aac62Sv58uQ"
-    },
-    {
-      "id": "L0yYcX-tu9M"
-    }
-  ],
-  "comments": [
-    {
-      "id": "L0yYcX-tu9M",
-      "comment_id": "UgwHI7hxzRFqeVq1feR4AaABAg"
-    },
-    {
-      "id": "_gCAoJgclKY",
-      "comment_id": "Ugyy-UpcWbLzwNKTxa54AaABAg"
-    },
-    {
-      "id": "aac62Sv58uQ",
-      "comment_id": "Ugx7NfFbEW-Jjto4gBx4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
   "ab_titles": [
     {
-      "id": "Pwy52AIxF_c",
-      "swap": "A->B",
-      "rate_a": 0.0
-    },
-    {
-      "id": "JFgX7w4ZH4A",
+      "id": "_gCAoJgclKY",
       "swap": "A->B",
       "rate_a": 0.2
     }
