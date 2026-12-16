@@ -1,0 +1,374 @@
+{
+  "date": "2026-12-16",
+  "at": "2026-12-16T07:12+05:30",
+  "niche": "Interesting Facts Mix",
+  "keywords": [
+    "interesting",
+    "rotating",
+    "mind",
+    "blowing",
+    "curiosity",
+    "driven",
+    "topics",
+    "general",
+    "english",
+    "speaking",
+    "audience",
+    "every",
+    "video",
+    "should",
+    "make",
+    "viewer",
+    "wait",
+    "what",
+    "scenarios",
+    "space",
+    "astronomy",
+    "unsolved",
+    "history",
+    "mysteries",
+    "amazing",
+    "animal",
+    "science",
+    "sound",
+    "fake",
+    "human",
+    "body",
+    "ocean",
+    "deep",
+    "ancient",
+    "civilizations",
+    "geography",
+    "strange",
+    "places",
+    "earth",
+    "technology"
+  ],
+  "sources_checked": 67,
+  "topics": [
+    {
+      "id": 1,
+      "topic": "Artificial Intelligence Processing Speed Limits",
+      "why": "Anthropic released a statement regarding the rapid pace of AI development compared to human processing speeds.",
+      "angle": "Explore the science behind neural network calculation speeds versus the physiological limits of the human brain.",
+      "source": "Google Trends GB",
+      "source_title": "ai anthropic",
+      "traffic": "200+",
+      "url": "https://www.bbc.co.uk/news/articles/cq1436k00yvlo"
+    },
+    {
+      "id": 2,
+      "topic": "How Electrical Outlets Work",
+      "why": "An educational video explaining household alternating current systems gained viral traction on YouTube.",
+      "angle": "Unpack the counterintuitive physics of alternating current (AC) electricity and how safe grounding actually protects household circuits.",
+      "source": "YouTube trending IN",
+      "source_title": "How Electrical Outlets Work 🤔",
+      "traffic": "5906162",
+      "url": "https://youtu.be/v6ub7LlkyLA"
+    },
+    {
+      "id": 3,
+      "topic": "Liquid Cooling in Computers",
+      "why": "A viral video highlighted the seemingly risky technique of using liquid cooling inside computer rigs.",
+      "angle": "Explain the thermodynamics behind non-conductive dielectric liquids and thermal transfer efficiency in high-performance electronics.",
+      "source": "YouTube trending US",
+      "source_title": "Why Do People Pour Liquid Into Computers? 💻",
+      "traffic": "3752388",
+      "url": "https://youtu.be/VjGyVifv5Xg"
+    },
+    {
+      "id": 4,
+      "topic": "The Physics of Computer Graphics Rendering",
+      "why": "Nvidia CEO Jensen Huang discussed foundational textbook math that made early 3D rendering possible.",
+      "angle": "Detail the astonishing mathematical shortcuts early engineers used to simulate light rays and shadows in real-time.",
+      "source": "YouTube trending US",
+      "source_title": "How 3 Textbooks Saved Nvidia | Jensen Huang",
+      "traffic": "1699059",
+      "url": "https://youtu.be/0HQREjckGL8"
+    },
+    {
+      "id": 5,
+      "topic": "The Bermuda Triangle Anomaly Legend",
+      "why": "A creator posted content while traveling through the famously debated ocean region.",
+      "angle": "Examine the real oceanographic conditions, magnetic anomalies, and statistical facts behind the Bermuda Triangle myths.",
+      "source": "YouTube trending US",
+      "source_title": "Cruising through the Bermuda Triangle?! 😱🌊 Good thing I had my TCL TAB A1 NXTPAPER with me! #TCL",
+      "traffic": "2789663",
+      "url": "https://youtu.be/wBeryfTabCo"
+    },
+    {
+      "id": 6,
+      "topic": "Overcharging Lithium-Ion Batteries",
+      "why": "A viral video explored what happens when mobile devices remain plugged into power continuously.",
+      "angle": "Break down the electrochemistry of lithium-ion batteries, modern battery management systems, and thermal runaway.",
+      "source": "YouTube trending US",
+      "source_title": "What If You Never Stopped Charging Your Phone?",
+      "traffic": "2053777",
+      "url": "https://youtu.be/jl8u-SgdTG8"
+    }
+  ],
+  "pool": [
+    {
+      "id": 100,
+      "topic": "Origins of 1990s Laser Background Photography",
+      "why": "A video explained the nostalgic technology and studio lighting setups behind iconic 1990s portrait backdrops.",
+      "angle": "Discover how early laser projection and double-exposure optics created iconic pop-culture imagery in photo studios.",
+      "source": "YouTube trending US",
+      "source_title": "The 90s laser background, explained #design #history #technology",
+      "traffic": "560312",
+      "url": "https://youtu.be/4kvELadyKlQ"
+    },
+    {
+      "id": 101,
+      "topic": "The History and Science of Morse Code",
+      "why": "An interactive STEM short teaching Morse Code gained widespread popularity.",
+      "angle": "Investigate how a simple binary code of dots and dashes revolutionized long-distance telecommunication before audio transmission was possible.",
+      "source": "YouTube trending US",
+      "source_title": "Learn Morse Code anywhere with this😍 Can you decode the message?👀 Comment below! #morsecode #stem",
+      "traffic": "10309290",
+      "url": "https://youtu.be/ZQUwlAjWKZA"
+    }
+  ],
+  "raw": [
+    {
+      "topic": "terrence brown",
+      "source": "Google Trends US",
+      "url": "https://www.newsobserver.com/sports/college/acc/unc/article318315099.html",
+      "traffic": "200+"
+    },
+    {
+      "topic": "drew carey",
+      "source": "Google Trends US",
+      "url": "https://www.avclub.com/the-price-is-right-drew-carey-20th-anniversary-bob-barker",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "viola davis",
+      "source": "Google Trends US",
+      "url": "https://www.instyle.com/viola-davis-coordinates-daughter-genesis-rare-red-carpet-appearance-avengers-premiere-12383050",
+      "traffic": "500+"
+    },
+    {
+      "topic": "কুলটি",
+      "source": "Google Trends IN",
+      "url": "https://www.anandabazar.com/west-bengal/bardhaman/a-miner-from-the-accident-hit-kulti-coal-mine-said-he-had-warned-the-company-in-advance-about-the-risk-of-danger-but-no-one-listened-dgtls/cid/1733293",
+      "traffic": "200+"
+    },
+    {
+      "topic": "শনি",
+      "source": "Google Trends IN",
+      "url": "https://bengali.abplive.com/astro/shanidev-shani-sadesati-zodiac-sign-final-phase-find-relief-1202194",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "ब्रिज",
+      "source": "Google Trends IN",
+      "url": "https://www.pressdemocrat.com/2026/12/14/sonoma-man-idd-as-driver-of-suv-that-plunged-off-petaluma-river-bridge/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "বাংলাদেশ",
+      "source": "Google Trends IN",
+      "url": "https://www.prothomalo.com/bangladesh/3adwyvtil5",
+      "traffic": "100+"
+    },
+    {
+      "topic": "തരുണ് മൂര്ത്തി",
+      "source": "Google Trends IN",
+      "url": "https://www.manoramaonline.com/movies/movie-news/2026/12/15/tharun-moorthy-response-to--allegations-shares-photo-with-mohanlal.html",
+      "traffic": "500+"
+    },
+    {
+      "topic": "what is the latest news on the 57 trapped miners and the coal mine explosion in india?",
+      "source": "Google Trends IN",
+      "url": "https://www.reuters.com/world/india/least-50-remain-trapped-indian-coal-mine-after-sunday-explosion-2026-12-15/",
+      "traffic": "200+"
+    },
+    {
+      "topic": "निवेशक",
+      "source": "Google Trends IN",
+      "url": "https://www.msn.com/hi-in/money/technology/%E0%A4%95-%E0%A4%B0%E0%A5%8D%E0%A4%B2%E0%A5%8D%E0%A4%B8%E0%A4%AC%E0%A4%B0%E0%A5%8D%E0%A4%97-%E0%A4%95%E0%A5%87-%E0%A4%86%E0%A4%88%E0%A4%AA-%E0%A4%93-%E0%A4%B8%E0%A5%87-%E0%A4%87%E0%A4%B8-%E0%A4%AC-%E0%A4%AF%E0%A4%B0-%E0%A4%95%E0%A4%82%E0%A4%AA%E0%A4%A8-%E0%A4%95-%E0%A4%96%E0%A5%81%E0%A4%B2-%E0%A4%B8%E0%A4%95%E0%A4%A4-%E0%A4%B9%E0%A5%88-%E0%A4%95-%E0%A4%B8%E0%A5%8D%E0%A4%AE%E0%A4%A4-%E0%A4%9C-%E0%A4%A8%E0%A5%87%E0%A4%82-%E0%A4%95%E0%A5%8D%E0%A4%AF-%E0%A4%B9%E0%A5%88-%E0%A4%95-%E0%A4%B0-%E0%A4%AC-%E0%A4%B0-%E0%A4%95%E0%A4%A8%E0%A5%87%E0%A4%95%E0%A5%8D%E0%A4%B6%E0%A4%A8/ar-AA2jzzkB?ocid=finance-verthp-feeds",
+      "traffic": "200+"
+    },
+    {
+      "topic": "बारिश",
+      "source": "Google Trends IN",
+      "url": "https://www.aajtak.in/science/story/north-india-weather-dense-fog-cold-wave-zero-visibility-imd-alert-december-2026-rptc-2722388-2026-12-15",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "രാഹുല് ഗാന്ധി",
+      "source": "Google Trends IN",
+      "url": "https://www.manoramaonline.com/business/economy/2026/12/16/pakistan-sri-lanka-tariffs-india-section-301-aks.html",
+      "traffic": "500+"
+    },
+    {
+      "topic": "meryl streep",
+      "source": "Google Trends GB",
+      "url": "https://www.narniaweb.com/2026/12/aslan-speaks-in-new-trailer-for-narnia-the-magicians-nephew/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "esquire",
+      "source": "Google Trends GB",
+      "url": "https://www.esquireme.com/culture/the-esqa-alan-faena",
+      "traffic": "500+"
+    },
+    {
+      "topic": "denzel washington",
+      "source": "Google Trends GB",
+      "url": "https://www.empireonline.com/movies/news/the-take-robert-pattinson-netflix-heist-movie-exclusive/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "avengers secret wars",
+      "source": "Google Trends GB",
+      "url": "https://comicbook.com/movies/news/secret-wars-directors-reveal-if-doomsday-response-will-change-the-next-mcu-movie-exclusive/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "ign",
+      "source": "Google Trends GB",
+      "url": "https://www.amazongamestudios.com/en-us/news/articles/007-first-light",
+      "traffic": "100+"
+    },
+    {
+      "topic": "fantastic four",
+      "source": "Google Trends GB",
+      "url": "https://bleedingcool.com/comics/fantastic-four-20-preview-sues-forcefield-meets-its-match/",
+      "traffic": "200+"
+    },
+    {
+      "topic": "mazz murray eastenders return cleo",
+      "source": "Google Trends GB",
+      "url": "https://www.bbc.co.uk/mediacentre/2026/mazz-murray-to-return-as-cleo-eastenders",
+      "traffic": "200+"
+    },
+    {
+      "topic": "Mike Johnson’s fitting farewell: 1 more chaotic day on the House floor - Politico",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQT1BUc1o5TEJMaXBDZFdENVhLdlFRRXVCdnB3TWNXdXVsZHZyYlZpT19uazREdVY2NHpMT21IYmV0dUNFZzBoYmtRT2VSdmViU1c2bnYzdTBfZGtXTEZWTVYtQml3dDJtZVlQSjBUSko1XzFlZElPcFlNQXlYdmZma3dFcTIxdkFWUl9N?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "WB গ্রাম পঞ্চায়েতে নিয়োগ গ্যাজেট প্রকাশিত হয়ে গেল #rijusir",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/AdGFGcMblAU",
+      "traffic": "32953"
+    },
+    {
+      "topic": "Vivo Y11 5G Unboxing & Review 🔥 | ₹15,999 में ₹19,000 वाले Features?  Best Camera & 6500mAh Battery!",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/WTxN04JUYBY",
+      "traffic": "44697125"
+    },
+    {
+      "topic": "Dji osmo 7 Gimbal 😱Best offers 👀🔥 only ₹5,999 में Budget Gimbal | #gimbal #dji #shorts #review",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/4nn2ODl-d1s",
+      "traffic": "59230829"
+    },
+    {
+      "topic": "Motorola G85 5G🔥Best Smartphone Under Budgets😍#trending #viral #shorts #motog85 #motog96 #foryou",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/mfOzF098bf8",
+      "traffic": "33091297"
+    },
+    {
+      "topic": "#smartphone #mobileaccessories #accessories",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/zZBAa6i12dw",
+      "traffic": "46228577"
+    },
+    {
+      "topic": "🚀 SIM Card Wali Smart Watch 😱 Camera Support 🔥 DW 89 Ultra Smart Watch #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/j2mfgpkiq5M",
+      "traffic": "19844788"
+    },
+    {
+      "topic": "Android Smartwatch V/S Smartphone Part 15😂 #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/7IwEP09N4Qo",
+      "traffic": "9158487"
+    },
+    {
+      "topic": "iPhone duo 🤯",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/P5IZihwDF0g",
+      "traffic": "2671484"
+    },
+    {
+      "topic": "The unboxing of sarkaari tablet 📱~#viralvideo #minivlog #vlogvideo #youtubeshorts #shortvideo",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/f2XodFfeHbQ",
+      "traffic": "3152841"
+    },
+    {
+      "topic": "Samsung Galaxy S27 Ultra Camera Result #noads #usa #tiktok",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/BJEq6vma9So",
+      "traffic": "4952100"
+    },
+    {
+      "topic": "How to make an iPhone",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/hdKNxjHEf9A",
+      "traffic": "8973276"
+    },
+    {
+      "topic": "கோடிகளில் புரளும் Tech SuperStar 😂 #shorts #techsuperstar #apple #iphoneduo #iphoneduocase",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/gbg5OpQGunY",
+      "traffic": "2562831"
+    },
+    {
+      "topic": "Top 3 Samsung OneUI Features *Secret* 🤫",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/URSlXg6ZT6U",
+      "traffic": "9986922"
+    },
+    {
+      "topic": "Which one is your notification bell ?  #relaxing #3danimation",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/mTaOVMVv9wM",
+      "traffic": "13389181"
+    },
+    {
+      "topic": "iPhone 16 কার হতে চলেছে ?😱😱 #youtubeshorts #challenge",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/_YlvXnxVdf4",
+      "traffic": "2151099"
+    },
+    {
+      "topic": "UV Glass में मिलाई फेवीक्विक और गई Display Light! 🤦‍♂️ | ज़िद का नतीजा देखिए",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/rwx63Tf7wfo",
+      "traffic": "1051718"
+    },
+    {
+      "topic": "Analog video door phone @amazon",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/meIDD30gPTI",
+      "traffic": "1389870"
+    },
+    {
+      "topic": "Realme Ka Heavy Charger😭 Punjab Se",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/7-Hz0hoxT44",
+      "traffic": "2622855"
+    },
+    {
+      "topic": "Gaming Projector Setup! Big Screen Fun #shorts #shortvideo #viral #trending #ytshorts #fyp #gaming",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/JGHb2RU7ITg",
+      "traffic": "12482494"
+    },
+    {
+      "topic": "PS5 controller ko steering wheel bana diya 🤯 | GTA 6 ke liye ready",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/af-GCH3ZzRE",
+      "traffic": "1809621"
+    }
+  ]
+}

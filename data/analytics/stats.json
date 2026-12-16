@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-15T07:44+05:30",
+  "at": "2026-12-16T07:11+05:30",
   "videos": [
     {
       "id": null,
@@ -712,7 +712,7 @@
       "topic": "The parasitic fungus that turns dead cicadas into flying salt shakers of death",
       "published": "2026-12-08T13:25:00+05:30",
       "privacy": "public",
-      "views": 13,
+      "views": 15,
       "likes": 2,
       "comments": 1
     },
@@ -998,7 +998,7 @@
       "topic": "3 Body Parts Humans Have Technically Outgrown But Still Carry",
       "published": "2026-12-12T19:45:00+05:30",
       "privacy": "public",
-      "views": 994,
+      "views": 996,
       "likes": 2,
       "comments": 1
     },
@@ -1050,7 +1050,7 @@
       "topic": "Cleopatra Was Not Egyptian and Did Not Live in Desert Mud Bricks",
       "published": "2026-12-13T18:25:00+05:30",
       "privacy": "public",
-      "views": 6,
+      "views": 7,
       "likes": 0,
       "comments": 1
     },
@@ -1082,7 +1082,7 @@
     },
     {
       "id": "Mx5HCz-2cbQ",
-      "title": "Why One Historic City Is Sinking 100 Times Faster #Shorts",
+      "title": "Venice vs Mexico City: Which City Sinks Faster? #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "versus",
@@ -1102,17 +1102,69 @@
       "topic": "4 Cosmic Disasters That Almost Destroyed Earth Entirely",
       "published": "2026-12-14T19:00:00+05:30",
       "privacy": "public",
-      "views": 6,
+      "views": 7,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "VeCi2b8AvHg",
+      "title": "How a Massive Solar Storm Lit Up Midnight in 1859 #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The untold story of the night the entire planet lost its shadow",
+      "published": "2026-12-15T09:05:00+05:30",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "UZpeXDeqaFA",
+      "title": "How a 1970s Space Probe Still Phones Home #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The 47-Year-Old Machine Sending Signals from Interstellar Space",
+      "published": "2026-12-15T12:35:00+05:30",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "YWrURW_OfgU",
+      "title": "Will a Solar Superstorm Destroy the Internet? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Could a Solar Superstorm Permanently Wipe Out the Global Internet?",
+      "published": "2026-12-15T16:25:00+05:30",
+      "privacy": "public",
+      "views": 2,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "J2p3AJEeWi4",
+      "title": "The Mysterious Planet Hiding Beyond Neptune That Scientists Are Tracking #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Mysterious Planet Hiding Beyond Neptune That Scientists Are Tracking",
+      "published": "2026-12-15T20:35:00+05:30",
+      "privacy": "public",
+      "views": 0,
       "likes": 0,
       "comments": 1
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 85,
-      "views": 9168,
+      "videos": 89,
+      "views": 9176,
       "likes": 201,
-      "comments": 75
+      "comments": 79
     }
   },
   "top": [
@@ -1151,7 +1203,7 @@
       "topic": "3 Body Parts Humans Have Technically Outgrown But Still Carry",
       "published": "2026-12-12T19:45:00+05:30",
       "privacy": "public",
-      "views": 994,
+      "views": 996,
       "likes": 2,
       "comments": 1
     },
@@ -1313,11 +1365,11 @@
     }
   ],
   "totals": {
-    "views": 9168,
+    "views": 9176,
     "likes": 201,
-    "comments": 75
+    "comments": 79
   },
-  "count": 85,
+  "count": 89,
   "by_format": {
     "what_if": {
       "videos": 11,
@@ -1325,15 +1377,15 @@
     },
     "top_list": {
       "videos": 17,
-      "views": 1934
+      "views": 1937
     },
     "standard": {
-      "videos": 35,
-      "views": 3512
+      "videos": 38,
+      "views": 3516
     },
     "myth_fact": {
-      "videos": 14,
-      "views": 251
+      "videos": 15,
+      "views": 252
     },
     "versus": {
       "videos": 8,
