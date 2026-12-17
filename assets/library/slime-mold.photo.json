@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Slime molds.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Slime_molds.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Nativeplants garden",
+  "cutout": "u2netp",
+  "quality": 0.75,
+  "subject": "slime mold",
+  "slug": "slime-mold",
+  "style": "photo",
+  "file": "slime-mold.photo.webp",
+  "aliases": [
+    "amoeba"
+  ],
+  "created": "2026-12-17",
+  "size": [
+    235,
+    206
+  ]
+}

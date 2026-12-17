@@ -2428,10 +2428,14 @@
       "item_id": "20261217-074451-short",
       "story": "nobody_expected",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261217-074451-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-17T13:19+05:30",
+      "playlists": [
+        "Shorts",
+        "ocean and deep-sea mysteries"
+      ]
     },
     {
       "date": "2026-12-17T07:54:45+05:30",
@@ -2469,6 +2473,36 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261217-100147-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-17T13:19:28+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The Brainless Organism That Solves Complex Math Problems",
+      "title": "This Brainless Blob Solves Complex Math",
+      "subject": "Slime mold intelligence",
+      "category": "science facts that sound fake",
+      "youtube_id": "bu34bABG_ao",
+      "facebook_id": "3048682618819165",
+      "publish_at": "2026-12-17T16:05:00+05:30",
+      "ab_titles": [
+        "How a Single-Cell Organism Navigates Mazes"
+      ],
+      "duration": 80.6,
+      "trend": {
+        "title": "This Slime Mold Has No Brain but Can Solve Mathematical Problems. Scientists May Finally Know Why - ZME Science",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQMGVCbXgwOWdNNVItUF9kXzJzb3FWWEhERWV0ZkVwUXNnTW1tSVlWeVl6bmlaNlZPV05aT19NWDdhVlNMZm1aRW05bG0zODRaNkl3Q3NrdUJsSXlUNFVQbjNrS25GRVlJUWpwaHJUQnJPbVN6WjFrcFl2dUlMb0ViYW9Rc29IczlLVzRoWTl4UXljZGhlRHNXTGVuM1Q3WDJUdk93ZGNOMUxsZFNWSlVYTHNRS3hkcFdLVmdYSzR2RGw2elFBZi01QnB2VFAwRFppMm9TU1g3WEpORlh5alE?oc=5"
+      },
+      "item_id": "20261217-131218-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261217-131218-short.jpg",
       "style": "flat-cartoon"
     }
   ]

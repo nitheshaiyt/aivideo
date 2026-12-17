@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 3,
+  "category_index": 4,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -3336,6 +3336,52 @@
       "preview": "data/previews/20261217-100147-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-17T10:07:19+05:30"
+    },
+    {
+      "topic": "The Brainless Organism That Solves Complex Math Problems",
+      "title": "This Brainless Blob Solves Complex Math",
+      "category": "science facts that sound fake",
+      "hook": "SOLVING MAZES WITHOUT A BRAIN",
+      "subject": "Slime mold intelligence",
+      "score": 8.75,
+      "trend": {
+        "title": "This Slime Mold Has No Brain but Can Solve Mathematical Problems. Scientists May Finally Know Why - ZME Science",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQMGVCbXgwOWdNNVItUF9kXzJzb3FWWEhERWV0ZkVwUXNnTW1tSVlWeVl6bmlaNlZPV05aT19NWDdhVlNMZm1aRW05bG0zODRaNkl3Q3NrdUJsSXlUNFVQbjNrS25GRVlJUWpwaHJUQnJPbVN6WjFrcFl2dUlMb0ViYW9Rc29IczlLVzRoWTl4UXljZGhlRHNXTGVuM1Q3WDJUdk93ZGNOMUxsZFNWSlVYTHNRS3hkcFdLVmdYSzR2RGw2elFBZi01QnB2VFAwRFppMm9TU1g3WEpORlh5alE?oc=5"
+      },
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 80.6,
+      "keywords": [
+        "slime mold",
+        "brainless organism",
+        "science facts",
+        "math problems",
+        "biology facts",
+        "single celled",
+        "maze solver",
+        "Tokyo rail network",
+        "PNAS study",
+        "interesting facts"
+      ],
+      "publish_at": "2026-12-17T16:05:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "bu34bABG_ao",
+      "facebook_id": "3048682618819165",
+      "ab_titles": [
+        "How a Single-Cell Organism Navigates Mazes"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261217-131218-short",
+      "preview": "data/previews/20261217-131218-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-17T13:19:28+05:30"
     }
   ]
 }

@@ -97,21 +97,10 @@
   "6507e6967c2b",
   "889a098f6439",
   "b6b06fe01388",
-  "5e58cdb98a67"
+  "5e58cdb98a67",
+  "ef6d8e1fd915"
  ],
  "recent": [
-  {
-   "fp": "a3c8f7d4cb6b",
-   "look": {
-    "skin": "#E3A87F",
-    "hair": "#5C3A6E",
-    "hair_style": "bun",
-    "shirt": "#8D6E63",
-    "pants": "#4E342E",
-    "accessory": "belt"
-   },
-   "seed": "Sharks Are Actually Older Than Trees|2026-12-06T17:59:13.299"
-  },
   {
    "fp": "04cec3e2b792",
    "look": {
@@ -819,6 +808,18 @@
     "accessory": "backpack"
    },
    "seed": "Trees that talk to each other underground using fungal fiber"
+  },
+  {
+   "fp": "ef6d8e1fd915",
+   "look": {
+    "skin": "#B57850",
+    "hair": "#1E1B1A",
+    "hair_style": "curly",
+    "shirt": "#00B0FF",
+    "pants": "#37474F",
+    "accessory": "glasses"
+   },
+   "seed": "The Brainless Organism That Solves Complex Math Problems|202"
   }
  ],
  "videos": []
