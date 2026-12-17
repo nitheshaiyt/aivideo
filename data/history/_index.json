@@ -2504,10 +2504,14 @@
       "item_id": "20261217-131218-short",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261217-131218-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-17T20:29+05:30",
+      "playlists": [
+        "Shorts",
+        "science facts that sound fake"
+      ]
     },
     {
       "date": "2026-12-17T15:20:12+05:30",
@@ -2528,10 +2532,14 @@
       "item_id": "20261217-150952-short",
       "story": "five_things",
       "kind": "news",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261217-150952-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-17T20:29+05:30",
+      "playlists": [
+        "Shorts",
+        "general mind-blowing facts"
+      ]
     }
   ]
 }

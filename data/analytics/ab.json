@@ -700,13 +700,29 @@
     "winner": "B"
   },
   "SaQ7D06eT-Q": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "The 40‑Meter Monster Made of Millions of Tiny Hunters #Shorts",
-    "title_b": "Why This Deep‑Sea Creature Is Actually a Million‑Clone Predator"
+    "title_b": "Why This Deep‑Sea Creature Is Actually a Million‑Clone Predator",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-17T14:59:51.718353+00:00"
   },
   "h3N-r9OzwQc": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "What If Trees Talked to Each Other? #Shorts",
-    "title_b": "The Hidden Underground Internet of Forests"
+    "title_b": "The Hidden Underground Internet of Forests",
+    "views_a": 2,
+    "rate_a": 0.3333333333333333,
+    "swapped_at": "2026-12-17T14:59:51.718353+00:00"
+  },
+  "bu34bABG_ao": {
+    "phase": "A",
+    "title_a": "This Brainless Blob Solves Complex Math #Shorts",
+    "title_b": "How a Single-Cell Organism Navigates Mazes"
+  },
+  "q1unxQUG2qY": {
+    "phase": "A",
+    "title_a": "4 Microscopic Organisms That Can Survive the Vacuum of Space #Shorts",
+    "title_b": "Space‑Proof Micro‑Life: 4 Tiny Survivors"
   }
 }
