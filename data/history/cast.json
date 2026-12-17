@@ -98,21 +98,10 @@
   "889a098f6439",
   "b6b06fe01388",
   "5e58cdb98a67",
-  "ef6d8e1fd915"
+  "ef6d8e1fd915",
+  "fb18e96ae308"
  ],
  "recent": [
-  {
-   "fp": "04cec3e2b792",
-   "look": {
-    "skin": "#B57850",
-    "hair": "#3B2A20",
-    "hair_style": "curly",
-    "shirt": "#EC407A",
-    "pants": "#311B92",
-    "accessory": "collar"
-   },
-   "seed": "Mariana Trench Depth vs. Mount Everest Inverted|2026-12-07T0"
-  },
   {
    "fp": "f67a83d38868",
    "look": {
@@ -820,6 +809,18 @@
     "accessory": "glasses"
    },
    "seed": "The Brainless Organism That Solves Complex Math Problems|202"
+  },
+  {
+   "fp": "fb18e96ae308",
+   "look": {
+    "skin": "#8D5A3B",
+    "hair": "#3B2A20",
+    "hair_style": "spiky",
+    "shirt": "#6D4C41",
+    "pants": "#2E3A59",
+    "accessory": "plain"
+   },
+   "seed": "4 Microscopic Organisms That Can Survive the Vacuum of Space"
   }
  ],
  "videos": []

@@ -2470,10 +2470,14 @@
       "item_id": "20261217-100147-short",
       "story": "what_would_happen",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261217-100147-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-17T15:20+05:30",
+      "playlists": [
+        "Shorts",
+        "ancient civilizations"
+      ]
     },
     {
       "date": "2026-12-17T13:19:28+05:30",
@@ -2503,6 +2507,30 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261217-131218-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-17T15:20:12+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "4 Microscopic Organisms That Can Survive the Vacuum of Space",
+      "title": "4 Microscopic Organisms That Can Survive the Vacuum of Space",
+      "subject": "extreme survival",
+      "category": "general mind-blowing facts",
+      "youtube_id": "q1unxQUG2qY",
+      "facebook_id": "1899253031501199",
+      "publish_at": "2026-12-17T19:00:00+05:30",
+      "ab_titles": [
+        "Space‑Proof Micro‑Life: 4 Tiny Survivors"
+      ],
+      "duration": 85.8,
+      "item_id": "20261217-150952-short",
+      "story": "five_things",
+      "kind": "news",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261217-150952-short.jpg",
       "style": "flat-cartoon"
     }
   ]

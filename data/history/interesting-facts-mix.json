@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 4,
+  "category_index": 5,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -3382,6 +3382,46 @@
       "preview": "data/previews/20261217-131218-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-17T13:19:28+05:30"
+    },
+    {
+      "topic": "4 Microscopic Organisms That Can Survive the Vacuum of Space",
+      "title": "4 Microscopic Organisms That Can Survive the Vacuum of Space",
+      "category": "general mind-blowing facts",
+      "hook": "SURVIVES SPACE VACUUM",
+      "subject": "extreme survival",
+      "score": 8.7,
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "news",
+      "mode": "short",
+      "duration": 85.8,
+      "keywords": [
+        "microscopic organisms",
+        "space vacuum",
+        "tardigrade",
+        "rotifer",
+        "nematode",
+        "bacterial spores",
+        "extremophiles",
+        "space survival",
+        "science",
+        "astronomy"
+      ],
+      "publish_at": "2026-12-17T19:00:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "q1unxQUG2qY",
+      "facebook_id": "1899253031501199",
+      "ab_titles": [
+        "Space‑Proof Micro‑Life: 4 Tiny Survivors"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261217-150952-short",
+      "preview": "data/previews/20261217-150952-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-17T15:20:12+05:30"
     }
   ]
 }
