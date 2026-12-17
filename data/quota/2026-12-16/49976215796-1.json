@@ -1,0 +1,36 @@
+{
+  "day": "2026-12-16",
+  "run": "49976215796-1",
+  "used": 52,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-17T04:37:07+00:00",
+      "note": "What If Trees Talked to Each Other? #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-17T04:37:09+00:00",
+      "note": "h3N-r9OzwQc"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-17T04:37:20+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-17T04:37:20+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}
