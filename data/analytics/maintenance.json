@@ -1,51 +1,15 @@
 {
-  "at": "2026-12-17T20:29+05:30",
+  "at": "2026-12-17T23:15+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "bu34bABG_ao",
-      "playlists": [
-        "Shorts",
-        "science facts that sound fake"
-      ]
-    },
-    {
-      "id": "q1unxQUG2qY",
-      "playlists": [
-        "Shorts",
-        "general mind-blowing facts"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "bu34bABG_ao"
-    },
-    {
-      "id": "q1unxQUG2qY"
-    }
-  ],
-  "comments": [
-    {
-      "id": "bu34bABG_ao",
-      "comment_id": "UgwDD_PFfYJkMaJcuQl4AaABAg"
-    },
-    {
-      "id": "q1unxQUG2qY",
-      "comment_id": "Ugy6M2Hr8T8svfBwTPd4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
   "ab_titles": [
     {
-      "id": "SaQ7D06eT-Q",
+      "id": "bu34bABG_ao",
       "swap": "A->B",
       "rate_a": 0.0
-    },
-    {
-      "id": "h3N-r9OzwQc",
-      "swap": "A->B",
-      "rate_a": 0.3
     }
   ],
   "followups": [],
