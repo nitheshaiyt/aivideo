@@ -2408,6 +2408,44 @@
         "Full Videos",
         "human body facts"
       ]
+    },
+    {
+      "date": "2026-12-17T07:54:23+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The deep-sea siphonophore that is actually millions of cloned organisms working as one single hunter",
+      "title": "The 40‑Meter Monster Made of Millions of Tiny Hunters",
+      "subject": "siphonophore",
+      "category": "ocean and deep-sea mysteries",
+      "youtube_id": "SaQ7D06eT-Q",
+      "facebook_id": "1564905385665396",
+      "publish_at": "2026-12-17T11:15:00+05:30",
+      "ab_titles": [
+        "Why This Deep‑Sea Creature Is Actually a Million‑Clone Predator"
+      ],
+      "duration": 79.9,
+      "item_id": "20261217-074451-short",
+      "story": "nobody_expected",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261217-074451-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-17T07:54:45+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "topic": "The Soldier Who Never Slept Again",
+      "title": "The Soldier Who Never Slept Again",
+      "youtube_id": "ECOlGRFVA1A",
+      "facebook_id": "2264020584541456",
+      "publish_at": "2026-12-19T21:30+05:30",
+      "parent": "L0yYcX-tu9M",
+      "headsup": 1,
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }

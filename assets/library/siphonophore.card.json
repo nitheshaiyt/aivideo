@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Praya dubia (Giant siphonophore)",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=160958892",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Catriona Munro, Stefan Siebert, Felipe Zapata, Mark Howison, Alejandro Damian-Serrano, Samuel H. Church, Freya E.Goetz, ",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "siphonophore",
+  "slug": "siphonophore",
+  "style": "card",
+  "file": "siphonophore.card.webp",
+  "aliases": [],
+  "created": "2026-12-17",
+  "size": [
+    512,
+    384
+  ]
+}

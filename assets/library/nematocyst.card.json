@@ -1,0 +1,22 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Eurytele nematocyst",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=44967122",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "author": "Tiago Parracho",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "nematocyst",
+  "slug": "nematocyst",
+  "style": "card",
+  "file": "nematocyst.card.webp",
+  "aliases": [
+    "stinging cell"
+  ],
+  "created": "2026-12-17",
+  "size": [
+    512,
+    384
+  ]
+}

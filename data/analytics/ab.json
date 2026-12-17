@@ -650,37 +650,49 @@
     "winner": "B"
   },
   "Pwy52AIxF_c": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Mysterious Filament at the Edge of Our Solar System Revealed #Shorts",
     "title_b": "The Real Story Behind the Solar System’s Hidden Boundary Structure",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-16T15:02:32.152030+00:00"
+    "swapped_at": "2026-12-16T15:02:32.152030+00:00",
+    "rate_b": 0.0,
+    "winner": "B"
   },
   "JFgX7w4ZH4A": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Why Chameleons Actually Change Color #Shorts",
     "title_b": "The Camouflage Myth About Chameleons",
     "views_a": 1,
     "rate_a": 0.16666666666666666,
-    "swapped_at": "2026-12-16T15:02:32.152030+00:00"
+    "swapped_at": "2026-12-16T15:02:32.152030+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "_gCAoJgclKY": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "The Wasp That Makes Spiders Build Its Own Coffin #Shorts",
     "title_b": "How a Parasitic Wasp Turns Spiders Into Living Builders",
     "views_a": 1,
     "rate_a": 0.16666666666666666,
-    "swapped_at": "2026-12-16T17:45:02.899872+00:00"
+    "swapped_at": "2026-12-16T17:45:02.899872+00:00",
+    "rate_b": 0.5,
+    "winner": "B"
   },
   "aac62Sv58uQ": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "The Surprise New Mammal Discovered in North America #Shorts",
-    "title_b": "How Scientists Found US's First New Mammal in 80 Years"
+    "title_b": "How Scientists Found US's First New Mammal in 80 Years",
+    "views_a": 2,
+    "rate_a": 0.3333333333333333,
+    "swapped_at": "2026-12-17T02:24:47.077497+00:00"
   },
   "L0yYcX-tu9M": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "5 Bizarre Medical Anomalies That Defied Science",
-    "title_b": "How 5 People Broke the Rules of Human Biology"
+    "title_b": "How 5 People Broke the Rules of Human Biology",
+    "views_a": 1,
+    "rate_a": 0.16666666666666666,
+    "swapped_at": "2026-12-17T02:24:47.077497+00:00"
   }
 }

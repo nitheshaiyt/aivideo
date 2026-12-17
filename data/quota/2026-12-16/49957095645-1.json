@@ -1,0 +1,85 @@
+{
+  "day": "2026-12-16",
+  "run": "49957095645-1",
+  "used": 205,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-17T02:24:01+00:00",
+      "note": "The 40‑Meter Monster Made of Millions of Tiny Hunters #Short"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-17T02:24:05+00:00",
+      "note": "SaQ7D06eT-Q"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-17T02:24:24+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-17T02:24:32+00:00",
+      "note": "The Soldier Who Never Slept Again #Shorts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-17T02:24:47+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-17T02:24:48+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-17T02:24:49+00:00",
+      "note": "JFgX7w4ZH4A"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-17T02:24:50+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-17T02:24:51+00:00",
+      "note": "aac62Sv58uQ"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-17T02:24:51+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-17T02:24:52+00:00",
+      "note": "L0yYcX-tu9M"
+    }
+  ],
+  "uploads": 2
+}

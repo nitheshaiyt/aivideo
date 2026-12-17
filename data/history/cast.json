@@ -95,21 +95,10 @@
   "6645df76c09a",
   "ec15e76d1a5e",
   "6507e6967c2b",
-  "889a098f6439"
+  "889a098f6439",
+  "b6b06fe01388"
  ],
  "recent": [
-  {
-   "fp": "2737e7473b1a",
-   "look": {
-    "skin": "#B57850",
-    "hair": "#7A4A24",
-    "hair_style": "short",
-    "shirt": "#FF3D7F",
-    "pants": "#4E342E",
-    "accessory": "stripes"
-   },
-   "seed": "What Does the Sun Actually Sound Like?|2026-12-06T15:16:35.4"
-  },
   {
    "fp": "5c67e406832f",
    "look": {
@@ -817,6 +806,18 @@
     "accessory": "glasses"
    },
    "seed": "5 Bizarre Medical Anomalies That Defied Modern Science|2026-"
+  },
+  {
+   "fp": "b6b06fe01388",
+   "look": {
+    "skin": "#C68A62",
+    "hair": "#BDBDBD",
+    "hair_style": "spiky",
+    "shirt": "#FF9100",
+    "pants": "#263238",
+    "accessory": "belt"
+   },
+   "seed": "The deep-sea siphonophore that is actually millions of clone"
   }
  ],
  "videos": []
