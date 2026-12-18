@@ -1,0 +1,414 @@
+{
+  "date": "2026-12-18",
+  "at": "2026-12-18T07:04+05:30",
+  "niche": "Interesting Facts Mix",
+  "keywords": [
+    "interesting",
+    "rotating",
+    "mind",
+    "blowing",
+    "curiosity",
+    "driven",
+    "topics",
+    "general",
+    "english",
+    "speaking",
+    "audience",
+    "every",
+    "video",
+    "should",
+    "make",
+    "viewer",
+    "wait",
+    "what",
+    "scenarios",
+    "space",
+    "astronomy",
+    "unsolved",
+    "history",
+    "mysteries",
+    "amazing",
+    "animal",
+    "science",
+    "sound",
+    "fake",
+    "human",
+    "body",
+    "ocean",
+    "deep",
+    "ancient",
+    "civilizations",
+    "geography",
+    "strange",
+    "places",
+    "earth",
+    "technology"
+  ],
+  "sources_checked": 80,
+  "topics": [
+    {
+      "id": 1,
+      "topic": "NASA High-Resolution Deep Space Imagery",
+      "why": "NASA released unprecedented, gigapixel-scale images of cosmic phenomena.",
+      "angle": "Explore the mind-blowing technology behind capturing billions of pixels in deep space and what these ultra-detailed cosmic photos reveal.",
+      "source": "Google News SCIENCE",
+      "source_title": "‘Billions of pixels’: zoom in and explore Nasa’s astounding new images of the cosmos - The Guardian",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPYkczNnJ5dTZ0VEZRVjRVZ2xLLUZXbzRTT3pYMHNxTlpOMGdjZXVNQWFFSGJvT2FBNlg2WTZBeEhpQ3NNUzFDSm1oVVVObFhjVFlMMV9wUEplSTFkTjNlX21ZS25TaFJHTWk0SVphd2Rtc1plMTBJQmlLNnhxTnZraVJvazlzMUoxWHE4UnpkU2M0ZEhzeDJDY2RBUzJHaXRLVDltMzAxQldZeEt0MXBWaG50Y0FPaU5YaUxmR0NUTDVWLW9zMEVXalZMZlhyNW1lSXlIWTZQM2g2R1E?oc=5"
+    },
+    {
+      "id": 2,
+      "topic": "Atlas V Rocket Preparations",
+      "why": "ULA is preparing the historic Atlas V rocket for its upcoming ISS mission.",
+      "angle": "Unpack the fascinating history and engineering feats of the Atlas V rocket as it prepares for its space station missions.",
+      "source": "Google News SCIENCE",
+      "source_title": "ULA starts preparing Atlas V rocket for new Starliner mission to the ISS - Space",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQRlhobmIxWkdmTEF3OV92MlZXbjZEWVhFdF9xa2hUaTZYT3BhbFN3N21wVmV3WE9GTndJQWl4T2MxbVNUSjNLZGVnMG1RaEZGeFpxWkt5Nzc4cE5LempEQXE1a1IxWTFWNDhWLVhUcVFXcDVrRmUtY05vdk5KWkpQdkpHbjBfVnNQd25BenRyVUlZZ1Nmd0VJQ3VtVGdhUU1jVGpGUDhBSDBVM2VqUkRYcmtnZndCeHNqbmVhTjNWbU5SVjEySEoyWjN2aHA?oc=5"
+    },
+    {
+      "id": 3,
+      "topic": "Asteroid Bennu Sample Discoveries",
+      "why": "Scientists found basic chemical building blocks for DNA and RNA in samples brought back from Asteroid Bennu.",
+      "angle": "Delve into how pristine asteroid samples are revealing the cosmic ingredients that might have seeded life on Earth.",
+      "source": "Google News SCIENCE",
+      "source_title": "Asteroid Bennu sample contains molecules tied to DNA, RNA, and cellular energy - Yahoo",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQOG9OVjF3SXVVQW1sY2hqb0k2ODNtMkotMzVNRjdkamR1ZG0xTmUtT0pjSThqN0hDdXpqeHhSbzJYNDFkeHJPSGpsN3hzZXM3a096MFpJTkdNVHlOaXJBbVRJaUhOQVRSUmxIZXI1Q0ZLWDBEb1BMLXN0dDA4U3ozeC14TzRTVkR1el9pVHRqOWFSTVhTRmZTRm9Sd3dUME9a?oc=5"
+    },
+    {
+      "id": 4,
+      "topic": "The Geminid Meteor Shower",
+      "why": "NASA featured the annual Geminids meteor shower as Astronomy Picture of the Day.",
+      "angle": "Explain why the Geminids are unique compared to most meteor showers, coming from an asteroid rather than a comet.",
+      "source": "Google News SCIENCE",
+      "source_title": "APOD: 2026 December 17 - Geminids Between Winter Walnut Trees - NASA Science (.gov)",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPcE5xU1ZMWEJMYUdjTEVnaFA5MDAwcy1idi00eGFGMWJGNWxMUWplLUVGOFREc1N3dDFZR1RBekVMWE5ieU41QXNNV0haX1lOcUNlLVlKanFJaFJ1bDFtc0pkSlVGeFFnSkdLMEVQOEpyaFVEdDVzbkxvQ0FjYjhOdUtfN0lBUjlPMUN6Vk91OURRMWlEMVY0MVZjMHZoQjg?oc=5"
+    },
+    {
+      "id": 5,
+      "topic": "Viewing Earth as an Exoplanet",
+      "why": "NASA studied distant images of Earth to simulate how interstellar alien telescopes might perceive our home planet.",
+      "angle": "Explore the clever scientific trick of studying Earth from millions of miles away to refine how we hunt for alien worlds.",
+      "source": "Google News SCIENCE",
+      "source_title": "NASA Has Looked at Earth From Millions of Miles Away to See What an Alien Astronomer Might See - ScienceAlert",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOeVR2ejNLWWdEa3dtRmRRbFp3OXIyTUQ4Ml84RzIwdHhITHd0OGJrdUhhd0REZGRjMlpuckhDZ2pHb2g5ekFES3FrVGxEX0FUMkN6Q0JxWFlsejE2MGZCS2hQaS1MNkJYS1hSR3lFSndxdkUxMkJyMm50SHVOQk1UN2VJdDVnclhDZ0dGQlZ4YWIxUWFCUzNTSDhYcnNTZm5jX2ZtbkR1YkpveEMweXN5ZDlJVGpMaVNaWW1VeFhUaXo?oc=5"
+    },
+    {
+      "id": 6,
+      "topic": "Discovery of a Pristine Galaxy",
+      "why": "Astronomers discovered an untouched early-universe style galaxy offering clues to the first stars.",
+      "angle": "Examine how finding 'pristine' galaxies acts like a cosmic time machine back to the very first light in the universe.",
+      "source": "Google News SCIENCE",
+      "source_title": "Surprise find of pristine galaxy promises insights into first star formation - Phys.org",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBvYzQ3NklkN1VQREFtSk9Cc0dvV256cmhtTEVVS0c2UFM5WnU2d3VXaVpERC1JYklVRzhkLTlVVEhRc1l4bmt2NGJUTjFtZkFaMTJYR1JSRTl5a3kxVDJOcGI4NXNtZmVQYlBVV2FTdnBkbldOc25IZkhQOGZaZXM?oc=5"
+    }
+  ],
+  "pool": [
+    {
+      "id": 100,
+      "topic": "New US Mammal Discovery",
+      "why": "Scientists identified the first new land mammal species in the US in 80 years in Colorado.",
+      "angle": "Highlight the amazing biological mystery of how a new mammalian species remained hidden in North America for decades.",
+      "source": "Google News SCIENCE",
+      "source_title": "First new US land mammal in 80 years discovered in Colorado - Yahoo",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbU43aUlzLTdPdXFXRllvMzZYZEx1bnNhTnZxdnd5bU80dTh3VHZkdWtsZGFJZXk0eExtSXlXZC02MEc1OTNaZVZZNGZpX08zV0pUZHdmWEtFdGQwRVVrUnB2SmlScUU1dDdQWTRnWGVYdjhHR0U2NDVqcUxocDhPdFVXanZhMzEzYkE?oc=5"
+    },
+    {
+      "id": 101,
+      "topic": "Supermoon Orbital Mechanics",
+      "why": "The closest full moon supermoon event in nearly a decade is occurring.",
+      "angle": "Explain the physics of elliptical lunar orbits and optical illusions that make supermoons appear extraordinarily massive.",
+      "source": "Google News SCIENCE",
+      "source_title": "Last supermoon of 2026 will be the closest full moon since 2018 - AccuWeather",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOOFZKbVhtRkV5bHNxM25pZjU1YVVRS2t6QnNYMlQzM3dsQTFOeEVyZnNiZWs4RmtrQlNHRWFaY2o0SWNVMkhKYWlSdE03VVVFRnBsOWE1bFRrMDdKNWs5RGpCeTMzSzN3MGdHc18zYU5ORlFvWnBQcGRpZ2lzWVR0VHYwUEs5ZG42Y0ptekFIWGRuMmNGYVZNM0dBODZacEk4R25SckF4d1N6OVhnVmlGTDJEZw?oc=5"
+    },
+    {
+      "id": 102,
+      "topic": "Honeybee Antifungal Defense Mechanisms",
+      "why": "Research revealed surprising natural antifungal properties found in honeybee biology.",
+      "angle": "Discover the bizarre biological adaptations bees use to defend their colonies against lethal micro-parasites.",
+      "source": "Google News SCIENCE",
+      "source_title": "Honeybee ejaculate helps fight deadly fungus - Phys.org",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE01OEFsUWxXbU5SeWNBOE1od3pfaWVyZTEtU3FHTU1FWjF2czhkRy1nc0ptUDk3cE01dXFXRzlUWWloSlU1bEJUOW5qR2x0SjV5cEJzQXc0dUFJZ01nUWk0UUExNGtTNzdQU2lpVGphQzRNNU0yb3c?oc=5"
+    },
+    {
+      "id": 103,
+      "topic": "How Electrical Outlets Work",
+      "why": "An educational 3D animation explaining power receptacle physics went viral.",
+      "angle": "Break down the hidden safety mechanisms, alternating current principles, and grounded engineering inside everyday wall sockets.",
+      "source": "YouTube trending IN",
+      "source_title": "How Electrical Outlets Work 🤔",
+      "traffic": "9489922",
+      "url": "https://youtu.be/OzGW40aQkJ8"
+    },
+    {
+      "id": 104,
+      "topic": "Physics of Magnetic Toys",
+      "why": "A short video explaining why certain magnetic tiles never repel each other gained wide attention.",
+      "angle": "Uncover the clever physics and engineering secret of freely rotating internal magnets that prevent magnetic repulsion.",
+      "source": "YouTube trending US",
+      "source_title": "Why Magna-Tiles never repel",
+      "traffic": "720750",
+      "url": "https://youtu.be/YtImn9A3oyo"
+    },
+    {
+      "id": 105,
+      "topic": "Liquid Cooling in Computing",
+      "why": "A video explaining why non-conductive liquids are poured into custom PCs went viral.",
+      "angle": "Explore the science of dielectric fluids, thermal dynamics, and how liquid submersion cooling protects electronics.",
+      "source": "YouTube trending US",
+      "source_title": "Why Do People Pour Liquid Into Computers? 💻",
+      "traffic": "3941685",
+      "url": "https://youtu.be/VjGyVifv5Xg"
+    }
+  ],
+  "raw": [
+    {
+      "topic": "christian mccaffrey",
+      "source": "Google Trends US",
+      "url": "https://people.com/olivia-culpo-shares-pda-filled-tribute-to-christian-mccaffrey-after-49ers-clinch-nfc-west-12385967",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "joey bosa",
+      "source": "Google Trends US",
+      "url": "https://heavy.com/sports/nick-bosa-free-agency-rumors-joey-bosa/",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "jonas brothers",
+      "source": "Google Trends US",
+      "url": "https://www.timeout.com/newyork/news/the-jonas-brothers-are-turning-a-nyc-tavern-into-a-holiday-extravaganza-this-week-121726",
+      "traffic": "500+"
+    },
+    {
+      "topic": "quentin johnston",
+      "source": "Google Trends US",
+      "url": "https://www.nfl.com/videos/can-t-miss-play-70-yard-td-herbert-s-scoring-strike-to-johnston-burns-raiders-defense",
+      "traffic": "500+"
+    },
+    {
+      "topic": "cnn cuba",
+      "source": "Google Trends US",
+      "url": "https://www.cnn.com/2026/12/17/politics/cuba-military-planning-potential-us-operation",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "49ers game today",
+      "source": "Google Trends US",
+      "url": "https://www.espn.com/nfl/story/_/id/50799583/san-francisco-49ers-kyle-shanahan-10-years-anecdotes",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "justin herbert",
+      "source": "Google Trends US",
+      "url": "https://sports.yahoo.com/nfl/articles/jim-harbaugh-gets-unsurprising-warning-232630359.html",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "sofi stadium",
+      "source": "Google Trends US",
+      "url": "https://www.yourvalley.net/stories/icymi-front-row-card-show-at-state-farm-stadium,750547",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "മഞ്ജു വാര്യര്",
+      "source": "Google Trends IN",
+      "url": "https://www.manoramaonline.com/music/music-news/2026/12/14/manju-warrier-happy-loop-first-song-swargatharamathil.html",
+      "traffic": "200+"
+    },
+    {
+      "topic": "விருச்சிகம்",
+      "source": "Google Trends IN",
+      "url": "https://www.dinamani.com/astrology/daily-predictions/2026/Dec/17/daily-predictions-4354",
+      "traffic": "200+"
+    },
+    {
+      "topic": "न्यूजीलैंड बनाम ऑस्ट्रेलिया",
+      "source": "Google Trends IN",
+      "url": "https://www.bhaskar.com/sports/cricket/news/adelaide-test-new-zealand-latham-conway-cricket-match-live-update-140011713.html",
+      "traffic": "500+"
+    },
+    {
+      "topic": "மார்கோ ஜான்சன்",
+      "source": "Google Trends IN",
+      "url": "https://www.dinamani.com/sports/cricket/2026/Dec/17/i-stand-by-jansen-on-ipl-pullout-temba-bavuma-2",
+      "traffic": "200+"
+    },
+    {
+      "topic": "இருபது20",
+      "source": "Google Trends IN",
+      "url": "https://www.dailythanthi.com/sports/cricket/il-t20-abu-dhabi-finals-progress",
+      "traffic": "200+"
+    },
+    {
+      "topic": "artificial intelligence",
+      "source": "Google Trends IN",
+      "url": "https://www.nytimes.com/2026/12/17/technology/google-ai-search-schools.html",
+      "traffic": "100+"
+    },
+    {
+      "topic": "शीत लहर",
+      "source": "Google Trends IN",
+      "url": "https://www.aajtak.in/programmes/vishesh/video/dense-fog-hits-delhi-ncr-while-heavy-snowfall-covers-jammu-and-kashmir-ytvd-2724309-2026-12-17",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "football carabao cup draw",
+      "source": "Google Trends GB",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cklyeeld5eg3o",
+      "traffic": "10000+"
+    },
+    {
+      "topic": "1p veg",
+      "source": "Google Trends GB",
+      "url": "https://www.thegrocer.co.uk/news/aldi-lidl-and-morrisons-drop-christmas-veg-to-just-1p-in-new-low/727042.article",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "james marsden",
+      "source": "Google Trends GB",
+      "url": "https://www.denofgeek.com/movies/avengers-doomsday-james-marsden-rebecca-romijn-kelsey-grammer-goodybe-x-men/",
+      "traffic": "200+"
+    },
+    {
+      "topic": "doomsday box office",
+      "source": "Google Trends GB",
+      "url": "https://www.screendaily.com/news/avengers-doomsday-posts-101-3m-international-opening-day-box-office-led-by-china-uk-record/5223512.article",
+      "traffic": "200+"
+    },
+    {
+      "topic": "Science in 2027: the discoveries to watch for in the coming year - Nature",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBtTWFibllwcEZ0QVh4ZVdqYUstdVRzaWM5OHhTUG9uSndTeHMxV2hialZPNTR5UVlSNHRqaDJCTEpOYWtaQmplRHlJNmh1R3VaNDdJYjI1czBiZmd2alFR?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "SpaceX launches classified mission to orbit for the U.S. Space Force (video, photos) - Space",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQc3ZIQ3NrUFZGWXFkR3NJMHJMREgzcnlNaWV2SThiS3d5TTkyTUZQTU5pNjA3RkdNQklqUGM1b1ZRMzNhcndhQTM2d1ZidmZKZVZGMzFRU1hIS0JuQlVKQ1V6UkoybF9oXzlXTnMwakVQMzFCaDFRam1ramczcmpVWVRvSm8yTnRfZUdua01jejhKekg3Y3UzYjVpT0Q4elBCV0YyZTg2eHZpd2hsWkYzRG5jLU9fR3lIX1FLZGtVQQ?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "A new era of Mars science? Company to launch 1st fully commercial Red Planet orbiter in 2028 - Space",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOOGg1VUR0LVIyS3VJV0hyOUxHRmw2dm85NjJpTll3VHVFMnQzNkVzQTl2U2hwVC03ckRsZFNvVVE2M3J2QnlNRFdmV2tOYV9JRC1mN1dBVm81U1BrOVdfazlieFo0WXcxa1V1X2dHQWFQUmRXWWkzUkZYUXVpZkdjdFA2LU10WWpmN2lhc1laQXQ4VGZuSHBQTXV3SzlBRlhSdUJ4dGVOelJZUzBYb2FTRG1GUUFIRGpqc0VGbEFUTmc3X2l4ZEx3?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "Priapulids polarize the recurring genomic evolution of Ecdysozoa - Nature",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ELUhzVnQ4amNlcHpWVGhKMjl6T3N2enZRM1B3UUJ5MjRvTnk3ZUJ3TGVXaXVtcV9DbW1yTm85akFmdUVFWjBkenE5S3BReC1UM1hBemd5aklwY2c4My04?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "APA Announces Fall 2026 Prize Winners - Daily Nous",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5RYUZGUko4RnRfWENhNG5Fd1QtckN1R1JQbldzNzJybWg5WERaOWVGbWlFcEIyeExvSEJoa2RGNGlIbi1GY29KN1VrYUZLUmlsYXRsSlZoX0NaZUZ5bWQxM1hCQ3RiRWgwUURGYkowajd4T29TNXpnRTZ0WQ?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing - BBC",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1nTVpKRUJybjFvbXZGQS1hbWlQRTZuYVVTajFyMDluajd2OGRQc1pRcUxnalViZ3Bkck0xMWVERWUybE5kS011b2hXY2dMMFNQZzdtN2ttN1dDaVU?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "UK Leader Burnham Vows to Abolish House of Lords and Replace With Elected Senate - The New York Times",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZHlicXMzb0lRcExQU2JMNXoyV21FbHZlUWUxY0QwS1c4NVhpM09Zd0dsUDJYakhLcU5nOTJpQ2VqWk9DdXN6allBZTZDUWZmOFJta0E3Z0lxUnN5aVhMeGFJSjhTNTc4Ni0xT3diN3ROTjhVcVA3bTNIUmlRZGJwWTR5SnNVT05mZC1VTjJFWQ?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "WB গ্রাম পঞ্চায়েতে নিয়োগ গ্যাজেট প্রকাশিত হয়ে গেল #rijusir",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/AdGFGcMblAU",
+      "traffic": "40866"
+    },
+    {
+      "topic": "Vivo Y11 5G Unboxing & Review 🔥 | ₹15,999 में ₹19,000 वाले Features?  Best Camera & 6500mAh Battery!",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/WTxN04JUYBY",
+      "traffic": "44709049"
+    },
+    {
+      "topic": "Motorola G85 5G🔥Best Smartphone Under Budgets😍#trending #viral #shorts #motog85 #motog96 #foryou",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/mfOzF098bf8",
+      "traffic": "33098481"
+    },
+    {
+      "topic": "THESE ₹10 STICKERS ARE INSANE! #tech #nfctechnology #shorts #technology",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/65I3Y-XmAfI",
+      "traffic": "2519979"
+    },
+    {
+      "topic": "#smartphone #mobileaccessories #accessories",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/zZBAa6i12dw",
+      "traffic": "46337760"
+    },
+    {
+      "topic": "🚀 SIM Card Wali Smart Watch 😱 Camera Support 🔥 DW 89 Ultra Smart Watch #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/j2mfgpkiq5M",
+      "traffic": "19850755"
+    },
+    {
+      "topic": "iPhone duo 🤯",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/P5IZihwDF0g",
+      "traffic": "4411643"
+    },
+    {
+      "topic": "Android Smartwatch V/S Smartphone Part 15😂 #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/7IwEP09N4Qo",
+      "traffic": "10316972"
+    },
+    {
+      "topic": "UV Glass में मिलाई फेवीक्विक और गई Display Light! 🤦‍♂️ | ज़िद का नतीजा देखिए",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/rwx63Tf7wfo",
+      "traffic": "2778831"
+    },
+    {
+      "topic": "The unboxing of sarkaari tablet 📱~#viralvideo #minivlog #vlogvideo #youtubeshorts #shortvideo",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/f2XodFfeHbQ",
+      "traffic": "3925195"
+    },
+    {
+      "topic": "இப்படி கூட 3D பிரிண்டர்ல Key Holder செய்யலாமா!🔥 #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/p1GYH4GW5UY",
+      "traffic": "1155089"
+    },
+    {
+      "topic": "iPhone 16 কার হতে চলেছে ?😱😱 #youtubeshorts #challenge",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/_YlvXnxVdf4",
+      "traffic": "3389965"
+    },
+    {
+      "topic": "Samsung Galaxy S27 Ultra Cobalt Violet#trend #tiktok #usa",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/Jb1pAYNNR8A",
+      "traffic": "4346635"
+    },
+    {
+      "topic": "Samsung Galaxy S27 Ultra Camera Result #noads #usa #tiktok",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/BJEq6vma9So",
+      "traffic": "5434790"
+    }
+  ]
+}

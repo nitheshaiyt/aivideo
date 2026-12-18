@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-17T07:03+05:30",
+  "at": "2026-12-18T07:04+05:30",
   "videos": [
     {
       "id": null,
@@ -348,7 +348,7 @@
       "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
       "published": "2026-12-03T19:05:00+05:30",
       "privacy": "public",
-      "views": 1020,
+      "views": 1021,
       "likes": 19,
       "comments": 1
     },
@@ -1102,7 +1102,7 @@
       "topic": "4 Cosmic Disasters That Almost Destroyed Earth Entirely",
       "published": "2026-12-14T19:00:00+05:30",
       "privacy": "public",
-      "views": 7,
+      "views": 8,
       "likes": 0,
       "comments": 1
     },
@@ -1173,14 +1173,14 @@
     },
     {
       "id": "JFgX7w4ZH4A",
-      "title": "The Camouflage Myth About Chameleons #Shorts",
+      "title": "Why Chameleons Actually Change Color #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "myth_fact",
       "topic": "Chameleons Do Not Change Color to Blend into Their Surroundings",
       "published": "2026-12-16T12:45:00+05:30",
       "privacy": "public",
-      "views": 1,
+      "views": 2,
       "likes": 0,
       "comments": 1
     },
@@ -1193,43 +1193,108 @@
       "topic": "The parasitic wasp that forces host spiders to build protective cocoons before consuming them",
       "published": "2026-12-16T16:25:00+05:30",
       "privacy": "public",
-      "views": 4,
+      "views": 8,
       "likes": 0,
       "comments": 1
     },
     {
       "id": "aac62Sv58uQ",
-      "title": "The Surprise New Mammal Discovered in North America #Shorts",
+      "title": "How Scientists Found US's First New Mammal in 80 Years #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "top_list",
       "topic": "The Surprise New Mammal Discovered in North America",
       "published": "2026-12-16T19:05:00+05:30",
       "privacy": "public",
-      "views": 2,
+      "views": 7,
       "likes": 0,
       "comments": 1
     },
     {
       "id": "L0yYcX-tu9M",
-      "title": "5 Bizarre Medical Anomalies That Defied Science",
+      "title": "How 5 People Broke the Rules of Human Biology",
       "niche": "Interesting Facts Mix",
       "mode": "long",
       "format": "top_list",
       "topic": "5 Bizarre Medical Anomalies That Defied Modern Science",
       "published": "2026-12-16T20:00:00+05:30",
       "privacy": "public",
-      "views": 1,
+      "views": 4,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "SaQ7D06eT-Q",
+      "title": "Why This Deep‑Sea Creature Is Actually a Million‑Clone Predator #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The deep-sea siphonophore that is actually millions of cloned organisms working as one single hunter",
+      "published": "2026-12-17T11:15:00+05:30",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "ECOlGRFVA1A",
+      "title": "The Soldier Who Never Slept Again #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "format": null,
+      "topic": "The Soldier Who Never Slept Again",
+      "published": "2026-12-19T21:30+05:30",
+      "privacy": "private",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "h3N-r9OzwQc",
+      "title": "The Hidden Underground Internet of Forests #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "Trees that talk to each other underground using fungal fiber optics",
+      "published": "2026-12-17T14:15:00+05:30",
+      "privacy": "public",
+      "views": 3,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "bu34bABG_ao",
+      "title": "How a Single-Cell Organism Navigates Mazes #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The Brainless Organism That Solves Complex Math Problems",
+      "published": "2026-12-17T16:05:00+05:30",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "q1unxQUG2qY",
+      "title": "4 Microscopic Organisms That Can Survive the Vacuum of Space #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "4 Microscopic Organisms That Can Survive the Vacuum of Space",
+      "published": "2026-12-17T19:00:00+05:30",
+      "privacy": "public",
+      "views": 2,
       "likes": 0,
       "comments": 1
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 94,
-      "views": 9191,
+      "videos": 99,
+      "views": 9211,
       "likes": 201,
-      "comments": 84
+      "comments": 88
     }
   },
   "top": [
@@ -1255,7 +1320,7 @@
       "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
       "published": "2026-12-03T19:05:00+05:30",
       "privacy": "public",
-      "views": 1020,
+      "views": 1021,
       "likes": 19,
       "comments": 1
     },
@@ -1430,27 +1495,27 @@
     }
   ],
   "totals": {
-    "views": 9191,
+    "views": 9211,
     "likes": 201,
-    "comments": 84
+    "comments": 88
   },
-  "count": 94,
+  "count": 99,
   "by_format": {
     "what_if": {
-      "videos": 11,
-      "views": 3260
+      "videos": 12,
+      "views": 3264
     },
     "top_list": {
-      "videos": 19,
-      "views": 1940
+      "videos": 20,
+      "views": 1951
     },
     "standard": {
-      "videos": 40,
-      "views": 3522
+      "videos": 42,
+      "views": 3526
     },
     "myth_fact": {
-      "videos": 16,
-      "views": 254
+      "videos": 17,
+      "views": 255
     },
     "versus": {
       "videos": 8,
