@@ -1,0 +1,36 @@
+{
+  "day": "2026-12-17",
+  "run": "50225448696-1",
+  "used": 52,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-18T04:53:55+00:00",
+      "note": "Honeybee Defense: The Shocking Liquid Weapon #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-18T04:53:59+00:00",
+      "note": "oglCGM7e8AM"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-18T04:54:13+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-18T04:54:14+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

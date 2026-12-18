@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 6,
+  "category_index": 7,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -3480,6 +3480,50 @@
       "playlist_pending": true,
       "headsup": 2,
       "date": "2026-12-18T07:48:36+05:30"
+    },
+    {
+      "topic": "The Surprising Medical Defense of Honeybees",
+      "title": "Honeybee Defense: The Shocking Liquid Weapon",
+      "category": "amazing animal facts",
+      "hook": "A SECRET WEAPON IN BEES",
+      "subject": "Honeybee defense",
+      "score": 7.6,
+      "trend": {
+        "title": "Honeybee ejaculate helps fight deadly fungus - Phys.org",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE01OEFsUWxXbU5SeWNBOE1od3pfaWVyZTEtU3FHTU1FWjF2czhkRy1nc0ptUDk3cE01dXFXRzlUWWloSlU1bEJUOW5qR2x0SjV5cEJzQXc0dUFJZ01nUWk0UUExNGtTNzdQU2lpVGphQzRNNU0yb3c?oc=5"
+      },
+      "format": "standard",
+      "story": "before_after",
+      "kind": "news",
+      "mode": "short",
+      "duration": 96.0,
+      "keywords": [
+        "honeybee defense",
+        "bee facts",
+        "honeybee ejaculate fungus",
+        "amazing animal facts",
+        "nature facts",
+        "science facts",
+        "insects",
+        "honeybee acids"
+      ],
+      "publish_at": "2026-12-18T12:25:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "oglCGM7e8AM",
+      "facebook_id": "1144271185270725",
+      "ab_titles": [
+        "How Honeybee Defense Uses Secret Acids to Kill Parasites"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261218-100815-short",
+      "preview": "data/previews/20261218-100815-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-18T10:24:11+05:30"
     }
   ]
 }
