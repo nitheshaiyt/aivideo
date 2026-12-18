@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Earth's magnetosphere NOAA illustration.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Earth%27s_magnetosphere_NOAA_illustration.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NOAA",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "magnetosphere",
+  "slug": "magnetosphere",
+  "style": "card",
+  "file": "magnetosphere.card.webp",
+  "aliases": [],
+  "created": "2026-12-18",
+  "size": [
+    512,
+    384
+  ]
+}

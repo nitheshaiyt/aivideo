@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Image of the Exoplanet KMT-2022-BLG-0371L b.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Image_of_the_Exoplanet_KMT-2022-BLG-0371L_b.png",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA Exoplanet Archive",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "exoplanet",
+  "slug": "exoplanet",
+  "style": "card",
+  "file": "exoplanet.card.webp",
+  "aliases": [],
+  "created": "2026-12-18",
+  "size": [
+    512,
+    384
+  ]
+}

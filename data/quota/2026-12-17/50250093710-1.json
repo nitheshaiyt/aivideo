@@ -1,0 +1,85 @@
+{
+  "day": "2026-12-17",
+  "run": "50250093710-1",
+  "used": 353,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-18T07:58:59+00:00",
+      "note": "3 Cosmic Oddities That Defy All Physics #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-18T07:59:02+00:00",
+      "note": "YVyBkd6UiEc"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-18T07:59:15+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-18T07:59:15+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-18T07:59:16+00:00",
+      "note": "amazing animal facts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-18T07:59:17+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-18T07:59:17+00:00",
+      "note": "amazing animal facts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-18T07:59:19+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-18T07:59:20+00:00",
+      "note": "8FDWe-UxYbQ"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-18T07:59:20+00:00",
+      "note": "oglCGM7e8AM"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-18T07:59:21+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

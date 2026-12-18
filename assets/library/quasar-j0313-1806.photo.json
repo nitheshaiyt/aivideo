@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Artist’s impression of quasar J0313-1806 (labelled) (noirlab2102b)",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=134716971",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "NOIRLab/NSF/AURA/J. da Silva (Spaceengine)",
+  "cutout": "u2netp",
+  "quality": 0.98,
+  "subject": "Quasar J0313-1806",
+  "slug": "quasar-j0313-1806",
+  "style": "photo",
+  "file": "quasar-j0313-1806.photo.webp",
+  "aliases": [],
+  "created": "2026-12-18",
+  "size": [
+    477,
+    342
+  ]
+}

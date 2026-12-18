@@ -2566,10 +2566,14 @@
       "item_id": "20261218-074241-short",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261218-074241-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-18T13:29+05:30",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
     },
     {
       "date": "2026-12-18T07:48:36+05:30",
@@ -2610,9 +2614,37 @@
       "item_id": "20261218-100815-short",
       "story": "before_after",
       "kind": "news",
+      "preview": "data/previews/20261218-100815-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-18T13:29+05:30",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
+    },
+    {
+      "date": "2026-12-18T13:29:13+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "3 Extreme Places in the Universe That Shouldn't Exist",
+      "title": "3 Cosmic Oddities That Defy All Physics",
+      "subject": "extreme planets",
+      "category": "space and astronomy facts",
+      "youtube_id": "YVyBkd6UiEc",
+      "facebook_id": "1186426014250519",
+      "publish_at": "2026-12-18T15:05:00+05:30",
+      "ab_titles": [
+        "Impossible Worlds: The Universe’s Most Bizarre Places"
+      ],
+      "duration": 105.8,
+      "item_id": "20261218-131801-short",
+      "story": "five_things",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261218-100815-short.jpg",
+      "preview": "data/previews/20261218-131801-short.jpg",
       "style": "flat-cartoon"
     }
   ]
