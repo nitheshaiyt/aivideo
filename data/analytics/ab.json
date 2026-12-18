@@ -730,12 +730,14 @@
     "winner": "B"
   },
   "q1unxQUG2qY": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "4 Microscopic Organisms That Can Survive the Vacuum of Space #Shorts",
     "title_b": "Space‑Proof Micro‑Life: 4 Tiny Survivors",
     "views_a": 3,
     "rate_a": 0.5,
-    "swapped_at": "2026-12-18T02:18:37.433304+00:00"
+    "swapped_at": "2026-12-18T02:18:37.433304+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "8FDWe-UxYbQ": {
     "phase": "A",

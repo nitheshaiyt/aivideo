@@ -102,21 +102,10 @@
   "fb18e96ae308",
   "ba24c4790d2c",
   "cac496591210",
-  "9b98b5fee0f2"
+  "9b98b5fee0f2",
+  "77620c722b42"
  ],
  "recent": [
-  {
-   "fp": "125007cca116",
-   "look": {
-    "skin": "#B57850",
-    "hair": "#5C3A6E",
-    "hair_style": "bun",
-    "shirt": "#00BFA5",
-    "pants": "#311B92",
-    "accessory": "scarf"
-   },
-   "seed": "The Sahara Desert Was Not Always Sand: Busting Modern Miscon"
-  },
   {
    "fp": "5a7457378ab5",
    "look": {
@@ -824,6 +813,18 @@
     "accessory": "belt"
    },
    "seed": "3 Extreme Places in the Universe That Shouldn't Exist|2026-1"
+  },
+  {
+   "fp": "77620c722b42",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#5C3A6E",
+    "hair_style": "short",
+    "shirt": "#26C6DA",
+    "pants": "#37474F",
+    "accessory": "safari"
+   },
+   "seed": "The Mysterious Boiling River Deep Inside the Amazon Rainfore"
   }
  ],
  "videos": []

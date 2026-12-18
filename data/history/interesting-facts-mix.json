@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 8,
+  "category_index": 9,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -3563,6 +3563,46 @@
       "preview": "data/previews/20261218-131801-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-18T13:29:13+05:30"
+    },
+    {
+      "topic": "The Mysterious Boiling River Deep Inside the Amazon Rainforest",
+      "title": "The Boiling River Hiding in the Amazon",
+      "category": "geography and strange places on Earth",
+      "hook": "THIS RIVER BOILS ANIMALS ALIVE",
+      "subject": "Shanay-Timpishka River",
+      "score": 8.7,
+      "format": "standard",
+      "story": "mystery_of",
+      "kind": "general",
+      "mode": "short",
+      "duration": 79.3,
+      "keywords": [
+        "boiling river",
+        "amazon rainforest",
+        "shanay timpishka",
+        "geography facts",
+        "strange places",
+        "andres ruzo",
+        "peru",
+        "geothermal energy",
+        "nature mysteries",
+        "unexplained phenomena"
+      ],
+      "publish_at": "2026-12-18T18:30:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "6WoqPLU8vSs",
+      "facebook_id": "2453194068825801",
+      "ab_titles": [
+        "Why Is This Amazon River Boiling Alive?"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261218-151054-short",
+      "preview": "data/previews/20261218-151054-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-18T15:22:14+05:30"
     }
   ]
 }

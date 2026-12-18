@@ -1,0 +1,57 @@
+{
+  "day": "2026-12-18",
+  "run": "50267903193-1",
+  "used": 153,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-18T09:52:01+00:00",
+      "note": "The Boiling River Hiding in the Amazon #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-18T09:52:05+00:00",
+      "note": "6WoqPLU8vSs"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-18T09:52:15+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-18T09:52:16+00:00",
+      "note": "YVyBkd6UiEc"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-18T09:52:16+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-18T09:52:16+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-18T09:52:17+00:00",
+      "note": "q1unxQUG2qY"
+    }
+  ],
+  "uploads": 1
+}

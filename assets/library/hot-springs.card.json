@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Hot spring, Reykjadalur Valley, Iceland, 20230502 1415 4243.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hot_spring,_Reykjadalur_Valley,_Iceland,_20230502_1415_4243.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Jakub Hałun",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "hot springs",
+  "slug": "hot-springs",
+  "style": "card",
+  "file": "hot-springs.card.webp",
+  "aliases": [],
+  "created": "2026-12-18",
+  "size": [
+    512,
+    384
+  ]
+}
