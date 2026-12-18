@@ -2642,10 +2642,14 @@
       "item_id": "20261218-131801-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261218-131801-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-18T20:28+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
     },
     {
       "date": "2026-12-18T15:22:14+05:30",
@@ -2666,10 +2670,14 @@
       "item_id": "20261218-151054-short",
       "story": "mystery_of",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261218-151054-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-18T20:28+05:30",
+      "playlists": [
+        "Shorts",
+        "geography and strange places on Earth"
+      ]
     },
     {
       "date": "2026-12-18T18:34:16+05:30",
@@ -2696,10 +2704,14 @@
       "item_id": "20261218-174317-long",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261218-174317-long.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-18T20:28+05:30",
+      "playlists": [
+        "Full Videos",
+        "space and astronomy facts"
+      ]
     }
   ]
 }
