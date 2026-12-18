@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 5,
+  "category_index": 6,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -3422,6 +3422,64 @@
       "preview": "data/previews/20261217-150952-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-17T15:20:12+05:30"
+    },
+    {
+      "topic": "How Honeybee Ejaculate Fights Deadly Colony Fungus",
+      "title": "How Honeybee Ejaculate Fights Deadly Colony Fungus",
+      "category": "amazing animal facts",
+      "hook": "EJACULATE FIGHTS DEADLY FUNGUS",
+      "subject": "Honeybee biology",
+      "score": 8.2,
+      "trend": {
+        "title": "Honeybee ejaculate helps fight deadly fungus - Phys.org",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE01OEFsUWxXbU5SeWNBOE1od3pfaWVyZTEtU3FHTU1FWjF2czhkRy1nc0ptUDk3cE01dXFXRzlUWWloSlU1bEJUOW5qR2x0SjV5cEJzQXc0dUFJZ01nUWk0UUExNGtTNzdQU2lpVGphQzRNNU0yb3c?oc=5"
+      },
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 76.2,
+      "keywords": [
+        "honeybee ejaculate",
+        "deadly colony fungus",
+        "bee parasite defense",
+        "honeybee facts",
+        "animal biology",
+        "science news",
+        "insect defense mechanisms",
+        "gut parasite"
+      ],
+      "publish_at": "2026-12-18T11:10:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "8FDWe-UxYbQ",
+      "facebook_id": "1671471637778237",
+      "ab_titles": [
+        "The Secret Weapon Hiding in Honeybee Ejaculate"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261218-074241-short",
+      "preview": "data/previews/20261218-074241-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-18T07:48:21+05:30"
+    },
+    {
+      "title": "The Man Who Turned Bright Blue",
+      "topic": "The Man Who Turned Bright Blue",
+      "mode": "clip",
+      "niche": "Interesting Facts Mix",
+      "publish_at": "2026-12-22T21:30+05:30",
+      "parent": "L0yYcX-tu9M",
+      "youtube_id": "LvhW6pCuUHM",
+      "facebook_id": "1805165878277037",
+      "log_pending": true,
+      "playlist_pending": true,
+      "headsup": 2,
+      "date": "2026-12-18T07:48:36+05:30"
     }
   ]
 }

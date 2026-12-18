@@ -99,21 +99,10 @@
   "b6b06fe01388",
   "5e58cdb98a67",
   "ef6d8e1fd915",
-  "fb18e96ae308"
+  "fb18e96ae308",
+  "ba24c4790d2c"
  ],
  "recent": [
-  {
-   "fp": "f67a83d38868",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#5C3A6E",
-    "hair_style": "bob",
-    "shirt": "#5C6BC0",
-    "pants": "#263238",
-    "accessory": "scarf"
-   },
-   "seed": "5 Brain Glitches That Prove Your Reality Is an Illusion|2026"
-  },
   {
    "fp": "36b4e6eba426",
    "look": {
@@ -821,6 +810,18 @@
     "accessory": "plain"
    },
    "seed": "4 Microscopic Organisms That Can Survive the Vacuum of Space"
+  },
+  {
+   "fp": "ba24c4790d2c",
+   "look": {
+    "skin": "#C68A62",
+    "hair": "#A23E2B",
+    "hair_style": "spiky",
+    "shirt": "#FF3D7F",
+    "pants": "#5D4037",
+    "accessory": "apron"
+   },
+   "seed": "How Honeybee Ejaculate Fights Deadly Colony Fungus|2026-12-1"
   }
  ],
  "videos": []

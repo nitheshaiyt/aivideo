@@ -2540,6 +2540,50 @@
         "Shorts",
         "general mind-blowing facts"
       ]
+    },
+    {
+      "date": "2026-12-18T07:48:21+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "How Honeybee Ejaculate Fights Deadly Colony Fungus",
+      "title": "How Honeybee Ejaculate Fights Deadly Colony Fungus",
+      "subject": "Honeybee biology",
+      "category": "amazing animal facts",
+      "youtube_id": "8FDWe-UxYbQ",
+      "facebook_id": "1671471637778237",
+      "publish_at": "2026-12-18T11:10:00+05:30",
+      "ab_titles": [
+        "The Secret Weapon Hiding in Honeybee Ejaculate"
+      ],
+      "duration": 76.2,
+      "trend": {
+        "title": "Honeybee ejaculate helps fight deadly fungus - Phys.org",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE01OEFsUWxXbU5SeWNBOE1od3pfaWVyZTEtU3FHTU1FWjF2czhkRy1nc0ptUDk3cE01dXFXRzlUWWloSlU1bEJUOW5qR2x0SjV5cEJzQXc0dUFJZ01nUWk0UUExNGtTNzdQU2lpVGphQzRNNU0yb3c?oc=5"
+      },
+      "item_id": "20261218-074241-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261218-074241-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-18T07:48:36+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "topic": "The Man Who Turned Bright Blue",
+      "title": "The Man Who Turned Bright Blue",
+      "youtube_id": "LvhW6pCuUHM",
+      "facebook_id": "1805165878277037",
+      "publish_at": "2026-12-22T21:30+05:30",
+      "parent": "L0yYcX-tu9M",
+      "headsup": 2,
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }

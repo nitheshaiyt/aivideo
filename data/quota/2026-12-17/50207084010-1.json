@@ -1,0 +1,71 @@
+{
+  "day": "2026-12-17",
+  "run": "50207084010-1",
+  "used": 154,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-18T02:18:05+00:00",
+      "note": "How Honeybee Ejaculate Fights Deadly Colony Fungus #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-18T02:18:09+00:00",
+      "note": "8FDWe-UxYbQ"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-18T02:18:22+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-18T02:18:26+00:00",
+      "note": "The Man Who Turned Bright Blue #Shorts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-18T02:18:37+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-18T02:18:38+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-18T02:18:38+00:00",
+      "note": "h3N-r9OzwQc"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-18T02:18:39+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-18T02:18:40+00:00",
+      "note": "q1unxQUG2qY"
+    }
+  ],
+  "uploads": 2
+}
