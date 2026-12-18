@@ -1,0 +1,22 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "File:Adenosine-triphosphate-3D-balls.png",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=16282710",
+  "license": "CC0 1.0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Jynto (talk)",
+  "cutout": "alpha",
+  "quality": 1.08,
+  "subject": "adenosine triphosphate",
+  "slug": "adenosine-triphosphate",
+  "style": "photo",
+  "file": "adenosine-triphosphate.photo.webp",
+  "aliases": [
+    "atp molecule"
+  ],
+  "created": "2026-12-18",
+  "size": [
+    512,
+    221
+  ]
+}

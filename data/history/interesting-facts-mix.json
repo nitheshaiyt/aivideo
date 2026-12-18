@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 9,
+  "category_index": 10,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -3603,6 +3603,52 @@
       "preview": "data/previews/20261218-151054-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-18T15:22:14+05:30"
+    },
+    {
+      "topic": "Did Life Come From Space? What Scientists Found Inside Asteroid Bennu",
+      "title": "What Scientists Really Found Inside Asteroid Bennu",
+      "category": "space and astronomy facts",
+      "hook": "SEEDS OF LIFE FOUND IN SPACE",
+      "subject": "Asteroid Bennu",
+      "score": 8.25,
+      "trend": {
+        "title": "Asteroid Bennu sample contains molecules tied to DNA, RNA, and cellular energy - Yahoo",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQOG9OVjF3SXVVQW1sY2hqb0k2ODNtMkotMzVNRjdkamR1ZG0xTmUtT0pjSThqN0hDdXpqeHhSbzJYNDFkeHJPSGpsN3hzZXM3a096MFpJTkdNVHlOaXJBbVRJaUhOQVRSUmxIZXI1Q0ZLWDBEb1BMLXN0dDA4U3ozeC14TzRTVkR1el9pVHRqOWFSTVhTRmZTRm9Sd3dUME9a?oc=5"
+      },
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "long",
+      "duration": 464.8,
+      "keywords": [
+        "asteroid bennu",
+        "bennu sample return",
+        "did life come from space",
+        "bennu dna rna",
+        "bennu phosphorus discovery",
+        "101955 bennu",
+        "nasa osiris rex",
+        "bennu impact probability",
+        "carbonaceous asteroid",
+        "astronomy facts"
+      ],
+      "publish_at": "2026-12-18T20:00:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "iEB3ts3LKeA",
+      "facebook_id": "1653750689190178",
+      "ab_titles": [
+        "Did Life Come From Space? The Asteroid Bennu Discovery"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261218-174317-long",
+      "preview": "data/previews/20261218-174317-long.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-18T18:34:16+05:30"
     }
   ]
 }

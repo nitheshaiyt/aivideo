@@ -1,0 +1,22 @@
+{
+  "day": "2026-12-18",
+  "run": "50291208661-1",
+  "used": 50,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-18T12:52:37+00:00",
+      "note": "What Scientists Really Found Inside Asteroid Bennu"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-18T12:52:41+00:00",
+      "note": "iEB3ts3LKeA"
+    }
+  ],
+  "uploads": 1
+}

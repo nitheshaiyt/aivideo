@@ -295,6 +295,62 @@
      "size": 1104646
     }
    ]
+  },
+  {
+   "kind": "headsup",
+   "id": "20261218-174317-long-h1",
+   "title": "Did Asteroid Bennu Carry DNA Building Blocks?",
+   "mode": "clip",
+   "duration": 80.8,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-12-18T18:34:08+05:30",
+   "release_id": 487904344,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/50291208661",
+   "parent_item": "20261218-174317-long",
+   "description": "👉 FULL VIDEO: https://youtu.be/iEB3ts3LKeA\nCheck out the link in the description for the full video!\n\nWhat did scientists actually find inside asteroid Bennu? In this video, we explore the groundbreaking discovery of organic molecules tied to DNA, RNA, and cellular energy chemistry inside pristine space dust. Learn the truth about Bennu's orbit, impact risks, and how space rocks delivered the building blocks of life to Earth.\n\n▶ Full video: What Scientists Really Found Inside Asteroid Bennu - https://youtu.be/iEB3ts3LKeA\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nSubscr",
+   "base_date": "2026-12-18",
+   "n": 1,
+   "publish_after_days": 3,
+   "assets": [
+    {
+     "name": "clip1-did-asteroid-bennu-carry-dna-building-bl.mp4",
+     "id": 901145380,
+     "size": 29571372
+    },
+    {
+     "name": "poster.png",
+     "id": 901145518,
+     "size": 444385
+    }
+   ]
+  },
+  {
+   "kind": "headsup",
+   "id": "20261218-174317-long-h2",
+   "title": "Cellular Energy Found Inside Asteroid Bennu",
+   "mode": "clip",
+   "duration": 80.7,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-12-18T18:34:12+05:30",
+   "release_id": 487904410,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/50291208661",
+   "parent_item": "20261218-174317-long",
+   "description": "👉 FULL VIDEO: https://youtu.be/iEB3ts3LKeA\nCheck out the link in the description for the full video!\n\nWhat did scientists actually find inside asteroid Bennu? In this video, we explore the groundbreaking discovery of organic molecules tied to DNA, RNA, and cellular energy chemistry inside pristine space dust. Learn the truth about Bennu's orbit, impact risks, and how space rocks delivered the building blocks of life to Earth.\n\n▶ Full video: What Scientists Really Found Inside Asteroid Bennu - https://youtu.be/iEB3ts3LKeA\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nSubscr",
+   "base_date": "2026-12-18",
+   "n": 2,
+   "publish_after_days": 6,
+   "assets": [
+    {
+     "name": "clip2-cellular-energy-found-inside-asteroid-be.mp4",
+     "id": 901145625,
+     "size": 24099350
+    },
+    {
+     "name": "poster.png",
+     "id": 901145794,
+     "size": 426615
+    }
+   ]
   }
  ]
 }

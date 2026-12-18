@@ -1,0 +1,23 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Bennu mosaic OSIRIS-REx (square).png",
+  "page": "https://commons.wikimedia.org/wiki/File:Bennu_mosaic_OSIRIS-REx_(square).png",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA/Goddard/University of Arizona",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Asteroid Bennu",
+  "slug": "asteroid-bennu",
+  "style": "photo",
+  "file": "asteroid-bennu.photo.webp",
+  "aliases": [
+    "asteroid bennu in deep space",
+    "bennu asteroid"
+  ],
+  "created": "2026-12-18",
+  "size": [
+    512,
+    450
+  ]
+}

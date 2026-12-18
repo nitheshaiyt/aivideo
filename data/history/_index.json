@@ -2670,6 +2670,36 @@
       "playlist_pending": true,
       "preview": "data/previews/20261218-151054-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-18T18:34:16+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "long",
+      "format": "myth_fact",
+      "topic": "Did Life Come From Space? What Scientists Found Inside Asteroid Bennu",
+      "title": "What Scientists Really Found Inside Asteroid Bennu",
+      "subject": "Asteroid Bennu",
+      "category": "space and astronomy facts",
+      "youtube_id": "iEB3ts3LKeA",
+      "facebook_id": "1653750689190178",
+      "publish_at": "2026-12-18T20:00:00+05:30",
+      "ab_titles": [
+        "Did Life Come From Space? The Asteroid Bennu Discovery"
+      ],
+      "duration": 464.8,
+      "trend": {
+        "title": "Asteroid Bennu sample contains molecules tied to DNA, RNA, and cellular energy - Yahoo",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQOG9OVjF3SXVVQW1sY2hqb0k2ODNtMkotMzVNRjdkamR1ZG0xTmUtT0pjSThqN0hDdXpqeHhSbzJYNDFkeHJPSGpsN3hzZXM3a096MFpJTkdNVHlOaXJBbVRJaUhOQVRSUmxIZXI1Q0ZLWDBEb1BMLXN0dDA4U3ozeC14TzRTVkR1el9pVHRqOWFSTVhTRmZTRm9Sd3dUME9a?oc=5"
+      },
+      "item_id": "20261218-174317-long",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261218-174317-long.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

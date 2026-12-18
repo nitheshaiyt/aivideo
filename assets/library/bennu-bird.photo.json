@@ -1,0 +1,22 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Egyptian Bennu Bird Barnstar",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=6912213",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Bennu_bird.svg: Jeff Dahl derivative work: Lanternix (talk)",
+  "cutout": "u2netp",
+  "quality": 0.83,
+  "subject": "Bennu bird",
+  "slug": "bennu-bird",
+  "style": "photo",
+  "file": "bennu-bird.photo.webp",
+  "aliases": [
+    "bennu bird deity"
+  ],
+  "created": "2026-12-18",
+  "size": [
+    188,
+    207
+  ]
+}

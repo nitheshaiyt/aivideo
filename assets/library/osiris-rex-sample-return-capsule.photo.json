@@ -1,0 +1,23 @@
+{
+  "source": "wikimedia-commons",
+  "title": "OSIRIS-REx Sample Return (NHQ202309240002).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:OSIRIS-REx_Sample_Return_(NHQ202309240002).jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA/Keegan Barber",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "OSIRIS-REx sample return capsule",
+  "slug": "osiris-rex-sample-return-capsule",
+  "style": "photo",
+  "file": "osiris-rex-sample-return-capsule.photo.webp",
+  "aliases": [
+    "osiris-rex sample capsule",
+    "sample return capsule"
+  ],
+  "created": "2026-12-18",
+  "size": [
+    508,
+    314
+  ]
+}
