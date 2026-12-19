@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Alarm.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Alarm.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Mohylek",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "alarm clock",
+  "slug": "alarm-clock",
+  "style": "card",
+  "file": "alarm-clock.card.webp",
+  "aliases": [],
+  "created": "2026-12-19",
+  "size": [
+    512,
+    384
+  ]
+}

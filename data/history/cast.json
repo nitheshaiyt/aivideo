@@ -105,21 +105,10 @@
   "9b98b5fee0f2",
   "77620c722b42",
   "ba90ad62d8a2",
-  "40b5471b9e25"
+  "40b5471b9e25",
+  "f57441af0967"
  ],
  "recent": [
-  {
-   "fp": "df44a7f368b1",
-   "look": {
-    "skin": "#D9A27A",
-    "hair": "#3B2A20",
-    "hair_style": "spiky",
-    "shirt": "#E53935",
-    "pants": "#4E342E",
-    "accessory": "plain"
-   },
-   "seed": "Surviving a jump from an airplane without a parachute by lan"
-  },
   {
    "fp": "9d337bbda087",
    "look": {
@@ -827,6 +816,18 @@
     "accessory": "jacket"
    },
    "seed": "How Scientists Created Living Wood That Glows in the Dark fo"
+  },
+  {
+   "fp": "f57441af0967",
+   "look": {
+    "skin": "#C68A62",
+    "hair": "#7A4A24",
+    "hair_style": "curly",
+    "shirt": "#5C6BC0",
+    "pants": "#263238",
+    "accessory": "stripes"
+   },
+   "seed": "Your brain physically cleans its own toxic waste while you s"
   }
  ],
  "videos": []

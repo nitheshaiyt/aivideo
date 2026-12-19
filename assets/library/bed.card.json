@@ -1,0 +1,20 @@
+{
+  "source": "openverse/flickr",
+  "title": "big bed",
+  "page": "https://www.flickr.com/photos/75001512@N00/198784420",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Joelk75",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "bed",
+  "slug": "bed",
+  "style": "card",
+  "file": "bed.card.webp",
+  "aliases": [],
+  "created": "2026-12-19",
+  "size": [
+    512,
+    384
+  ]
+}

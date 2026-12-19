@@ -2756,6 +2756,30 @@
       "headsup": 1,
       "log_pending": true,
       "playlist_pending": true
+    },
+    {
+      "date": "2026-12-19T10:05:39+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Your brain physically cleans its own toxic waste while you sleep",
+      "title": "How Your Brain Washes Itself Every Night",
+      "subject": "Glymphatic system",
+      "category": "human body facts",
+      "youtube_id": "pQ465yTx0qM",
+      "facebook_id": "2224771184914807",
+      "publish_at": "2026-12-19T13:40:00+05:30",
+      "ab_titles": [
+        "Your Brain Has a Nighttime Dishwasher"
+      ],
+      "duration": 75.4,
+      "item_id": "20261219-095944-short",
+      "story": "how_it_works",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261219-095944-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

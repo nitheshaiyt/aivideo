@@ -1,0 +1,36 @@
+{
+  "day": "2026-12-18",
+  "run": "50443302019-1",
+  "used": 52,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-19T04:35:27+00:00",
+      "note": "How Your Brain Washes Itself Every Night #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-19T04:35:30+00:00",
+      "note": "pQ465yTx0qM"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-19T04:35:40+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-19T04:35:40+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}
