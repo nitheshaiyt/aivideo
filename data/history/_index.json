@@ -2808,10 +2808,14 @@
       "item_id": "20261219-130037-short",
       "story": "what_would_happen",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261219-130037-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-19T20:17+05:30",
+      "playlists": [
+        "Shorts",
+        "ocean and deep-sea mysteries"
+      ]
     },
     {
       "date": "2026-12-19T15:21:01+05:30",
@@ -2832,10 +2836,14 @@
       "item_id": "20261219-150924-short",
       "story": "real_story",
       "kind": "news",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261219-150924-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-19T20:17+05:30",
+      "playlists": [
+        "Shorts",
+        "unsolved history mysteries"
+      ]
     }
   ]
 }

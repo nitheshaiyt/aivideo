@@ -790,13 +790,29 @@
     "winner": "B"
   },
   "vLTs9rINVz0": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "How Scientists Made Wood That Glows in the Dark #Shorts",
-    "title_b": "This Living Wood Glows in the Dark for Years"
+    "title_b": "This Living Wood Glows in the Dark for Years",
+    "views_a": 1,
+    "rate_a": 0.16666666666666666,
+    "swapped_at": "2026-12-19T14:47:16.082251+00:00"
   },
   "pQ465yTx0qM": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "How Your Brain Washes Itself Every Night #Shorts",
-    "title_b": "Your Brain Has a Nighttime Dishwasher"
+    "title_b": "Your Brain Has a Nighttime Dishwasher",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-19T14:47:16.082251+00:00"
+  },
+  "_0XF9IB9LoI": {
+    "phase": "A",
+    "title_a": "Nuking the Mariana Trench: What Actually Happens? #Shorts",
+    "title_b": "Why a Nuclear Bomb in the Mariana Trench Fails"
+  },
+  "Mm3isqlgj3A": {
+    "phase": "A",
+    "title_a": "The lethal 1986 Lake Nyos disaster that suffocated 1,700 people in minutes #Shorts",
+    "title_b": "Lake Nyos: The Deadly Night a Lake Flipped in 1986"
   }
 }
