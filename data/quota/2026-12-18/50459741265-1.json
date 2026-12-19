@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-18",
+  "run": "50459741265-1",
+  "used": 203,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-19T07:38:27+00:00",
+      "note": "Nuking the Mariana Trench: What Actually Happens? #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-19T07:38:31+00:00",
+      "note": "_0XF9IB9LoI"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-19T07:38:41+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-19T07:38:41+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-19T07:38:42+00:00",
+      "note": "technology and invention origins"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-19T07:38:42+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-19T07:38:43+00:00",
+      "note": "vLTs9rINVz0"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-19T07:38:44+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

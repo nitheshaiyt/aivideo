@@ -106,21 +106,10 @@
   "77620c722b42",
   "ba90ad62d8a2",
   "40b5471b9e25",
-  "f57441af0967"
+  "f57441af0967",
+  "1aa83c890006"
  ],
  "recent": [
-  {
-   "fp": "9d337bbda087",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#1E1B1A",
-    "hair_style": "curly",
-    "shirt": "#3D5AFE",
-    "pants": "#37474F",
-    "accessory": "jacket"
-   },
-   "seed": "The extinct colossal mushroom species that towered over preh"
-  },
   {
    "fp": "135a6f19969c",
    "look": {
@@ -828,6 +817,18 @@
     "accessory": "stripes"
    },
    "seed": "Your brain physically cleans its own toxic waste while you s"
+  },
+  {
+   "fp": "1aa83c890006",
+   "look": {
+    "skin": "#F6C9A7",
+    "hair": "#7A4A24",
+    "hair_style": "bob",
+    "shirt": "#43A047",
+    "pants": "#1B5E20",
+    "accessory": "beard"
+   },
+   "seed": "Detonating a nuclear bomb inside the Mariana Trench would pr"
   }
  ],
  "videos": []

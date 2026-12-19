@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 0,
+  "category_index": 1,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -3748,6 +3748,46 @@
       "preview": "data/previews/20261219-095944-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-19T10:05:39+05:30"
+    },
+    {
+      "topic": "Detonating a nuclear bomb inside the Mariana Trench would produce a shocking result",
+      "title": "Nuking the Mariana Trench: What Actually Happens?",
+      "category": "ocean and deep-sea mysteries",
+      "hook": "NUKING THE OCEAN TRENCH",
+      "subject": "deep sea nuke",
+      "score": 9.0,
+      "format": "what_if",
+      "story": "what_would_happen",
+      "kind": "general",
+      "mode": "short",
+      "duration": 95.7,
+      "keywords": [
+        "mariana trench",
+        "nuclear bomb underwater",
+        "ocean pressure",
+        "deep sea mysteries",
+        "science facts",
+        "what if",
+        "physics calculations",
+        "ocean trench",
+        "nuclear test",
+        "interesting facts"
+      ],
+      "publish_at": "2026-12-19T15:10:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "_0XF9IB9LoI",
+      "facebook_id": "1134385839418128",
+      "ab_titles": [
+        "Why a Nuclear Bomb in the Mariana Trench Fails"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261219-130037-short",
+      "preview": "data/previews/20261219-130037-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-19T13:08:39+05:30"
     }
   ]
 }

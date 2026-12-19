@@ -2738,10 +2738,14 @@
       "item_id": "20261219-074219-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261219-074219-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-19T13:08+05:30",
+      "playlists": [
+        "Shorts",
+        "technology and invention origins"
+      ]
     },
     {
       "date": "2026-12-19T07:49:09+05:30",
@@ -2779,6 +2783,30 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261219-095944-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-19T13:08:39+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "Detonating a nuclear bomb inside the Mariana Trench would produce a shocking result",
+      "title": "Nuking the Mariana Trench: What Actually Happens?",
+      "subject": "deep sea nuke",
+      "category": "ocean and deep-sea mysteries",
+      "youtube_id": "_0XF9IB9LoI",
+      "facebook_id": "1134385839418128",
+      "publish_at": "2026-12-19T15:10:00+05:30",
+      "ab_titles": [
+        "Why a Nuclear Bomb in the Mariana Trench Fails"
+      ],
+      "duration": 95.7,
+      "item_id": "20261219-130037-short",
+      "story": "what_would_happen",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261219-130037-short.jpg",
       "style": "flat-cartoon"
     }
   ]
