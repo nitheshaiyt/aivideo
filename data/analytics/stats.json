@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18T07:04+05:30",
+  "at": "2026-12-19T07:02+05:30",
   "videos": [
     {
       "id": null,
@@ -348,7 +348,7 @@
       "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
       "published": "2026-12-03T19:05:00+05:30",
       "privacy": "public",
-      "views": 1021,
+      "views": 1023,
       "likes": 19,
       "comments": 1
     },
@@ -556,7 +556,7 @@
       "topic": "Hunting Wives Season 2",
       "published": "2026-12-05T18:23:50+05:30",
       "privacy": "public",
-      "views": 24,
+      "views": 25,
       "likes": 1,
       "comments": 1
     },
@@ -1193,7 +1193,7 @@
       "topic": "The parasitic wasp that forces host spiders to build protective cocoons before consuming them",
       "published": "2026-12-16T16:25:00+05:30",
       "privacy": "public",
-      "views": 8,
+      "views": 11,
       "likes": 0,
       "comments": 1
     },
@@ -1251,14 +1251,14 @@
     },
     {
       "id": "h3N-r9OzwQc",
-      "title": "The Hidden Underground Internet of Forests #Shorts",
+      "title": "What If Trees Talked to Each Other? #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "what_if",
       "topic": "Trees that talk to each other underground using fungal fiber optics",
       "published": "2026-12-17T14:15:00+05:30",
       "privacy": "public",
-      "views": 3,
+      "views": 4,
       "likes": 0,
       "comments": 1
     },
@@ -1271,7 +1271,7 @@
       "topic": "The Brainless Organism That Solves Complex Math Problems",
       "published": "2026-12-17T16:05:00+05:30",
       "privacy": "public",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 1
     },
@@ -1284,17 +1284,95 @@
       "topic": "4 Microscopic Organisms That Can Survive the Vacuum of Space",
       "published": "2026-12-17T19:00:00+05:30",
       "privacy": "public",
-      "views": 2,
+      "views": 4,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "8FDWe-UxYbQ",
+      "title": "The Secret Weapon Hiding in Honeybee Ejaculate #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "How Honeybee Ejaculate Fights Deadly Colony Fungus",
+      "published": "2026-12-18T11:10:00+05:30",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "LvhW6pCuUHM",
+      "title": "The Man Who Turned Bright Blue #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "format": null,
+      "topic": "The Man Who Turned Bright Blue",
+      "published": "2026-12-22T21:30+05:30",
+      "privacy": "private",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "oglCGM7e8AM",
+      "title": "How Honeybee Defense Uses Secret Acids to Kill Parasites #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Surprising Medical Defense of Honeybees",
+      "published": "2026-12-18T12:25:00+05:30",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "YVyBkd6UiEc",
+      "title": "Impossible Worlds: The Universe’s Most Bizarre Places #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "3 Extreme Places in the Universe That Shouldn't Exist",
+      "published": "2026-12-18T15:05:00+05:30",
+      "privacy": "public",
+      "views": 5,
+      "likes": 1,
+      "comments": 1
+    },
+    {
+      "id": "6WoqPLU8vSs",
+      "title": "The Boiling River Hiding in the Amazon #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Mysterious Boiling River Deep Inside the Amazon Rainforest",
+      "published": "2026-12-18T18:30:00+05:30",
+      "privacy": "public",
+      "views": 1,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "iEB3ts3LKeA",
+      "title": "What Scientists Really Found Inside Asteroid Bennu",
+      "niche": "Interesting Facts Mix",
+      "mode": "long",
+      "format": "myth_fact",
+      "topic": "Did Life Come From Space? What Scientists Found Inside Asteroid Bennu",
+      "published": "2026-12-18T20:00:00+05:30",
+      "privacy": "public",
+      "views": 1,
       "likes": 0,
       "comments": 1
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 99,
-      "views": 9211,
-      "likes": 201,
-      "comments": 88
+      "videos": 105,
+      "views": 9228,
+      "likes": 202,
+      "comments": 93
     }
   },
   "top": [
@@ -1320,7 +1398,7 @@
       "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
       "published": "2026-12-03T19:05:00+05:30",
       "privacy": "public",
-      "views": 1021,
+      "views": 1023,
       "likes": 19,
       "comments": 1
     },
@@ -1495,27 +1573,27 @@
     }
   ],
   "totals": {
-    "views": 9211,
-    "likes": 201,
-    "comments": 88
+    "views": 9228,
+    "likes": 202,
+    "comments": 93
   },
-  "count": 99,
+  "count": 105,
   "by_format": {
     "what_if": {
       "videos": 12,
-      "views": 3264
+      "views": 3267
     },
     "top_list": {
-      "videos": 20,
-      "views": 1951
+      "videos": 21,
+      "views": 1958
     },
     "standard": {
-      "videos": 42,
-      "views": 3526
+      "videos": 45,
+      "views": 3531
     },
     "myth_fact": {
-      "videos": 17,
-      "views": 255
+      "videos": 19,
+      "views": 257
     },
     "versus": {
       "videos": 8,
