@@ -1,47 +1,31 @@
 {
-  "at": "2026-12-19T20:17+05:30",
+  "at": "2026-12-19T23:09+05:30",
   "verify_public": [],
   "playlists": [
     {
-      "id": "_0XF9IB9LoI",
+      "id": "ECOlGRFVA1A",
       "playlists": [
-        "Shorts",
-        "ocean and deep-sea mysteries"
-      ]
-    },
-    {
-      "id": "Mm3isqlgj3A",
-      "playlists": [
-        "Shorts",
-        "unsolved history mysteries"
+        "Shorts"
       ]
     }
   ],
   "log_channel": [
     {
-      "id": "_0XF9IB9LoI"
-    },
-    {
-      "id": "Mm3isqlgj3A"
+      "id": "ECOlGRFVA1A"
     }
   ],
   "comments": [
     {
-      "id": "Mm3isqlgj3A",
-      "comment_id": "UgydU9AhmoUXLjPCmDd4AaABAg"
+      "id": "ECOlGRFVA1A",
+      "comment_id": "UgzE6YGYc10qHq3gkkR4AaABAg"
     }
   ],
   "headsup": [],
   "ab_titles": [
     {
-      "id": "vLTs9rINVz0",
+      "id": "_0XF9IB9LoI",
       "swap": "A->B",
-      "rate_a": 0.2
-    },
-    {
-      "id": "pQ465yTx0qM",
-      "swap": "A->B",
-      "rate_a": 0.0
+      "rate_a": 6.3
     }
   ],
   "followups": [],
