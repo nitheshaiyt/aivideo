@@ -1,0 +1,71 @@
+{
+  "day": "2026-12-18",
+  "run": "50429775906-1",
+  "used": 154,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-19T02:18:36+00:00",
+      "note": "How Scientists Made Wood That Glows in the Dark #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-19T02:18:39+00:00",
+      "note": "vLTs9rINVz0"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-19T02:18:52+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-19T02:18:59+00:00",
+      "note": "Did Asteroid Bennu Carry DNA Building Blocks? #Shorts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-19T02:19:10+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-19T02:19:13+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-19T02:19:14+00:00",
+      "note": "6WoqPLU8vSs"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-19T02:19:14+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-19T02:19:14+00:00",
+      "note": "iEB3ts3LKeA"
+    }
+  ],
+  "uploads": 2
+}

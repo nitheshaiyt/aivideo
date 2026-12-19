@@ -2712,6 +2712,50 @@
         "Full Videos",
         "space and astronomy facts"
       ]
+    },
+    {
+      "date": "2026-12-19T07:48:51+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "How Scientists Created Living Wood That Glows in the Dark for Years",
+      "title": "How Scientists Made Wood That Glows in the Dark",
+      "subject": "Glow-in-the-dark wood",
+      "category": "technology and invention origins",
+      "youtube_id": "vLTs9rINVz0",
+      "facebook_id": "30460876953515433",
+      "publish_at": "2026-12-19T10:40:00+05:30",
+      "ab_titles": [
+        "This Living Wood Glows in the Dark for Years"
+      ],
+      "duration": 84.4,
+      "trend": {
+        "title": "Scientists Made Glow-in-the-Dark Wood Using Fungus—and It Lights Up for Years - Gizmodo",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNN05xMU9LMkhEOEROem5rLTlINE1MOUdJYVpRZGEwdzZGMEdiM0ZaLUZKWmpkYkRWS3JSVFpGeEJyeVhWRy1PWFQ3TXdMN0VIdHNlWE15Yk5XX09GVUJ0aTNKcWlWWmlDWS1OcHlZcDMtT0FjdWZOY1RhVHRvanZaSXJnVUZIc19wX0pjaURLelQ3OVRxeGVpVFhBeVN3NnZnbVRFUjRJN1NNQVJJ?oc=5"
+      },
+      "item_id": "20261219-074219-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261219-074219-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-19T07:49:09+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "topic": "Did Asteroid Bennu Carry DNA Building Blocks?",
+      "title": "Did Asteroid Bennu Carry DNA Building Blocks?",
+      "youtube_id": "NavgBzSVrgE",
+      "facebook_id": "1053274217793864",
+      "publish_at": "2026-12-21T21:30+05:30",
+      "parent": "iEB3ts3LKeA",
+      "headsup": 1,
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }

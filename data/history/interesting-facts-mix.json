@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 10,
+  "category_index": 11,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -3649,6 +3649,66 @@
       "preview": "data/previews/20261218-174317-long.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-18T18:34:16+05:30"
+    },
+    {
+      "topic": "How Scientists Created Living Wood That Glows in the Dark for Years",
+      "title": "How Scientists Made Wood That Glows in the Dark",
+      "category": "technology and invention origins",
+      "hook": "WOOD THAT GLOWS",
+      "subject": "Glow-in-the-dark wood",
+      "score": 8.15,
+      "trend": {
+        "title": "Scientists Made Glow-in-the-Dark Wood Using Fungus—and It Lights Up for Years - Gizmodo",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNN05xMU9LMkhEOEROem5rLTlINE1MOUdJYVpRZGEwdzZGMEdiM0ZaLUZKWmpkYkRWS3JSVFpGeEJyeVhWRy1PWFQ3TXdMN0VIdHNlWE15Yk5XX09GVUJ0aTNKcWlWWmlDWS1OcHlZcDMtT0FjdWZOY1RhVHRvanZaSXJnVUZIc19wX0pjaURLelQ3OVRxeGVpVFhBeVN3NnZnbVRFUjRJN1NNQVJJ?oc=5"
+      },
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "short",
+      "duration": 84.4,
+      "keywords": [
+        "glow in the dark wood",
+        "bioluminescence",
+        "biohybrid wood",
+        "sustainable lighting",
+        "fungal glowing wood",
+        "science news",
+        "empa scientists",
+        "interesting facts",
+        "future technology",
+        "fungus infused wood"
+      ],
+      "publish_at": "2026-12-19T10:40:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "vLTs9rINVz0",
+      "facebook_id": "30460876953515433",
+      "ab_titles": [
+        "This Living Wood Glows in the Dark for Years"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261219-074219-short",
+      "preview": "data/previews/20261219-074219-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-19T07:48:51+05:30"
+    },
+    {
+      "title": "Did Asteroid Bennu Carry DNA Building Blocks?",
+      "topic": "Did Asteroid Bennu Carry DNA Building Blocks?",
+      "mode": "clip",
+      "niche": "Interesting Facts Mix",
+      "publish_at": "2026-12-21T21:30+05:30",
+      "parent": "iEB3ts3LKeA",
+      "youtube_id": "NavgBzSVrgE",
+      "facebook_id": "1053274217793864",
+      "log_pending": true,
+      "playlist_pending": true,
+      "headsup": 1,
+      "date": "2026-12-19T07:49:09+05:30"
     }
   ]
 }

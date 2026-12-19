@@ -104,21 +104,10 @@
   "cac496591210",
   "9b98b5fee0f2",
   "77620c722b42",
-  "ba90ad62d8a2"
+  "ba90ad62d8a2",
+  "40b5471b9e25"
  ],
  "recent": [
-  {
-   "fp": "77dda86b385f",
-   "look": {
-    "skin": "#B57850",
-    "hair": "#1E1B1A",
-    "hair_style": "bob",
-    "shirt": "#43A047",
-    "pants": "#1B5E20",
-    "accessory": "glasses"
-   },
-   "seed": "Catching Space Dust: How We Snag Asteroids|2026-12-08T13:27:"
-  },
   {
    "fp": "df44a7f368b1",
    "look": {
@@ -826,6 +815,18 @@
     "accessory": "cap"
    },
    "seed": "Did Life Come From Space? What Scientists Found Inside Aster"
+  },
+  {
+   "fp": "40b5471b9e25",
+   "look": {
+    "skin": "#E3A87F",
+    "hair": "#D9A441",
+    "hair_style": "bun",
+    "shirt": "#43A047",
+    "pants": "#283149",
+    "accessory": "jacket"
+   },
+   "seed": "How Scientists Created Living Wood That Glows in the Dark fo"
   }
  ],
  "videos": []
