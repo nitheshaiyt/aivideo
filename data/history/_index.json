@@ -2780,10 +2780,14 @@
       "item_id": "20261219-095944-short",
       "story": "how_it_works",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261219-095944-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-19T15:21+05:30",
+      "playlists": [
+        "Shorts",
+        "human body facts"
+      ]
     },
     {
       "date": "2026-12-19T13:08:39+05:30",
@@ -2807,6 +2811,30 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261219-130037-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-19T15:21:01+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The lethal 1986 Lake Nyos disaster that suffocated 1,700 people in minutes",
+      "title": "The lethal 1986 Lake Nyos disaster that suffocated 1,700 people in minutes",
+      "subject": "Lake Nyos eruption",
+      "category": "unsolved history mysteries",
+      "youtube_id": "Mm3isqlgj3A",
+      "facebook_id": "3081387528862593",
+      "publish_at": "2026-12-19T19:10:00+05:30",
+      "ab_titles": [
+        "Lake Nyos: The Deadly Night a Lake Flipped in 1986"
+      ],
+      "duration": 83.5,
+      "item_id": "20261219-150924-short",
+      "story": "real_story",
+      "kind": "news",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261219-150924-short.jpg",
       "style": "flat-cartoon"
     }
   ]

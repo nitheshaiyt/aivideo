@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Nyos Lake correct",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=34021708",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Ppong.it",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Lake Nyos",
+  "slug": "lake-nyos",
+  "style": "photo",
+  "file": "lake-nyos.photo.webp",
+  "aliases": [],
+  "created": "2026-12-19",
+  "size": [
+    507,
+    231
+  ]
+}
