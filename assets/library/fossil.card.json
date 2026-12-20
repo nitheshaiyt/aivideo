@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Ocenebra erinaceus fossil 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ocenebra_erinaceus_fossil_01.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "H. Zell",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "fossil",
+  "slug": "fossil",
+  "style": "card",
+  "file": "fossil.card.webp",
+  "aliases": [],
+  "created": "2026-12-20",
+  "size": [
+    512,
+    384
+  ]
+}

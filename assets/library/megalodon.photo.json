@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "O. megalodon reconstruction 2025.png",
+  "page": "https://commons.wikimedia.org/wiki/File:O._megalodon_reconstruction_2025.png",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "EvolutionIncarnate",
+  "cutout": "alpha",
+  "quality": 1.08,
+  "subject": "Megalodon",
+  "slug": "megalodon",
+  "style": "photo",
+  "file": "megalodon.photo.webp",
+  "aliases": [
+    "c. megalodon"
+  ],
+  "created": "2026-12-20",
+  "size": [
+    512,
+    159
+  ]
+}

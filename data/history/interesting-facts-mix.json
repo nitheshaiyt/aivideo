@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 6,
+  "category_index": 7,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -4012,6 +4012,46 @@
       "preview": "data/previews/20261220-150000-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-20T15:09:08+05:30"
+    },
+    {
+      "topic": "5 Prehistoric Predators That Hunted Early Humans",
+      "title": "Inside Prehistoric Predators: Nat Geo's Cenozoic Show",
+      "category": "ancient civilizations",
+      "hook": "CENOZOIC ERA BEASTS",
+      "subject": "prehistoric human predators",
+      "score": 8.3,
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "media",
+      "mode": "long",
+      "duration": 456.7,
+      "keywords": [
+        "Prehistoric Predators",
+        "National Geographic",
+        "Smilodon",
+        "C. megalodon",
+        "Cenozoic era",
+        "prehistoric animals",
+        "animal extinction",
+        "ancient predators",
+        "2007 TV series",
+        "documentary facts"
+      ],
+      "publish_at": "2026-12-20T20:00:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "zaRXg8UDh7M",
+      "facebook_id": "1502854191817926",
+      "ab_titles": [
+        "Why Prehistoric Predators Investigated Cenozoic Beasts"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261220-172841-long",
+      "preview": "data/previews/20261220-172841-long.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-20T18:12:32+05:30"
     }
   ]
 }

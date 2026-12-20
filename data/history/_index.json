@@ -2977,6 +2977,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261220-150000-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-20T18:12:32+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "long",
+      "format": "top_list",
+      "topic": "5 Prehistoric Predators That Hunted Early Humans",
+      "title": "Inside Prehistoric Predators: Nat Geo's Cenozoic Show",
+      "subject": "prehistoric human predators",
+      "category": "ancient civilizations",
+      "youtube_id": "zaRXg8UDh7M",
+      "facebook_id": "1502854191817926",
+      "publish_at": "2026-12-20T20:00:00+05:30",
+      "ab_titles": [
+        "Why Prehistoric Predators Investigated Cenozoic Beasts"
+      ],
+      "duration": 456.7,
+      "item_id": "20261220-172841-long",
+      "story": "five_things",
+      "kind": "media",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261220-172841-long.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

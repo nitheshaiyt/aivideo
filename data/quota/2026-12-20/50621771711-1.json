@@ -1,0 +1,22 @@
+{
+  "day": "2026-12-20",
+  "run": "50621771711-1",
+  "used": 50,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-20T12:30:41+00:00",
+      "note": "Inside Prehistoric Predators: Nat Geo's Cenozoic Show"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-20T12:30:47+00:00",
+      "note": "zaRXg8UDh7M"
+    }
+  ],
+  "uploads": 1
+}

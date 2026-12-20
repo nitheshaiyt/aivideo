@@ -112,21 +112,10 @@
   "37b3e4d0cc89",
   "4967f2c1e1e5",
   "5dee7324f343",
-  "2cf0cf3d7e67"
+  "2cf0cf3d7e67",
+  "c7dde90f074c"
  ],
  "recent": [
-  {
-   "fp": "c7569b58c312",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#5C3A6E",
-    "hair_style": "bob",
-    "shirt": "#FF9100",
-    "pants": "#5D4037",
-    "accessory": "mustache"
-   },
-   "seed": "5 Deep-Sea Creatures That Generate Light Brighter Than Sunli"
-  },
   {
    "fp": "0f4cbb82cb64",
    "look": {
@@ -834,6 +823,18 @@
     "accessory": "collar"
    },
    "seed": "Deep-Sea Pressure vs. A Falling Commercial Airliner: Which F"
+  },
+  {
+   "fp": "c7dde90f074c",
+   "look": {
+    "skin": "#E3A87F",
+    "hair": "#4A3B33",
+    "hair_style": "short",
+    "shirt": "#FF3D7F",
+    "pants": "#311B92",
+    "accessory": "scarf"
+   },
+   "seed": "5 Prehistoric Predators That Hunted Early Humans|2026-12-20T"
   }
  ],
  "videos": []
