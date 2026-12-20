@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19T07:02+05:30",
+  "at": "2026-12-20T06:57+05:30",
   "videos": [
     {
       "id": null,
@@ -348,7 +348,7 @@
       "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
       "published": "2026-12-03T19:05:00+05:30",
       "privacy": "public",
-      "views": 1023,
+      "views": 1024,
       "likes": 19,
       "comments": 1
     },
@@ -426,7 +426,7 @@
       "topic": "The Mind-Blowing Geology of the Eye of Africa",
       "published": "2026-12-04T15:55:00+05:30",
       "privacy": "public",
-      "views": 2,
+      "views": 4,
       "likes": 1,
       "comments": 1
     },
@@ -998,7 +998,7 @@
       "topic": "3 Body Parts Humans Have Technically Outgrown But Still Carry",
       "published": "2026-12-12T19:45:00+05:30",
       "privacy": "public",
-      "views": 996,
+      "views": 997,
       "likes": 2,
       "comments": 1
     },
@@ -1219,7 +1219,7 @@
       "topic": "5 Bizarre Medical Anomalies That Defied Modern Science",
       "published": "2026-12-16T20:00:00+05:30",
       "privacy": "public",
-      "views": 4,
+      "views": 6,
       "likes": 0,
       "comments": 1
     },
@@ -1232,7 +1232,7 @@
       "topic": "The deep-sea siphonophore that is actually millions of cloned organisms working as one single hunter",
       "published": "2026-12-17T11:15:00+05:30",
       "privacy": "public",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 1
     },
@@ -1244,10 +1244,10 @@
       "format": null,
       "topic": "The Soldier Who Never Slept Again",
       "published": "2026-12-19T21:30+05:30",
-      "privacy": "private",
-      "views": 0,
+      "privacy": "public",
+      "views": 3,
       "likes": 0,
-      "comments": 0
+      "comments": 1
     },
     {
       "id": "h3N-r9OzwQc",
@@ -1258,7 +1258,7 @@
       "topic": "Trees that talk to each other underground using fungal fiber optics",
       "published": "2026-12-17T14:15:00+05:30",
       "privacy": "public",
-      "views": 4,
+      "views": 5,
       "likes": 0,
       "comments": 1
     },
@@ -1284,7 +1284,7 @@
       "topic": "4 Microscopic Organisms That Can Survive the Vacuum of Space",
       "published": "2026-12-17T19:00:00+05:30",
       "privacy": "public",
-      "views": 4,
+      "views": 5,
       "likes": 0,
       "comments": 1
     },
@@ -1297,8 +1297,8 @@
       "topic": "How Honeybee Ejaculate Fights Deadly Colony Fungus",
       "published": "2026-12-18T11:10:00+05:30",
       "privacy": "public",
-      "views": 0,
-      "likes": 0,
+      "views": 4,
+      "likes": 1,
       "comments": 1
     },
     {
@@ -1323,7 +1323,7 @@
       "topic": "The Surprising Medical Defense of Honeybees",
       "published": "2026-12-18T12:25:00+05:30",
       "privacy": "public",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 1
     },
@@ -1349,18 +1349,83 @@
       "topic": "The Mysterious Boiling River Deep Inside the Amazon Rainforest",
       "published": "2026-12-18T18:30:00+05:30",
       "privacy": "public",
-      "views": 1,
+      "views": 4,
       "likes": 0,
       "comments": 1
     },
     {
       "id": "iEB3ts3LKeA",
-      "title": "What Scientists Really Found Inside Asteroid Bennu",
+      "title": "Did Life Come From Space? The Asteroid Bennu Discovery",
       "niche": "Interesting Facts Mix",
       "mode": "long",
       "format": "myth_fact",
       "topic": "Did Life Come From Space? What Scientists Found Inside Asteroid Bennu",
       "published": "2026-12-18T20:00:00+05:30",
+      "privacy": "public",
+      "views": 2,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "vLTs9rINVz0",
+      "title": "This Living Wood Glows in the Dark for Years #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "How Scientists Created Living Wood That Glows in the Dark for Years",
+      "published": "2026-12-19T10:40:00+05:30",
+      "privacy": "public",
+      "views": 4,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "NavgBzSVrgE",
+      "title": "Did Asteroid Bennu Carry DNA Building Blocks? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "format": null,
+      "topic": "Did Asteroid Bennu Carry DNA Building Blocks?",
+      "published": "2026-12-21T21:30+05:30",
+      "privacy": "private",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "pQ465yTx0qM",
+      "title": "Your Brain Has a Nighttime Dishwasher #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Your brain physically cleans its own toxic waste while you sleep",
+      "published": "2026-12-19T13:40:00+05:30",
+      "privacy": "public",
+      "views": 4,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "_0XF9IB9LoI",
+      "title": "Why a Nuclear Bomb in the Mariana Trench Fails #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "Detonating a nuclear bomb inside the Mariana Trench would produce a shocking result",
+      "published": "2026-12-19T15:10:00+05:30",
+      "privacy": "public",
+      "views": 46,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "Mm3isqlgj3A",
+      "title": "The lethal 1986 Lake Nyos disaster that suffocated 1,700 people in minutes #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The lethal 1986 Lake Nyos disaster that suffocated 1,700 people in minutes",
+      "published": "2026-12-19T19:10:00+05:30",
       "privacy": "public",
       "views": 1,
       "likes": 0,
@@ -1369,10 +1434,10 @@
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 105,
-      "views": 9228,
-      "likes": 202,
-      "comments": 93
+      "videos": 110,
+      "views": 9304,
+      "likes": 203,
+      "comments": 98
     }
   },
   "top": [
@@ -1398,7 +1463,7 @@
       "topic": "The terrifying parasite that replaces a fish's tongue and lives inside its mouth as a living replacement",
       "published": "2026-12-03T19:05:00+05:30",
       "privacy": "public",
-      "views": 1023,
+      "views": 1024,
       "likes": 19,
       "comments": 1
     },
@@ -1411,7 +1476,7 @@
       "topic": "3 Body Parts Humans Have Technically Outgrown But Still Carry",
       "published": "2026-12-12T19:45:00+05:30",
       "privacy": "public",
-      "views": 996,
+      "views": 997,
       "likes": 2,
       "comments": 1
     },
@@ -1573,27 +1638,27 @@
     }
   ],
   "totals": {
-    "views": 9228,
-    "likes": 202,
-    "comments": 93
+    "views": 9304,
+    "likes": 203,
+    "comments": 98
   },
-  "count": 105,
+  "count": 110,
   "by_format": {
     "what_if": {
-      "videos": 12,
-      "views": 3267
+      "videos": 13,
+      "views": 3315
     },
     "top_list": {
-      "videos": 21,
-      "views": 1958
+      "videos": 22,
+      "views": 1966
     },
     "standard": {
-      "videos": 45,
-      "views": 3531
+      "videos": 48,
+      "views": 3546
     },
     "myth_fact": {
       "videos": 19,
-      "views": 257
+      "views": 262
     },
     "versus": {
       "videos": 8,

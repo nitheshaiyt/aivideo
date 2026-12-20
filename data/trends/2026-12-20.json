@@ -1,0 +1,454 @@
+{
+  "date": "2026-12-20",
+  "at": "2026-12-20T06:58+05:30",
+  "niche": "Interesting Facts Mix",
+  "keywords": [
+    "interesting",
+    "rotating",
+    "mind",
+    "blowing",
+    "curiosity",
+    "driven",
+    "topics",
+    "general",
+    "english",
+    "speaking",
+    "audience",
+    "every",
+    "video",
+    "should",
+    "make",
+    "viewer",
+    "wait",
+    "what",
+    "scenarios",
+    "space",
+    "astronomy",
+    "unsolved",
+    "history",
+    "mysteries",
+    "amazing",
+    "animal",
+    "science",
+    "sound",
+    "fake",
+    "human",
+    "body",
+    "ocean",
+    "deep",
+    "ancient",
+    "civilizations",
+    "geography",
+    "strange",
+    "places",
+    "earth",
+    "technology"
+  ],
+  "sources_checked": 79,
+  "topics": [
+    {
+      "id": 1,
+      "topic": "Cold Supermoon",
+      "why": "It is trending due to the recent news coverage of the celestial event ushering in Christmas Eve.",
+      "angle": "Explain the physics and orbital mechanics behind what makes a supermoon appear bigger and brighter than a normal full moon.",
+      "source": "Google News SCIENCE",
+      "source_title": "‘A closer moon, a brighter moon’: cold supermoon to usher in Christmas Eve - The Guardian",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNMzhjdXdGdEh2R0MweW9TVUhhS2MxR1VlQ3M3RzJ2VUtTSnB5azhkTGJDR3pPUGFnYUNZNGhSejdId05Mc25DMEg3VEdseXpvaHlDTWNZVWRPMEsyb0xUaGJnNTJpcExVYlVqTElYN29qWkZPbERHNmFSQ2hQMXhyZWRR?oc=5"
+    },
+    {
+      "id": 2,
+      "topic": "Roman Space Telescope",
+      "why": "It is trending following the release of its first high-resolution space images.",
+      "angle": "Explore how gigapixel space imaging helps astronomers map billions of cosmic objects simultaneously.",
+      "source": "Google News SCIENCE",
+      "source_title": "First images from Roman telescope foretell bright future - Phys.org",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBFeWF4cGRwYUg1a1hoMVo2VzZEOUdFVFc2XzFaZkw1T05RRVlEMThYWFFaaUxJZVhOSE1IdnFheUVzdUR1dVkzUXZLV0JxbGxsZjJyek0tVEE3Sk9Ja0s5eDZMWnFiNEtrQkM1LVNsbnpnaG1rOVEyVGczVQ?oc=5"
+    },
+    {
+      "id": 3,
+      "topic": "Amazon Leo Satellites",
+      "why": "It is trending due to recent SpaceX rocket launches deploying satellite constellations.",
+      "angle": "Discuss the engineering challenges of placing thousands of low-Earth orbit satellites into space.",
+      "source": "Google News SCIENCE",
+      "source_title": "SpaceX launches Amazon Leo satellites from Florida - Spaceflight Now",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQaldhc0t4VWYxQVQxQjZvU0U3MTU3aU5TMDV0ZDRwT2laa3B3Nk8xZTMzZzVIZHdfTFpwQWFNeUhfZHpQd195ZnpqekZOVmlKWldYSnlPd2FnSXlHald2UEFKcHp4a3ZaejN6Q1NkR01sRVVtQzVpMU1mVDRiRm1vaDloVk43MnB5cEtBWHJaSDhvcUJ3b1otTGV3SHBWakN0LTZRN2l5RQ?oc=5"
+    },
+    {
+      "id": 4,
+      "topic": "Northern Lights Solstice Display",
+      "why": "It is trending because solar activity alerts forecast auroras visible across many regions.",
+      "angle": "Explain the science of solar flares interacting with Earth's magnetic field to create auroras.",
+      "source": "Google News SCIENCE",
+      "source_title": "Northern Lights Alert: 20 States May See Aurora This Solstice Weekend - Forbes",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxON3V3RXZIamkyRUxndkFOS25KQlQyT1otLVFHcmdyM2xyNVlBOExhZUNMNDBqNHNkeDIzMlpXOTJHNERacHZ3TFpDTzhmV293clZwbElMNVQxUTB6VXFldTlzczJWOXJXZm1HdE9fR2pYWkdnYUR5YTlYb2U0WU0xNWhFaVVkVE9xOEdkNkRBdXFCUzlwUExRaEdoVzRMNWJ0NjRMUkNjQjBaT0poYm5mMHZIalJCc2VYQTVmaG0wbC03UWlwU1E?oc=5"
+    },
+    {
+      "id": 5,
+      "topic": "Pinhole Panorama Solargraph",
+      "why": "It is trending as NASA highlights a remarkable nearly year-long exposure photograph of the sun's path.",
+      "angle": "Showcase how primitive pinhole photography can capture the entire annual movement of the sun across the sky.",
+      "source": "Google News SCIENCE",
+      "source_title": "APOD: 2026 December 19 - Pinhole Panorama Solargraph - NASA Science (.gov)",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNOVF4WHBkTXl4UmR2cUlrNDJOc2oxWWl1enVOTjNDcVRxODhLSHRITkRITHhLRWhXcGt3Y29fT2lQQVM2RTI2Zy1XTURwUm9ybVJ5WVU0VkxCUkRyd2dRNlZqWEJOSnZ3ZUg0WnVWR09uN3VNVUpmQ19Vdjl5ZFU0bmJaTFkwakJiSHY2UGYwLUNPbUk?oc=5"
+    },
+    {
+      "id": 6,
+      "topic": "Star of Bethlehem Orbit Study",
+      "why": "It is trending because astronomers are using orbital calculations to investigate historical celestial alignments.",
+      "angle": "Examine how modern computer simulations of ancient planetary conjunctions can test historical astronomical records.",
+      "source": "Google News SCIENCE",
+      "source_title": "Astronomer searches for true biblical 'Star of Bethlehem' in study of 1.5 billion orbits - Live Science",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOd0w3aDhIQnZDbWVDZGRRTktya25EMjBkQnBjeGU2dGNDZTZmSnpGTVZ4d2RwVXF6dnUtSVN2VU9kaGtia0FQMEtxZHJhSFRlazNxM1RJQnVVU3BRelFKWkhfX3B3TDllQjdNa0p4QjZaSzJZTk9KSk83WEp3aUNwU2FKM1IyWXVCMEV2SlRpc0tVMm45Q0ViQ3VCaWJ6U1hmdGt1ZnItMjEya2h3eXVYZmYwQU1ud0lJRVB5cjhwU3BBMDZUTnVYNFlEeFJ6MEp2OWhXU1BB?oc=5"
+    }
+  ],
+  "pool": [
+    {
+      "id": 100,
+      "topic": "Sandworm Desert Physics",
+      "why": "It is trending alongside science discussions analyzing fictional creature locomotion in popular sci-fi media.",
+      "angle": "Break down the theoretical biophysics and square-cube law limitations of giant organisms moving through sand.",
+      "source": "Google News SCIENCE",
+      "source_title": "The Physics Behind How Sandworms in ‘Dune: Part Three’ Traverse the Arrakis Desert - WIRED",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPdlpFdjBqSWZDbmtGeVpiTXFldU80S3ZoQU1tV3JkcEx1akloN1VMZFJVeHR2ZW1EMmdQenl2clM0MXFyLU5NMVlDVTU3ZFp6Wk93cWVubWdTVXhydUZNb2UwYmNVbXhjdVNpSXBPbk94QnMxaHc3M2RLLVlSX1Q4UURMTkZwX3M1eHBpRjNHRQ?oc=5"
+    },
+    {
+      "id": 101,
+      "topic": "SkyFall Mars Helicopters",
+      "why": "It is trending because NASA is actively wind-tunnel testing new rotorcraft designs for future planetary exploration.",
+      "angle": "Discuss the unique aerodynamic engineering required to fly a helicopter in the thin atmosphere of Mars.",
+      "source": "Google News SCIENCE",
+      "source_title": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment (video) - Space",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPUjhQZERUeHF4akNvbFZaRm5xVy1OMThBOE45S1pmRFJlbllhQ0kyaDZ3bzdHa09zMzUzX2ItLVpadjI0S1NaTVlWV1huMUhMUnlVLVBGM0hVZ2gtQ05mMTU1VkI3UTNzTGI3U0hLeC03Z3FTX1Nob0pDQWpNQlNuTGFQX2xvYmFleE9vWWt0bDR1TmwzSENfaU1MRnZvYzE0NHRUQkVaNWVFaG5yQmJNYkFwbTRPZjVGazNYWXl5YnFlcURMLUVIWWlBYlRMQQ?oc=5"
+    },
+    {
+      "id": 102,
+      "topic": "Ancient Asteroid Time Capsule",
+      "why": "It is trending due to scientific analysis of pristine samples retrieved from early solar system asteroids.",
+      "angle": "Explain how ancient space rocks preserve chemical signatures from the formation of our solar system.",
+      "source": "Google News SCIENCE",
+      "source_title": "\"Time capsule\" samples from 4.5-billion-year-old asteroid shed light on the early formation of the universe - CBS News",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNbExuNzEtU2ZTd1k1dlZzV042YjlxRU4xbnF6UERFd2dLRnZZWi1KdnNtSUR3MGl2emt6cXVnSkxyX2VuRXRjQkowTGNGdER4eW9oOTdXNm40YUg3Tl9BSVNMTzk5ODdSUVZfUmp1UXl4S3dXdEduQU1vSVZ6ckg0dDZld2xVbHE3M0d2RA?oc=5"
+    },
+    {
+      "id": 103,
+      "topic": "James Webb Space Telescope First Stars",
+      "why": "It is trending as deep-space observations continue to reveal the earliest luminous objects in the universe.",
+      "angle": "Explore how looking deep into space is literally looking backward in time to see the universe's first light.",
+      "source": "Google News SCIENCE",
+      "source_title": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars - Space",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNSzBzc1BPS1pqcFBtTU91NFRTOGVWb1hOZzNoS1JyWFlRMHg0ZGJOdDVjRjFNcUpaWWRROUJmM1R4YU84OWhpaEE0ejRXem9QMVQzZUU1QVM2LUpxMlFVQVUwMFlXUVdTVUh3WU1KVF85LXlIdEgwN1Y4UFI0dGg3TEhadDRuMmdsRXM3OGdWVFI4WngyaFRfMjdobXkxUXB6WEhacl81cC1vemhtUHdpaGVRMXdULUN4UnBqZ2tqQWhYVmViTUFoUGktTkV2akdnVHZGTUlwSUpyR1JUbzV5Z1N4Yw?oc=5"
+    },
+    {
+      "id": 104,
+      "topic": "Viewing Earth From Deep Space",
+      "why": "It is trending following NASA's publication of distant Earth imaging models used for exoplanet research.",
+      "angle": "Show what our planet looks like as a tiny pale blue dot and how alien astronomers might detect signs of life.",
+      "source": "Google News SCIENCE",
+      "source_title": "NASA Has Looked at Earth From Millions of Miles Away to See What an Alien Astronomer Might See - ScienceAlert",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOeVR2ejNLWWdEa3dtRmRRbFp3OXIyTUQ4Ml84RzIwdHhITHd0OGJrdUhhd0REZGRjMlpuckhDZ2pHb2g5ekFES3FrVGxEX0FUMkN6Q0JxWFlsejE2MGZCS2hQaS1MNkJYS1hSR3lFSndxdkUxMkJyMm50SHVOQk1UN2VJdDVnclhDZ0dGQlZ4YWIxUWFCUzNTSDhYcnNTZm5jX2ZtbkR1YkpveEMweXN5ZDlJVGpMaVNaWW1VeFhUaXo?oc=5"
+    },
+    {
+      "id": 105,
+      "topic": "Electrical Outlets Mechanism",
+      "why": "It is trending as an educational breakdown of standard household power distribution.",
+      "angle": "Explain the fascinating physics of alternating current, voltage, and grounding inside a standard wall plug.",
+      "source": "YouTube trending IN",
+      "source_title": "How Electrical Outlets Work 🤔",
+      "traffic": "11181984",
+      "url": "https://youtu.be/v6ub7LlkyLA"
+    },
+    {
+      "id": 106,
+      "topic": "ChatGPT Shredded Document Reconstruction",
+      "why": "It is trending due to viral demonstrations of AI visual processing capabilities.",
+      "angle": "Examine the pattern recognition algorithms that allow advanced software to align jagged visual fragments.",
+      "source": "YouTube trending US",
+      "source_title": "ChatGPT can put shredded documents back together??",
+      "traffic": "8836421",
+      "url": "https://youtu.be/1LE4Se3nt_Q"
+    },
+    {
+      "id": 107,
+      "topic": "Pencil Graphite CPU Modification",
+      "why": "It is trending as retro tech channels revisit classic hardware modification history.",
+      "angle": "Explain the electrical conductivity of graphite and how drawing a simple pencil line altered historical computer chips.",
+      "source": "YouTube trending US",
+      "source_title": "How a Pencil Made AMD CPUs 50% Faster",
+      "traffic": "1077881",
+      "url": "https://youtu.be/5hzi4j9QRzw"
+    },
+    {
+      "id": 108,
+      "topic": "CPU Clock Speed Physics Limits",
+      "why": "It is trending among hardware enthusiasts discussing the physical barriers of modern semiconductor scaling.",
+      "angle": "Break down the fundamental speed-of-light and thermal dissipation limits preventing processors from hitting extreme gigahertz.",
+      "source": "YouTube trending US",
+      "source_title": "Why Your CPU Can't Hit 10 GHz #shorts",
+      "traffic": "2327826",
+      "url": "https://youtu.be/WaT0ksMfDjg"
+    },
+    {
+      "id": 109,
+      "topic": "Cracking HDMI Technology",
+      "why": "It is trending due to deep-dive engineering retrospectives on digital audio-video interface protocols.",
+      "angle": "Explain the high-speed data serialization and handshake protocols required to transmit uncompressed HD video.",
+      "source": "YouTube trending US",
+      "source_title": "They Cracked HDMI",
+      "traffic": "1253397",
+      "url": "https://youtu.be/lqYZq3jJ9Uo"
+    }
+  ],
+  "raw": [
+    {
+      "topic": "baker mayfield",
+      "source": "Google Trends US",
+      "url": "https://www.rotoballer.com/who-should-i-start-fantasy-football-weekly-matchups?nfl=ppr-jabari-small-khalil-herbert",
+      "traffic": "500+"
+    },
+    {
+      "topic": "jeffery simmons",
+      "source": "Google Trends US",
+      "url": "https://dawindycity.com/jeffery-simmons-latest-honor-shows-why-he-s-so-easy-for-bears-fans-to-root-for",
+      "traffic": "200+"
+    },
+    {
+      "topic": "bears record",
+      "source": "Google Trends US",
+      "url": "https://www.espn.com/nfl/story/_/id/50811996/next-gen-bears-bills-chiefs-patriots-browns-giants",
+      "traffic": "200+"
+    },
+    {
+      "topic": "paramount+",
+      "source": "Google Trends US",
+      "url": "https://cordcuttersnews.com/what-the-hbo-max-and-paramount-merger-means-for-current-subscribers-ask-luke/",
+      "traffic": "200+"
+    },
+    {
+      "topic": "creighton basketball",
+      "source": "Google Trends US",
+      "url": "https://omaha.com/sports/college/creighton/article_c7c7196f-1c20-4fb3-8aa4-bfc90c504d3c.html",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "जनवरी 14",
+      "source": "Google Trends IN",
+      "url": "https://www.aajtak.in/religion/news/story/kharmas-2026-date-shubh-muhurt-maha-punyakaal-timing-shubh-muhurt-puja-vidhi-tvisu-dskc-2722378-2026-12-16",
+      "traffic": "200+"
+    },
+    {
+      "topic": "साइबर आक्रमण",
+      "source": "Google Trends IN",
+      "url": "https://www.wsj.com/finance/banking/banks-facing-ai-fueled-cyberattacks-suspected-from-china-state-actors-043d9930",
+      "traffic": "100+"
+    },
+    {
+      "topic": "वीवो y32 5g",
+      "source": "Google Trends IN",
+      "url": "https://www.indiatv.in/tech/tech-news/vivo-y32-india-price-leak-ahead-of-launch-with-8000mah-battery-2026-12-16-1260076",
+      "traffic": "100+"
+    },
+    {
+      "topic": "ad",
+      "source": "Google Trends IN",
+      "url": "https://www.theverge.com/tech/1057095/tv-privacy-2026-acr-spying",
+      "traffic": "100+"
+    },
+    {
+      "topic": "विजय हजारे",
+      "source": "Google Trends IN",
+      "url": "https://www.jansatta.com/khel/vaibhav-sooryavanshi-team-bihar-need-376-runs-to-win-vs-andhra-vijay-hazare-trophy-2026-27-shaik-rasheed-cr-gnaneshwar-hundred-vht/4825183/",
+      "traffic": "10000+"
+    },
+    {
+      "topic": "ஜோ ரூட்",
+      "source": "Google Trends IN",
+      "url": "https://www.dinamani.com/sports/cricket/2026/Dec/18/south-africa-bowled-out-for-150-in-the-first-innings-england-hold-a-310-run-lead",
+      "traffic": "200+"
+    },
+    {
+      "topic": "कीर्ति आजाद",
+      "source": "Google Trends IN",
+      "url": "https://www.aajtak.in/india/news/story/mahua-moitra-kirti-azad-fight-lipstick-gadha-50-crore-tmc-delimitation-ntc-ksrj-dskc-2724613-2026-12-18",
+      "traffic": "200+"
+    },
+    {
+      "topic": "డిసెంబర్ 20",
+      "source": "Google Trends IN",
+      "url": "https://telugu.samayam.com/astrology/daily-astrology/today-horoscope-20-december-2026-telugu-rasi-phalalu-mukkoti-ekadashi-may-bring-prosperity-and-lord-vishnus-blessings-to-these-zodiac-signs/articleshow/136877700.cms",
+      "traffic": "200+"
+    },
+    {
+      "topic": "dune 2",
+      "source": "Google Trends GB",
+      "url": "https://arstechnica.com/culture/2026/12/review-with-dune-part-iii-we-have-a-sci-fi-trilogy-for-the-ages/",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "avengers doomsday box office",
+      "source": "Google Trends GB",
+      "url": "https://deadline.com/2026/12/box-office-avengers-doomsday-dune-3-1237254065/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "jonathan majors",
+      "source": "Google Trends GB",
+      "url": "https://www.slashfilm.com/2351044/avengers-doomsday-what-happened-jonathan-majors-kang/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "fantastic four",
+      "source": "Google Trends GB",
+      "url": "https://www.cbr.com/doctor-doom-powers-explained/",
+      "traffic": "200+"
+    },
+    {
+      "topic": "simu liu",
+      "source": "Google Trends GB",
+      "url": "https://m.economictimes.com/world/us/no-one-wanted-to-sit-with-simu-liu-the-shang-chi-in-avengers-doomsday-at-marvel-dinner-angelina-jolie-did-and-got-a-long-gaming-lesson/articleshow/136874737.cms",
+      "traffic": "100+"
+    },
+    {
+      "topic": "katie holmes",
+      "source": "Google Trends GB",
+      "url": "https://www.hellomagazine.com/us/941993/katie-holmes-boyfriend-shares-intimate-bedroom-photo-sparks-big-reaction/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "Space Station Festivities - NASA (.gov)",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4xcjRoNDI1emItRE14N21Xdkdxb1lkWnpXQjNnWWtSVTBwSHRNd25pWkg2NWhFaWJlRlpXcUlfNEZqRGlyanh2RG9WcDIzSTBSSk84a2JrZHdGNXRMQWdNUkNSdkNYcjZmNlQ5LVhR?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "China Achieves ‘Room-Temperature’ Superconductivity, Sort Of - Gizmodo",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZDJUeGVyTjRFZFUtTHRKNWZFSU5ZbnJxUVYwWXdxQ28yWHRQNVRNeWRFbFhBTmFtM3Jyd0Nzbl81d1pFZWpUV0JQbFVqc0JGbWtLOFNlQUJFcmJBZ3pnbUptTk1wWWpwc2lpYmJHN0JGNGdJU3ZVTHRfa2NiTGF4TjZBYkVnRzVDdUVGMTFaZUhrNDB6cG1OX01yS1h6ckIxUGs5ZEJXWVJJSHRPd2c0MXBjUloxQmtOVzhJ?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "What’s the Most Remote Place on Earth? - History.com",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBzWi1Za1Nudl9BUlFsUDZ6R2RQYWJ1M2NoR3V3SlRWcWYyUktxczhjTzJhT09kaXd5UlFvUEM2VHhMRUZjdjJidk5Td2stak1Fb0pCNWYyclJyeG1EUGFudThrQ2tyNmNKMkJIRXRHdW5XZjZobUpsc21n?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "JD Vance booed and heckled at Turning Point conference - Politico",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOUFNxUHF2NnlUZjNtNnE0NXhPM3NyZV92VjhLMDFsaFBsUnJpMGQ1RU1uTmtCNm1uUFJBOGhfMk5pUUlzeUJKYVVmX3dJUmxWV005TXRVdko1Qk9ETDJERFZyVzBNOW51Ujd2eGFZX2dKQVk2bURWVk9UaTFIRjVZaF9ZMlBuSnIyQTZvUjFRVnU?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "'Pack your patience,' DOT says, as storms threaten holiday travel - NPR",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxORDREZ0hJQ0JjOFFtWjhOeE5Jd19FYW5yR2k0ZVdIY0ZTMGFYU0FpSFNhOEhJdVpiNl9xTWRjLXlGWUJQOV9YbnE2NDBBZVNYanI3bXlaSU5zY1ZoV3J5cWM2RFdUUzZLRUhRRlVFcjVER3BPWkVGcWVHZFoxTEYxUg?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "Sweden's immigration U-turn yields results after decades of open-door policies - Fox News",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSnBYZUllMjMtc25tWElIUTRYOTY1NktKQV9COWs5T1FKN01QSXhlWnROR293cEZZX0ZYLVVKMmNLOW1DSUNrUjdMSUo3ekNRdGpWRGY2OS0wcUFNMDljX21IQ2ZJQVRzWFpIaDhIb1Btdi0yaTZpSVQyS1MteENEbWFOT3VuQWJyU1pkcDVQaHFhZjh3dEdKN2xYVHpyTm04Y0VpLUszUdIBrAFBVV95cUxQZmxFR2pqOXdiTnJxcm4zUDF2cURoNXVBVkY4MnJEUTNjS19sc1RRQlQ4alRFRHdHMUNScUlrYVpLQzZ4RUdXVklVTHgyOFgtUEpPVGZPMlNTY21EVXpqWjJra0lwVlVtY0o2dnFOQ2Z6S2lxMUMtT3psaUF1SXJHTFhXU2tfRUtodDZERFV5bnF1UDhTZTcyT2QwX2RRVy1YOE5lR1VnUkROSnFH?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "ICE prepares for nationwide arrests of Somali refugees following Rubio directive - CBS News",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNV1N0U3hsVUduX1p0TlRZOGtBaGNZdlExendEX0FGSjJzZlpZN2dUT0JRb0ZmbWNZTVNwTWF1eHlSN3Vla0gtRVJfNlhiZTBBTUFhV0E5aTI2QXhySDVrajFXaHNwOUtCRlhKQjZoSnkxX09FeWRxeFRfLV9ueUpnOUFhZTFSaG5FX2ZyZVgxdENXc01LY1QwREtQOVREeHlnODdaSV9qY3BpUm8?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "WB গ্রাম পঞ্চায়েতে নিয়োগ গ্যাজেট প্রকাশিত হয়ে গেল #rijusir",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/AdGFGcMblAU",
+      "traffic": "43877"
+    },
+    {
+      "topic": "THESE ₹10 STICKERS ARE INSANE! #tech #nfctechnology #shorts #technology",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/65I3Y-XmAfI",
+      "traffic": "7414358"
+    },
+    {
+      "topic": "Samsung Galaxy S27 Ultra Cobalt Violet #noads #tiktok #usa",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/THAaPtL13hE",
+      "traffic": "23601966"
+    },
+    {
+      "topic": "Vivo Y11 5G Unboxing & Review 🔥 | ₹15,999 में ₹19,000 वाले Features?  Best Camera & 6500mAh Battery!",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/WTxN04JUYBY",
+      "traffic": "44715837"
+    },
+    {
+      "topic": "I phone 17 Pro❤️🤯",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/qOs_dc9Jc2w",
+      "traffic": "1406524"
+    },
+    {
+      "topic": "Motorola G85 5G🔥Best Smartphone Under Budgets😍#trending #viral #shorts #motog85 #motog96 #foryou",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/mfOzF098bf8",
+      "traffic": "33102338"
+    },
+    {
+      "topic": "I made Cheapest iPhone!",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/T-ocOggKQLA",
+      "traffic": "2401894"
+    },
+    {
+      "topic": "Inside exchange from Vivo v29 to Vivo v80",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/zNUMqFaexwA",
+      "traffic": "3776499"
+    },
+    {
+      "topic": "#smartphone #mobileaccessories #accessories",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/zZBAa6i12dw",
+      "traffic": "46438292"
+    },
+    {
+      "topic": "UV Glass में मिलाई फेवीक्विक और गई Display Light! 🤦‍♂️ | ज़िद का नतीजा देखिए",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/rwx63Tf7wfo",
+      "traffic": "4050267"
+    },
+    {
+      "topic": "Android Smartwatch V/S Smartphone Part 15😂 #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/7IwEP09N4Qo",
+      "traffic": "11296620"
+    },
+    {
+      "topic": "🚀 SIM Card Wali Smart Watch 😱 Camera Support 🔥 DW 89 Ultra Smart Watch #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/j2mfgpkiq5M",
+      "traffic": "19853956"
+    },
+    {
+      "topic": "iPhone duo 🤯",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/P5IZihwDF0g",
+      "traffic": "4545556"
+    },
+    {
+      "topic": "இப்படி கூட 3D பிரிண்டர்ல Key Holder செய்யலாமா!🔥 #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/p1GYH4GW5UY",
+      "traffic": "1691704"
+    }
+  ]
+}

@@ -1,33 +1,33 @@
 {
-  "week": "2026-W50",
-  "sent": "2026-12-13T07:47+05:30",
+  "week": "2026-W51",
+  "sent": "2026-12-20T06:59+05:30",
   "report": {
-    "at": "2026-12-13T07:47+05:30",
-    "videos": 61,
-    "total_views": 8795,
-    "week_views": 423,
+    "at": "2026-12-20T06:59+05:30",
+    "videos": 94,
+    "total_views": 9304,
+    "week_views": 282,
     "top": {
-      "id": "E50iU6sunH8",
-      "title": "What Happens 8 Minutes After the Sun Dies? #Shorts",
-      "topic": "5 Terrifying Things That Would Happen If The Sun Vanished Instantly",
+      "id": "ASeTHfzxCqY",
+      "title": "3 Human Body Parts We’re Still Carrying (But Don’t Need) #Shorts",
+      "topic": "3 Body Parts Humans Have Technically Outgrown But Still Carry",
       "style": "flat-cartoon",
       "mode": "short",
-      "views": 166,
-      "week_views": 143,
-      "publish_at": "2026-12-05T18:25:00+05:30"
+      "views": 997,
+      "week_views": 189,
+      "publish_at": "2026-12-12T19:45:00+05:30"
     },
     "subs_net": null,
     "watch_minutes": null,
-    "analytics_note": "YouTube Analytics unavailable: <HttpError 403 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2026-12-05&endDate=2026-12-11&metrics=views%2C - the token may lack yt-analytics.readonly: re-run get_youtube_token.py and update the secret",
+    "analytics_note": "YouTube Analytics unavailable: <HttpError 403 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2026-12-12&endDate=2026-12-18&metrics=views%2C - the token may lack yt-analytics.readonly: re-run get_youtube_token.py and update the secret",
     "best_topic": [
-      "5 Terrifying Things That Would Happen If The Sun Vanished Instantly",
-      143.0,
+      "3 Body Parts Humans Have Technically Outgrown But Still Carry",
+      189.0,
       1
     ],
     "best_style": [
       "flat-cartoon",
-      9.258064516129032,
-      31
+      4.344262295081967,
+      61
     ],
     "best_hour": "19:00 IST",
     "best_weekday": null
