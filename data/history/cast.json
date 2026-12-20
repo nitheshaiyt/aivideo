@@ -109,21 +109,10 @@
   "f57441af0967",
   "1aa83c890006",
   "6bd52d0d14be",
-  "37b3e4d0cc89"
+  "37b3e4d0cc89",
+  "4967f2c1e1e5"
  ],
  "recent": [
-  {
-   "fp": "131960a4011c",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#1E1B1A",
-    "hair_style": "short",
-    "shirt": "#5C6BC0",
-    "pants": "#311B92",
-    "accessory": "apron"
-   },
-   "seed": "Sunburn is not caused by your skin being baked by heat|2026-"
-  },
   {
    "fp": "00b1a2e7efaa",
    "look": {
@@ -831,6 +820,18 @@
     "accessory": "glasses"
    },
    "seed": "Point Nemo: The Most Inaccessible Place on Planet Earth|2026"
+  },
+  {
+   "fp": "4967f2c1e1e5",
+   "look": {
+    "skin": "#8D5A3B",
+    "hair": "#5C3A6E",
+    "hair_style": "curly",
+    "shirt": "#5C6BC0",
+    "pants": "#2E3A59",
+    "accessory": "glasses"
+   },
+   "seed": "3 Materials That Seem to Break the Laws of Physics|2026-12-2"
   }
  ],
  "videos": []

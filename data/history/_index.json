@@ -2891,6 +2891,30 @@
       "headsup": 2,
       "log_pending": true,
       "playlist_pending": true
+    },
+    {
+      "date": "2026-12-20T10:09:26+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "3 Materials That Seem to Break the Laws of Physics",
+      "title": "3 Synthetic Materials That Defy Physics",
+      "subject": "exotic synthetic materials",
+      "category": "science facts that sound fake",
+      "youtube_id": "e4K8k6iAgz4",
+      "facebook_id": "1833657444419623",
+      "publish_at": "2026-12-20T12:20:00+05:30",
+      "ab_titles": [
+        "Materials That Seem to Break Physics Laws"
+      ],
+      "duration": 105.6,
+      "item_id": "20261220-100133-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261220-100133-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

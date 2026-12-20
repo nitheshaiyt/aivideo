@@ -1,0 +1,36 @@
+{
+  "day": "2026-12-19",
+  "run": "50580812087-1",
+  "used": 52,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-20T04:39:11+00:00",
+      "note": "3 Synthetic Materials That Defy Physics #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-20T04:39:15+00:00",
+      "note": "e4K8k6iAgz4"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-20T04:39:27+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-20T04:39:28+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

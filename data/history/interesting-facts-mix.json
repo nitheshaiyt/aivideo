@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 3,
+  "category_index": 4,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -3886,6 +3886,46 @@
       "playlist_pending": true,
       "headsup": 2,
       "date": "2026-12-20T07:46:36+05:30"
+    },
+    {
+      "topic": "3 Materials That Seem to Break the Laws of Physics",
+      "title": "3 Synthetic Materials That Defy Physics",
+      "category": "science facts that sound fake",
+      "hook": "MATERIALS THAT DEFY PHYSICS",
+      "subject": "exotic synthetic materials",
+      "score": 8.7,
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "short",
+      "duration": 105.6,
+      "keywords": [
+        "aerogel",
+        "metallic microlattice",
+        "oobleck",
+        "graphene aerogel",
+        "metallic foam",
+        "physics",
+        "materials science",
+        "science facts",
+        "engineering",
+        "nanotechnology"
+      ],
+      "publish_at": "2026-12-20T12:20:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "e4K8k6iAgz4",
+      "facebook_id": "1833657444419623",
+      "ab_titles": [
+        "Materials That Seem to Break Physics Laws"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261220-100133-short",
+      "preview": "data/previews/20261220-100133-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-20T10:09:26+05:30"
     }
   ]
 }
