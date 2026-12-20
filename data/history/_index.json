@@ -2949,10 +2949,14 @@
       "item_id": "20261220-130022-short",
       "story": "hidden_truth",
       "kind": "news",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261220-130022-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-20T20:28+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
     },
     {
       "date": "2026-12-20T15:09:08+05:30",
@@ -2973,10 +2977,14 @@
       "item_id": "20261220-150000-short",
       "story": "extreme_comparison",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261220-150000-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-20T20:28+05:30",
+      "playlists": [
+        "Shorts",
+        "general mind-blowing facts"
+      ]
     },
     {
       "date": "2026-12-20T18:12:32+05:30",
@@ -2997,10 +3005,14 @@
       "item_id": "20261220-172841-long",
       "story": "five_things",
       "kind": "media",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261220-172841-long.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-20T20:28+05:30",
+      "playlists": [
+        "Full Videos",
+        "ancient civilizations"
+      ]
     }
   ]
 }

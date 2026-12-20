@@ -830,13 +830,34 @@
     "winner": "B"
   },
   "N55lTF7Ofgo": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Point Nemo: The Most Inaccessible Place on Planet Earth #Shorts",
-    "title_b": "Why Point Nemo Is Earth's Most Remote Place"
+    "title_b": "Why Point Nemo Is Earth's Most Remote Place",
+    "views_a": 13,
+    "rate_a": 2.1666666666666665,
+    "swapped_at": "2026-12-20T14:59:03.036696+00:00"
   },
   "e4K8k6iAgz4": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "3 Synthetic Materials That Defy Physics #Shorts",
-    "title_b": "Materials That Seem to Break Physics Laws"
+    "title_b": "Materials That Seem to Break Physics Laws",
+    "views_a": 695,
+    "rate_a": 115.83333333333333,
+    "swapped_at": "2026-12-20T14:59:03.036696+00:00"
+  },
+  "KcWY8hwB1Bc": {
+    "phase": "A",
+    "title_a": "The Bizarre Chemistry of Life Hidden on Saturn's Moon Titan #Shorts",
+    "title_b": "Titan's Bizarre Chemistry Breaks the Rules of Science"
+  },
+  "NnTmGkMrBac": {
+    "phase": "A",
+    "title_a": "Ocean Pressure vs Falling Airplane: Which Force Hits Harder? #Shorts",
+    "title_b": "Deep Sea vs Plane Crash: Which Force Destroys Faster?"
+  },
+  "zaRXg8UDh7M": {
+    "phase": "A",
+    "title_a": "Inside Prehistoric Predators: Nat Geo's Cenozoic Show",
+    "title_b": "Why Prehistoric Predators Investigated Cenozoic Beasts"
   }
 }
