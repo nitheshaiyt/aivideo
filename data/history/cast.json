@@ -111,21 +111,10 @@
   "6bd52d0d14be",
   "37b3e4d0cc89",
   "4967f2c1e1e5",
-  "5dee7324f343"
+  "5dee7324f343",
+  "2cf0cf3d7e67"
  ],
  "recent": [
-  {
-   "fp": "8dc9aabf8d4d",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#4A3B33",
-    "hair_style": "bob",
-    "shirt": "#00BFA5",
-    "pants": "#37474F",
-    "accessory": "belt"
-   },
-   "seed": "Why 'Hot Jupiters' Are the Most Hellish Worlds in the Univer"
-  },
   {
    "fp": "c7569b58c312",
    "look": {
@@ -833,6 +822,18 @@
     "accessory": "collar"
    },
    "seed": "The Bizarre Chemistry of Life Hidden on Saturn's Moon Titan|"
+  },
+  {
+   "fp": "2cf0cf3d7e67",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#5C3A6E",
+    "hair_style": "bob",
+    "shirt": "#26C6DA",
+    "pants": "#263238",
+    "accessory": "collar"
+   },
+   "seed": "Deep-Sea Pressure vs. A Falling Commercial Airliner: Which F"
   }
  ],
  "videos": []

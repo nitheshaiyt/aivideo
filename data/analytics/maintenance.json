@@ -1,42 +1,18 @@
 {
-  "at": "2026-12-20T13:09+05:30",
+  "at": "2026-12-20T15:09+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "N55lTF7Ofgo",
-      "playlists": [
-        "Shorts",
-        "geography and strange places on Earth"
-      ]
-    },
-    {
-      "id": "e4K8k6iAgz4",
-      "playlists": [
-        "Shorts",
-        "science facts that sound fake"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "N55lTF7Ofgo"
-    },
-    {
-      "id": "e4K8k6iAgz4"
-    }
-  ],
-  "comments": [
-    {
-      "id": "N55lTF7Ofgo",
-      "comment_id": "UgwL-mxLynFgtpf7b4F4AaABAg"
-    },
-    {
-      "id": "e4K8k6iAgz4",
-      "comment_id": "UgzGziEkXpxvSPZ5OUJ4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
-  "ab_titles": [],
+  "ab_titles": [
+    {
+      "id": "Mm3isqlgj3A",
+      "winner": "B",
+      "rate_a": 0.2,
+      "rate_b": 0.8
+    }
+  ],
   "followups": [],
   "clips": [],
   "series": []

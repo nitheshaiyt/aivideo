@@ -2953,6 +2953,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261220-130022-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-20T15:09:08+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Deep-Sea Pressure vs. A Falling Commercial Airliner: Which Force Is More Destructive?",
+      "title": "Ocean Pressure vs Falling Airplane: Which Force Hits Harder?",
+      "subject": "deep sea pressure",
+      "category": "general mind-blowing facts",
+      "youtube_id": "NnTmGkMrBac",
+      "facebook_id": "1826765678625723",
+      "publish_at": "2026-12-20T19:35:00+05:30",
+      "ab_titles": [
+        "Deep Sea vs Plane Crash: Which Force Destroys Faster?"
+      ],
+      "duration": 100.7,
+      "item_id": "20261220-150000-short",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261220-150000-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

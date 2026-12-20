@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 5,
+  "category_index": 6,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -3972,6 +3972,46 @@
       "preview": "data/previews/20261220-130022-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-20T13:09:23+05:30"
+    },
+    {
+      "topic": "Deep-Sea Pressure vs. A Falling Commercial Airliner: Which Force Is More Destructive?",
+      "title": "Ocean Pressure vs Falling Airplane: Which Force Hits Harder?",
+      "category": "general mind-blowing facts",
+      "hook": "WHICH FORCE CRUSHES HARDER?",
+      "subject": "deep sea pressure",
+      "score": 8.15,
+      "format": "versus",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "mode": "short",
+      "duration": 100.7,
+      "keywords": [
+        "deep sea pressure",
+        "ocean pressure",
+        "plane crash physics",
+        "Mariana Trench facts",
+        "extreme forces",
+        "science facts",
+        "mind blowing facts",
+        "implosion physics",
+        "versus battle",
+        "crazy comparisons"
+      ],
+      "publish_at": "2026-12-20T19:35:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "NnTmGkMrBac",
+      "facebook_id": "1826765678625723",
+      "ab_titles": [
+        "Deep Sea vs Plane Crash: Which Force Destroys Faster?"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261220-150000-short",
+      "preview": "data/previews/20261220-150000-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-20T15:09:08+05:30"
     }
   ]
 }

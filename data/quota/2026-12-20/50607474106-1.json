@@ -1,0 +1,36 @@
+{
+  "day": "2026-12-20",
+  "run": "50607474106-1",
+  "used": 52,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-20T09:38:49+00:00",
+      "note": "Ocean Pressure vs Falling Airplane: Which Force Hits Harder?"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-20T09:38:52+00:00",
+      "note": "NnTmGkMrBac"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-20T09:39:09+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-20T09:39:10+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

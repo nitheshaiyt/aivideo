@@ -820,12 +820,14 @@
     "winner": "A"
   },
   "Mm3isqlgj3A": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "The lethal 1986 Lake Nyos disaster that suffocated 1,700 people in minutes #Shorts",
     "title_b": "Lake Nyos: The Deadly Night a Lake Flipped in 1986",
     "views_a": 1,
     "rate_a": 0.16666666666666666,
-    "swapped_at": "2026-12-20T02:16:37.179693+00:00"
+    "swapped_at": "2026-12-20T02:16:37.179693+00:00",
+    "rate_b": 0.8333333333333334,
+    "winner": "B"
   },
   "N55lTF7Ofgo": {
     "phase": "A",
