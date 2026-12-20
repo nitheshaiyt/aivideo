@@ -1,0 +1,85 @@
+{
+  "day": "2026-12-19",
+  "run": "50596577492-1",
+  "used": 353,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-20T07:39:00+00:00",
+      "note": "The Bizarre Chemistry of Life Hidden on Saturn's Moon Titan "
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-20T07:39:07+00:00",
+      "note": "KcWY8hwB1Bc"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-20T07:39:24+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-20T07:39:25+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-20T07:39:25+00:00",
+      "note": "geography and strange places on Earth"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-20T07:39:26+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-20T07:39:27+00:00",
+      "note": "science facts that sound fake"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-20T07:39:28+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-20T07:39:29+00:00",
+      "note": "N55lTF7Ofgo"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-20T07:39:30+00:00",
+      "note": "e4K8k6iAgz4"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-20T07:39:30+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

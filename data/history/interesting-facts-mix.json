@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 4,
+  "category_index": 5,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -3926,6 +3926,52 @@
       "preview": "data/previews/20261220-100133-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-20T10:09:26+05:30"
+    },
+    {
+      "topic": "The Bizarre Chemistry of Life Hidden on Saturn's Moon Titan",
+      "title": "The Bizarre Chemistry of Life Hidden on Saturn's Moon Titan",
+      "category": "space and astronomy facts",
+      "hook": "TITAN BREAKS CHEMISTRY RULES",
+      "subject": "Titan moon chemistry",
+      "score": 7.5,
+      "trend": {
+        "title": "In a Massive First, Scientists Just Found a Key Ingredient For The Chemistry of Life on Saturn's Moon Titan - ScienceAlert",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxONFNpWUkwMXJVS2o3dGhXYXNRLW9hdlBPY3RGcC1KeWZfTjc2Y0xUUzV5RnZ6T2NHajM0WTFXUXcwNXZGTUNRRGR3c3hMeU5xRk85QmFTTlViZHNKUkJXaUpRdGtvY2tPMkNNOWJFaXQ3Nlk1NlhLSEE1ZFpKWnhqTkVXQ2N2Mlk0ZkdlVDZWa1ZfendUODVZOEtKUktaVkhsX3E4cWlBc1lNRmI3Yl92dllxWmlmR3JITGtLdlN3RW4tLXlGRkNhYVYwd19YNms?oc=5"
+      },
+      "format": "standard",
+      "story": "hidden_truth",
+      "kind": "news",
+      "mode": "short",
+      "duration": 86.5,
+      "keywords": [
+        "Saturn moon Titan",
+        "Titan atmosphere",
+        "building blocks of life",
+        "NASA Dragonfly",
+        "space and astronomy facts",
+        "organic molecules",
+        "planet Mercury",
+        "solar system facts",
+        "science news",
+        "interesting facts mix"
+      ],
+      "publish_at": "2026-12-20T17:45:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "KcWY8hwB1Bc",
+      "facebook_id": "2418206222248858",
+      "ab_titles": [
+        "Titan's Bizarre Chemistry Breaks the Rules of Science"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261220-130022-short",
+      "preview": "data/previews/20261220-130022-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-20T13:09:23+05:30"
     }
   ]
 }

@@ -2873,10 +2873,14 @@
       "item_id": "20261220-073638-short",
       "story": "changed_over_time",
       "kind": "news",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261220-073638-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-20T13:09+05:30",
+      "playlists": [
+        "Shorts",
+        "geography and strange places on Earth"
+      ]
     },
     {
       "date": "2026-12-20T07:46:36+05:30",
@@ -2911,9 +2915,43 @@
       "item_id": "20261220-100133-short",
       "story": "five_things",
       "kind": "general",
+      "preview": "data/previews/20261220-100133-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-20T13:09+05:30",
+      "playlists": [
+        "Shorts",
+        "science facts that sound fake"
+      ]
+    },
+    {
+      "date": "2026-12-20T13:09:23+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Bizarre Chemistry of Life Hidden on Saturn's Moon Titan",
+      "title": "The Bizarre Chemistry of Life Hidden on Saturn's Moon Titan",
+      "subject": "Titan moon chemistry",
+      "category": "space and astronomy facts",
+      "youtube_id": "KcWY8hwB1Bc",
+      "facebook_id": "2418206222248858",
+      "publish_at": "2026-12-20T17:45:00+05:30",
+      "ab_titles": [
+        "Titan's Bizarre Chemistry Breaks the Rules of Science"
+      ],
+      "duration": 86.5,
+      "trend": {
+        "title": "In a Massive First, Scientists Just Found a Key Ingredient For The Chemistry of Life on Saturn's Moon Titan - ScienceAlert",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxONFNpWUkwMXJVS2o3dGhXYXNRLW9hdlBPY3RGcC1KeWZfTjc2Y0xUUzV5RnZ6T2NHajM0WTFXUXcwNXZGTUNRRGR3c3hMeU5xRk85QmFTTlViZHNKUkJXaUpRdGtvY2tPMkNNOWJFaXQ3Nlk1NlhLSEE1ZFpKWnhqTkVXQ2N2Mlk0ZkdlVDZWa1ZfendUODVZOEtKUktaVkhsX3E4cWlBc1lNRmI3Yl92dllxWmlmR3JITGtLdlN3RW4tLXlGRkNhYVYwd19YNms?oc=5"
+      },
+      "item_id": "20261220-130022-short",
+      "story": "hidden_truth",
+      "kind": "news",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261220-100133-short.jpg",
+      "preview": "data/previews/20261220-130022-short.jpg",
       "style": "flat-cartoon"
     }
   ]
