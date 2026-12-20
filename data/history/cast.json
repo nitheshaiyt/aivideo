@@ -108,21 +108,10 @@
   "40b5471b9e25",
   "f57441af0967",
   "1aa83c890006",
-  "6bd52d0d14be"
+  "6bd52d0d14be",
+  "37b3e4d0cc89"
  ],
  "recent": [
-  {
-   "fp": "a7f5f3d6178b",
-   "look": {
-    "skin": "#B57850",
-    "hair": "#BDBDBD",
-    "hair_style": "curly",
-    "shirt": "#E53935",
-    "pants": "#311B92",
-    "accessory": "belt"
-   },
-   "seed": "Using Claude to find a new dwarf planet candidate in public "
-  },
   {
    "fp": "131960a4011c",
    "look": {
@@ -830,6 +819,18 @@
     "accessory": "collar"
    },
    "seed": "The lethal 1986 Lake Nyos disaster that suffocated 1,700 peo"
+  },
+  {
+   "fp": "37b3e4d0cc89",
+   "look": {
+    "skin": "#F6C9A7",
+    "hair": "#1E1B1A",
+    "hair_style": "short",
+    "shirt": "#FF3D7F",
+    "pants": "#4E342E",
+    "accessory": "glasses"
+   },
+   "seed": "Point Nemo: The Most Inaccessible Place on Planet Earth|2026"
   }
  ],
  "videos": []

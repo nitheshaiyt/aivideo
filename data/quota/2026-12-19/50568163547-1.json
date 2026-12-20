@@ -1,0 +1,71 @@
+{
+  "day": "2026-12-19",
+  "run": "50568163547-1",
+  "used": 154,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-20T02:16:04+00:00",
+      "note": "Point Nemo: The Most Inaccessible Place on Planet Earth #Sho"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-20T02:16:08+00:00",
+      "note": "N55lTF7Ofgo"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-20T02:16:20+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-20T02:16:26+00:00",
+      "note": "Cellular Energy Found Inside Asteroid Bennu #Shorts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-20T02:16:37+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-20T02:16:38+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-20T02:16:39+00:00",
+      "note": "_0XF9IB9LoI"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-20T02:16:40+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-20T02:16:40+00:00",
+      "note": "Mm3isqlgj3A"
+    }
+  ],
+  "uploads": 2
+}

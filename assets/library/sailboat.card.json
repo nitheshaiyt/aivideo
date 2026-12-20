@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Beneteau Oceanis 43 sailboat 'Sailfin' (8673647450).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Beneteau_Oceanis_43_sailboat_%27Sailfin%27_(8673647450).jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Peter Trimming from Croydon, England",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "sailboat",
+  "slug": "sailboat",
+  "style": "card",
+  "file": "sailboat.card.webp",
+  "aliases": [],
+  "created": "2026-12-20",
+  "size": [
+    512,
+    384
+  ]
+}

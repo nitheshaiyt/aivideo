@@ -2847,6 +2847,50 @@
         "Shorts",
         "unsolved history mysteries"
       ]
+    },
+    {
+      "date": "2026-12-20T07:46:19+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Point Nemo: The Most Inaccessible Place on Planet Earth",
+      "title": "Point Nemo: The Most Inaccessible Place on Planet Earth",
+      "subject": "Point Nemo",
+      "category": "geography and strange places on Earth",
+      "youtube_id": "N55lTF7Ofgo",
+      "facebook_id": "1244981827860265",
+      "publish_at": "2026-12-20T10:30:00+05:30",
+      "ab_titles": [
+        "Why Point Nemo Is Earth's Most Remote Place"
+      ],
+      "duration": 80.2,
+      "trend": {
+        "title": "What’s the Most Remote Place on Earth? - History.com",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBzWi1Za1Nudl9BUlFsUDZ6R2RQYWJ1M2NoR3V3SlRWcWYyUktxczhjTzJhT09kaXd5UlFvUEM2VHhMRUZjdjJidk5Td2stak1Fb0pCNWYyclJyeG1EUGFudThrQ2tyNmNKMkJIRXRHdW5XZjZobUpsc21n?oc=5"
+      },
+      "item_id": "20261220-073638-short",
+      "story": "changed_over_time",
+      "kind": "news",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261220-073638-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-20T07:46:36+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "topic": "Cellular Energy Found Inside Asteroid Bennu",
+      "title": "Cellular Energy Found Inside Asteroid Bennu",
+      "youtube_id": "nYyNRCgAioI",
+      "facebook_id": "4632186686999292",
+      "publish_at": "2026-12-24T21:30+05:30",
+      "parent": "iEB3ts3LKeA",
+      "headsup": 2,
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }

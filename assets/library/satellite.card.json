@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "OrbView-2 Satellite.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:OrbView-2_Satellite.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "satellite",
+  "slug": "satellite",
+  "style": "card",
+  "file": "satellite.card.webp",
+  "aliases": [],
+  "created": "2026-12-20",
+  "size": [
+    512,
+    384
+  ]
+}
