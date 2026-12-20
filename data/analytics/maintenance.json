@@ -1,67 +1,11 @@
 {
-  "at": "2026-12-20T20:29+05:30",
+  "at": "2026-12-20T23:26+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "KcWY8hwB1Bc",
-      "playlists": [
-        "Shorts",
-        "space and astronomy facts"
-      ]
-    },
-    {
-      "id": "NnTmGkMrBac",
-      "playlists": [
-        "Shorts",
-        "general mind-blowing facts"
-      ]
-    },
-    {
-      "id": "zaRXg8UDh7M",
-      "playlists": [
-        "Full Videos",
-        "ancient civilizations"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "KcWY8hwB1Bc"
-    },
-    {
-      "id": "NnTmGkMrBac"
-    },
-    {
-      "id": "zaRXg8UDh7M"
-    }
-  ],
-  "comments": [
-    {
-      "id": "KcWY8hwB1Bc",
-      "comment_id": "UgzdMDkkNBqPY6_H19x4AaABAg"
-    },
-    {
-      "id": "NnTmGkMrBac",
-      "comment_id": "Ugx_4cfCywTZVJwLV2N4AaABAg"
-    },
-    {
-      "id": "zaRXg8UDh7M",
-      "comment_id": "UgzlyjhU9oyosAAAYAZ4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
-  "ab_titles": [
-    {
-      "id": "N55lTF7Ofgo",
-      "swap": "A->B",
-      "rate_a": 2.2
-    },
-    {
-      "id": "e4K8k6iAgz4",
-      "swap": "A->B",
-      "rate_a": 115.8
-    }
-  ],
+  "ab_titles": [],
   "followups": [],
   "clips": [],
   "series": []
