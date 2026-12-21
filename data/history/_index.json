@@ -3109,10 +3109,14 @@
       "item_id": "20261221-132615-short",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261221-132615-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-21T20:35+05:30",
+      "playlists": [
+        "'what if' scenarios",
+        "Shorts"
+      ]
     },
     {
       "date": "2026-12-21T15:33:19+05:30",
@@ -3133,10 +3137,14 @@
       "item_id": "20261221-152127-short",
       "story": "extreme_comparison",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261221-152127-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-21T20:35+05:30",
+      "playlists": [
+        "Shorts",
+        "unsolved history mysteries"
+      ]
     }
   ]
 }
