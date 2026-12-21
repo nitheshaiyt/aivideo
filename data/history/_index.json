@@ -2761,8 +2761,11 @@
       "publish_at": "2026-12-21T21:30+05:30",
       "parent": "iEB3ts3LKeA",
       "headsup": 1,
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-12-21T23:20+05:30",
+      "playlists": [
+        "Shorts"
+      ]
     },
     {
       "date": "2026-12-19T10:05:39+05:30",
