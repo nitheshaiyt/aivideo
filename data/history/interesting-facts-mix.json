@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 8,
+  "category_index": 9,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -4112,6 +4112,44 @@
       "playlist_pending": true,
       "headsup": 1,
       "date": "2026-12-21T08:03:54+05:30"
+    },
+    {
+      "topic": "5 Deep-Sea Creatures with Capabilities That Sound Like Superpowers",
+      "title": "5 Deep-Sea Creatures With Actual Superpowers",
+      "category": "amazing animal facts",
+      "hook": "THEY HAVE REAL SUPERPOWERS",
+      "subject": "deep-sea superpowers",
+      "score": 8.1,
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "short",
+      "duration": 77.2,
+      "keywords": [
+        "deep sea creatures",
+        "amazing animal facts",
+        "ocean superpowers",
+        "barreleye fish",
+        "pistol shrimp snap",
+        "dragonfish red light",
+        "immortal jellyfish",
+        "hagfish slime"
+      ],
+      "publish_at": "2026-12-21T12:50:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "2koMn3p1kws",
+      "facebook_id": "1172713798861007",
+      "ab_titles": [
+        "5 Monsters of the Deep Abyss With Real Superpowers"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261221-101952-short",
+      "preview": "data/previews/20261221-101952-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-21T10:28:04+05:30"
     }
   ]
 }

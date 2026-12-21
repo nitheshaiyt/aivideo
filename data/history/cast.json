@@ -114,21 +114,10 @@
   "5dee7324f343",
   "2cf0cf3d7e67",
   "c7dde90f074c",
-  "bddc74427c3f"
+  "bddc74427c3f",
+  "5e3478aa116c"
  ],
  "recent": [
-  {
-   "fp": "20f28f1a5b4a",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#1E1B1A",
-    "hair_style": "bob",
-    "shirt": "#FF9100",
-    "pants": "#263238",
-    "accessory": "backpack"
-   },
-   "seed": "The Mind-Blowing First Images From The Roman Space Telescope"
-  },
   {
    "fp": "fb4950dfde71",
    "look": {
@@ -836,6 +825,18 @@
     "accessory": "stripes"
    },
    "seed": "What Happens When You Blast Diamond at 6,500 MPH?|2026-12-21"
+  },
+  {
+   "fp": "5e3478aa116c",
+   "look": {
+    "skin": "#C68A62",
+    "hair": "#1E1B1A",
+    "hair_style": "curly",
+    "shirt": "#6D4C41",
+    "pants": "#5D4037",
+    "accessory": "mustache"
+   },
+   "seed": "5 Deep-Sea Creatures with Capabilities That Sound Like Super"
   }
  ],
  "videos": []

@@ -1,58 +1,11 @@
 {
-  "at": "2026-12-21T08:04+05:30",
+  "at": "2026-12-21T10:28+05:30",
   "verify_public": [],
   "playlists": [],
   "log_channel": [],
   "comments": [],
-  "headsup": [
-    {
-      "id": "20261220-172841-long-h1",
-      "result": {
-        "youtube": {
-          "publish_at": "2026-12-23T21:30+05:30",
-          "privacy": "private",
-          "id": "YbrM6Y91KXE",
-          "url": "https://youtu.be/YbrM6Y91KXE",
-          "comment_pending": true
-        },
-        "facebook": {
-          "id": "1231867726146147",
-          "type": "reel",
-          "scheduled": true,
-          "publish_at": "2026-12-23T21:30+05:30"
-        }
-      }
-    }
-  ],
-  "ab_titles": [
-    {
-      "id": "N55lTF7Ofgo",
-      "winner": "A",
-      "rate_a": 2.2,
-      "rate_b": 0.2
-    },
-    {
-      "id": "e4K8k6iAgz4",
-      "winner": "A",
-      "rate_a": 115.8,
-      "rate_b": 16.5
-    },
-    {
-      "id": "KcWY8hwB1Bc",
-      "swap": "A->B",
-      "rate_a": 0.5
-    },
-    {
-      "id": "NnTmGkMrBac",
-      "swap": "A->B",
-      "rate_a": 4.0
-    },
-    {
-      "id": "zaRXg8UDh7M",
-      "swap": "A->B",
-      "rate_a": 0.7
-    }
-  ],
+  "headsup": [],
+  "ab_titles": [],
   "followups": [],
   "clips": [],
   "series": []

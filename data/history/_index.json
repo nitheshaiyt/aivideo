@@ -3057,6 +3057,30 @@
       "headsup": 1,
       "log_pending": true,
       "playlist_pending": true
+    },
+    {
+      "date": "2026-12-21T10:28:04+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "5 Deep-Sea Creatures with Capabilities That Sound Like Superpowers",
+      "title": "5 Deep-Sea Creatures With Actual Superpowers",
+      "subject": "deep-sea superpowers",
+      "category": "amazing animal facts",
+      "youtube_id": "2koMn3p1kws",
+      "facebook_id": "1172713798861007",
+      "publish_at": "2026-12-21T12:50:00+05:30",
+      "ab_titles": [
+        "5 Monsters of the Deep Abyss With Real Superpowers"
+      ],
+      "duration": 77.2,
+      "item_id": "20261221-101952-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261221-101952-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }
