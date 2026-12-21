@@ -116,21 +116,10 @@
   "c7dde90f074c",
   "bddc74427c3f",
   "5e3478aa116c",
-  "2dbff0cee9e1"
+  "2dbff0cee9e1",
+  "2fa8e6728c3c"
  ],
  "recent": [
-  {
-   "fp": "3f357684afdf",
-   "look": {
-    "skin": "#B57850",
-    "hair": "#7A4A24",
-    "hair_style": "spiky",
-    "shirt": "#6D4C41",
-    "pants": "#283149",
-    "accessory": "belt"
-   },
-   "seed": "Your stomach acid vs. razor blades: Which one dissolves meta"
-  },
   {
    "fp": "eec23a4d4082",
    "look": {
@@ -838,6 +827,18 @@
     "accessory": "safari"
    },
    "seed": "The Sahara Desert has always been a vast, dry ocean of sand "
+  },
+  {
+   "fp": "2fa8e6728c3c",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#3B2A20",
+    "hair_style": "spiky",
+    "shirt": "#43A047",
+    "pants": "#37474F",
+    "accessory": "collar"
+   },
+   "seed": "Cleopatra's timeline vs. The construction of the Great Pyram"
   }
  ],
  "videos": []

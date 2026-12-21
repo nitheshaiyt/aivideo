@@ -3113,6 +3113,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261221-132615-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-21T15:33:19+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Cleopatra's timeline vs. The construction of the Great Pyramids: Which event is closer to the Moon landing?",
+      "title": "Cleopatra vs. Pyramids: Who’s Closer to the Moon Landing?",
+      "subject": "cleopatra timeline",
+      "category": "unsolved history mysteries",
+      "youtube_id": "rCYNBBhIP5Y",
+      "facebook_id": "1707157224525581",
+      "publish_at": "2026-12-21T19:10:00+05:30",
+      "ab_titles": [
+        "Ancient Egypt Showdown: Cleopatra or Pyramids Nearer to 1969?"
+      ],
+      "duration": 102.6,
+      "item_id": "20261221-152127-short",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261221-152127-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

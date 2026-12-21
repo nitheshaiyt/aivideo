@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 10,
+  "category_index": 11,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -4190,6 +4190,46 @@
       "preview": "data/previews/20261221-132615-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-21T13:35:10+05:30"
+    },
+    {
+      "topic": "Cleopatra's timeline vs. The construction of the Great Pyramids: Which event is closer to the Moon landing?",
+      "title": "Cleopatra vs. Pyramids: Who’s Closer to the Moon Landing?",
+      "category": "unsolved history mysteries",
+      "hook": "CLOSER TO THE MOON?",
+      "subject": "cleopatra timeline",
+      "score": 8.85,
+      "format": "versus",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "mode": "short",
+      "duration": 102.6,
+      "keywords": [
+        "Cleopatra",
+        "Great Pyramid",
+        "Moon landing",
+        "ancient Egypt timeline",
+        "history comparison",
+        "Apollo 11",
+        "ancient mysteries",
+        "timeline facts",
+        "Egypt vs space",
+        "historical distances"
+      ],
+      "publish_at": "2026-12-21T19:10:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "rCYNBBhIP5Y",
+      "facebook_id": "1707157224525581",
+      "ab_titles": [
+        "Ancient Egypt Showdown: Cleopatra or Pyramids Nearer to 1969?"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261221-152127-short",
+      "preview": "data/previews/20261221-152127-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-21T15:33:19+05:30"
     }
   ]
 }

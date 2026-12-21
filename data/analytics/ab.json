@@ -850,28 +850,34 @@
     "winner": "A"
   },
   "KcWY8hwB1Bc": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "The Bizarre Chemistry of Life Hidden on Saturn's Moon Titan #Shorts",
     "title_b": "Titan's Bizarre Chemistry Breaks the Rules of Science",
     "views_a": 3,
     "rate_a": 0.5,
-    "swapped_at": "2026-12-21T02:33:55.147806+00:00"
+    "swapped_at": "2026-12-21T02:33:55.147806+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "NnTmGkMrBac": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Ocean Pressure vs Falling Airplane: Which Force Hits Harder? #Shorts",
     "title_b": "Deep Sea vs Plane Crash: Which Force Destroys Faster?",
     "views_a": 24,
     "rate_a": 4.0,
-    "swapped_at": "2026-12-21T02:33:55.147806+00:00"
+    "swapped_at": "2026-12-21T02:33:55.147806+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "zaRXg8UDh7M": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Inside Prehistoric Predators: Nat Geo's Cenozoic Show",
     "title_b": "Why Prehistoric Predators Investigated Cenozoic Beasts",
     "views_a": 4,
     "rate_a": 0.6666666666666666,
-    "swapped_at": "2026-12-21T02:33:55.147806+00:00"
+    "swapped_at": "2026-12-21T02:33:55.147806+00:00",
+    "rate_b": 0.3333333333333333,
+    "winner": "A"
   },
   "oB2eLbyEO74": {
     "phase": "A",

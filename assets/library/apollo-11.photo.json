@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Buzz Aldrin and Apollo 11 Lunar Lander, AS11-40-5927.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Buzz_Aldrin_and_Apollo_11_Lunar_Lander,_AS11-40-5927.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Neil Armstrong",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Apollo 11",
+  "slug": "apollo-11",
+  "style": "photo",
+  "file": "apollo-11.photo.webp",
+  "aliases": [],
+  "created": "2026-12-21",
+  "size": [
+    512,
+    485
+  ]
+}

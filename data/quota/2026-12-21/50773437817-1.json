@@ -1,0 +1,78 @@
+{
+  "day": "2026-12-21",
+  "run": "50773437817-1",
+  "used": 205,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-21T10:03:03+00:00",
+      "note": "Cleopatra vs. Pyramids: Who’s Closer to the Moon Landing? #S"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-21T10:03:07+00:00",
+      "note": "rCYNBBhIP5Y"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-21T10:03:20+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-21T10:03:21+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-21T10:03:21+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-21T10:03:22+00:00",
+      "note": "KcWY8hwB1Bc"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-21T10:03:23+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-21T10:03:24+00:00",
+      "note": "NnTmGkMrBac"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-21T10:03:25+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-21T10:03:25+00:00",
+      "note": "zaRXg8UDh7M"
+    }
+  ],
+  "uploads": 1
+}
