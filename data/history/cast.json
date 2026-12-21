@@ -113,21 +113,10 @@
   "4967f2c1e1e5",
   "5dee7324f343",
   "2cf0cf3d7e67",
-  "c7dde90f074c"
+  "c7dde90f074c",
+  "bddc74427c3f"
  ],
  "recent": [
-  {
-   "fp": "0f4cbb82cb64",
-   "look": {
-    "skin": "#E3A87F",
-    "hair": "#1E1B1A",
-    "hair_style": "bob",
-    "shirt": "#43A047",
-    "pants": "#5D4037",
-    "accessory": "safari"
-   },
-   "seed": "roman dodecahedron|2026-12-09T20:35:07.971742+05:30"
-  },
   {
    "fp": "20f28f1a5b4a",
    "look": {
@@ -835,6 +824,18 @@
     "accessory": "scarf"
    },
    "seed": "5 Prehistoric Predators That Hunted Early Humans|2026-12-20T"
+  },
+  {
+   "fp": "bddc74427c3f",
+   "look": {
+    "skin": "#C68A62",
+    "hair": "#1E1B1A",
+    "hair_style": "short",
+    "shirt": "#5C6BC0",
+    "pants": "#1B5E20",
+    "accessory": "stripes"
+   },
+   "seed": "What Happens When You Blast Diamond at 6,500 MPH?|2026-12-21"
   }
  ],
  "videos": []

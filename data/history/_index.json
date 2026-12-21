@@ -3013,6 +3013,50 @@
         "Full Videos",
         "ancient civilizations"
       ]
+    },
+    {
+      "date": "2026-12-21T08:03:42+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "What Happens When You Blast Diamond at 6,500 MPH?",
+      "title": "What Happens When You Shoot a Diamond at 6,500 MPH?",
+      "subject": "Diamond projectiles",
+      "category": "general mind-blowing facts",
+      "youtube_id": "oB2eLbyEO74",
+      "facebook_id": "2240150450261498",
+      "publish_at": "2026-12-21T11:20:00+05:30",
+      "ab_titles": [
+        "Firing Projectiles at Diamonds at Mach 8"
+      ],
+      "duration": 75.0,
+      "trend": {
+        "title": "Scientists Blasted Diamond With a Projectile Traveling at 6,500 MPH, And an Incredible Thing Happened - Yahoo",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQWGZKLTdTN2g5cDBobHNyNUpHOThPdVc5ZkxqSDJHM0JtTWk3Rkp4NXVEREpLel9Da25vdkFkSjloNnJVaDJSTVFvRDR2V0RrV2lveUd4VERKbjNnX0t3amNuZFBsU0VOSFlzc241Y1Y0MUZrbUlWejl1eVBZT2IxblRkamp1X0dTSDZiMVg3Z3BZZkkzWHNEb0pDY3pkVjlwYV9BNGlTRTIyZw?oc=5"
+      },
+      "item_id": "20261221-075814-short",
+      "story": "what_would_happen",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261221-075814-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-21T08:03:54+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "topic": "Secrets of Megalodon's Bone-Crushing Bite",
+      "title": "Secrets of Megalodon's Bone-Crushing Bite",
+      "youtube_id": "YbrM6Y91KXE",
+      "facebook_id": "1231867726146147",
+      "publish_at": "2026-12-23T21:30+05:30",
+      "parent": "zaRXg8UDh7M",
+      "headsup": 1,
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 7,
+  "category_index": 8,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -4052,6 +4052,66 @@
       "preview": "data/previews/20261220-172841-long.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-20T18:12:32+05:30"
+    },
+    {
+      "topic": "What Happens When You Blast Diamond at 6,500 MPH?",
+      "title": "What Happens When You Shoot a Diamond at 6,500 MPH?",
+      "category": "general mind-blowing facts",
+      "hook": "DIAMONDS TURN TO GRAPHITE",
+      "subject": "Diamond projectiles",
+      "score": 8.15,
+      "trend": {
+        "title": "Scientists Blasted Diamond With a Projectile Traveling at 6,500 MPH, And an Incredible Thing Happened - Yahoo",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQWGZKLTdTN2g5cDBobHNyNUpHOThPdVc5ZkxqSDJHM0JtTWk3Rkp4NXVEREpLel9Da25vdkFkSjloNnJVaDJSTVFvRDR2V0RrV2lveUd4VERKbjNnX0t3amNuZFBsU0VOSFlzc241Y1Y0MUZrbUlWejl1eVBZT2IxblRkamp1X0dTSDZiMVg3Z3BZZkkzWHNEb0pDY3pkVjlwYV9BNGlTRTIyZw?oc=5"
+      },
+      "format": "what_if",
+      "story": "what_would_happen",
+      "kind": "general",
+      "mode": "short",
+      "duration": 75.0,
+      "keywords": [
+        "diamond 6500 mph",
+        "diamond to graphite",
+        "shock compression science",
+        "high speed impact test",
+        "carbon crystal structure",
+        "science facts shorts",
+        "mind blowing facts",
+        "mach 8 impact",
+        "materials science",
+        "extreme physics"
+      ],
+      "publish_at": "2026-12-21T11:20:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "oB2eLbyEO74",
+      "facebook_id": "2240150450261498",
+      "ab_titles": [
+        "Firing Projectiles at Diamonds at Mach 8"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261221-075814-short",
+      "preview": "data/previews/20261221-075814-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-21T08:03:42+05:30"
+    },
+    {
+      "title": "Secrets of Megalodon's Bone-Crushing Bite",
+      "topic": "Secrets of Megalodon's Bone-Crushing Bite",
+      "mode": "clip",
+      "niche": "Interesting Facts Mix",
+      "publish_at": "2026-12-23T21:30+05:30",
+      "parent": "zaRXg8UDh7M",
+      "youtube_id": "YbrM6Y91KXE",
+      "facebook_id": "1231867726146147",
+      "log_pending": true,
+      "playlist_pending": true,
+      "headsup": 1,
+      "date": "2026-12-21T08:03:54+05:30"
     }
   ]
 }
