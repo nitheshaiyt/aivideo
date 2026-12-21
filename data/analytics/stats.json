@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-20T06:57+05:30",
+  "at": "2026-12-21T07:27+05:30",
   "videos": [
     {
       "id": null,
@@ -62,7 +62,7 @@
       "topic": "The deep-sea creature that essentially has a transparent head with barrels for eyes",
       "published": "2026-11-30T16:11:00+05:30",
       "privacy": "public",
-      "views": 911,
+      "views": 914,
       "likes": 14,
       "comments": 1
     },
@@ -349,7 +349,7 @@
       "published": "2026-12-03T19:05:00+05:30",
       "privacy": "public",
       "views": 1024,
-      "likes": 19,
+      "likes": 18,
       "comments": 1
     },
     {
@@ -556,7 +556,7 @@
       "topic": "Hunting Wives Season 2",
       "published": "2026-12-05T18:23:50+05:30",
       "privacy": "public",
-      "views": 25,
+      "views": 26,
       "likes": 1,
       "comments": 1
     },
@@ -660,7 +660,7 @@
       "topic": "5 Brain Glitches That Prove Your Reality Is an Illusion",
       "published": "2026-12-07T14:00:00+05:30",
       "privacy": "public",
-      "views": 27,
+      "views": 28,
       "likes": 0,
       "comments": 1
     },
@@ -1245,7 +1245,7 @@
       "topic": "The Soldier Who Never Slept Again",
       "published": "2026-12-19T21:30+05:30",
       "privacy": "public",
-      "views": 3,
+      "views": 5,
       "likes": 0,
       "comments": 1
     },
@@ -1297,7 +1297,7 @@
       "topic": "How Honeybee Ejaculate Fights Deadly Colony Fungus",
       "published": "2026-12-18T11:10:00+05:30",
       "privacy": "public",
-      "views": 4,
+      "views": 3,
       "likes": 1,
       "comments": 1
     },
@@ -1323,7 +1323,7 @@
       "topic": "The Surprising Medical Defense of Honeybees",
       "published": "2026-12-18T12:25:00+05:30",
       "privacy": "public",
-      "views": 1,
+      "views": 2,
       "likes": 0,
       "comments": 1
     },
@@ -1362,7 +1362,7 @@
       "topic": "Did Life Come From Space? What Scientists Found Inside Asteroid Bennu",
       "published": "2026-12-18T20:00:00+05:30",
       "privacy": "public",
-      "views": 2,
+      "views": 4,
       "likes": 0,
       "comments": 1
     },
@@ -1401,43 +1401,121 @@
       "topic": "Your brain physically cleans its own toxic waste while you sleep",
       "published": "2026-12-19T13:40:00+05:30",
       "privacy": "public",
-      "views": 4,
+      "views": 5,
       "likes": 0,
       "comments": 1
     },
     {
       "id": "_0XF9IB9LoI",
-      "title": "Why a Nuclear Bomb in the Mariana Trench Fails #Shorts",
+      "title": "Nuking the Mariana Trench: What Actually Happens? #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "what_if",
       "topic": "Detonating a nuclear bomb inside the Mariana Trench would produce a shocking result",
       "published": "2026-12-19T15:10:00+05:30",
       "privacy": "public",
-      "views": 46,
+      "views": 75,
       "likes": 0,
       "comments": 1
     },
     {
       "id": "Mm3isqlgj3A",
-      "title": "The lethal 1986 Lake Nyos disaster that suffocated 1,700 people in minutes #Shorts",
+      "title": "Lake Nyos: The Deadly Night a Lake Flipped in 1986 #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "standard",
       "topic": "The lethal 1986 Lake Nyos disaster that suffocated 1,700 people in minutes",
       "published": "2026-12-19T19:10:00+05:30",
       "privacy": "public",
-      "views": 1,
+      "views": 7,
+      "likes": 1,
+      "comments": 1
+    },
+    {
+      "id": "N55lTF7Ofgo",
+      "title": "Why Point Nemo Is Earth's Most Remote Place #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Point Nemo: The Most Inaccessible Place on Planet Earth",
+      "published": "2026-12-20T10:30:00+05:30",
+      "privacy": "public",
+      "views": 14,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "nYyNRCgAioI",
+      "title": "Cellular Energy Found Inside Asteroid Bennu #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "format": null,
+      "topic": "Cellular Energy Found Inside Asteroid Bennu",
+      "published": "2026-12-24T21:30+05:30",
+      "privacy": "private",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "e4K8k6iAgz4",
+      "title": "Materials That Seem to Break Physics Laws #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "3 Materials That Seem to Break the Laws of Physics",
+      "published": "2026-12-20T12:20:00+05:30",
+      "privacy": "public",
+      "views": 794,
+      "likes": 1,
+      "comments": 1
+    },
+    {
+      "id": "KcWY8hwB1Bc",
+      "title": "The Bizarre Chemistry of Life Hidden on Saturn's Moon Titan #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Bizarre Chemistry of Life Hidden on Saturn's Moon Titan",
+      "published": "2026-12-20T17:45:00+05:30",
+      "privacy": "public",
+      "views": 3,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "NnTmGkMrBac",
+      "title": "Ocean Pressure vs Falling Airplane: Which Force Hits Harder? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Deep-Sea Pressure vs. A Falling Commercial Airliner: Which Force Is More Destructive?",
+      "published": "2026-12-20T19:35:00+05:30",
+      "privacy": "public",
+      "views": 24,
+      "likes": 1,
+      "comments": 1
+    },
+    {
+      "id": "zaRXg8UDh7M",
+      "title": "Inside Prehistoric Predators: Nat Geo's Cenozoic Show",
+      "niche": "Interesting Facts Mix",
+      "mode": "long",
+      "format": "top_list",
+      "topic": "5 Prehistoric Predators That Hunted Early Humans",
+      "published": "2026-12-20T20:00:00+05:30",
+      "privacy": "public",
+      "views": 0,
       "likes": 0,
       "comments": 1
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 110,
-      "views": 9304,
-      "likes": 203,
-      "comments": 98
+      "videos": 116,
+      "views": 10184,
+      "likes": 205,
+      "comments": 103
     }
   },
   "top": [
@@ -1464,7 +1542,7 @@
       "published": "2026-12-03T19:05:00+05:30",
       "privacy": "public",
       "views": 1024,
-      "likes": 19,
+      "likes": 18,
       "comments": 1
     },
     {
@@ -1502,7 +1580,7 @@
       "topic": "The deep-sea creature that essentially has a transparent head with barrels for eyes",
       "published": "2026-11-30T16:11:00+05:30",
       "privacy": "public",
-      "views": 911,
+      "views": 914,
       "likes": 14,
       "comments": 1
     },
@@ -1518,6 +1596,19 @@
       "views": 826,
       "likes": 19,
       "comments": 2
+    },
+    {
+      "id": "e4K8k6iAgz4",
+      "title": "Materials That Seem to Break Physics Laws #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "3 Materials That Seem to Break the Laws of Physics",
+      "published": "2026-12-20T12:20:00+05:30",
+      "privacy": "public",
+      "views": 794,
+      "likes": 1,
+      "comments": 1
     },
     {
       "id": "84BOrgG1MaM",
@@ -1622,47 +1713,34 @@
       "views": 135,
       "likes": 6,
       "comments": 1
-    },
-    {
-      "id": "eJ6qpVuyNkI",
-      "title": "Water Bears Turn Into Glass – Survival Hack Revealed #Shorts",
-      "niche": "Interesting Facts Mix",
-      "mode": "short",
-      "format": "top_list",
-      "topic": "The Ultimate Survival Hack of Tardigrades",
-      "published": "2026-12-03T16:19:00+05:30",
-      "privacy": "public",
-      "views": 130,
-      "likes": 7,
-      "comments": 1
     }
   ],
   "totals": {
-    "views": 9304,
-    "likes": 203,
-    "comments": 98
+    "views": 10184,
+    "likes": 205,
+    "comments": 103
   },
-  "count": 110,
+  "count": 116,
   "by_format": {
     "what_if": {
       "videos": 13,
-      "views": 3315
+      "views": 3347
     },
     "top_list": {
-      "videos": 22,
-      "views": 1966
+      "videos": 24,
+      "views": 2761
     },
     "standard": {
-      "videos": 48,
-      "views": 3546
+      "videos": 51,
+      "views": 3574
     },
     "myth_fact": {
       "videos": 19,
-      "views": 262
+      "views": 263
     },
     "versus": {
-      "videos": 8,
-      "views": 215
+      "videos": 9,
+      "views": 239
     }
   }
 }
