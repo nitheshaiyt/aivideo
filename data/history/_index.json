@@ -3039,10 +3039,14 @@
       "item_id": "20261221-075814-short",
       "story": "what_would_happen",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261221-075814-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-21T13:35+05:30",
+      "playlists": [
+        "Shorts",
+        "general mind-blowing facts"
+      ]
     },
     {
       "date": "2026-12-21T08:03:54+05:30",
@@ -3077,9 +3081,37 @@
       "item_id": "20261221-101952-short",
       "story": "five_things",
       "kind": "general",
+      "preview": "data/previews/20261221-101952-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-21T13:35+05:30",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
+    },
+    {
+      "date": "2026-12-21T13:35:10+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The Sahara Desert has always been a vast, dry ocean of sand for millions of years",
+      "title": "Why the Sahara Was Never a Green Oasis",
+      "subject": "Sahara green past",
+      "category": "'what if' scenarios",
+      "youtube_id": "eWFZLJ-5vfc",
+      "facebook_id": "1738213467814601",
+      "publish_at": "2026-12-21T16:45:00+05:30",
+      "ab_titles": [
+        "The Truth About the Sahara Desert's Ancient Sands"
+      ],
+      "duration": 89.9,
+      "item_id": "20261221-132615-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261221-101952-short.jpg",
+      "preview": "data/previews/20261221-132615-short.jpg",
       "style": "flat-cartoon"
     }
   ]
