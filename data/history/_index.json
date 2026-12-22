@@ -3238,10 +3238,14 @@
       "item_id": "20261222-131457-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261222-131457-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-22T20:31+05:30",
+      "playlists": [
+        "Shorts",
+        "science facts that sound fake"
+      ]
     },
     {
       "date": "2026-12-22T15:26:14+05:30",
@@ -3268,10 +3272,14 @@
       "item_id": "20261222-151753-short",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261222-151753-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-22T20:31+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
     }
   ]
 }
