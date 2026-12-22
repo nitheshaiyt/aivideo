@@ -1,0 +1,404 @@
+{
+  "date": "2026-12-22",
+  "at": "2026-12-22T07:11+05:30",
+  "niche": "Interesting Facts Mix",
+  "keywords": [
+    "interesting",
+    "rotating",
+    "mind",
+    "blowing",
+    "curiosity",
+    "driven",
+    "topics",
+    "general",
+    "english",
+    "speaking",
+    "audience",
+    "every",
+    "video",
+    "should",
+    "make",
+    "viewer",
+    "wait",
+    "what",
+    "scenarios",
+    "space",
+    "astronomy",
+    "unsolved",
+    "history",
+    "mysteries",
+    "amazing",
+    "animal",
+    "science",
+    "sound",
+    "fake",
+    "human",
+    "body",
+    "ocean",
+    "deep",
+    "ancient",
+    "civilizations",
+    "geography",
+    "strange",
+    "places",
+    "earth",
+    "technology"
+  ],
+  "sources_checked": 78,
+  "topics": [
+    {
+      "id": 1,
+      "topic": "Willard the Giant Triceratops",
+      "why": "Sci.News recently featured the discovery and analysis of Willard, one of the largest recorded Triceratops specimens.",
+      "angle": "Explore how paleontology uncovers massive prehistoric giants and what made Willard's skeleton unique among Triceratops fossils.",
+      "source": "Google News SCIENCE",
+      "source_title": "Meet Willard, a Giant among Triceratops - Sci.News",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE00WnhLSlRCcUVRWUN3NVIybHdheWdVM2k0S0NKRlhHNTNyMTY5LXdYT1JUT2xBRUtTcS1JWk1icjhWNDlTcF84YVZxck40QzBJM3dDbUFla3Rxa01peTJ4WWxRdkpwVF9sbHo4TmhBRElHWXlXM0xUSFg1cHI?oc=5"
+    },
+    {
+      "id": 2,
+      "topic": "Christmas Eve Supermoon",
+      "why": "A rare supermoon event brings the closest December 24 full moon to Earth in nearly 240 years.",
+      "angle": "Explain orbital mechanics, lunar perigee, and why supermoons appear larger and brighter from Earth.",
+      "source": "Google News SCIENCE",
+      "source_title": "This Week’s Christmas Eve Supermoon Will Be the Closest Dec. 24 Full Moon to Earth in Nearly 240 Years—What to Know - Travel + Leisure",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOQ0E1Y0Zla2FKZUJKbmluSzZYeDIyeXQtMlpNNFJ1ZXpVNFByZGpVOU5Lc29pdGJEeFlKTktINjN3NEtMWi1OY0x2eWpTMnNwVUVwODljMHZaVWluZ0o4SFl4YkJWV1ZkLTUzVURoNEUya05NVHFmQWpOdm9oVm9rOFFCZGZFM2VTdmdjbmhuaEh4Zw?oc=5"
+    },
+    {
+      "id": 3,
+      "topic": "Hubble Captures Exploding Supernova",
+      "why": "NASA's Hubble Space Telescope imaged the luminous remnants of an exploding star.",
+      "angle": "Break down what happens during a supernova event and how space telescopes capture light across billions of miles.",
+      "source": "Google News SCIENCE",
+      "source_title": "Hubble watches a star explode photo of the day for Dec. 21, 2026 - Space",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQX0UwcDVrZGRZUlY5dG90czhXcmpoN1dzQTdCUDMzLUNPc3EzY1pqWG90SjA4UFREQzdCVTNDQld2MVk2R080aW5POGxOakpiWDQzRHV1NU0wMGhtRlpPWVBpTllEZVI4eU1zbW52X09zc2VhN05BRXVUd2RyNjhUb3RRamxTT0tEUTBvdmRubW5TOWZ1d2tkUTZXTUV1QWZkTGRONVpGSnZDZEVyMlJPbHpLUnFtN0VUandORFpIT2s?oc=5"
+    },
+    {
+      "id": 4,
+      "topic": "Breaking Down Forever Chemicals with UV Light",
+      "why": "Scientists demonstrated an efficient method using ultraviolet light to decompose stubborn PFAS chemicals.",
+      "angle": "Highlight the extreme science behind molecular bonds and how targeted high-energy light can snap indestructible pollutants apart.",
+      "source": "Google News SCIENCE",
+      "source_title": "Scientists Used UV Light to Completely And Efficiently Break Down Forever Chemicals - ScienceAlert",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNU2JQalJLMC1GenE1dFBfTVNZWHRlX2FFTWotbXlGSzJPYWp6YnFGblVHa28wWjV0bmNIMXlyV3ZVVi01NkItSVlYVFNucDItU3hGYTRMaEtkQ0E4azh1MXU5SVBZQWpyci15cW5raExVRUN0VXhTWnRsbGhMUkZNdXQ0ZGVYSks2Q1ZHU2wtdVF2VlZGcDVLYVhwNk56c0pfS2lwSnBTdUUzbW9BdUNsT193?oc=5"
+    },
+    {
+      "id": 5,
+      "topic": "NASA Dragonfly Mission to Titan",
+      "why": "NASA opened a public registration program to send names to Saturn's moon Titan aboard the Dragonfly rotorcraft.",
+      "angle": "Unpack the wild conditions on Titan—such as liquid methane lakes and dense atmosphere—making a rotorcraft mission possible.",
+      "source": "Google News SCIENCE",
+      "source_title": "You can add your name to NASA's Dragonfly mission to Saturn's moon, Titan — Here's how - WCVB",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQMVN1T3ZuTlM2X2RrcmF4SmhIdzdvaDZuRUEwSzBaZnRybDhBeERvS2NuTk15MGg5cHdpbXJfLWVIdGFrcEREU0Q5a0VYUy1RM29YRktXelFWREtTTllVMms4T0RPc0V1REdsRV82WVlJWXZxcVFIQjJEOXh0ZnZLVGRCYlJ2WE1mSEVxN0NyT0FHNUg3M29tRnVyQ3lUVWU2N3V4a0pwYnlqUQ?oc=5"
+    },
+    {
+      "id": 6,
+      "topic": "Cluster of the Universe's First Stars",
+      "why": "Astronomers detected light from what may be a cluster of Population III stars, the earliest stars formed after the Big Bang.",
+      "angle": "Detail the life cycle of primordial stars and how observing deep space acts as a cosmic time machine.",
+      "source": "Google News SCIENCE",
+      "source_title": "We may have spotted a cluster of the Universe’s first stars - Ars Technica",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPTldyYUpGUU94dlhCY2duZlpLOU5neF9BczRGWGlhSW9RZjZFUjdrelpacjlNeks2OXIyMTQ1WC1Ec250b0JNS2ptcHBNaHRiMUktRWkwMlBKRERHMS1wY0Z0dld2RkMtMFJieDhYaE9pQTM5d3g2RlFqa29fX09IRmo1eVctSHRFWS01NVZQNE9HRFp1bWNiM3VuZl9ydHVP?oc=5"
+    }
+  ],
+  "pool": [
+    {
+      "id": 100,
+      "topic": "Nancy Grace Roman Space Telescope First Images",
+      "why": "NASA's upcoming Roman Space Telescope released preliminary deep-field imaging concepts capturing millions of stars.",
+      "angle": "Compare the ultra-wide field of view of the Roman Telescope to Hubble and James Webb.",
+      "source": "Google News SCIENCE",
+      "source_title": "First images from Roman telescope foretell bright future - Phys.org",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBFeWF4cGRwYUg1a1hoMVo2VzZEOUdFVFc2XzFaZkw1T05RRVlEMThYWFFaaUxJZVhOSE1IdnFheUVzdUR1dVkzUXZLV0JxbGxsZjJyek0tVEE3Sk9Ja0s5eDZMWnFiNEtrQkM1LVNsbnpnaG1rOVEyVGczVQ?oc=5"
+    },
+    {
+      "id": 101,
+      "topic": "Aurora Borealis and Geomagnetic Forecasts",
+      "why": "Geomagnetic storms generated increased solar activity and vivid northern lights forecasts.",
+      "angle": "Explain how solar wind particles interact with Earth's magnetosphere and atmospheric gases to create colorful light shows.",
+      "source": "Google News SCIENCE",
+      "source_title": "Northern Lights Forecast: Here’s Where Aurora Could Be Visible Sunday - Forbes",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQVTRlZUJnbzN5RC04SmRPTW1tbWxPbkxBVGdpRGNleC1qWUNQRjlHSjgxWnBiUjRwNUJqa0xUZU94UFhlSVB2NmlEa2d4TXFVRjlFR0RWa2d5VUNNZWJPeVVOUFI5U2M0NnlPSldsS1lybHNFenRmT3djMjhiZEdDSE1qN0d2bDhCUDZJZ09Kd2hRQUtKb2VjSmpYR0h4TzdDWEdoVWduRzRHSE9aTkdibmpBZlpqcE5PLW8ycA?oc=5"
+    },
+    {
+      "id": 102,
+      "topic": "Spotted Lanternfly Fluid Ejection Mechanism",
+      "why": "Biologists studied how spotted lanternflies flick high-velocity honeydew droplets away using specialized tail structures.",
+      "angle": "Examine the surprising surface tension physics and mechanical adaptations small insects use for waste propulsion.",
+      "source": "Google News SCIENCE",
+      "source_title": "Spotted Lanternflies Use a 'Butt Flicker' to Fling Sticky Pee - Gizmodo",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNT0NYamNIekdUTDVDWEhRUTh1M1hENzhRMjEyaTM0YjR4OHAzZklvaC1FQmhhS05nOGp5bm9NbWFYT1R2ZWZBWnJuYUp3SXM2LXM4eVYzTWFYSEFBMXlQSl82anV2OFVOQ05telR2SmxRWDNOZlZTM1ZVUTZydXNhLVRpUzN0S1JQZXVEUE1aUG1uNXZoNEN4WENQQko?oc=5"
+    },
+    {
+      "id": 103,
+      "topic": "Physics of Electrical Outlets",
+      "why": "An educational video explaining household alternating current distribution gained viral interest.",
+      "angle": "Explain how AC power, grounding, and polarity keep modern homes powered safely without blowing circuits.",
+      "source": "YouTube trending IN",
+      "source_title": "How Electrical Outlets Work 🤔",
+      "traffic": "11955400",
+      "url": "https://youtu.be/v6ub7LlkyLA"
+    },
+    {
+      "id": 104,
+      "topic": "The Pencil Overclocking Method on Classic CPUs",
+      "why": "A viral retrospective explained how conductive graphite in pencils bridged trace connections on vintage AMD microprocessors.",
+      "angle": "Explore the history of DIY hardware hacks and how simple carbon graphite altered computer chip behavior.",
+      "source": "YouTube trending US",
+      "source_title": "How a Pencil Made AMD CPUs 50% Faster",
+      "traffic": "2199300",
+      "url": "https://youtu.be/5hzi4j9QRzw"
+    }
+  ],
+  "raw": [
+    {
+      "topic": "mike vrabel",
+      "source": "Google Trends US",
+      "url": "https://www.patriots.com/video/espn-s-pat-mcafee-interviews-hc-mike-vrabel-ahead-of-patriots-chiefs-game",
+      "traffic": "500+"
+    },
+    {
+      "topic": "josh mcdaniels",
+      "source": "Google Trends US",
+      "url": "https://sports.yahoo.com/nfl/articles/patriots-hc-mike-vrabel-shares-013933189.html",
+      "traffic": "500+"
+    },
+    {
+      "topic": "spring mix recall",
+      "source": "Google Trends US",
+      "url": "https://www.foxbusiness.com/lifestyle/organicgirl-baby-spring-mix-recall-listeria-six-states",
+      "traffic": "500+"
+    },
+    {
+      "topic": "steve spagnuolo",
+      "source": "Google Trends US",
+      "url": "https://www.chiefs.com/video/steve-spagnuolo-speaks-to-the-media-press-conference-12-18",
+      "traffic": "200+"
+    },
+    {
+      "topic": "tommy cutlets",
+      "source": "Google Trends US",
+      "url": "https://www.bostonglobe.com/2026/12/21/lifestyle/patriots-qb-tommy-devito-fiancee-wag/",
+      "traffic": "200+"
+    },
+    {
+      "topic": "final jeopardy tonight",
+      "source": "Google Trends US",
+      "url": "https://www.thejeopardyfan.com/recaps/todays-final-jeopardy-monday-december-21-2026/418175",
+      "traffic": "500+"
+    },
+    {
+      "topic": "drake maye",
+      "source": "Google Trends US",
+      "url": "https://www.espn.com/nfl/story/_/id/50801803/drake-maye-join-patriots-upcoming-kansas-city-trip",
+      "traffic": "5000+"
+    },
+    {
+      "topic": "tommy devito agent",
+      "source": "Google Trends US",
+      "url": "https://bleacherreport.com/articles/25546741-patriots-sent-message-tommy-devitos-agent-sean-stellato-reports-mmqb",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "రాశి",
+      "source": "Google Trends IN",
+      "url": "https://www.eenadu.net/breaking-news/426014753",
+      "traffic": "500+"
+    },
+    {
+      "topic": "22 december",
+      "source": "Google Trends IN",
+      "url": "https://www.vogue.in/content/horoscope-today-december-22-2026",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "कार",
+      "source": "Google Trends IN",
+      "url": "https://www.aajtak.in/uttar-pradesh/story/dangerous-jugaad-alto-car-video-viral-mainpuri-bizarre-act-lclam-strc-2727503-2026-12-21?utm_source=rssfeed",
+      "traffic": "500+"
+    },
+    {
+      "topic": "தினமலர்",
+      "source": "Google Trends IN",
+      "url": "https://www.dinamalar.com/news/tamil-nadu-news/office-assistant-who-received-a-bribe-of-rs10000-arrested/4409870",
+      "traffic": "200+"
+    },
+    {
+      "topic": "மின் தடை",
+      "source": "Google Trends IN",
+      "url": "https://www.dinamani.com/all-editions/edition-madurai/madurai/2026/Dec/20/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%B2%E0%AF%88-%E0%AE%AE%E0%AE%95%E0%AE%BE%E0%AE%A4%E0%AF%8D%E0%AE%AE%E0%AE%BE-%E0%AE%95%E0%AE%BE%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%A8%E0%AE%95%E0%AE%BE%E0%AF%8D-%E0%AE%AA%E0%AE%95%E0%AF%81%E0%AE%A4%E0%AE%BF%E0%AE%95%E0%AE%B3%E0%AE%BF%E0%AE%B2%E0%AF%8D-%E0%AE%A8%E0%AE%BE%E0%AE%B3%E0%AF%88-%E0%AE%AE%E0%AE%BF%E0%AE%A9%E0%AF%8D-%E0%AE%A4%E0%AE%9F%E0%AF%88",
+      "traffic": "200+"
+    },
+    {
+      "topic": "सचिन तेंदुलकर",
+      "source": "Google Trends IN",
+      "url": "https://www.aajtak.in/sports/cricket/story/updated-wtc-points-table-after-englands-thumping-win-over-south-africa-in-1st-test-aksp-dskc-2726786-2026-12-20",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "amanda bynes",
+      "source": "Google Trends GB",
+      "url": "https://www.tmz.com/2026/12/21/amanda-bynes-seen-with-nitrous-oxide-canister/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "spider-man: brand new day",
+      "source": "Google Trends GB",
+      "url": "https://variety.com/2026/film/news/tom-holland-spider-man-brand-new-day-test-screenings-horrendous-1236981388/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "michael bolton",
+      "source": "Google Trends GB",
+      "url": "https://people.com/michael-bolton-shares-rare-new-photo-with-david-foster-at-home-12403896",
+      "traffic": "100+"
+    },
+    {
+      "topic": "Private companies will land astronauts on the Moon. But who’s calling the shots? - Ars Technica",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNdk9qazlTeFI0SUlfQ1lxNDlOcDJabXIySnFsQVI0cS1mV1YzcGt3UjMtdXFxdEJOSURieUZ4RWJ0NUIyMmFkbk5Fc3U0ZlZDaXEwRncwSWdCTTk5VHBzOEdvTzZDajJjSVp4RnJhQ1YxU3RGMUR6bDdVS0lRMnBzZV9aTG44eFhQdklFdmtQTERLTVB3eV9oYWQzN2gtcW13SFMyQlFEbncyd2MwODV3c3VDV0xUdGc?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "2026’s Biggest Breakthroughs in Physics - Quanta Magazine",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOdGtER216d21WRG9uWDZsdmhJRGxPbVdyZEcyalhBWm11SF8tSmhQS2VCZGpPUnhmM0RJUmhpeEtBM0FPR0txczNaSy1XcTZVWjE2OU9NeUNzVXBlYmt6OGlMNV9meWd1N0VFTlNONzhCa3lHdDhDMEFPQncydjhHT3R6dw?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "What Came Before the Big Bang? And 10 More Cosmic Mysteries. - The New York Times",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOSG5ZVzMtUWQ3akJBd21BU0FNTlBKYW1KLXA5X2NnN3lnbk1kblBCcW9wZzNqMnFYZE1KVFplMGRaR0dQZU8tOGFVYzdRbDl5OVZMWXVxb0FsTUpfQlhQb0VkcG1tM1ZqdEVBb19RNDZGMVVMZWRoVzk0SFE1Wm1zM0U3bXVRUQ?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "The Astronomer Stacy McGaugh Says Dark Matter Isn’t Real. Is He a Visionary? - The New York Times",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPa0N3aExWbzYyWUg3Vm83Ym1zRlNoNFNsY2dfUWVuaGJIeVpiNlUyamhkZHIwal96N1VTbTlONnhEdDllSE5Jc2ZDeGpnVDVybjZWbEszZzVKMzcwRkxDM1NoT0NXS25iREhjUm5NZXUtU1I1aEc0WHk2OEFTSkIwU2Q1NjFPN0lXc3U3ajdn?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "James Webb’s mysterious Little Red Dots may not be what we thought - Science Daily",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1qOTdyUUw4OTNCWDZncVZrcmJNRF9XdWdwc1Q0TFFYaDlYZkhMSWEwVUpQc04xSzd6TFhKZkJhdkhHOTFzUTZuejdXRlhqb0pzTHcxNTVwTkVsYzNvbGJxd1RWVUFxZEU2YzJ2T3BmNA?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "Christmas week storm timeline: A day-by-day look at when storms could disrupt your holiday plans - FOX Weather",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNb0RvbUEwYWwycmMxQ0I5MUQtTnpBZUpqUUdRNkJ5UVZuTnhrTTVGanJ1ZzkwdXJHekdqdXZkLUJuem5EWWh5N1Bab294RkZrcFFVY2xOanZ4TVBycFZsSnUxR0FtVm5vcWw5TGg0Mm1abE56bHpOOHM0TDZrN0FWVTJJcExqc3M0eXNFWmdLT1BkNHhPdnfSAZsBQVVfeXFMTVZUTXpSOUx4QVNYclBBTWJxQWRNeXQ3amZ2VnpKaDdCbDdfMmItcWpGOERRYm5UQ0pXMTdDSV82dVNfaFV1UW01UTFSX19WcGpQcnRMR0lqWG0ydWJLaWtZVjY3Q05hYVdFSGNPeU10WmhaUDNyTThuTjczdFRKaU0ybEowcklMaWx6clYtWkhsZ2Y0RlcwbUJNa1E?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "House passes bill to tighten AI export controls in aftermath of Nvidia hearings - AP News",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOd3pydVU1bkN3RUhxZDBBUGRWcHAxc1I2endldUlhZDBxczhwdXRGbkdpMmQwdDhFVDZPa2Q3OWpST2xfcEI0T2llWjk1aDR5aHkwZTdaMUFPY0JiYUYtQWNrRnRyaF91VDRhVEhueXd2OHJqcUxYS0h5MDZidHhQemJtMmpGSFluVzlvN1VMX28xVGd1M2cwM2Nn?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "Hampshire College Closes Down After a Final, Emotional Commencement - The New York Times",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPcndncXQ3TFZsQVk4bGZpbm1sOXFjd3V3SUZjUHFnMlp6X2dKWVpJQ1h2Z1pydGo3V21haFk4Vk9BYmhvVC1BX3NTTDNWcGVZTzNTMXVEeEJQWm11a2Q1Q1lqR2tncG9YcUdHYzl4cmdOUlNna3g1bjBGT3o4RWEwRVFmak8?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "WB গ্রাম পঞ্চায়েতে নিয়োগ গ্যাজেট প্রকাশিত হয়ে গেল #rijusir",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/AdGFGcMblAU",
+      "traffic": "45380"
+    },
+    {
+      "topic": "THESE ₹10 STICKERS ARE INSANE! #tech #nfctechnology #shorts #technology",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/65I3Y-XmAfI",
+      "traffic": "8865884"
+    },
+    {
+      "topic": "I phone 17 Pro❤️🤯",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/qOs_dc9Jc2w",
+      "traffic": "2474761"
+    },
+    {
+      "topic": "Samsung Galaxy S27 Ultra Cobalt Violet📱🔥#noads #tiktok #usa Part 90",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/GW_UAdGfLsA",
+      "traffic": "8464394"
+    },
+    {
+      "topic": "I made Cheapest iPhone!",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/T-ocOggKQLA",
+      "traffic": "5399309"
+    },
+    {
+      "topic": "Samsung Galaxy S27 Ultra Cobalt Violet #noads #tiktok #usa",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/THAaPtL13hE",
+      "traffic": "23742219"
+    },
+    {
+      "topic": "Vivo Y11 5G Unboxing & Review 🔥 | ₹15,999 में ₹19,000 वाले Features?  Best Camera & 6500mAh Battery!",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/WTxN04JUYBY",
+      "traffic": "44721849"
+    },
+    {
+      "topic": "Motorola G85 5G🔥Best Smartphone Under Budgets😍#trending #viral #shorts #motog85 #motog96 #foryou",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/mfOzF098bf8",
+      "traffic": "33104401"
+    },
+    {
+      "topic": "Inside exchange from Vivo v29 to Vivo v80",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/zNUMqFaexwA",
+      "traffic": "4619285"
+    },
+    {
+      "topic": "UV Glass में मिलाई फेवीक्विक और गई Display Light! 🤦‍♂️ | ज़िद का नतीजा देखिए",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/rwx63Tf7wfo",
+      "traffic": "5062754"
+    },
+    {
+      "topic": "Gemini वाला Wi-Fi Technician #shorts #gemini #foryou #fyp #shortvideo",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/4PN8ScLrx8g",
+      "traffic": "1755121"
+    },
+    {
+      "topic": "Samsung Galaxy S27 Ultra Cobalt Violet#trend #tiktok #usa",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/-DO_U9u7yCw",
+      "traffic": "6937337"
+    },
+    {
+      "topic": "#smartphone #mobileaccessories #accessories",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/zZBAa6i12dw",
+      "traffic": "46615535"
+    },
+    {
+      "topic": "Android Smartwatch V/S Smartphone Part 15😂 #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/7IwEP09N4Qo",
+      "traffic": "12524192"
+    },
+    {
+      "topic": "Digital fast ￼ charger cable Bengali mini blog #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/WjGKNZCt32Y",
+      "traffic": "1584258"
+    }
+  ]
+}
