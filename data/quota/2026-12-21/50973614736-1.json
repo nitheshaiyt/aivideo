@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-21",
+  "run": "50973614736-1",
+  "used": 203,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-22T04:45:08+00:00",
+      "note": "Whale Fall vs Meteor Impact: Which Spawns More Deep-Sea Life"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-22T04:45:12+00:00",
+      "note": "DPZNFmlxJCs"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-22T04:45:24+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-22T04:45:24+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-22T04:45:25+00:00",
+      "note": "human body facts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-22T04:45:26+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-22T04:45:27+00:00",
+      "note": "JzWU8l887JY"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-22T04:45:27+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

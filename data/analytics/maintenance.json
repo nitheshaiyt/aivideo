@@ -1,54 +1,28 @@
 {
-  "at": "2026-12-22T08:08+05:30",
+  "at": "2026-12-22T10:15+05:30",
   "verify_public": [],
-  "playlists": [],
-  "log_channel": [],
-  "comments": [],
-  "headsup": [
+  "playlists": [
     {
-      "id": "20261220-172841-long-h2",
-      "result": {
-        "youtube": {
-          "publish_at": "2026-12-26T21:30+05:30",
-          "privacy": "private",
-          "id": "-ZosKvP-ObY",
-          "url": "https://youtu.be/-ZosKvP-ObY",
-          "comment_pending": true
-        },
-        "facebook": {
-          "id": "3493471874187812",
-          "type": "reel",
-          "scheduled": true,
-          "publish_at": "2026-12-26T21:30+05:30"
-        }
-      }
+      "id": "JzWU8l887JY",
+      "playlists": [
+        "Shorts",
+        "human body facts"
+      ]
     }
   ],
-  "ab_titles": [
+  "log_channel": [
     {
-      "id": "oB2eLbyEO74",
-      "winner": "A",
-      "rate_a": 0.7,
-      "rate_b": 0.0
-    },
-    {
-      "id": "2koMn3p1kws",
-      "winner": "B",
-      "rate_a": 0.0,
-      "rate_b": 0.0
-    },
-    {
-      "id": "eWFZLJ-5vfc",
-      "winner": "B",
-      "rate_a": 0.0,
-      "rate_b": 0.2
-    },
-    {
-      "id": "rCYNBBhIP5Y",
-      "swap": "A->B",
-      "rate_a": 0.5
+      "id": "JzWU8l887JY"
     }
   ],
+  "comments": [
+    {
+      "id": "JzWU8l887JY",
+      "comment_id": "UgzEhN6IUZ0duFKvcZV4AaABAg"
+    }
+  ],
+  "headsup": [],
+  "ab_titles": [],
   "followups": [],
   "clips": [],
   "series": []

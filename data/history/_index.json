@@ -3168,10 +3168,14 @@
       "item_id": "20261222-075838-short",
       "story": "what_would_happen",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261222-075838-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-22T10:15+05:30",
+      "playlists": [
+        "Shorts",
+        "human body facts"
+      ]
     },
     {
       "date": "2026-12-22T08:08:05+05:30",
@@ -3186,6 +3190,30 @@
       "headsup": 2,
       "log_pending": true,
       "playlist_pending": true
+    },
+    {
+      "date": "2026-12-22T10:15:22+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Whale Fall vs Meteor Impact: Which Creates More Life in the Deep Ocean?",
+      "title": "Whale Fall vs Meteor Impact: Which Spawns More Deep-Sea Life?",
+      "subject": "whale fall",
+      "category": "ocean and deep-sea mysteries",
+      "youtube_id": "DPZNFmlxJCs",
+      "facebook_id": "3181190648905916",
+      "publish_at": "2026-12-22T13:20:00+05:30",
+      "ab_titles": [
+        "Whale Fall vs Meteor Crater: The Ultimate Ocean Life Battle"
+      ],
+      "duration": 86.0,
+      "item_id": "20261222-100904-short",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261222-100904-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

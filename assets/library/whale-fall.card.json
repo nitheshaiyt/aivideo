@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "MBNMS Whale Fall at Davidson Seamount (49639154888)",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=95407737",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "National Marine Sanctuaries",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "whale fall",
+  "slug": "whale-fall",
+  "style": "card",
+  "file": "whale-fall.card.webp",
+  "aliases": [],
+  "created": "2026-12-22",
+  "size": [
+    512,
+    384
+  ]
+}
