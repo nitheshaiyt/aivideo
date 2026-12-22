@@ -1,51 +1,31 @@
 {
-  "at": "2026-12-22T20:31+05:30",
+  "at": "2026-12-22T23:22+05:30",
   "verify_public": [],
   "playlists": [
     {
-      "id": "-YqsPkeSJP0",
+      "id": "LvhW6pCuUHM",
       "playlists": [
-        "Shorts",
-        "science facts that sound fake"
-      ]
-    },
-    {
-      "id": "b2j1pFPxIc4",
-      "playlists": [
-        "Shorts",
-        "space and astronomy facts"
+        "Shorts"
       ]
     }
   ],
   "log_channel": [
     {
-      "id": "-YqsPkeSJP0"
-    },
-    {
-      "id": "b2j1pFPxIc4"
+      "id": "LvhW6pCuUHM"
     }
   ],
   "comments": [
     {
-      "id": "-YqsPkeSJP0",
-      "comment_id": "UgxC8mAKiRKRxP2GSKV4AaABAg"
-    },
-    {
-      "id": "b2j1pFPxIc4",
-      "comment_id": "UgzYbRrk9F97V4jyhuZ4AaABAg"
+      "id": "LvhW6pCuUHM",
+      "comment_id": "UgwaXO8X1uAk3aLKTvJ4AaABAg"
     }
   ],
   "headsup": [],
   "ab_titles": [
     {
-      "id": "JzWU8l887JY",
+      "id": "-YqsPkeSJP0",
       "swap": "A->B",
       "rate_a": 0.0
-    },
-    {
-      "id": "DPZNFmlxJCs",
-      "swap": "A->B",
-      "rate_a": 0.2
     }
   ],
   "followups": [],
