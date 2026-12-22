@@ -3210,10 +3210,14 @@
       "item_id": "20261222-100904-short",
       "story": "extreme_comparison",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261222-100904-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-22T15:26+05:30",
+      "playlists": [
+        "Shorts",
+        "ocean and deep-sea mysteries"
+      ]
     },
     {
       "date": "2026-12-22T13:25:39+05:30",
@@ -3237,6 +3241,36 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261222-131457-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-22T15:26:14+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The Rare Christmas Eve Supermoon That Defies Expectations",
+      "title": "The Christmas Eve Supermoon: Closest in 240 Years Explained",
+      "subject": "Supermoon",
+      "category": "space and astronomy facts",
+      "youtube_id": "b2j1pFPxIc4",
+      "facebook_id": "3432074210318701",
+      "publish_at": "2026-12-22T19:20:00+05:30",
+      "ab_titles": [
+        "Why This Year's Dec 24 Moon Beats All Others"
+      ],
+      "duration": 100.2,
+      "trend": {
+        "title": "This Week’s Christmas Eve Supermoon Will Be the Closest Dec. 24 Full Moon to Earth in Nearly 240 Years—What to Know - Travel + Leisure",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOQ0E1Y0Zla2FKZUJKbmluSzZYeDIyeXQtMlpNNFJ1ZXpVNFByZGpVOU5Lc29pdGJEeFlKTktINjN3NEtMWi1OY0x2eWpTMnNwVUVwODljMHZaVWluZ0o4SFl4YkJWV1ZkLTUzVURoNEUya05NVHFmQWpOdm9oVm9rOFFCZGZFM2VTdmdjbmhuaEh4Zw?oc=5"
+      },
+      "item_id": "20261222-151753-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261222-151753-short.jpg",
       "style": "flat-cartoon"
     }
   ]

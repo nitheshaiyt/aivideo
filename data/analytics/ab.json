@@ -910,16 +910,23 @@
     "winner": "B"
   },
   "rCYNBBhIP5Y": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Cleopatra vs. Pyramids: Who’s Closer to the Moon Landing? #Shorts",
     "title_b": "Ancient Egypt Showdown: Cleopatra or Pyramids Nearer to 1969?",
     "views_a": 3,
     "rate_a": 0.5,
-    "swapped_at": "2026-12-22T02:38:06.150226+00:00"
+    "swapped_at": "2026-12-22T02:38:06.150226+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "JzWU8l887JY": {
     "phase": "A",
     "title_a": "Why Your Bones Beat Solid Concrete #Shorts",
     "title_b": "What If Your Skeleton Were Made of Concrete?"
+  },
+  "DPZNFmlxJCs": {
+    "phase": "A",
+    "title_a": "Whale Fall vs Meteor Impact: Which Spawns More Deep-Sea Life? #Shorts",
+    "title_b": "Whale Fall vs Meteor Crater: The Ultimate Ocean Life Battle"
   }
 }

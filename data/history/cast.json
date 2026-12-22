@@ -120,21 +120,10 @@
   "2fa8e6728c3c",
   "edbdd3469056",
   "552e97d95a03",
-  "ed7baca26caa"
+  "ed7baca26caa",
+  "9ac4de15e216"
  ],
  "recent": [
-  {
-   "fp": "c895ef2a0e54",
-   "look": {
-    "skin": "#FFDCC2",
-    "hair": "#1E1B1A",
-    "hair_style": "bob",
-    "shirt": "#5C6BC0",
-    "pants": "#283149",
-    "accessory": "beard"
-   },
-   "seed": "How Human Cells Tune Into Signals Just Like Radios|2026-12-1"
-  },
   {
    "fp": "a9e93c240b9b",
    "look": {
@@ -842,6 +831,18 @@
     "accessory": "backpack"
    },
    "seed": "The Deep-Sea Monster That Can Regenerate Its Entire Brain|20"
+  },
+  {
+   "fp": "9ac4de15e216",
+   "look": {
+    "skin": "#8D5A3B",
+    "hair": "#1E1B1A",
+    "hair_style": "spiky",
+    "shirt": "#FDD835",
+    "pants": "#283149",
+    "accessory": "plain"
+   },
+   "seed": "The Rare Christmas Eve Supermoon That Defies Expectations|20"
   }
  ],
  "videos": []
