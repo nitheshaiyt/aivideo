@@ -1,0 +1,43 @@
+{
+  "day": "2026-12-21",
+  "run": "51002913495-1",
+  "used": 102,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-22T07:55:27+00:00",
+      "note": "5 Deep‑Sea Secrets: The Monster That Regenerates Its Brain #"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-22T07:55:30+00:00",
+      "note": "-YqsPkeSJP0"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-22T07:55:40+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-22T07:55:41+00:00",
+      "note": "DPZNFmlxJCs"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-22T07:55:42+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

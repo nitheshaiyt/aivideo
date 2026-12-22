@@ -1,24 +1,12 @@
 {
-  "at": "2026-12-22T10:15+05:30",
+  "at": "2026-12-22T13:25+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "JzWU8l887JY",
-      "playlists": [
-        "Shorts",
-        "human body facts"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "JzWU8l887JY"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
   "comments": [
     {
-      "id": "JzWU8l887JY",
-      "comment_id": "UgzEhN6IUZ0duFKvcZV4AaABAg"
+      "id": "DPZNFmlxJCs",
+      "comment_id": "UgzPhoZpk-qO3Q-PTSt4AaABAg"
     }
   ],
   "headsup": [],

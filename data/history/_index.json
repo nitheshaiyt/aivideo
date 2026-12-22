@@ -3214,6 +3214,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261222-100904-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-22T13:25:39+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "The Deep-Sea Monster That Can Regenerate Its Entire Brain",
+      "title": "5 Deep‑Sea Secrets: The Monster That Regenerates Its Brain",
+      "subject": "sea slug regeneration",
+      "category": "science facts that sound fake",
+      "youtube_id": "-YqsPkeSJP0",
+      "facebook_id": "1816698842747266",
+      "publish_at": "2026-12-22T16:55:00+05:30",
+      "ab_titles": [
+        "How a Deep‑Sea Creature Rebuilds Its Entire Brain"
+      ],
+      "duration": 87.2,
+      "item_id": "20261222-131457-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261222-131457-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

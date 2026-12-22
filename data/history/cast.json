@@ -119,21 +119,10 @@
   "2dbff0cee9e1",
   "2fa8e6728c3c",
   "edbdd3469056",
-  "552e97d95a03"
+  "552e97d95a03",
+  "ed7baca26caa"
  ],
  "recent": [
-  {
-   "fp": "7dea6e6e9fcc",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#7A4A24",
-    "hair_style": "short",
-    "shirt": "#00BFA5",
-    "pants": "#2E3A59",
-    "accessory": "safari"
-   },
-   "seed": "The ancient Roman city that melted in seconds from a superhe"
-  },
   {
    "fp": "c895ef2a0e54",
    "look": {
@@ -841,6 +830,18 @@
     "accessory": "belt"
    },
    "seed": "Whale Fall vs Meteor Impact: Which Creates More Life in the "
+  },
+  {
+   "fp": "ed7baca26caa",
+   "look": {
+    "skin": "#FFDCC2",
+    "hair": "#5C3A6E",
+    "hair_style": "curly",
+    "shirt": "#6D4C41",
+    "pants": "#2E3A59",
+    "accessory": "backpack"
+   },
+   "seed": "The Deep-Sea Monster That Can Regenerate Its Entire Brain|20"
   }
  ],
  "videos": []
