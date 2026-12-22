@@ -880,32 +880,41 @@
     "winner": "A"
   },
   "oB2eLbyEO74": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "What Happens When You Shoot a Diamond at 6,500 MPH? #Shorts",
     "title_b": "Firing Projectiles at Diamonds at Mach 8",
     "views_a": 4,
     "rate_a": 0.6666666666666666,
-    "swapped_at": "2026-12-21T15:05:15.637761+00:00"
+    "swapped_at": "2026-12-21T15:05:15.637761+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "2koMn3p1kws": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "5 Deep-Sea Creatures With Actual Superpowers #Shorts",
     "title_b": "5 Monsters of the Deep Abyss With Real Superpowers",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-21T15:05:15.637761+00:00"
+    "swapped_at": "2026-12-21T15:05:15.637761+00:00",
+    "rate_b": 0.0,
+    "winner": "B"
   },
   "eWFZLJ-5vfc": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Why the Sahara Was Never a Green Oasis #Shorts",
     "title_b": "The Truth About the Sahara Desert's Ancient Sands",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-21T17:51:01.750266+00:00"
+    "swapped_at": "2026-12-21T17:51:01.750266+00:00",
+    "rate_b": 0.16666666666666666,
+    "winner": "B"
   },
   "rCYNBBhIP5Y": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Cleopatra vs. Pyramids: Who’s Closer to the Moon Landing? #Shorts",
-    "title_b": "Ancient Egypt Showdown: Cleopatra or Pyramids Nearer to 1969?"
+    "title_b": "Ancient Egypt Showdown: Cleopatra or Pyramids Nearer to 1969?",
+    "views_a": 3,
+    "rate_a": 0.5,
+    "swapped_at": "2026-12-22T02:38:06.150226+00:00"
   }
 }

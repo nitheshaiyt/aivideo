@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 11,
+  "category_index": 0,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -4230,6 +4230,58 @@
       "preview": "data/previews/20261221-152127-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-21T15:33:19+05:30"
+    },
+    {
+      "topic": "Your bones are actually stronger than solid concrete pound for pound",
+      "title": "Why Your Bones Beat Solid Concrete",
+      "category": "human body facts",
+      "hook": "BONES STRONGER THAN CONCRETE",
+      "subject": "bone strength",
+      "score": 8.05,
+      "format": "what_if",
+      "story": "what_would_happen",
+      "kind": "general",
+      "mode": "short",
+      "duration": 78.7,
+      "keywords": [
+        "human bones vs concrete",
+        "are bones stronger than concrete",
+        "human skeleton facts",
+        "science facts",
+        "human body facts",
+        "biology facts",
+        "biomechanics",
+        "mind blowing facts"
+      ],
+      "publish_at": "2026-12-22T09:40:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "JzWU8l887JY",
+      "facebook_id": "2693045967796771",
+      "ab_titles": [
+        "What If Your Skeleton Were Made of Concrete?"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261222-075838-short",
+      "preview": "data/previews/20261222-075838-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-22T08:07:47+05:30"
+    },
+    {
+      "title": "What Extinguished History's Deadliest Predators?",
+      "topic": "What Extinguished History's Deadliest Predators?",
+      "mode": "clip",
+      "niche": "Interesting Facts Mix",
+      "publish_at": "2026-12-26T21:30+05:30",
+      "parent": "zaRXg8UDh7M",
+      "youtube_id": "-ZosKvP-ObY",
+      "facebook_id": "3493471874187812",
+      "log_pending": true,
+      "playlist_pending": true,
+      "headsup": 2,
+      "date": "2026-12-22T08:08:05+05:30"
     }
   ]
 }
