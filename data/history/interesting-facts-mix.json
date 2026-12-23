@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 7,
+  "category_index": 8,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -4567,6 +4567,46 @@
       "preview": "data/previews/20261223-151651-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-23T15:25:32+05:30"
+    },
+    {
+      "topic": "Lightning Actually Strikes the Ground From the Bottom Up",
+      "title": "Why Lightning Actually Strikes From the Ground Up",
+      "category": "'what if' scenarios",
+      "hook": "LIGHTNING GOES UP",
+      "subject": "Lightning strikes",
+      "score": 8.75,
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "long",
+      "duration": 421.9,
+      "keywords": [
+        "lightning facts",
+        "how lightning works",
+        "bottom up lightning",
+        "weather science",
+        "thunderstorm facts",
+        "atmospheric electricity",
+        "nature facts",
+        "science myths busted",
+        "return stroke lightning",
+        "educational video"
+      ],
+      "publish_at": "2026-12-23T20:00:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "qDmPypNQpA0",
+      "facebook_id": "1758934508983602",
+      "ab_titles": [
+        "The Hidden Truth About How Lightning Really Strikes"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261223-173720-long",
+      "preview": "data/previews/20261223-173720-long.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-23T18:17:30+05:30"
     }
   ]
 }

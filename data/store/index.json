@@ -295,6 +295,62 @@
      "size": 1104646
     }
    ]
+  },
+  {
+   "kind": "headsup",
+   "id": "20261223-173720-long-h1",
+   "title": "Does Lightning Really Come From the Ground?",
+   "mode": "clip",
+   "duration": 81.53,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-12-23T18:17:19+05:30",
+   "release_id": 494574394,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/51327516210",
+   "parent_item": "20261223-173720-long",
+   "description": "👉 FULL VIDEO: https://youtu.be/qDmPypNQpA0\nCheck out the link in the description for the full video!\n\nDiscover the shocking science behind thunderstorms! Most people think lightning strikes down from the sky, but the truth is entirely reversed. Learn how electrostatic discharges actually connect from the ground up.\n\n▶ Full video: Why Lightning Actually Strikes From the Ground Up - https://youtu.be/qDmPypNQpA0\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nSubscribe us on Youtube :- https://www.youtube.com/@NidhiVerseSimplified\nFollow us on Facebook :- https://www.facebook.c",
+   "base_date": "2026-12-23",
+   "n": 1,
+   "publish_after_days": 3,
+   "assets": [
+    {
+     "name": "clip1-does-lightning-really-come-from-the-grou.mp4",
+     "id": 927999540,
+     "size": 35136402
+    },
+    {
+     "name": "poster.png",
+     "id": 927999810,
+     "size": 309107
+    }
+   ]
+  },
+  {
+   "kind": "headsup",
+   "id": "20261223-173720-long-h2",
+   "title": "The Moment Lightning Actually Connects",
+   "mode": "clip",
+   "duration": 87.8,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-12-23T18:17:24+05:30",
+   "release_id": 494574508,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/51327516210",
+   "parent_item": "20261223-173720-long",
+   "description": "👉 FULL VIDEO: https://youtu.be/qDmPypNQpA0\nCheck out the link in the description for the full video!\n\nDiscover the shocking science behind thunderstorms! Most people think lightning strikes down from the sky, but the truth is entirely reversed. Learn how electrostatic discharges actually connect from the ground up.\n\n▶ Full video: Why Lightning Actually Strikes From the Ground Up - https://youtu.be/qDmPypNQpA0\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nSubscribe us on Youtube :- https://www.youtube.com/@NidhiVerseSimplified\nFollow us on Facebook :- https://www.facebook.c",
+   "base_date": "2026-12-23",
+   "n": 2,
+   "publish_after_days": 6,
+   "assets": [
+    {
+     "name": "clip2-the-moment-lightning-actually-connects.mp4",
+     "id": 927999974,
+     "size": 33177173
+    },
+    {
+     "name": "poster.png",
+     "id": 928000361,
+     "size": 293070
+    }
+   ]
   }
  ]
 }

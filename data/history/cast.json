@@ -125,21 +125,10 @@
   "f9b4255e916d",
   "f48ec3203c6f",
   "803a220da6a8",
-  "948182b27143"
+  "948182b27143",
+  "8681f4308af3"
  ],
  "recent": [
-  {
-   "fp": "f6c6e76f301e",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#A23E2B",
-    "hair_style": "bob",
-    "shirt": "#FF3D7F",
-    "pants": "#311B92",
-    "accessory": "backpack"
-   },
-   "seed": "The Myth of Lemmings Committing Mass Suicide Off Cliffs|2026"
-  },
   {
    "fp": "49968a3d9a71",
    "look": {
@@ -847,6 +836,18 @@
     "accessory": "backpack"
    },
    "seed": "Why White-Tailed Deer Glow Under UV Light|2026-12-23T15:19:2"
+  },
+  {
+   "fp": "8681f4308af3",
+   "look": {
+    "skin": "#C68A62",
+    "hair": "#A23E2B",
+    "hair_style": "bob",
+    "shirt": "#FF3D7F",
+    "pants": "#4E342E",
+    "accessory": "glasses"
+   },
+   "seed": "Lightning Actually Strikes the Ground From the Bottom Up|202"
   }
  ],
  "videos": []

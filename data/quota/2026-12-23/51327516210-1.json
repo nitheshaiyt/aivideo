@@ -1,0 +1,22 @@
+{
+  "day": "2026-12-23",
+  "run": "51327516210-1",
+  "used": 50,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-23T12:36:27+00:00",
+      "note": "Why Lightning Actually Strikes From the Ground Up"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-23T12:36:32+00:00",
+      "note": "qDmPypNQpA0"
+    }
+  ],
+  "uploads": 1
+}

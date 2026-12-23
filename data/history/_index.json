@@ -3393,6 +3393,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261223-151651-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-23T18:17:30+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "long",
+      "format": "myth_fact",
+      "topic": "Lightning Actually Strikes the Ground From the Bottom Up",
+      "title": "Why Lightning Actually Strikes From the Ground Up",
+      "subject": "Lightning strikes",
+      "category": "'what if' scenarios",
+      "youtube_id": "qDmPypNQpA0",
+      "facebook_id": "1758934508983602",
+      "publish_at": "2026-12-23T20:00:00+05:30",
+      "ab_titles": [
+        "The Hidden Truth About How Lightning Really Strikes"
+      ],
+      "duration": 421.9,
+      "item_id": "20261223-173720-long",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261223-173720-long.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }
