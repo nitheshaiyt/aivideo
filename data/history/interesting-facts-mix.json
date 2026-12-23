@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 5,
+  "category_index": 6,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -4483,6 +4483,46 @@
       "preview": "data/previews/20261223-101217-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-23T10:19:50+05:30"
+    },
+    {
+      "topic": "Lightning Bolts vs. Solar Surface: Which Generates Higher Temperatures?",
+      "title": "Lightning vs. The Sun: Which Is Actually Hotter?",
+      "category": "general mind-blowing facts",
+      "hook": "LIGHTNING BEATS THE SUN?",
+      "subject": "lightning vs sun",
+      "score": 8.35,
+      "format": "versus",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "mode": "short",
+      "duration": 80.8,
+      "keywords": [
+        "lightning temperature",
+        "sun surface temperature",
+        "science facts",
+        "thermodynamics",
+        "extreme facts",
+        "lightning vs sun",
+        "physics comparison",
+        "hotter than the sun",
+        "mind blowing facts",
+        "educational shorts"
+      ],
+      "publish_at": "2026-12-23T16:35:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "G5Oxtr6-zVw",
+      "facebook_id": "1070038862806013",
+      "ab_titles": [
+        "Can a Single Lightning Bolt Beat the Sun's Surface?"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261223-131643-short",
+      "preview": "data/previews/20261223-131643-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-23T13:22:55+05:30"
     }
   ]
 }

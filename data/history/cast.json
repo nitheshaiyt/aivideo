@@ -123,21 +123,10 @@
   "ed7baca26caa",
   "9ac4de15e216",
   "f9b4255e916d",
-  "f48ec3203c6f"
+  "f48ec3203c6f",
+  "803a220da6a8"
  ],
  "recent": [
-  {
-   "fp": "10312c668e2a",
-   "look": {
-    "skin": "#B57850",
-    "hair": "#BDBDBD",
-    "hair_style": "bun",
-    "shirt": "#43A047",
-    "pants": "#311B92",
-    "accessory": "cap"
-   },
-   "seed": "The Unique Asteroid Origins of the Geminid Meteor Shower|202"
-  },
   {
    "fp": "aede22ad1568",
    "look": {
@@ -845,6 +834,18 @@
     "accessory": "belt"
    },
    "seed": "Sharks Existed Before Trees and Saturn's Rings|2026-12-23T10"
+  },
+  {
+   "fp": "803a220da6a8",
+   "look": {
+    "skin": "#6B4226",
+    "hair": "#4A3B33",
+    "hair_style": "bun",
+    "shirt": "#E53935",
+    "pants": "#263238",
+    "accessory": "belt"
+   },
+   "seed": "Lightning Bolts vs. Solar Surface: Which Generates Higher Te"
   }
  ],
  "videos": []

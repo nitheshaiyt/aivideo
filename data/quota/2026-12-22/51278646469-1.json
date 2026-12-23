@@ -1,0 +1,85 @@
+{
+  "day": "2026-12-22",
+  "run": "51278646469-1",
+  "used": 353,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-23T07:52:43+00:00",
+      "note": "Lightning vs. The Sun: Which Is Actually Hotter? #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-23T07:52:47+00:00",
+      "note": "G5Oxtr6-zVw"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-23T07:52:56+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-23T07:52:57+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-23T07:52:57+00:00",
+      "note": "geography and strange places on Earth"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-23T07:52:58+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-23T07:52:58+00:00",
+      "note": "ancient civilizations"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-23T07:53:00+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-23T07:53:00+00:00",
+      "note": "JVlFpWOErWc"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-23T07:53:01+00:00",
+      "note": "VD2dyNPFoH0"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-23T07:53:02+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

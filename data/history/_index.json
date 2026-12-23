@@ -3303,10 +3303,14 @@
       "item_id": "20261223-075113-short",
       "story": "science_behind",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261223-075113-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-23T13:22+05:30",
+      "playlists": [
+        "Shorts",
+        "geography and strange places on Earth"
+      ]
     },
     {
       "date": "2026-12-23T10:19:50+05:30",
@@ -3327,9 +3331,37 @@
       "item_id": "20261223-101217-short",
       "story": "fact_vs_fiction",
       "kind": "general",
+      "preview": "data/previews/20261223-101217-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-23T13:22+05:30",
+      "playlists": [
+        "Shorts",
+        "ancient civilizations"
+      ]
+    },
+    {
+      "date": "2026-12-23T13:22:55+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Lightning Bolts vs. Solar Surface: Which Generates Higher Temperatures?",
+      "title": "Lightning vs. The Sun: Which Is Actually Hotter?",
+      "subject": "lightning vs sun",
+      "category": "general mind-blowing facts",
+      "youtube_id": "G5Oxtr6-zVw",
+      "facebook_id": "1070038862806013",
+      "publish_at": "2026-12-23T16:35:00+05:30",
+      "ab_titles": [
+        "Can a Single Lightning Bolt Beat the Sun's Surface?"
+      ],
+      "duration": 80.8,
+      "item_id": "20261223-131643-short",
+      "story": "extreme_comparison",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261223-101217-short.jpg",
+      "preview": "data/previews/20261223-131643-short.jpg",
       "style": "flat-cartoon"
     }
   ]
