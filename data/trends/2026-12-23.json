@@ -1,0 +1,434 @@
+{
+  "date": "2026-12-23",
+  "at": "2026-12-23T07:12+05:30",
+  "niche": "Interesting Facts Mix",
+  "keywords": [
+    "interesting",
+    "rotating",
+    "mind",
+    "blowing",
+    "curiosity",
+    "driven",
+    "topics",
+    "general",
+    "english",
+    "speaking",
+    "audience",
+    "every",
+    "video",
+    "should",
+    "make",
+    "viewer",
+    "wait",
+    "what",
+    "scenarios",
+    "space",
+    "astronomy",
+    "unsolved",
+    "history",
+    "mysteries",
+    "amazing",
+    "animal",
+    "science",
+    "sound",
+    "fake",
+    "human",
+    "body",
+    "ocean",
+    "deep",
+    "ancient",
+    "civilizations",
+    "geography",
+    "strange",
+    "places",
+    "earth",
+    "technology"
+  ],
+  "sources_checked": 86,
+  "topics": [
+    {
+      "id": 1,
+      "topic": "The Zeptoverse and Ultra-Small Science",
+      "why": "Featured in major news coverage discussing the top scientific achievements of the year.",
+      "angle": "Explore the mind-bending reality of the zeptoverse and how scientists measure time and matter at trillionths of a second.",
+      "source": "Google News SCIENCE",
+      "source_title": "The 26 Coolest Scientific Achievements of 2026 - The New York Times",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOOTF6Y0o4M08wTGh1aFc4b1VsRDRfT1N4QkdiQjJodHlJd2dxLWlWMXE2UERFaU9GVXpwU3R1TW5KYkFYTVdMaFdKM2l2VHhxTnk3emxfdVNzVnk0S2U0ZWpvUkRJUXlqSU9wTm80RFpxYWdNZnZfYUE2a015VE4yNEdn?oc=5"
+    },
+    {
+      "id": 2,
+      "topic": "Supermoons and Orbital Mechanics",
+      "why": "A bright holiday supermoon is capturing public interest and space news headlines.",
+      "angle": "Explain the orbital mechanics behind why supermoons occur and how moon illusions trick the human brain.",
+      "source": "Google News SCIENCE",
+      "source_title": "A Bright Supermoon Will Light Up the Sky on Christmas Eve - PetaPixel",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOVWdtQ3pCekVvazY2NEJ0TzhTNXBhYW55Q2cxYTFObVYwWF9KcWp0d0ZRQW80SlJSR3JqSFdUSmpnNDhST3VqLURXYks2bmZGbUpfcXFvWWRyREFqcHlTeDNXVW5BTzFiMVhfMl82QXF2bTBnVUNEdWczTGRfLTQ1emlVYVdGQThNcUw2Z2hRV1k1b1diejNSN00wTkUyQQ?oc=5"
+    },
+    {
+      "id": 3,
+      "topic": "The Ursid Meteor Shower",
+      "why": "Annual peak of the Ursid meteor shower is currently trending in astronomy news.",
+      "angle": "Reveal where meteor showers actually come from and the speed at which space dust hits Earth's atmosphere.",
+      "source": "Google News SCIENCE",
+      "source_title": "The Ursid meteor shower peaks today, just before Christmas: What to know and how to watch - Yahoo",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNT0VwR3lpMm10UklYcTl6TXBZLTJxc1BEbjl2VERFMEstS2VaZGF1cjRqVkVjYkctN3pRY3BsRGlURk9peGdVZEJVdjBsU3VodXRwc3F2ZHNwdnVIU3ZwbFBNRUZEbHBhdW85aXVqYXNBWXF2dGNwVlV5VTREdF9VQVAydDh6OTF4OUk5S2kyNmFYSXdETmEzWWFhNVZMSHI4RmQ1aVd5YVRJcnV3Z016YjkyaHp6ZFBReXR4cUMzY3c5ZlJNaVFVdU5oSjZCS3Vja0hLZXpzcE9tLXZKcWc?oc=5"
+    },
+    {
+      "id": 4,
+      "topic": "The Nancy Grace Roman Space Telescope",
+      "why": "First test images from the new space telescope are making news in space science.",
+      "angle": "Compare the incredible field of view of the Roman Telescope to Hubble and Webb, showing how it captures massive swaths of the universe.",
+      "source": "Google News SCIENCE",
+      "source_title": "First images from Roman telescope foretell bright future - Phys.org",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBFeWF4cGRwYUg1a1hoMVo2VzZEOUdFVFc2XzFaZkw1T05RRVlEMThYWFFaaUxJZVhOSE1IdnFheUVzdUR1dVkzUXZLV0JxbGxsZjJyek0tVEE3Sk9Ja0s5eDZMWnFiNEtrQkM1LVNsbnpnaG1rOVEyVGczVQ?oc=5"
+    },
+    {
+      "id": 5,
+      "topic": "NASA's Mars Odyssey Mission",
+      "why": "NASA's longest-running Mars orbiter is concluding its 25-year mission with final images.",
+      "angle": "Look back at what Mars Odyssey discovered, including vast underground ice deposits that changed our understanding of the Red Planet.",
+      "source": "Google News SCIENCE",
+      "source_title": "Odyssey beams back final Mars images after 25-year mission ends - CBS News",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNX1RGOFVhWngxd0k0TGtucEJNMkZNVEMtT3FIVHdQM1FiUHpQbWF5SjBNcGdjNE9sZy03a3V3U1RhWm9wQkFJa3BNQjZMenpWd0ozUkJ0ZFA0UTd1d0JybmFwSHVSZERhYWRJNFpsMjI4aHJYQVVGMEFJZlUyR0RJTDFzTXQtVjg2SVI2aXJHNG4?oc=5"
+    },
+    {
+      "id": 6,
+      "topic": "Observing Supernovas with Hubble",
+      "why": "NASA released Hubble imagery capturing the light echo of an exploding star.",
+      "angle": "Explain the chaotic timeline of a dying star and how light echoes allow astronomers to watch an explosion in slow motion.",
+      "source": "Google News SCIENCE",
+      "source_title": "Hubble watches a star explode photo of the day for Dec. 21, 2026 - Space",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQX0UwcDVrZGRZUlY5dG90czhXcmpoN1dzQTdCUDMzLUNPc3EzY1pqWG90SjA4UFREQzdCVTNDQld2MVk2R080aW5POGxOakpiWDQzRHV1NU0wMGhtRlpPWVBpTllEZVI4eU1zbW52X09zc2VhN05BRXVUd2RyNjhUb3RRamxTT0tEUTBvdmRubW5TOWZ1d2tkUTZXTUV1QWZkTGRONVpGSnZDZEVyMlJPbHpLUnFtN0VUandORFpIT2s?oc=5"
+    }
+  ],
+  "pool": [
+    {
+      "id": 100,
+      "topic": "NGC 1365 Barred Spiral Galaxy",
+      "why": "Featured as NASA's Astronomy Picture of the Day.",
+      "angle": "Discover the cosmic forces that create the central bar structure in spiral galaxies and how supermassive black holes lurk inside them.",
+      "source": "Google News SCIENCE",
+      "source_title": "APOD: 2026 December 21 - NGC 1365: The Great Barred Spiral Galaxy - NASA Science (.gov)",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOcnBSUFlDeFR6SkFLRHVZZ2prLUhEY05zOHNUNkZmbElLVXNkVWRSaFA0N3pBemc3TDZMaTRZNDlRbXdVeFNKNzN5czdIYndFem5rOVp5SE5ISTg3d0RyeUZzMjFGbGVLWmZ6cjB0WHo4YnMtamRwd1BLeUZZZUc4X3YzMDRvMnhMWFU5RmZFcFRQSzhuVGdVWjYyXzFtby1WRHdN?oc=5"
+    },
+    {
+      "id": 101,
+      "topic": "How Near Field Communication (NFC) Works",
+      "why": "Viral YouTube Shorts showcasing creative uses for cheap NFC stickers.",
+      "angle": "Unpack the surprising physics of passive electromagnetic induction that powers NFC tags without needing a battery.",
+      "source": "YouTube trending IN",
+      "source_title": "THESE ₹10 STICKERS ARE INSANE! #tech #nfctechnology #shorts #technology",
+      "traffic": "9490743",
+      "url": "https://youtu.be/65I3Y-XmAfI"
+    },
+    {
+      "id": 102,
+      "topic": "The Engineering of Electrical Outlets",
+      "why": "Viral educational video explaining how household electrical outlets function safety-wise.",
+      "angle": "Examine the clever, hidden engineering and safety mechanics built inside standard wall outlets to prevent electrical fires.",
+      "source": "YouTube trending IN",
+      "source_title": "How Electrical Outlets Work 🤔",
+      "traffic": "11990647",
+      "url": "https://youtu.be/v6ub7LlkyLA"
+    },
+    {
+      "id": 103,
+      "topic": "Data Center Heat Recycling",
+      "why": "Trending discussion on using waste heat from server farms for practical heating.",
+      "angle": "Dive into how massive computing facilities are redirecting thermal energy to heat nearby homes, pools, and greenhouses.",
+      "source": "YouTube trending US",
+      "source_title": "They’re using data centers to heat your show??",
+      "traffic": "6621298",
+      "url": "https://youtu.be/uBmVFaL3sJk"
+    },
+    {
+      "id": 104,
+      "topic": "Infinite 3D Printing Technology",
+      "why": "A trending video showcases belt-conveyor 3D printers that print continuously.",
+      "angle": "Explore how continuous belt 3D printers bypass traditional build-volume limits to manufacture objects of infinite length.",
+      "source": "YouTube trending US",
+      "source_title": "This Tiny 3D Printer Can Print Forever",
+      "traffic": "1759672",
+      "url": "https://youtu.be/ouAMr_ZwI1g"
+    },
+    {
+      "id": 105,
+      "topic": "The Graphite CPU Overclocking Trick",
+      "why": "Retro tech facts about using a pencil lead to bridge CPU traces on old processors went viral.",
+      "angle": "Unveil the bizarre history of how conductive graphite in plain pencils was used by early computer enthusiasts to unlock hidden processor speeds.",
+      "source": "YouTube trending US",
+      "source_title": "How a Pencil Made AMD CPUs 50% Faster",
+      "traffic": "2577801",
+      "url": "https://youtu.be/5hzi4j9QRzw"
+    },
+    {
+      "id": 106,
+      "topic": "Wi-Fi Antenna Physics and Position",
+      "why": "Popular tech curiosity topic about proper router antenna orientation.",
+      "angle": "Demonstrate the invisible geometry of radio waves to show why pointing router antennas in specific directions dramatically boosts your signal.",
+      "source": "YouTube trending US",
+      "source_title": "which way should route antennas point",
+      "traffic": "1655570",
+      "url": "https://youtu.be/_Jp4TUFr4rk"
+    },
+    {
+      "id": 107,
+      "topic": "Why Early Consoles Had USB Ports",
+      "why": "Trending retro-gaming Short discussing early 2000s hardware design decisions.",
+      "angle": "Explore the ahead-of-their-time peripherals and forgotten functions planned for legacy gaming systems in the early days of USB.",
+      "source": "YouTube trending US",
+      "source_title": "Why Did PS2s Have USB Ports? #retrogaming #ps2 #playstation #shorts",
+      "traffic": "655502",
+      "url": "https://youtu.be/LtU0bdEkPw8"
+    }
+  ],
+  "raw": [
+    {
+      "topic": "white christmas",
+      "source": "Google Trends US",
+      "url": "https://weather.com/2026/12/22/holiday/christmas/white-christmas-forecast-el-nino-2026",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "figure skating",
+      "source": "Google Trends US",
+      "url": "https://usfigureskating.org/news/2026/12/22/press-releases-us-figure-skating-to-host-fan-fest-presented-by-utah-sports-commission.aspx",
+      "traffic": "500+"
+    },
+    {
+      "topic": "jared mccain",
+      "source": "Google Trends US",
+      "url": "https://www.oklahoman.com/picture-gallery/sports/nba/thunder/2026/12/22/okc-thunder-guard-jared-mccain-hosts-community-event-for-holidays/93350459007/",
+      "traffic": "200+"
+    },
+    {
+      "topic": "jason polin",
+      "source": "Google Trends US",
+      "url": "https://buffalonews.com/sports/professional/nhl/sabres/article_784ce7b7-6b25-4288-9370-576cc3aafbfd.html",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "liga mx femenil",
+      "source": "Google Trends US",
+      "url": "https://espndeportes.espn.com/futbol/mexico/nota/_/id/17667159/liga-femenil-america-vs-rayadas-final-vuelta-minuto-a-minuto",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "top 5 news",
+      "source": "Google Trends US",
+      "url": "https://www.npr.org/2026/12/18/g-s1-156474/global-health-ai-ebola-foreign-aid-afghanistan-2026",
+      "traffic": "500+"
+    },
+    {
+      "topic": "cade cunningham",
+      "source": "Google Trends US",
+      "url": "https://sports.yahoo.com/general/videos/pistons-depth-taking-major-step-002125059.html",
+      "traffic": "500+"
+    },
+    {
+      "topic": "ಸ್ಮೃತಿ ಮಂದಾನ",
+      "source": "Google Trends IN",
+      "url": "https://kannada.asianetnews.com/cricket-sports/icc-womens-odi-rankings-smriti-mandhana-hayley-matthews-no1-kvn/articleshow-t3pxoxo",
+      "traffic": "100+"
+    },
+    {
+      "topic": "పులి",
+      "source": "Google Trends IN",
+      "url": "https://www.eenadu.net/telugu-news/districts/tamilnadu-white-tigress-gives-birth-to-2-cubs-at-vandalur-zoo/704/126232049",
+      "traffic": "200+"
+    },
+    {
+      "topic": "हिन्दुस्तान",
+      "source": "Google Trends IN",
+      "url": "",
+      "traffic": "100+"
+    },
+    {
+      "topic": "വിദ്യ ബാലന്",
+      "source": "Google Trends IN",
+      "url": "https://malayalam.indianexpress.com/lifestyle/actress-vidya-balan-weight-loss-after-quitting-workouts-12935492",
+      "traffic": "100+"
+    },
+    {
+      "topic": "पूर्णिमा कब है",
+      "source": "Google Trends IN",
+      "url": "https://www.aajtak.in/religion/news/story/margashirsha-purnima-2026-niyam-in-hindi-margashirsha-purnima-par-kya-kare-kya-na-kare-purnima-dos-and-donts-tviss-dskc-2728186-2026-12-22",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "कर्मचारी",
+      "source": "Google Trends IN",
+      "url": "",
+      "traffic": "100+"
+    },
+    {
+      "topic": "పాకిస్తాన్",
+      "source": "Google Trends IN",
+      "url": "https://telugu.news18.com/news/national-international/pakistan-pm-shehbaz-sharif-admits-india-s-economy-raced-ahead-pak-military-spokesperson-stunned-over-reko-diq-attack-questions-sjn-ws-n-3286349.html",
+      "traffic": "200+"
+    },
+    {
+      "topic": "समाचार",
+      "source": "Google Trends IN",
+      "url": "https://newsonair.gov.in/ra/national-bulletins/page/3877/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "channing tatum",
+      "source": "Google Trends GB",
+      "url": "https://www.cbc.ca/player/play/video/9.7467377",
+      "traffic": "200+"
+    },
+    {
+      "topic": "pip payments christmas 2026",
+      "source": "Google Trends GB",
+      "url": "https://www.express.co.uk/finance/personalfinance/2275883/dwp-hands-early-739-payments",
+      "traffic": "100+"
+    },
+    {
+      "topic": "emma stone",
+      "source": "Google Trends GB",
+      "url": "https://www.justjared.com/2026/12/22/emma-stone-giving-birth-daughter-good-hang/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "wetherspoons",
+      "source": "Google Trends GB",
+      "url": "https://www.bbc.co.uk/news/articles/c6d773jjpg87o",
+      "traffic": "100+"
+    },
+    {
+      "topic": "sydney sweeney",
+      "source": "Google Trends GB",
+      "url": "https://screenrant.com/sydney-sweeney-the-housemaids-secret-movie-book-faithfulness-paul-feig/",
+      "traffic": "200+"
+    },
+    {
+      "topic": "weather forecast",
+      "source": "Google Trends GB",
+      "url": "https://www.nbclosangeles.com/video/weather-news/video-weather-news/first-alert-forecast-cold-and-windy-2/3985452/",
+      "traffic": "500+"
+    },
+    {
+      "topic": "sky ferreira",
+      "source": "Google Trends GB",
+      "url": "https://consequence.net/2026/12/sky-ferreira-blasts-charli-xcx-wuthering-hieghts/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "NASA schedules emergency spacewalks for space station due to thermal issue - Ars Technica",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQaXBwMUx0d2F3MjJCaWRGRHpwYUJjNl9lR1VOVmsyb0ducFFObThuckNmSHpnNEpTWEFMSHJPb08yS2cyWVl2WVYzUUxQaTlrbXpSQ0ZWNkp3OTdIRTQ4aDJzOFdrN0swWnJJZnN5bGozaXZEeE4zZUdWMjNWSFNHbXE5b3JyME1qcUhjRjBBQ3IyZ2p0VGtPOF9QR2YtVVh5REpLdWNVQzVObjQySEduWXRSUQ?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "NASA looks to legendary Apollo director Gene Kranz for advice on Moon Base command and control - Space",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPbldmZmtBSXl4eXlQeVBvTzVGRkVWQkR0VDNMZ28zZ285Q0ZQanhrSjF5ZnhyU2ltdTRhUTBpc1o5NHJlY1BqN3Z0VnQ2LVd5bmstSENna3JqVDV6ZnVHODUzVWVsdXdEbEhPRWYxdU9nLUpVNXBnaEdVTEZ3YzI0TmhJY0RCVFRiRVV0aC1xT3VUV3Yya0tkUWxBSXNVWU5IZjI4N1BncEJWaF9yRHU0eEx5VVNScVAwTTZZQWg1bjJoUFg1RU5uMnVKMmFxb0ZvQ25sdlNjR3didw?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "Astronauts move SpaceX Crew Dragon capsule at ISS to make room for Boeing's Starliner (video) - Space",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQYVpvYjdmUlEtdFdfQ0w4akRCQTk5ZU01VVgtU1pqZmFuM3R4OWFtTUd1ckpMYnk4S2EzZk1IaUNjMVJVUjVKSmN6ejI3N01sUkd5aFZyVjN3NWJ4Qk9uSDEtZFM5SkNzNjJtUTF6dVg0c05xdWVCdTVtU0ZYelhtQm96Q3Y1dUNOZ1ZFNGJZbGhJU182SzBVSjdGMXc5ZDRiQTNvdEZzNUlqWURxQXZxU2pmTS1xSzl4c3ZVd3Jzd09qYXFOY2ctaU12YUVZS3FZNmNkbmwzSGlxbm5Wd0s4MHZTTUU1OUQtMFNBRFN3TQ?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "Rare Security Footage Catches Quake Splitting Earth in Japan - Gizmodo",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOOHUyUzYtZTVYSmtDSmNXMS1OOWZ3RHg1Z2lPRE1Meno4ZUV5X3dCbnhUeFI5SzlaT1J2dWx5SWNUZHROYzZCYjdSR1pGcTdReDVQYUdueFBqVEN5SUNIbHhpRGNyS2FmbXVQejFqU0VzZ0VDT09Id0R4eHRuUWliS0huVDhuYTFnaGZTUExTRFc1TjYxMHlFR0I2VzJsNVpwSkRoTklfRVozWHFURUFYemk5a05EcHptWkJwblFoNGVHMk5qajRF?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "NASA chief urges Space Force protection amid ‘threatening assets’ - Al Jazeera",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRGJhWmJjb3RzVFdOZVdKblRXVk0td29udTVmUmJvVXdkTzRzNzA1VGJJZE4zMUZ1azRBQlZfcFc2NldWMW5Bek9zWWpsRXdJTnFwWVJrRDUyX0Q0OUdJZG5HU2V5N0RwSnVqSUZTUEVjYnc1aXNNalNpbk50TnVzeDZXdGVJVWFUWFk2ZS1sM2NucWJJVTJ1OTZTelc5cTRPRmJZVHRGTXbSAa4BQVVfeXFMTXZpSlhjSTdYSGFvazdrUDd1Z0ppM1FRb3huV1YwWWtCVGV3eXVmdFhhMFBvNDBzZnM2UTM2ai1vSVlhZnAtS2R4dFRSRkRUUW5IencxaVZfR2hKRWNQOV9veHJpUWlleWozTzhTb1g2bVI4SHhZeXlrNFA5bWdyZWlmdmQwQURNc2dYRmZXSTBWTVRobDNGZjZvNlYwWUZLTEUxMHprMHRna1VUXzZ3?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "James Webb’s mysterious Little Red Dots may not be what we thought - Science Daily",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1qOTdyUUw4OTNCWDZncVZrcmJNRF9XdWdwc1Q0TFFYaDlYZkhMSWEwVUpQc04xSzd6TFhKZkJhdkhHOTFzUTZuejdXRlhqb0pzTHcxNTVwTkVsYzNvbGJxd1RWVUFxZEU2YzJ2T3BmNA?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "A eukaryotic-like phospholipid transfer protein conserved in Asgard archaea - Nature",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5TUjNoUUMyeXhnNVRiLTN4Q0gtamU0ZFlrSlllazVybFUzQWZIU0ZxT09PNjVISzNSLTRMdThvUGJTZ24yak1QS3Jhc0RUUkY5Q0g4YmpZeVo1NmxJaTNJ?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "Don't Panic - SpaceX",
+      "source": "Google News SCIENCE",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1qWnVVcHVQRmVBUVhGZTJmckhGZVdRMzZZQWlkTWNJWk5JU1lZbmNnX3RFYUQ3c3o1U3R4ZEpjaUEtQkFLWFVGb3pfUG5aTkZSN05GajMtUHFhZEtvbFpJ?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "California faces more destructive king tides, peaking over holiday weekend - The Guardian",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNTXhfdXg3SUFOaVA3cmJHeGpRNkFwVzlKTS10dU1xTEVJTkpwNzVvQ3NLUGh1Z09HY2pqbDFxQ1VBMHhJbFY4NGJmQ21TZS1abzVLWGc3QTF3Wmh2cUVRaTZ2eU9TQXBRUm1ablpqSV9LTVRLRkU2Q3hsWnBWWXJmVlU2R0FVdm5jWVVyaERyektmQQ?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "Winter storm warnings Tuesday night through Thursday morning - MPR News",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNENRaWx5dW50MkFwTVNHU2Y5RGFNNFYyaVpkbmxNbjRJX0dYWDJLWWJXTHdxX2wyWHhidjNXX0hULWxTTWNIem9mWVRMSGtXRG1ya0x5UTktbDM5YUliY3EzdFVESFlsMFFkM3plWmFSbW12WFZ1dlE0bVRFYUl3eWJkZnQ1Q3A1SVctZGh0M2FkVmNXWXVKWTJtQm03Q3NDYzFJ?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "Stranded on Tarmac, Deportees Overpower Guards and Jump Out of a Plane - The New York Times",
+      "source": "Google News Top",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNS25YWXByaTVYNTl3bkNMUDhWS3AxS1phRXVBaVowR2dPSjhFRWJqOUIwbTk3VlptVzRHOU8xd0lGdGdSVlpjQUc0MW4tUW1TZmJfdlQyLTJ5SjlDdVhDUWpxRGRTdE5na0taVWwyLWJkMlBucldfRjMzTUJoblVZenc0SXdId0wzNFdULWln?oc=5",
+      "traffic": ""
+    },
+    {
+      "topic": "WB গ্রাম পঞ্চায়েতে নিয়োগ গ্যাজেট প্রকাশিত হয়ে গেল #rijusir",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/AdGFGcMblAU",
+      "traffic": "45918"
+    },
+    {
+      "topic": "I made Cheapest iPhone!",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/T-ocOggKQLA",
+      "traffic": "7027503"
+    },
+    {
+      "topic": "I phone 17 Pro❤️🤯",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/qOs_dc9Jc2w",
+      "traffic": "2719024"
+    },
+    {
+      "topic": "Samsung Galaxy S27 Ultra Cobalt Violet📱🔥#noads #tiktok #usa Part 90",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/GW_UAdGfLsA",
+      "traffic": "9004764"
+    },
+    {
+      "topic": "Samsung Galaxy S27 Ultra Cobalt Violet #noads #tiktok #usa",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/THAaPtL13hE",
+      "traffic": "23753148"
+    },
+    {
+      "topic": "Digital fast ￼ charger cable Bengali mini blog #shorts",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/WjGKNZCt32Y",
+      "traffic": "2392347"
+    },
+    {
+      "topic": "Gemini वाला Wi-Fi Technician #shorts #gemini #foryou #fyp #shortvideo",
+      "source": "YouTube trending IN",
+      "url": "https://youtu.be/4PN8ScLrx8g",
+      "traffic": "2283766"
+    }
+  ]
+}

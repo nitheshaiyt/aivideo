@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T07:11+05:30",
+  "at": "2026-12-23T07:11+05:30",
   "videos": [
     {
       "id": null,
@@ -1309,10 +1309,10 @@
       "format": null,
       "topic": "The Man Who Turned Bright Blue",
       "published": "2026-12-22T21:30+05:30",
-      "privacy": "private",
-      "views": 0,
+      "privacy": "public",
+      "views": 1,
       "likes": 0,
-      "comments": 0
+      "comments": 1
     },
     {
       "id": "oglCGM7e8AM",
@@ -1323,7 +1323,7 @@
       "topic": "The Surprising Medical Defense of Honeybees",
       "published": "2026-12-18T12:25:00+05:30",
       "privacy": "public",
-      "views": 2,
+      "views": 3,
       "likes": 0,
       "comments": 1
     },
@@ -1466,7 +1466,7 @@
       "topic": "3 Materials That Seem to Break the Laws of Physics",
       "published": "2026-12-20T12:20:00+05:30",
       "privacy": "public",
-      "views": 794,
+      "views": 795,
       "likes": 2,
       "comments": 1
     },
@@ -1505,20 +1505,20 @@
       "topic": "5 Prehistoric Predators That Hunted Early Humans",
       "published": "2026-12-20T20:00:00+05:30",
       "privacy": "public",
-      "views": 20,
+      "views": 23,
       "likes": 0,
       "comments": 1
     },
     {
       "id": "oB2eLbyEO74",
-      "title": "Firing Projectiles at Diamonds at Mach 8 #Shorts",
+      "title": "What Happens When You Shoot a Diamond at 6,500 MPH? #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "what_if",
       "topic": "What Happens When You Blast Diamond at 6,500 MPH?",
       "published": "2026-12-21T11:20:00+05:30",
       "privacy": "public",
-      "views": 4,
+      "views": 6,
       "likes": 0,
       "comments": 1
     },
@@ -1544,7 +1544,7 @@
       "topic": "5 Deep-Sea Creatures with Capabilities That Sound Like Superpowers",
       "published": "2026-12-21T12:50:00+05:30",
       "privacy": "public",
-      "views": 0,
+      "views": 2,
       "likes": 0,
       "comments": 1
     },
@@ -1570,17 +1570,82 @@
       "topic": "Cleopatra's timeline vs. The construction of the Great Pyramids: Which event is closer to the Moon landing?",
       "published": "2026-12-21T19:10:00+05:30",
       "privacy": "public",
-      "views": 3,
+      "views": 6,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "JzWU8l887JY",
+      "title": "What If Your Skeleton Were Made of Concrete? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "Your bones are actually stronger than solid concrete pound for pound",
+      "published": "2026-12-22T09:40:00+05:30",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "-ZosKvP-ObY",
+      "title": "What Extinguished History's Deadliest Predators? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "format": null,
+      "topic": "What Extinguished History's Deadliest Predators?",
+      "published": "2026-12-26T21:30+05:30",
+      "privacy": "private",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "DPZNFmlxJCs",
+      "title": "Whale Fall vs Meteor Crater: The Ultimate Ocean Life Battle #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Whale Fall vs Meteor Impact: Which Creates More Life in the Deep Ocean?",
+      "published": "2026-12-22T13:20:00+05:30",
+      "privacy": "public",
+      "views": 5,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "-YqsPkeSJP0",
+      "title": "How a Deep‑Sea Creature Rebuilds Its Entire Brain #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "The Deep-Sea Monster That Can Regenerate Its Entire Brain",
+      "published": "2026-12-22T16:55:00+05:30",
+      "privacy": "public",
+      "views": 1,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "b2j1pFPxIc4",
+      "title": "The Christmas Eve Supermoon: Closest in 240 Years Explained #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The Rare Christmas Eve Supermoon That Defies Expectations",
+      "published": "2026-12-22T19:20:00+05:30",
+      "privacy": "public",
+      "views": 5,
       "likes": 0,
       "comments": 1
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 121,
-      "views": 10227,
+      "videos": 126,
+      "views": 10251,
       "likes": 213,
-      "comments": 108
+      "comments": 113
     }
   },
   "top": [
@@ -1671,7 +1736,7 @@
       "topic": "3 Materials That Seem to Break the Laws of Physics",
       "published": "2026-12-20T12:20:00+05:30",
       "privacy": "public",
-      "views": 794,
+      "views": 795,
       "likes": 2,
       "comments": 1
     },
@@ -1781,31 +1846,31 @@
     }
   ],
   "totals": {
-    "views": 10227,
+    "views": 10251,
     "likes": 213,
-    "comments": 108
+    "comments": 113
   },
-  "count": 121,
+  "count": 126,
   "by_format": {
     "what_if": {
-      "videos": 14,
-      "views": 3355
+      "videos": 15,
+      "views": 3357
     },
     "top_list": {
-      "videos": 25,
-      "views": 2785
+      "videos": 26,
+      "views": 2792
     },
     "standard": {
-      "videos": 52,
-      "views": 3582
+      "videos": 53,
+      "views": 3584
     },
     "myth_fact": {
-      "videos": 20,
-      "views": 264
+      "videos": 21,
+      "views": 269
     },
     "versus": {
-      "videos": 10,
-      "views": 241
+      "videos": 11,
+      "views": 249
     }
   }
 }
