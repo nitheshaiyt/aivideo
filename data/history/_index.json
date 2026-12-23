@@ -3283,6 +3283,30 @@
         "Shorts",
         "space and astronomy facts"
       ]
+    },
+    {
+      "date": "2026-12-23T07:58:15+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "An invisible river flowing through the sky carries more water than the Amazon",
+      "title": "The Invisible Sky River Bigger Than the Amazon",
+      "subject": "atmospheric rivers",
+      "category": "geography and strange places on Earth",
+      "youtube_id": "VD2dyNPFoH0",
+      "facebook_id": "3927947927356394",
+      "publish_at": "2026-12-23T11:30:00+05:30",
+      "ab_titles": [
+        "How an Invisible Sky River Outflows Earth's Largest Ocean Currents"
+      ],
+      "duration": 81.9,
+      "item_id": "20261223-075113-short",
+      "story": "science_behind",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261223-075113-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

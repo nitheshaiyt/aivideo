@@ -121,21 +121,10 @@
   "edbdd3469056",
   "552e97d95a03",
   "ed7baca26caa",
-  "9ac4de15e216"
+  "9ac4de15e216",
+  "f9b4255e916d"
  ],
  "recent": [
-  {
-   "fp": "a9e93c240b9b",
-   "look": {
-    "skin": "#F6C9A7",
-    "hair": "#BDBDBD",
-    "hair_style": "bob",
-    "shirt": "#5C6BC0",
-    "pants": "#311B92",
-    "accessory": "stripes"
-   },
-   "seed": "Washington Vs Ezhuthachan|2026-12-10T21:21:02.641326+05:30"
-  },
   {
    "fp": "6c66635a46c7",
    "look": {
@@ -843,6 +832,18 @@
     "accessory": "plain"
    },
    "seed": "The Rare Christmas Eve Supermoon That Defies Expectations|20"
+  },
+  {
+   "fp": "f9b4255e916d",
+   "look": {
+    "skin": "#C68A62",
+    "hair": "#BDBDBD",
+    "hair_style": "spiky",
+    "shirt": "#00BFA5",
+    "pants": "#311B92",
+    "accessory": "safari"
+   },
+   "seed": "An invisible river flowing through the sky carries more wate"
   }
  ],
  "videos": []

@@ -1,0 +1,50 @@
+{
+  "day": "2026-12-22",
+  "run": "51226597558-1",
+  "used": 103,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-23T02:28:01+00:00",
+      "note": "The Invisible Sky River Bigger Than the Amazon #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-23T02:28:05+00:00",
+      "note": "VD2dyNPFoH0"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-23T02:28:16+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-23T02:28:17+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-23T02:28:19+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-23T02:28:19+00:00",
+      "note": "b2j1pFPxIc4"
+    }
+  ],
+  "uploads": 1
+}
