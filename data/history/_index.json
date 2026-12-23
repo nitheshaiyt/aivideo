@@ -3359,10 +3359,14 @@
       "item_id": "20261223-131643-short",
       "story": "extreme_comparison",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261223-131643-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-23T20:35+05:30",
+      "playlists": [
+        "Shorts",
+        "general mind-blowing facts"
+      ]
     },
     {
       "date": "2026-12-23T15:25:32+05:30",
@@ -3413,10 +3417,14 @@
       "item_id": "20261223-173720-long",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261223-173720-long.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-23T20:35+05:30",
+      "playlists": [
+        "'what if' scenarios",
+        "Full Videos"
+      ]
     }
   ]
 }
