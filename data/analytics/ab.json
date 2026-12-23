@@ -976,13 +976,21 @@
     "swapped_at": "2026-12-23T15:05:28.761062+00:00"
   },
   "G5Oxtr6-zVw": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Lightning vs. The Sun: Which Is Actually Hotter? #Shorts",
-    "title_b": "Can a Single Lightning Bolt Beat the Sun's Surface?"
+    "title_b": "Can a Single Lightning Bolt Beat the Sun's Surface?",
+    "views_a": 3,
+    "rate_a": 0.5,
+    "swapped_at": "2026-12-23T17:54:00.031156+00:00"
   },
   "qDmPypNQpA0": {
     "phase": "A",
     "title_a": "Why Lightning Actually Strikes From the Ground Up",
     "title_b": "The Hidden Truth About How Lightning Really Strikes"
+  },
+  "-UE-dRsTK9g": {
+    "phase": "A",
+    "title_a": "Why Do White-Tailed Deer Glow Under UV Light? #Shorts",
+    "title_b": "The Bizarre Reason Deer Glow In Ultraviolet Light"
   }
 }
