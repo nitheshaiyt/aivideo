@@ -122,21 +122,10 @@
   "552e97d95a03",
   "ed7baca26caa",
   "9ac4de15e216",
-  "f9b4255e916d"
+  "f9b4255e916d",
+  "f48ec3203c6f"
  ],
  "recent": [
-  {
-   "fp": "6c66635a46c7",
-   "look": {
-    "skin": "#FFDCC2",
-    "hair": "#4A3B33",
-    "hair_style": "bun",
-    "shirt": "#3D5AFE",
-    "pants": "#4E342E",
-    "accessory": "scarf"
-   },
-   "seed": "The Secret Behind the Jellyfish That Can Live Forever|2026-1"
-  },
   {
    "fp": "10312c668e2a",
    "look": {
@@ -844,6 +833,18 @@
     "accessory": "safari"
    },
    "seed": "An invisible river flowing through the sky carries more wate"
+  },
+  {
+   "fp": "f48ec3203c6f",
+   "look": {
+    "skin": "#C68A62",
+    "hair": "#A23E2B",
+    "hair_style": "spiky",
+    "shirt": "#5C6BC0",
+    "pants": "#4E342E",
+    "accessory": "belt"
+   },
+   "seed": "Sharks Existed Before Trees and Saturn's Rings|2026-12-23T10"
   }
  ],
  "videos": []

@@ -3307,6 +3307,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261223-075113-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-23T10:19:50+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "Sharks Existed Before Trees and Saturn's Rings",
+      "title": "Sharks Are Older Than Saturn's Rings and Trees",
+      "subject": "shark evolution age",
+      "category": "ancient civilizations",
+      "youtube_id": "JVlFpWOErWc",
+      "facebook_id": "1722359189618620",
+      "publish_at": "2026-12-23T12:55:00+05:30",
+      "ab_titles": [
+        "Why Sharks Are Older Than Trees and Saturn's Rings"
+      ],
+      "duration": 93.4,
+      "item_id": "20261223-101217-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261223-101217-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }
