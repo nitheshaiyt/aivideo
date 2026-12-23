@@ -950,12 +950,14 @@
     "winner": "B"
   },
   "b2j1pFPxIc4": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "The Christmas Eve Supermoon: Closest in 240 Years Explained #Shorts",
     "title_b": "Why This Year's Dec 24 Moon Beats All Others",
     "views_a": 5,
     "rate_a": 0.8333333333333334,
-    "swapped_at": "2026-12-23T02:28:17.005916+00:00"
+    "swapped_at": "2026-12-23T02:28:17.005916+00:00",
+    "rate_b": 0.8333333333333334,
+    "winner": "B"
   },
   "VD2dyNPFoH0": {
     "phase": "A",

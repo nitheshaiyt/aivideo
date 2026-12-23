@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 6,
+  "category_index": 7,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -4523,6 +4523,50 @@
       "preview": "data/previews/20261223-131643-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-23T13:22:55+05:30"
+    },
+    {
+      "topic": "Why White-Tailed Deer Glow Under UV Light",
+      "title": "Why Do White-Tailed Deer Glow Under UV Light?",
+      "category": "amazing animal facts",
+      "hook": "DEER GLOW UNDER UV",
+      "subject": "White-tailed deer",
+      "score": 6.9,
+      "trend": {
+        "title": "A University of Georgia researcher put 48 white-tailed deer under ultraviolet light in a dark lab. Six parts of their bodies glowed, most of all the glands on their hind legs - Futura, le média qui explore le monde",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxPYVotLXhySkdpNnczLW9KUWRpS0IwRi12NDBXV3NQcHJ2Tkh4WExfLU93OGRUc0VQZEtnQU14YWhrSlFkZFdycVNmTGEwOGpBSXZ6b3pjWmZiQWRFcXlSS19zTkNWTWRaNWl6TkxGeTU1MEhUVDJxRVFVa0w1eDlBbWtCRzNpXzQxWWxsbHJFTVNnNGx6TkFST3hMOS1JQ0o4OTBVM09WMmFLWUZlZUVlV1E1UGZZWlNsLUFTb01ua0FkM2JFNDItRDQ5ZHhVT0dQcTlTZ1JNMjhNalVvUkpLanFXRjk4WENIdTh4WFFRR21ZNEFkRjFPLVpPNUNoS0YxV2dxSlMwNHRKdzgyVmZrcWt1RjNPSWFsbk1ELS0wX0xoN3RBYXkyUWcxbkVVNUFUSWtwZmJqMS1jRVU?oc=5"
+      },
+      "format": "standard",
+      "story": "surprising_reason",
+      "kind": "general",
+      "mode": "short",
+      "duration": 74.8,
+      "keywords": [
+        "white-tailed deer",
+        "deer glow under uv light",
+        "animal facts",
+        "uv light biofluorescence",
+        "university of georgia study",
+        "wildlife facts",
+        "nature mysteries",
+        "mammal adaptations"
+      ],
+      "publish_at": "2026-12-23T20:25:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "-UE-dRsTK9g",
+      "facebook_id": "2135453710471089",
+      "ab_titles": [
+        "The Bizarre Reason Deer Glow In Ultraviolet Light"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261223-151651-short",
+      "preview": "data/previews/20261223-151651-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-23T15:25:32+05:30"
     }
   ]
 }

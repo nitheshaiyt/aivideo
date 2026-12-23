@@ -3363,6 +3363,36 @@
       "playlist_pending": true,
       "preview": "data/previews/20261223-131643-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-23T15:25:32+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Why White-Tailed Deer Glow Under UV Light",
+      "title": "Why Do White-Tailed Deer Glow Under UV Light?",
+      "subject": "White-tailed deer",
+      "category": "amazing animal facts",
+      "youtube_id": "-UE-dRsTK9g",
+      "facebook_id": "2135453710471089",
+      "publish_at": "2026-12-23T20:25:00+05:30",
+      "ab_titles": [
+        "The Bizarre Reason Deer Glow In Ultraviolet Light"
+      ],
+      "duration": 74.8,
+      "trend": {
+        "title": "A University of Georgia researcher put 48 white-tailed deer under ultraviolet light in a dark lab. Six parts of their bodies glowed, most of all the glands on their hind legs - Futura, le média qui explore le monde",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxPYVotLXhySkdpNnczLW9KUWRpS0IwRi12NDBXV3NQcHJ2Tkh4WExfLU93OGRUc0VQZEtnQU14YWhrSlFkZFdycVNmTGEwOGpBSXZ6b3pjWmZiQWRFcXlSS19zTkNWTWRaNWl6TkxGeTU1MEhUVDJxRVFVa0w1eDlBbWtCRzNpXzQxWWxsbHJFTVNnNGx6TkFST3hMOS1JQ0o4OTBVM09WMmFLWUZlZUVlV1E1UGZZWlNsLUFTb01ua0FkM2JFNDItRDQ5ZHhVT0dQcTlTZ1JNMjhNalVvUkpLanFXRjk4WENIdTh4WFFRR21ZNEFkRjFPLVpPNUNoS0YxV2dxSlMwNHRKdzgyVmZrcWt1RjNPSWFsbk1ELS0wX0xoN3RBYXkyUWcxbkVVNUFUSWtwZmJqMS1jRVU?oc=5"
+      },
+      "item_id": "20261223-151651-short",
+      "story": "surprising_reason",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261223-151651-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

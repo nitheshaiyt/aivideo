@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Germicidal Lamp 1",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=846716",
+  "license": "CC BY 2.5",
+  "license_url": "https://creativecommons.org/licenses/by/2.5/",
+  "author": "Atlant",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "ultraviolet lamp",
+  "slug": "ultraviolet-lamp",
+  "style": "card",
+  "file": "ultraviolet-lamp.card.webp",
+  "aliases": [],
+  "created": "2026-12-23",
+  "size": [
+    512,
+    384
+  ]
+}

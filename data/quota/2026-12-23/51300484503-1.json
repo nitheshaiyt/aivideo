@@ -1,0 +1,36 @@
+{
+  "day": "2026-12-23",
+  "run": "51300484503-1",
+  "used": 52,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-23T09:55:20+00:00",
+      "note": "Why Do White-Tailed Deer Glow Under UV Light? #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-23T09:55:23+00:00",
+      "note": "-UE-dRsTK9g"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-23T09:55:33+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-23T09:55:33+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

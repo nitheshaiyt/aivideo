@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Roe deer leg - 001.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Roe_deer_leg_-_001.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Alexander Novikov",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "deer leg",
+  "slug": "deer-leg",
+  "style": "card",
+  "file": "deer-leg.card.webp",
+  "aliases": [],
+  "created": "2026-12-23",
+  "size": [
+    512,
+    384
+  ]
+}
