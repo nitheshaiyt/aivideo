@@ -1,0 +1,36 @@
+{
+  "day": "2026-12-23",
+  "run": "51510918783-1",
+  "used": 52,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-24T04:48:43+00:00",
+      "note": "The Wood Frog That Freezes Solid and Stops Its Heart Every W"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-24T04:48:46+00:00",
+      "note": "Odm64KbNdtU"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-24T04:48:59+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-24T04:49:00+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

@@ -3470,6 +3470,30 @@
       "headsup": 1,
       "log_pending": true,
       "playlist_pending": true
+    },
+    {
+      "date": "2026-12-24T10:18:58+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Wood Frog That Freezes Solid and Stops Its Heart Every Winter",
+      "title": "The Wood Frog That Freezes Solid and Stops Its Heart Every Winter",
+      "subject": "wood frog freeze",
+      "category": "amazing animal facts",
+      "youtube_id": "Odm64KbNdtU",
+      "facebook_id": "1684291836806546",
+      "publish_at": "2026-12-24T12:15:00+05:30",
+      "ab_titles": [
+        "How This North American Frog Dies Every Winter and Revives"
+      ],
+      "duration": 85.8,
+      "item_id": "20261224-101135-short",
+      "story": "how_it_works",
+      "kind": "news",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261224-101135-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }
