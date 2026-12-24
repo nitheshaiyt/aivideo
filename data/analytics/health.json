@@ -1,53 +1,53 @@
 {
-  "at": "2026-12-23T07:11:47+05:30",
+  "at": "2026-12-24T07:11:04+05:30",
   "checks": [
     {
       "name": "YouTube OAuth",
       "ok": true,
       "info": "channel NidhiVerse Simplified, 21 subs",
-      "ms": 861
+      "ms": 925
     },
     {
       "name": "Facebook Page token",
       "ok": true,
       "info": " never expires",
-      "ms": 548
+      "ms": 949
     },
     {
       "name": "LLM chain (Gemini -> Groq -> Pollinations)",
       "ok": true,
       "info": "order ['gemini', 'groq', 'pollinations']; skipped: none",
-      "ms": 31815
+      "ms": 8478
     },
     {
       "name": "Pollinations key (cartoon style)",
       "ok": true,
       "info": "balance not readable (key lacks the 'account:usage' permission) - info only",
-      "ms": 261
+      "ms": 188
     },
     {
       "name": "Wikipedia",
       "ok": true,
       "info": 200,
-      "ms": 122
+      "ms": 12
     },
     {
       "name": "Wikimedia Commons",
       "ok": true,
       "info": 200,
-      "ms": 158
+      "ms": 41
     },
     {
       "name": "Google Trends RSS",
       "ok": true,
       "info": 200,
-      "ms": 126
+      "ms": 147
     },
     {
       "name": "Edge TTS",
       "ok": false,
       "info": "offline TTS failed: _piper: [Errno 2] No such file or directory: 'ffmpeg' | _espeak: espeak-ng not installed",
-      "ms": 21764
+      "ms": 20039
     },
     {
       "name": "Scheduled long videos",
@@ -58,7 +58,7 @@
     {
       "name": "YouTube quota today",
       "ok": true,
-      "info": "764 / 10000 units used (Pacific day 2026-12-22)"
+      "info": "812 / 10000 units used (Pacific day 2026-12-23)"
     }
   ],
   "ok": false

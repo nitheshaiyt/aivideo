@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-23T07:11+05:30",
+  "at": "2026-12-24T07:11+05:30",
   "videos": [
     {
       "id": null,
@@ -582,7 +582,7 @@
       "topic": "The Incredible Fungi That Eat Radiation for Energy",
       "published": "2026-12-06T11:25:00+05:30",
       "privacy": "public",
-      "views": 16,
+      "views": 17,
       "likes": 2,
       "comments": 1
     },
@@ -660,7 +660,7 @@
       "topic": "5 Brain Glitches That Prove Your Reality Is an Illusion",
       "published": "2026-12-07T14:00:00+05:30",
       "privacy": "public",
-      "views": 28,
+      "views": 29,
       "likes": 0,
       "comments": 1
     },
@@ -686,7 +686,7 @@
       "topic": "What would happen to your body if you jumped straight through a hole dug entirely through the center of the Earth?",
       "published": "2026-12-07T18:05:00+05:30",
       "privacy": "public",
-      "views": 1,
+      "views": 2,
       "likes": 0,
       "comments": 1
     },
@@ -998,7 +998,7 @@
       "topic": "3 Body Parts Humans Have Technically Outgrown But Still Carry",
       "published": "2026-12-12T19:45:00+05:30",
       "privacy": "public",
-      "views": 999,
+      "views": 1000,
       "likes": 3,
       "comments": 1
     },
@@ -1310,7 +1310,7 @@
       "topic": "The Man Who Turned Bright Blue",
       "published": "2026-12-22T21:30+05:30",
       "privacy": "public",
-      "views": 1,
+      "views": 2,
       "likes": 0,
       "comments": 1
     },
@@ -1466,7 +1466,7 @@
       "topic": "3 Materials That Seem to Break the Laws of Physics",
       "published": "2026-12-20T12:20:00+05:30",
       "privacy": "public",
-      "views": 795,
+      "views": 794,
       "likes": 2,
       "comments": 1
     },
@@ -1505,7 +1505,7 @@
       "topic": "5 Prehistoric Predators That Hunted Early Humans",
       "published": "2026-12-20T20:00:00+05:30",
       "privacy": "public",
-      "views": 23,
+      "views": 26,
       "likes": 0,
       "comments": 1
     },
@@ -1530,10 +1530,10 @@
       "format": null,
       "topic": "Secrets of Megalodon's Bone-Crushing Bite",
       "published": "2026-12-23T21:30+05:30",
-      "privacy": "private",
+      "privacy": "public",
       "views": 0,
       "likes": 0,
-      "comments": 0
+      "comments": 1
     },
     {
       "id": "2koMn3p1kws",
@@ -1544,7 +1544,7 @@
       "topic": "5 Deep-Sea Creatures with Capabilities That Sound Like Superpowers",
       "published": "2026-12-21T12:50:00+05:30",
       "privacy": "public",
-      "views": 2,
+      "views": 1,
       "likes": 0,
       "comments": 1
     },
@@ -1609,7 +1609,7 @@
       "topic": "Whale Fall vs Meteor Impact: Which Creates More Life in the Deep Ocean?",
       "published": "2026-12-22T13:20:00+05:30",
       "privacy": "public",
-      "views": 5,
+      "views": 12,
       "likes": 0,
       "comments": 1
     },
@@ -1628,24 +1628,89 @@
     },
     {
       "id": "b2j1pFPxIc4",
-      "title": "The Christmas Eve Supermoon: Closest in 240 Years Explained #Shorts",
+      "title": "Why This Year's Dec 24 Moon Beats All Others #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "myth_fact",
       "topic": "The Rare Christmas Eve Supermoon That Defies Expectations",
       "published": "2026-12-22T19:20:00+05:30",
       "privacy": "public",
-      "views": 5,
+      "views": 12,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "VD2dyNPFoH0",
+      "title": "How an Invisible Sky River Outflows Earth's Largest Ocean Currents #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "An invisible river flowing through the sky carries more water than the Amazon",
+      "published": "2026-12-23T11:30:00+05:30",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "JVlFpWOErWc",
+      "title": "Why Sharks Are Older Than Trees and Saturn's Rings #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "Sharks Existed Before Trees and Saturn's Rings",
+      "published": "2026-12-23T12:55:00+05:30",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "G5Oxtr6-zVw",
+      "title": "Can a Single Lightning Bolt Beat the Sun's Surface? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Lightning Bolts vs. Solar Surface: Which Generates Higher Temperatures?",
+      "published": "2026-12-23T16:35:00+05:30",
+      "privacy": "public",
+      "views": 4,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "-UE-dRsTK9g",
+      "title": "Why Do White-Tailed Deer Glow Under UV Light? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Why White-Tailed Deer Glow Under UV Light",
+      "published": "2026-12-23T20:25:00+05:30",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "qDmPypNQpA0",
+      "title": "Why Lightning Actually Strikes From the Ground Up",
+      "niche": "Interesting Facts Mix",
+      "mode": "long",
+      "format": "myth_fact",
+      "topic": "Lightning Actually Strikes the Ground From the Bottom Up",
+      "published": "2026-12-23T20:00:00+05:30",
+      "privacy": "public",
+      "views": 0,
       "likes": 0,
       "comments": 1
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 126,
-      "views": 10251,
+      "videos": 131,
+      "views": 10275,
       "likes": 213,
-      "comments": 113
+      "comments": 119
     }
   },
   "top": [
@@ -1684,7 +1749,7 @@
       "topic": "3 Body Parts Humans Have Technically Outgrown But Still Carry",
       "published": "2026-12-12T19:45:00+05:30",
       "privacy": "public",
-      "views": 999,
+      "views": 1000,
       "likes": 3,
       "comments": 1
     },
@@ -1736,7 +1801,7 @@
       "topic": "3 Materials That Seem to Break the Laws of Physics",
       "published": "2026-12-20T12:20:00+05:30",
       "privacy": "public",
-      "views": 795,
+      "views": 794,
       "likes": 2,
       "comments": 1
     },
@@ -1846,31 +1911,31 @@
     }
   ],
   "totals": {
-    "views": 10251,
+    "views": 10275,
     "likes": 213,
-    "comments": 113
+    "comments": 119
   },
-  "count": 126,
+  "count": 131,
   "by_format": {
     "what_if": {
       "videos": 15,
-      "views": 3357
+      "views": 3358
     },
     "top_list": {
       "videos": 26,
-      "views": 2792
+      "views": 2795
     },
     "standard": {
-      "videos": 53,
-      "views": 3584
+      "videos": 55,
+      "views": 3585
     },
     "myth_fact": {
-      "videos": 21,
-      "views": 269
+      "videos": 23,
+      "views": 277
     },
     "versus": {
-      "videos": 11,
-      "views": 249
+      "videos": 12,
+      "views": 260
     }
   }
 }
