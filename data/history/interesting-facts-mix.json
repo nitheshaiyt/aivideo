@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 8,
+  "category_index": 9,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -4607,6 +4607,60 @@
       "preview": "data/previews/20261223-173720-long.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-23T18:17:30+05:30"
+    },
+    {
+      "topic": "Mount Everest Is Not the Tallest Mountain on Earth",
+      "title": "Mount Everest Is Not The Tallest Mountain",
+      "category": "geography and strange places on Earth",
+      "hook": "EVEREST IS NOT TALLEST",
+      "subject": "tallest mountain",
+      "score": 8.7,
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 107.4,
+      "keywords": [
+        "Mount Everest",
+        "tallest mountain",
+        "Mauna Kea",
+        "geography facts",
+        "Earth facts",
+        "mountain height",
+        "sea level",
+        "science facts",
+        "base to peak",
+        "nature facts"
+      ],
+      "publish_at": "2026-12-24T10:50:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "NuC8FrpKEHY",
+      "facebook_id": "2388380115334164",
+      "ab_titles": [
+        "Why Everest Isn't Actually Earth's Tallest Mountain"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261224-075154-short",
+      "preview": "data/previews/20261224-075154-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-24T08:00:43+05:30"
+    },
+    {
+      "title": "Does Lightning Really Come From the Ground?",
+      "topic": "Does Lightning Really Come From the Ground?",
+      "mode": "clip",
+      "niche": "Interesting Facts Mix",
+      "publish_at": "2026-12-26T21:30+05:30",
+      "parent": "qDmPypNQpA0",
+      "youtube_id": "DIKE4ndkzsE",
+      "facebook_id": "1873585700642902",
+      "log_pending": true,
+      "playlist_pending": true,
+      "headsup": 1,
+      "date": "2026-12-24T08:01:00+05:30"
     }
   ]
 }

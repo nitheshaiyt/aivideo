@@ -1,0 +1,85 @@
+{
+  "day": "2026-12-23",
+  "run": "51490474916-1",
+  "used": 205,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-24T02:30:25+00:00",
+      "note": "Mount Everest Is Not The Tallest Mountain #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-24T02:30:29+00:00",
+      "note": "NuC8FrpKEHY"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-24T02:30:44+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-24T02:30:50+00:00",
+      "note": "Does Lightning Really Come From the Ground? #Shorts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-24T02:31:02+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-24T02:31:03+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-24T02:31:04+00:00",
+      "note": "G5Oxtr6-zVw"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-24T02:31:05+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-24T02:31:05+00:00",
+      "note": "-UE-dRsTK9g"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-24T02:31:06+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-24T02:31:07+00:00",
+      "note": "qDmPypNQpA0"
+    }
+  ],
+  "uploads": 2
+}

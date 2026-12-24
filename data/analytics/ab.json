@@ -960,37 +960,49 @@
     "winner": "B"
   },
   "VD2dyNPFoH0": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "The Invisible Sky River Bigger Than the Amazon #Shorts",
     "title_b": "How an Invisible Sky River Outflows Earth's Largest Ocean Currents",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-23T15:05:28.761062+00:00"
+    "swapped_at": "2026-12-23T15:05:28.761062+00:00",
+    "rate_b": 0.0,
+    "winner": "B"
   },
   "JVlFpWOErWc": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Sharks Are Older Than Saturn's Rings and Trees #Shorts",
     "title_b": "Why Sharks Are Older Than Trees and Saturn's Rings",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-23T15:05:28.761062+00:00"
+    "swapped_at": "2026-12-23T15:05:28.761062+00:00",
+    "rate_b": 0.0,
+    "winner": "B"
   },
   "G5Oxtr6-zVw": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Lightning vs. The Sun: Which Is Actually Hotter? #Shorts",
     "title_b": "Can a Single Lightning Bolt Beat the Sun's Surface?",
     "views_a": 3,
     "rate_a": 0.5,
-    "swapped_at": "2026-12-23T17:54:00.031156+00:00"
+    "swapped_at": "2026-12-23T17:54:00.031156+00:00",
+    "rate_b": 0.16666666666666666,
+    "winner": "A"
   },
   "qDmPypNQpA0": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Why Lightning Actually Strikes From the Ground Up",
-    "title_b": "The Hidden Truth About How Lightning Really Strikes"
+    "title_b": "The Hidden Truth About How Lightning Really Strikes",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-24T02:31:01.918914+00:00"
   },
   "-UE-dRsTK9g": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Why Do White-Tailed Deer Glow Under UV Light? #Shorts",
-    "title_b": "The Bizarre Reason Deer Glow In Ultraviolet Light"
+    "title_b": "The Bizarre Reason Deer Glow In Ultraviolet Light",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-24T02:31:01.918914+00:00"
   }
 }

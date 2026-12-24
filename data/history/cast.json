@@ -126,21 +126,10 @@
   "f48ec3203c6f",
   "803a220da6a8",
   "948182b27143",
-  "8681f4308af3"
+  "8681f4308af3",
+  "33c655ce8cb7"
  ],
  "recent": [
-  {
-   "fp": "49968a3d9a71",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#A23E2B",
-    "hair_style": "bob",
-    "shirt": "#43A047",
-    "pants": "#311B92",
-    "accessory": "glasses"
-   },
-   "seed": "Carrier Snails: The Mind-Blowing Ocean Mollusks That Deliber"
-  },
   {
    "fp": "785dd8de41bb",
    "look": {
@@ -848,6 +837,18 @@
     "accessory": "glasses"
    },
    "seed": "Lightning Actually Strikes the Ground From the Bottom Up|202"
+  },
+  {
+   "fp": "33c655ce8cb7",
+   "look": {
+    "skin": "#8D5A3B",
+    "hair": "#D9A441",
+    "hair_style": "bob",
+    "shirt": "#43A047",
+    "pants": "#283149",
+    "accessory": "backpack"
+   },
+   "seed": "Mount Everest Is Not the Tallest Mountain on Earth|2026-12-2"
   }
  ],
  "videos": []

@@ -3432,6 +3432,44 @@
         "'what if' scenarios",
         "Full Videos"
       ]
+    },
+    {
+      "date": "2026-12-24T08:00:43+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "Mount Everest Is Not the Tallest Mountain on Earth",
+      "title": "Mount Everest Is Not The Tallest Mountain",
+      "subject": "tallest mountain",
+      "category": "geography and strange places on Earth",
+      "youtube_id": "NuC8FrpKEHY",
+      "facebook_id": "2388380115334164",
+      "publish_at": "2026-12-24T10:50:00+05:30",
+      "ab_titles": [
+        "Why Everest Isn't Actually Earth's Tallest Mountain"
+      ],
+      "duration": 107.4,
+      "item_id": "20261224-075154-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261224-075154-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-24T08:01:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "topic": "Does Lightning Really Come From the Ground?",
+      "title": "Does Lightning Really Come From the Ground?",
+      "youtube_id": "DIKE4ndkzsE",
+      "facebook_id": "1873585700642902",
+      "publish_at": "2026-12-26T21:30+05:30",
+      "parent": "qDmPypNQpA0",
+      "headsup": 1,
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }
