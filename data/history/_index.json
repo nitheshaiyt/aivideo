@@ -3197,8 +3197,11 @@
       "publish_at": "2026-12-26T21:30+05:30",
       "parent": "zaRXg8UDh7M",
       "headsup": 2,
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-12-26T23:10+05:30",
+      "playlists": [
+        "Shorts"
+      ]
     },
     {
       "date": "2026-12-22T10:15:22+05:30",
@@ -3475,8 +3478,11 @@
       "publish_at": "2026-12-26T21:30+05:30",
       "parent": "qDmPypNQpA0",
       "headsup": 1,
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-12-26T23:10+05:30",
+      "playlists": [
+        "Shorts"
+      ]
     },
     {
       "date": "2026-12-24T10:18:58+05:30",
@@ -3865,10 +3871,14 @@
       "item_id": "20261226-150432-short",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261226-150432-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-26T23:10+05:30",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
     }
   ]
 }
