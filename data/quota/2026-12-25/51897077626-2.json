@@ -1,0 +1,134 @@
+{
+  "day": "2026-12-25",
+  "run": "51897077626-2",
+  "used": 555,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-26T07:12:58+00:00",
+      "note": "5 Mind-Blowing Discoveries by JWST in 5 Years #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T07:13:02+00:00",
+      "note": "firfEaiDQtQ"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-26T07:13:15+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T07:13:16+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T07:13:16+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T07:13:17+00:00",
+      "note": "geography and strange places on Earth"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T07:13:18+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T07:13:18+00:00",
+      "note": "amazing animal facts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-26T07:13:21+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T07:13:21+00:00",
+      "note": "NuC8FrpKEHY"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T07:13:22+00:00",
+      "note": "Odm64KbNdtU"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T07:13:23+00:00",
+      "note": "nYyNRCgAioI"
+    },
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-26T07:13:27+00:00",
+      "note": "The Moment Lightning Actually Connects #Shorts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-26T07:13:39+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-26T07:13:40+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T07:13:41+00:00",
+      "note": "NuC8FrpKEHY"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-26T07:13:41+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T07:13:42+00:00",
+      "note": "Odm64KbNdtU"
+    }
+  ],
+  "uploads": 2
+}

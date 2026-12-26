@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 10,
+  "category_index": 11,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -4701,6 +4701,66 @@
       "preview": "data/previews/20261224-101135-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-24T10:18:58+05:30"
+    },
+    {
+      "topic": "5 Mind-Blowing Discoveries Made by the James Webb Space Telescope in 5 Years",
+      "title": "5 Mind-Blowing Discoveries by JWST in 5 Years",
+      "category": "space and astronomy facts",
+      "hook": "The first galaxy ever seen",
+      "subject": "James Webb Space Telescope",
+      "score": 7.3,
+      "trend": {
+        "title": "5 years of the James Webb Space Telescope! 5 gifts NASA space telescope has given astronomers - Space",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPTjd4N2twM0l0SHNiZXY2dUNIRHY4aUhuZG5MNUM3a1JFdTcycVF3XzdIZ0gtYWJwWHJ5VnF6a29kSnpqdVRaRjFEQXdYWHY1Mm1JRXBUaWVFcFI1cTR1RVE4cHVER0kwQlozQXAwMlZOYm9uYWdwT0Frd1BKWXkyWmpsZnNVanM5SksxX0ZqVzRaMFVTems1OFJzTU13WVNyRGRfOUZBTkxSZ2hhQU1EVlZxQjdHeHFHX0FuVlc0U2RoRFY2OXF0SkJiVllpM0FKcXRSVktXWU5DUGVjLVhFRjJrNjRLM2VPTnliWjNrakhhai1aSDNJdTlGa0VobW92V3c?oc=5"
+      },
+      "format": "standard",
+      "story": "how_it_works",
+      "kind": "general",
+      "mode": "short",
+      "duration": 79.3,
+      "keywords": [
+        "JWST",
+        "James Webb Space Telescope",
+        "early universe",
+        "first galaxy",
+        "first star cluster",
+        "galaxy merger",
+        "molecular gas",
+        "quasar",
+        "infrared astronomy",
+        "cosmic discovery"
+      ],
+      "publish_at": "2026-12-26T13:47:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "firfEaiDQtQ",
+      "facebook_id": "1864752284648861",
+      "ab_titles": [
+        "JWST’s 5 Years of Cosmic Revelations"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261226-123911-short",
+      "preview": "data/previews/20261226-123911-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-26T12:43:14+05:30"
+    },
+    {
+      "title": "The Moment Lightning Actually Connects",
+      "topic": "The Moment Lightning Actually Connects",
+      "mode": "clip",
+      "niche": "Interesting Facts Mix",
+      "publish_at": "2026-12-29T21:30+05:30",
+      "parent": "qDmPypNQpA0",
+      "youtube_id": "k1OcyPzKNus",
+      "facebook_id": "1841356737094100",
+      "log_pending": true,
+      "playlist_pending": true,
+      "headsup": 2,
+      "date": "2026-12-26T12:43:37+05:30"
     }
   ]
 }

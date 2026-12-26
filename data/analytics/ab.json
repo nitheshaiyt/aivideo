@@ -990,19 +990,39 @@
     "winner": "A"
   },
   "qDmPypNQpA0": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Why Lightning Actually Strikes From the Ground Up",
     "title_b": "The Hidden Truth About How Lightning Really Strikes",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-24T02:31:01.918914+00:00"
+    "swapped_at": "2026-12-24T02:31:01.918914+00:00",
+    "rate_b": 0.0,
+    "winner": "B"
   },
   "-UE-dRsTK9g": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Why Do White-Tailed Deer Glow Under UV Light? #Shorts",
     "title_b": "The Bizarre Reason Deer Glow In Ultraviolet Light",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-24T02:31:01.918914+00:00"
+    "swapped_at": "2026-12-24T02:31:01.918914+00:00",
+    "rate_b": 0.16666666666666666,
+    "winner": "B"
+  },
+  "NuC8FrpKEHY": {
+    "phase": "B",
+    "title_a": "Mount Everest Is Not The Tallest Mountain #Shorts",
+    "title_b": "Why Everest Isn't Actually Earth's Tallest Mountain",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-26T07:13:38.840685+00:00"
+  },
+  "Odm64KbNdtU": {
+    "phase": "B",
+    "title_a": "The Wood Frog That Freezes Solid and Stops Its Heart Every Winter #Shorts",
+    "title_b": "How This North American Frog Dies Every Winter and Revives",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-26T07:13:38.840685+00:00"
   }
 }

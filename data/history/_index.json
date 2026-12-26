@@ -2899,8 +2899,11 @@
       "publish_at": "2026-12-24T21:30+05:30",
       "parent": "iEB3ts3LKeA",
       "headsup": 2,
-      "log_pending": true,
-      "playlist_pending": true
+      "verified": true,
+      "public_at": "2026-12-26T12:43+05:30",
+      "playlists": [
+        "Shorts"
+      ]
     },
     {
       "date": "2026-12-20T10:09:26+05:30",
@@ -3452,10 +3455,14 @@
       "item_id": "20261224-075154-short",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261224-075154-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-26T12:43+05:30",
+      "playlists": [
+        "Shorts",
+        "geography and strange places on Earth"
+      ]
     },
     {
       "date": "2026-12-24T08:01:00+05:30",
@@ -3490,10 +3497,58 @@
       "item_id": "20261224-101135-short",
       "story": "how_it_works",
       "kind": "news",
+      "preview": "data/previews/20261224-101135-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-26T12:43+05:30",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
+    },
+    {
+      "date": "2026-12-26T12:43:14+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "5 Mind-Blowing Discoveries Made by the James Webb Space Telescope in 5 Years",
+      "title": "5 Mind-Blowing Discoveries by JWST in 5 Years",
+      "subject": "James Webb Space Telescope",
+      "category": "space and astronomy facts",
+      "youtube_id": "firfEaiDQtQ",
+      "facebook_id": "1864752284648861",
+      "publish_at": "2026-12-26T13:47:00+05:30",
+      "ab_titles": [
+        "JWST’s 5 Years of Cosmic Revelations"
+      ],
+      "duration": 79.3,
+      "trend": {
+        "title": "5 years of the James Webb Space Telescope! 5 gifts NASA space telescope has given astronomers - Space",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPTjd4N2twM0l0SHNiZXY2dUNIRHY4aUhuZG5MNUM3a1JFdTcycVF3XzdIZ0gtYWJwWHJ5VnF6a29kSnpqdVRaRjFEQXdYWHY1Mm1JRXBUaWVFcFI1cTR1RVE4cHVER0kwQlozQXAwMlZOYm9uYWdwT0Frd1BKWXkyWmpsZnNVanM5SksxX0ZqVzRaMFVTems1OFJzTU13WVNyRGRfOUZBTkxSZ2hhQU1EVlZxQjdHeHFHX0FuVlc0U2RoRFY2OXF0SkJiVllpM0FKcXRSVktXWU5DUGVjLVhFRjJrNjRLM2VPTnliWjNrakhhai1aSDNJdTlGa0VobW92V3c?oc=5"
+      },
+      "item_id": "20261226-123911-short",
+      "story": "how_it_works",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261224-101135-short.jpg",
+      "preview": "data/previews/20261226-123911-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-26T12:43:37+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "topic": "The Moment Lightning Actually Connects",
+      "title": "The Moment Lightning Actually Connects",
+      "youtube_id": "k1OcyPzKNus",
+      "facebook_id": "1841356737094100",
+      "publish_at": "2026-12-29T21:30+05:30",
+      "parent": "qDmPypNQpA0",
+      "headsup": 2,
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }
