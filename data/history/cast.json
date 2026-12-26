@@ -129,7 +129,7 @@
     "8681f4308af3",
     "33c655ce8cb7",
     "7483ebca9ffc",
-    "53441a50b8d9"
+    "cf7d0c2bc0e8"
   ],
   "recent": [
     {
@@ -841,16 +841,16 @@
       "seed": "The Wood Frog That Freezes Solid and Stops Its Heart Every W"
     },
     {
-      "fp": "53441a50b8d9",
+      "fp": "cf7d0c2bc0e8",
       "look": {
-        "skin": "#8D5A3B",
-        "hair": "#5C3A6E",
-        "hair_style": "bob",
-        "shirt": "#FF3D7F",
-        "pants": "#2E3A59",
-        "accessory": "glasses"
+        "skin": "#6B4226",
+        "hair": "#A23E2B",
+        "hair_style": "bun",
+        "shirt": "#FF9100",
+        "pants": "#263238",
+        "accessory": "scarf"
       },
-      "seed": "4 Disasters Caused by a Single Tiny Math Error|2026-12-26T12"
+      "seed": "What Would Happen If the Moon Disappeared in the Next Five S"
     }
   ],
   "videos": []

@@ -2900,7 +2900,7 @@
       "parent": "iEB3ts3LKeA",
       "headsup": 2,
       "verified": true,
-      "public_at": "2026-12-26T12:44+05:30",
+      "public_at": "2026-12-26T12:45+05:30",
       "playlists": [
         "Shorts"
       ]
@@ -3458,7 +3458,7 @@
       "preview": "data/previews/20261224-075154-short.jpg",
       "style": "flat-cartoon",
       "verified": true,
-      "public_at": "2026-12-26T12:44+05:30",
+      "public_at": "2026-12-26T12:45+05:30",
       "playlists": [
         "Shorts",
         "geography and strange places on Earth"
@@ -3500,7 +3500,7 @@
       "preview": "data/previews/20261224-101135-short.jpg",
       "style": "flat-cartoon",
       "verified": true,
-      "public_at": "2026-12-26T12:44+05:30",
+      "public_at": "2026-12-26T12:45+05:30",
       "playlists": [
         "Shorts",
         "amazing animal facts"
@@ -3620,6 +3620,30 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261226-124108-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-26T12:45:36+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "What Would Happen If the Moon Disappeared in the Next Five Seconds?",
+      "title": "What If the Moon Disappeared in 5 Seconds?",
+      "subject": "moon disappearance",
+      "category": "geography and strange places on Earth",
+      "youtube_id": "FQV4xZ5_RCw",
+      "facebook_id": "2401574793951475",
+      "publish_at": "2026-12-26T13:47:00+05:30",
+      "ab_titles": [
+        "Why Earth Needs the Moon to Survive"
+      ],
+      "duration": 89.3,
+      "item_id": "20261226-123736-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261226-123736-short.jpg",
       "style": "flat-cartoon"
     }
   ]

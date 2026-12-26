@@ -1,0 +1,20 @@
+{
+  "source": "openverse/flickr",
+  "title": "Queensland Mud Crab (Explore)",
+  "page": "https://www.flickr.com/photos/82155102@N07/15450396653",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "author": "Fishyone1",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "crab",
+  "slug": "crab",
+  "style": "card",
+  "file": "crab.card.webp",
+  "aliases": [],
+  "created": "2026-12-26",
+  "size": [
+    512,
+    384
+  ]
+}
