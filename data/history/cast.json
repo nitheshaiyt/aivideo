@@ -129,7 +129,7 @@
     "8681f4308af3",
     "33c655ce8cb7",
     "7483ebca9ffc",
-    "c155f03a7aa8"
+    "12f1e7c9da5b"
   ],
   "recent": [
     {
@@ -841,16 +841,16 @@
       "seed": "The Wood Frog That Freezes Solid and Stops Its Heart Every W"
     },
     {
-      "fp": "c155f03a7aa8",
+      "fp": "12f1e7c9da5b",
       "look": {
-        "skin": "#E3A87F",
-        "hair": "#7A4A24",
-        "hair_style": "curly",
-        "shirt": "#00B0FF",
-        "pants": "#1B5E20",
-        "accessory": "cap"
+        "skin": "#8D5A3B",
+        "hair": "#4A3B33",
+        "hair_style": "short",
+        "shirt": "#7C4DFF",
+        "pants": "#311B92",
+        "accessory": "beard"
       },
-      "seed": "How the Curiosity Rover Keeps Surviving on Mars Long Past It"
+      "seed": "3 Terrifying Things Found at the Bottom of the Mariana Trenc"
     }
   ],
   "videos": []

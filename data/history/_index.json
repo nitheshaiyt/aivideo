@@ -3729,6 +3729,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261226-124039-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-26T12:47:27+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "3 Terrifying Things Found at the Bottom of the Mariana Trench",
+      "title": "3 Terrifying Things That Hide Beneath the Mariana Trench",
+      "subject": "deep trench discoveries",
+      "category": "ocean and deep-sea mysteries",
+      "youtube_id": "V0NWz-Dkrcs",
+      "facebook_id": "1741019650771941",
+      "publish_at": "2026-12-26T13:47:00+05:30",
+      "ab_titles": [
+        "Plastic, Crawler, Pressure: 3 Shocking Deep-Sea Secrets"
+      ],
+      "duration": 84.5,
+      "item_id": "20261226-123949-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261226-123949-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }
