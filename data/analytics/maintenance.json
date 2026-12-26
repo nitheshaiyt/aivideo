@@ -1,78 +1,11 @@
 {
-  "at": "2026-12-26T12:47+05:30",
+  "at": "2026-12-26T13:08+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "nYyNRCgAioI",
-      "playlists": [
-        "Shorts"
-      ]
-    },
-    {
-      "id": "NuC8FrpKEHY",
-      "playlists": [
-        "Shorts",
-        "geography and strange places on Earth"
-      ]
-    },
-    {
-      "id": "Odm64KbNdtU",
-      "playlists": [
-        "Shorts",
-        "amazing animal facts"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "nYyNRCgAioI"
-    },
-    {
-      "id": "NuC8FrpKEHY"
-    },
-    {
-      "id": "Odm64KbNdtU"
-    }
-  ],
-  "comments": [
-    {
-      "id": "NuC8FrpKEHY",
-      "comment_id": "UgxUmlYS-PAc_Q7l0ep4AaABAg"
-    },
-    {
-      "id": "Odm64KbNdtU",
-      "comment_id": "UgxYEqgqSxzY6BAbaRd4AaABAg"
-    },
-    {
-      "id": "nYyNRCgAioI",
-      "comment_id": "UgyTP2q1_fXP3JxV7pV4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
-  "ab_titles": [
-    {
-      "id": "-UE-dRsTK9g",
-      "winner": "B",
-      "rate_a": 0.0,
-      "rate_b": 0.2
-    },
-    {
-      "id": "qDmPypNQpA0",
-      "winner": "B",
-      "rate_a": 0.0,
-      "rate_b": 0.0
-    },
-    {
-      "id": "NuC8FrpKEHY",
-      "swap": "A->B",
-      "rate_a": 0.0
-    },
-    {
-      "id": "Odm64KbNdtU",
-      "swap": "A->B",
-      "rate_a": 0.0
-    }
-  ],
+  "ab_titles": [],
   "followups": [],
   "clips": [],
   "series": []

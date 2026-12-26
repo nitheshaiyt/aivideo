@@ -3777,6 +3777,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261226-123812-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-26T13:08:21+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "A teaspoon of Neutron Star material (6 billion tons) vs. Mount Everest: Which weighs more?",
+      "title": "A Teaspoon That Weighs As Much As Mount Everest",
+      "subject": "Neutron Star",
+      "category": "space and astronomy facts",
+      "youtube_id": "fYq41Sf_8GA",
+      "facebook_id": "2656638618111057",
+      "publish_at": "2026-12-26T16:10:00+05:30",
+      "ab_titles": [
+        "Neutron Star Spoonful vs Mount Everest: Heavy Weight"
+      ],
+      "duration": 85.2,
+      "item_id": "20261226-130433-short",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261226-130433-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

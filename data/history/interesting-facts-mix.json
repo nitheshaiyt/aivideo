@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 11,
+  "category_index": 0,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5126,6 +5126,46 @@
       "preview": "data/previews/20261226-123812-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-26T12:47:41+05:30"
+    },
+    {
+      "topic": "A teaspoon of Neutron Star material (6 billion tons) vs. Mount Everest: Which weighs more?",
+      "title": "A Teaspoon That Weighs As Much As Mount Everest",
+      "category": "space and astronomy facts",
+      "hook": "A TEASPOON HEAVIER THAN EVEREST",
+      "subject": "Neutron Star",
+      "score": 8.9,
+      "format": "versus",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "mode": "short",
+      "duration": 85.2,
+      "keywords": [
+        "neutron star density",
+        "mount everest weight",
+        "space facts",
+        "astronomy facts",
+        "extreme physics",
+        "cosmic density",
+        "science shorts",
+        "mind blowing facts",
+        "universe facts",
+        "heavy objects in space"
+      ],
+      "publish_at": "2026-12-26T16:10:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "fYq41Sf_8GA",
+      "facebook_id": "2656638618111057",
+      "ab_titles": [
+        "Neutron Star Spoonful vs Mount Everest: Heavy Weight"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261226-130433-short",
+      "preview": "data/previews/20261226-130433-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-26T13:08:21+05:30"
     }
   ]
 }
