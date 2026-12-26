@@ -129,7 +129,7 @@
     "8681f4308af3",
     "33c655ce8cb7",
     "7483ebca9ffc",
-    "48026550306a"
+    "a6edb478da5a"
   ],
   "recent": [
     {
@@ -841,16 +841,16 @@
       "seed": "The Wood Frog That Freezes Solid and Stops Its Heart Every W"
     },
     {
-      "fp": "48026550306a",
+      "fp": "a6edb478da5a",
       "look": {
         "skin": "#FFDCC2",
-        "hair": "#3B2A20",
-        "hair_style": "short",
-        "shirt": "#00B0FF",
-        "pants": "#283149",
-        "accessory": "scarf"
+        "hair": "#BDBDBD",
+        "hair_style": "curly",
+        "shirt": "#6D4C41",
+        "pants": "#263238",
+        "accessory": "glasses"
       },
-      "seed": "Gold on Earth vs. Asteroid 16 Psyche: The Space Rock Worth Q"
+      "seed": "5 Cosmic Mysteries Uncovered by the James Webb Space Telesco"
     }
   ],
   "videos": []

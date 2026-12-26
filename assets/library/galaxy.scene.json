@@ -1,11 +1,11 @@
 {
- "source": "wikimedia-commons",
- "title": "Messier83 - Heic1403a.jpg",
- "page": "https://commons.wikimedia.org/wiki/File:Messier83_-_Heic1403a.jpg",
- "license": "Public domain",
- "license_url": "",
- "author": "Credit: NASA, ESA, and the Hubble Heritage Team (STScI/AURA) Acknowledgement: William Blair (Johns Hopkins University)",
+ "source": "openverse/flickr",
+ "title": "Hubble Finds \u2018Greater Pumpkin\u2019 Galaxy Pair",
+ "page": "https://www.flickr.com/photos/144614754@N02/50544369271",
+ "license": "CC BY 2.0",
+ "license_url": "https://creativecommons.org/licenses/by/2.0/",
+ "author": "NASA Hubble",
  "file": "galaxy.scene.jpg",
  "query": "galaxy",
- "credit": null
+ "credit": "\"Hubble Finds \u2018Greater Pumpkin\u2019 Galaxy Pair\" by NASA Hubble, CC BY 2.0, via Openverse: https://www.flickr.com/photos/144614754@N02/50544369271"
 }

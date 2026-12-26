@@ -3669,6 +3669,36 @@
       "playlist_pending": true,
       "preview": "data/previews/20261226-124217-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-26T12:45:49+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "5 Cosmic Mysteries Uncovered by the James Webb Space Telescope",
+      "title": "What Did the James Webb Telescope Just Find?",
+      "subject": "James Webb Telescope",
+      "category": "space and astronomy facts",
+      "youtube_id": "tH1deHrHM_4",
+      "facebook_id": "1406202998114439",
+      "publish_at": "2026-12-26T13:48:00+05:30",
+      "ab_titles": [
+        "5 Deep Space Mysteries Solved by James Webb"
+      ],
+      "duration": 98.9,
+      "trend": {
+        "title": "5 years of the James Webb Space Telescope! 5 gifts NASA space telescope has given astronomers - Space",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPTjd4N2twM0l0SHNiZXY2dUNIRHY4aUhuZG5MNUM3a1JFdTcycVF3XzdIZ0gtYWJwWHJ5VnF6a29kSnpqdVRaRjFEQXdYWHY1Mm1JRXBUaWVFcFI1cTR1RVE4cHVER0kwQlozQXAwMlZOYm9uYWdwT0Frd1BKWXkyWmpsZnNVanM5SksxX0ZqVzRaMFVTems1OFJzTU13WVNyRGRfOUZBTkxSZ2hhQU1EVlZxQjdHeHFHX0FuVlc0U2RoRFY2OXF0SkJiVllpM0FKcXRSVktXWU5DUGVjLVhFRjJrNjRLM2VPTnliWjNrakhhai1aSDNJdTlGa0VobW92V3c?oc=5"
+      },
+      "item_id": "20261226-124106-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261226-124106-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }
