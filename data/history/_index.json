@@ -3573,6 +3573,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261226-123742-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-26T12:44:49+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "The Immortal Jellyfish vs. The Bowhead Whale: Which creature plays the ultimate game against aging?",
+      "title": "Two Ways to Cheat Death in the Ocean",
+      "subject": "biological immortality",
+      "category": "ocean and deep-sea mysteries",
+      "youtube_id": "wq-o8rkHJO4",
+      "facebook_id": "4818876308387652",
+      "publish_at": "2026-12-26T13:45:00+05:30",
+      "ab_titles": [
+        "Can This Tiny Jellyfish Live Forever?"
+      ],
+      "duration": 93.9,
+      "item_id": "20261226-123623-short",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261226-123623-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "source": "openverse/flickr",
+  "title": "Elephant",
+  "page": "https://www.flickr.com/photos/90872331@N05/8316352776",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Noveltyy",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "elephant",
+  "slug": "elephant",
+  "style": "photo",
+  "file": "elephant.photo.webp",
+  "aliases": [],
+  "created": "2026-12-26",
+  "size": [
+    512,
+    479
+  ]
+}

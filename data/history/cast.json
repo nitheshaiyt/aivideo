@@ -129,7 +129,7 @@
     "8681f4308af3",
     "33c655ce8cb7",
     "7483ebca9ffc",
-    "76ac2bac5afb"
+    "0d3b98760d27"
   ],
   "recent": [
     {
@@ -841,16 +841,16 @@
       "seed": "The Wood Frog That Freezes Solid and Stops Its Heart Every W"
     },
     {
-      "fp": "76ac2bac5afb",
+      "fp": "0d3b98760d27",
       "look": {
         "skin": "#8D5A3B",
-        "hair": "#5C3A6E",
+        "hair": "#BDBDBD",
         "hair_style": "bun",
-        "shirt": "#EC407A",
-        "pants": "#283149",
-        "accessory": "cap"
+        "shirt": "#00BFA5",
+        "pants": "#2E3A59",
+        "accessory": "glasses"
       },
-      "seed": "3 Superhuman Traits Hidden Inside Human DNA|2026-12-26T12:40"
+      "seed": "The Immortal Jellyfish vs. The Bowhead Whale: Which creature"
     }
   ],
   "videos": []

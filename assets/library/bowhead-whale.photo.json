@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "A bowhead whale breaches off the coast of western Sea of Okhotsk by Olga Shpak, Marine Mammal Council, IEE RAS",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=33130137",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Olga Shpak",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "bowhead whale",
+  "slug": "bowhead-whale",
+  "style": "photo",
+  "file": "bowhead-whale.photo.webp",
+  "aliases": [],
+  "created": "2026-12-26",
+  "size": [
+    306,
+    448
+  ]
+}
