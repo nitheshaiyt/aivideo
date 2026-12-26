@@ -3753,6 +3753,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261226-123949-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-26T12:47:41+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "3 Deep-Sea Places Where Water Forms Underwater Lakes",
+      "title": "3 Hidden Underwater Lakes You Won’t Believe Exist",
+      "subject": "underwater brine lakes",
+      "category": "ocean and deep-sea mysteries",
+      "youtube_id": "7Wu2naiFZFg",
+      "facebook_id": "2496788957739825",
+      "publish_at": "2026-12-26T13:47:00+05:30",
+      "ab_titles": [
+        "Deep-Sea Brine Pools: The Ocean’s Secret Lakes"
+      ],
+      "duration": 86.9,
+      "item_id": "20261226-123812-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261226-123812-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

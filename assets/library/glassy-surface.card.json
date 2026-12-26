@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Glassy Grindjisee - Flickr - mendhak.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Glassy_Grindjisee_-_Flickr_-_mendhak.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "mendhak",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "glassy surface",
+  "slug": "glassy-surface",
+  "style": "card",
+  "file": "glassy-surface.card.webp",
+  "aliases": [],
+  "created": "2026-12-26",
+  "size": [
+    512,
+    384
+  ]
+}
