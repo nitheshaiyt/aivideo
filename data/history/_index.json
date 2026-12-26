@@ -3645,6 +3645,30 @@
       "playlist_pending": true,
       "preview": "data/previews/20261226-123736-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-26T12:45:40+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Gold on Earth vs. Asteroid 16 Psyche: The Space Rock Worth Quadrillions",
+      "title": "Asteroid 16 Psyche Holds More Gold Than Earth’s Entire Supply",
+      "subject": "asteroid psyches gold",
+      "category": "space and astronomy facts",
+      "youtube_id": "NfUkPMlQUSk",
+      "facebook_id": "1145319878480173",
+      "publish_at": "2026-12-26T13:46:00+05:30",
+      "ab_titles": [
+        "The Space Rock Worth Quadrillions vs All Earth’s Gold"
+      ],
+      "duration": 84.2,
+      "item_id": "20261226-124217-short",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261226-124217-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }
