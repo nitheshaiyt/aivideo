@@ -1,857 +1,857 @@
 {
- "used": [
-  "a575786f09a1",
-  "aa97103e35c5",
-  "51389383bbfa",
-  "4a44d7b12552",
-  "e3317bd38958",
-  "8ea103a2258c",
-  "da01b104c9a2",
-  "b604ebe0b80e",
-  "4dba7b747cbd",
-  "372844b70284",
-  "02c6f9fec705",
-  "2054678b0353",
-  "32a33439bf18",
-  "02556c1ce87e",
-  "7ab1c9909adf",
-  "95ab60626650",
-  "ce65e0c31510",
-  "7facd6508736",
-  "183de4769297",
-  "67767e193cfc",
-  "a7d67368440f",
-  "267de6fc35b5",
-  "2ba579601316",
-  "ccb2d4429d7d",
-  "6a40688bc28f",
-  "4d8854b9a330",
-  "4ed03eadacaf",
-  "27fe53914041",
-  "5ffdd044ca7a",
-  "96fd187949b0",
-  "55225a83fb22",
-  "6be4896d5150",
-  "b834c24724fc",
-  "1c0b4b51a8d5",
-  "18be3fd3943a",
-  "83fff019065e",
-  "2737e7473b1a",
-  "5c67e406832f",
-  "a3c8f7d4cb6b",
-  "04cec3e2b792",
-  "f67a83d38868",
-  "36b4e6eba426",
-  "5699163586c8",
-  "125007cca116",
-  "5a7457378ab5",
-  "77dda86b385f",
-  "df44a7f368b1",
-  "9d337bbda087",
-  "135a6f19969c",
-  "a7f5f3d6178b",
-  "131960a4011c",
-  "00b1a2e7efaa",
-  "8dc9aabf8d4d",
-  "c7569b58c312",
-  "0f4cbb82cb64",
-  "20f28f1a5b4a",
-  "fb4950dfde71",
-  "3f357684afdf",
-  "eec23a4d4082",
-  "0a1fb9505e8b",
-  "7dea6e6e9fcc",
-  "c895ef2a0e54",
-  "a9e93c240b9b",
-  "6c66635a46c7",
-  "10312c668e2a",
-  "aede22ad1568",
-  "f6c6e76f301e",
-  "49968a3d9a71",
-  "785dd8de41bb",
-  "e0f2f8e34d70",
-  "22c90ed1acc8",
-  "ef769425e04c",
-  "55bb6176b2ab",
-  "aa7d5c6b3013",
-  "22ded3029ffb",
-  "ccb02b74e37a",
-  "666ae73613f9",
-  "733e9df0226b",
-  "9e150141bd54",
-  "ec04c3001ad8",
-  "2b0853f2f29d",
-  "cee3aa64a46c",
-  "3dababdbb261",
-  "05deb8ce2b85",
-  "a9793b0e0ef7",
-  "e42cfc234f9c",
-  "24be6a69cd56",
-  "eee880b5b514",
-  "2fd1156f9816",
-  "41a040168877",
-  "a33b8fea6dcf",
-  "81faddf54586",
-  "6645df76c09a",
-  "ec15e76d1a5e",
-  "6507e6967c2b",
-  "889a098f6439",
-  "b6b06fe01388",
-  "5e58cdb98a67",
-  "ef6d8e1fd915",
-  "fb18e96ae308",
-  "ba24c4790d2c",
-  "cac496591210",
-  "9b98b5fee0f2",
-  "77620c722b42",
-  "ba90ad62d8a2",
-  "40b5471b9e25",
-  "f57441af0967",
-  "1aa83c890006",
-  "6bd52d0d14be",
-  "37b3e4d0cc89",
-  "4967f2c1e1e5",
-  "5dee7324f343",
-  "2cf0cf3d7e67",
-  "c7dde90f074c",
-  "bddc74427c3f",
-  "5e3478aa116c",
-  "2dbff0cee9e1",
-  "2fa8e6728c3c",
-  "edbdd3469056",
-  "552e97d95a03",
-  "ed7baca26caa",
-  "9ac4de15e216",
-  "f9b4255e916d",
-  "f48ec3203c6f",
-  "803a220da6a8",
-  "948182b27143",
-  "8681f4308af3",
-  "33c655ce8cb7",
-  "7483ebca9ffc",
-  "4d9ad1303ab4"
- ],
- "recent": [
-  {
-   "fp": "22c90ed1acc8",
-   "look": {
-    "skin": "#FFDCC2",
-    "hair": "#4A3B33",
-    "hair_style": "curly",
-    "shirt": "#FDD835",
-    "pants": "#1B5E20",
-    "accessory": "backpack"
-   },
-   "seed": "5 Bizarre Body Parts That Reveal Our Evolutionary Past|2026-"
-  },
-  {
-   "fp": "ef769425e04c",
-   "look": {
-    "skin": "#F6C9A7",
-    "hair": "#A23E2B",
-    "hair_style": "bob",
-    "shirt": "#6D4C41",
-    "pants": "#263238",
-    "accessory": "safari"
-   },
-   "seed": "5 Bizarre Animal Defenses That Sound Like Sci-Fi|2026-12-12T"
-  },
-  {
-   "fp": "55bb6176b2ab",
-   "look": {
-    "skin": "#F6C9A7",
-    "hair": "#A23E2B",
-    "hair_style": "curly",
-    "shirt": "#FDD835",
-    "pants": "#37474F",
-    "accessory": "plain"
-   },
-   "seed": "The 8-Year Journey to Mercury: Why Reaching the Nearest Plan"
-  },
-  {
-   "fp": "aa7d5c6b3013",
-   "look": {
-    "skin": "#D9A27A",
-    "hair": "#D9A441",
-    "hair_style": "spiky",
-    "shirt": "#8D6E63",
-    "pants": "#311B92",
-    "accessory": "belt"
-   },
-   "seed": "How Engineers Fixed Voyager 1 from 15 Billion Miles Away|202"
-  },
-  {
-   "fp": "22ded3029ffb",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#7A4A24",
-    "hair_style": "bob",
-    "shirt": "#43A047",
-    "pants": "#5D4037",
-    "accessory": "glasses"
-   },
-   "seed": "3 Body Parts Humans Have Technically Outgrown But Still Carr"
-  },
-  {
-   "fp": "ccb02b74e37a",
-   "look": {
-    "skin": "#FFDCC2",
-    "hair": "#7A4A24",
-    "hair_style": "curly",
-    "shirt": "#FF3D7F",
-    "pants": "#4E342E",
-    "accessory": "glasses"
-   },
-   "seed": "The bizarre mechanism of pistol shrimp shooting plasma bubbl"
-  },
-  {
-   "fp": "666ae73613f9",
-   "look": {
-    "skin": "#D9A27A",
-    "hair": "#1E1B1A",
-    "hair_style": "spiky",
-    "shirt": "#FF3D7F",
-    "pants": "#283149",
-    "accessory": "plain"
-   },
-   "seed": "3 Terrifying Cosmic Events That Could Destroy Earth Without "
-  },
-  {
-   "fp": "733e9df0226b",
-   "look": {
-    "skin": "#E3A87F",
-    "hair": "#7A4A24",
-    "hair_style": "spiky",
-    "shirt": "#FF3D7F",
-    "pants": "#263238",
-    "accessory": "backpack"
-   },
-   "seed": "The Prehistoric Era When Ancient Crocodiles Ran Fast on Land"
-  },
-  {
-   "fp": "9e150141bd54",
-   "look": {
-    "skin": "#D9A27A",
-    "hair": "#4A3B33",
-    "hair_style": "bob",
-    "shirt": "#5C6BC0",
-    "pants": "#5D4037",
-    "accessory": "safari"
-   },
-   "seed": "Cleopatra Was Not Egyptian and Did Not Live in Desert Mud Br"
-  },
-  {
-   "fp": "ec04c3001ad8",
-   "look": {
-    "skin": "#FFDCC2",
-    "hair": "#7A4A24",
-    "hair_style": "curly",
-    "shirt": "#43A047",
-    "pants": "#2E3A59",
-    "accessory": "cap"
-   },
-   "seed": "3 Extreme Weather Events That Rained Down Bizarre Living Ani"
-  },
-  {
-   "fp": "2b0853f2f29d",
-   "look": {
-    "skin": "#D9A27A",
-    "hair": "#1E1B1A",
-    "hair_style": "curly",
-    "shirt": "#00BFA5",
-    "pants": "#263238",
-    "accessory": "mustache"
-   },
-   "seed": "Could humanity survive if the Moon suddenly vanished from or"
-  },
-  {
-   "fp": "cee3aa64a46c",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#4A3B33",
-    "hair_style": "curly",
-    "shirt": "#43A047",
-    "pants": "#283149",
-    "accessory": "jacket"
-   },
-   "seed": "6 Mind-Blowing Astronomical Objects That Shouldn't Even Exis"
-  },
-  {
-   "fp": "3dababdbb261",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#7A4A24",
-    "hair_style": "spiky",
-    "shirt": "#E53935",
-    "pants": "#283149",
-    "accessory": "mustache"
-   },
-   "seed": "4 Extreme Animal Camouflages That Merge Living Tissue Direct"
-  },
-  {
-   "fp": "05deb8ce2b85",
-   "look": {
-    "skin": "#F6C9A7",
-    "hair": "#BDBDBD",
-    "hair_style": "bob",
-    "shirt": "#FF9100",
-    "pants": "#283149",
-    "accessory": "scarf"
-   },
-   "seed": "4 Strange Weather Events That Rain Down Bizarre Objects From"
-  },
-  {
-   "fp": "a9793b0e0ef7",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#D9A441",
-    "hair_style": "bun",
-    "shirt": "#EC407A",
-    "pants": "#311B92",
-    "accessory": "scarf"
-   },
-   "seed": "Deep inside the Earth's mantle lies an ancient ocean of wate"
-  },
-  {
-   "fp": "e42cfc234f9c",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#7A4A24",
-    "hair_style": "bob",
-    "shirt": "#26C6DA",
-    "pants": "#263238",
-    "accessory": "stripes"
-   },
-   "seed": "Venice vs. Mexico City: Which Historic Metropolis Sinks Into"
-  },
-  {
-   "fp": "24be6a69cd56",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#A23E2B",
-    "hair_style": "bun",
-    "shirt": "#43A047",
-    "pants": "#37474F",
-    "accessory": "mustache"
-   },
-   "seed": "4 Cosmic Disasters That Almost Destroyed Earth Entirely|2026"
-  },
-  {
-   "fp": "eee880b5b514",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#5C3A6E",
-    "hair_style": "bun",
-    "shirt": "#5C6BC0",
-    "pants": "#2E3A59",
-    "accessory": "mustache"
-   },
-   "seed": "The untold story of the night the entire planet lost its sha"
-  },
-  {
-   "fp": "2fd1156f9816",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#1E1B1A",
-    "hair_style": "bob",
-    "shirt": "#5C6BC0",
-    "pants": "#283149",
-    "accessory": "belt"
-   },
-   "seed": "The 47-Year-Old Machine Sending Signals from Interstellar Sp"
-  },
-  {
-   "fp": "41a040168877",
-   "look": {
-    "skin": "#B57850",
-    "hair": "#1E1B1A",
-    "hair_style": "bun",
-    "shirt": "#26C6DA",
-    "pants": "#311B92",
-    "accessory": "glasses"
-   },
-   "seed": "Could a Solar Superstorm Permanently Wipe Out the Global Int"
-  },
-  {
-   "fp": "a33b8fea6dcf",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#5C3A6E",
-    "hair_style": "bob",
-    "shirt": "#EC407A",
-    "pants": "#311B92",
-    "accessory": "plain"
-   },
-   "seed": "The Mysterious Planet Hiding Beyond Neptune That Scientists "
-  },
-  {
-   "fp": "81faddf54586",
-   "look": {
-    "skin": "#D9A27A",
-    "hair": "#A23E2B",
-    "hair_style": "bun",
-    "shirt": "#26C6DA",
-    "pants": "#311B92",
-    "accessory": "plain"
-   },
-   "seed": "The Mysterious Structure Found at the Edge of Our Solar Syst"
-  },
-  {
-   "fp": "6645df76c09a",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#BDBDBD",
-    "hair_style": "bob",
-    "shirt": "#8D6E63",
-    "pants": "#37474F",
-    "accessory": "collar"
-   },
-   "seed": "Chameleons Do Not Change Color to Blend into Their Surroundi"
-  },
-  {
-   "fp": "ec15e76d1a5e",
-   "look": {
-    "skin": "#B57850",
-    "hair": "#BDBDBD",
-    "hair_style": "bob",
-    "shirt": "#E53935",
-    "pants": "#283149",
-    "accessory": "collar"
-   },
-   "seed": "The parasitic wasp that forces host spiders to build protect"
-  },
-  {
-   "fp": "6507e6967c2b",
-   "look": {
-    "skin": "#D9A27A",
-    "hair": "#1E1B1A",
-    "hair_style": "bun",
-    "shirt": "#8D6E63",
-    "pants": "#4E342E",
-    "accessory": "backpack"
-   },
-   "seed": "The Surprise New Mammal Discovered in North America|2026-12-"
-  },
-  {
-   "fp": "889a098f6439",
-   "look": {
-    "skin": "#FFDCC2",
-    "hair": "#D9A441",
-    "hair_style": "bob",
-    "shirt": "#00BFA5",
-    "pants": "#2E3A59",
-    "accessory": "glasses"
-   },
-   "seed": "5 Bizarre Medical Anomalies That Defied Modern Science|2026-"
-  },
-  {
-   "fp": "b6b06fe01388",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#BDBDBD",
-    "hair_style": "spiky",
-    "shirt": "#FF9100",
-    "pants": "#263238",
-    "accessory": "belt"
-   },
-   "seed": "The deep-sea siphonophore that is actually millions of clone"
-  },
-  {
-   "fp": "5e58cdb98a67",
-   "look": {
-    "skin": "#E3A87F",
-    "hair": "#4A3B33",
-    "hair_style": "short",
-    "shirt": "#8D6E63",
-    "pants": "#2E3A59",
-    "accessory": "backpack"
-   },
-   "seed": "Trees that talk to each other underground using fungal fiber"
-  },
-  {
-   "fp": "ef6d8e1fd915",
-   "look": {
-    "skin": "#B57850",
-    "hair": "#1E1B1A",
-    "hair_style": "curly",
-    "shirt": "#00B0FF",
-    "pants": "#37474F",
-    "accessory": "glasses"
-   },
-   "seed": "The Brainless Organism That Solves Complex Math Problems|202"
-  },
-  {
-   "fp": "fb18e96ae308",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#3B2A20",
-    "hair_style": "spiky",
-    "shirt": "#6D4C41",
-    "pants": "#2E3A59",
-    "accessory": "plain"
-   },
-   "seed": "4 Microscopic Organisms That Can Survive the Vacuum of Space"
-  },
-  {
-   "fp": "ba24c4790d2c",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#A23E2B",
-    "hair_style": "spiky",
-    "shirt": "#FF3D7F",
-    "pants": "#5D4037",
-    "accessory": "apron"
-   },
-   "seed": "How Honeybee Ejaculate Fights Deadly Colony Fungus|2026-12-1"
-  },
-  {
-   "fp": "cac496591210",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#3B2A20",
-    "hair_style": "spiky",
-    "shirt": "#00B0FF",
-    "pants": "#5D4037",
-    "accessory": "apron"
-   },
-   "seed": "The Surprising Medical Defense of Honeybees|2026-12-18T10:10"
-  },
-  {
-   "fp": "9b98b5fee0f2",
-   "look": {
-    "skin": "#FFDCC2",
-    "hair": "#BDBDBD",
-    "hair_style": "bun",
-    "shirt": "#FF3D7F",
-    "pants": "#2E3A59",
-    "accessory": "belt"
-   },
-   "seed": "3 Extreme Places in the Universe That Shouldn't Exist|2026-1"
-  },
-  {
-   "fp": "77620c722b42",
-   "look": {
-    "skin": "#D9A27A",
-    "hair": "#5C3A6E",
-    "hair_style": "short",
-    "shirt": "#26C6DA",
-    "pants": "#37474F",
-    "accessory": "safari"
-   },
-   "seed": "The Mysterious Boiling River Deep Inside the Amazon Rainfore"
-  },
-  {
-   "fp": "ba90ad62d8a2",
-   "look": {
-    "skin": "#FFDCC2",
-    "hair": "#A23E2B",
-    "hair_style": "bob",
-    "shirt": "#FF9100",
-    "pants": "#4E342E",
-    "accessory": "cap"
-   },
-   "seed": "Did Life Come From Space? What Scientists Found Inside Aster"
-  },
-  {
-   "fp": "40b5471b9e25",
-   "look": {
-    "skin": "#E3A87F",
-    "hair": "#D9A441",
-    "hair_style": "bun",
-    "shirt": "#43A047",
-    "pants": "#283149",
-    "accessory": "jacket"
-   },
-   "seed": "How Scientists Created Living Wood That Glows in the Dark fo"
-  },
-  {
-   "fp": "f57441af0967",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#7A4A24",
-    "hair_style": "curly",
-    "shirt": "#5C6BC0",
-    "pants": "#263238",
-    "accessory": "stripes"
-   },
-   "seed": "Your brain physically cleans its own toxic waste while you s"
-  },
-  {
-   "fp": "1aa83c890006",
-   "look": {
-    "skin": "#F6C9A7",
-    "hair": "#7A4A24",
-    "hair_style": "bob",
-    "shirt": "#43A047",
-    "pants": "#1B5E20",
-    "accessory": "beard"
-   },
-   "seed": "Detonating a nuclear bomb inside the Mariana Trench would pr"
-  },
-  {
-   "fp": "6bd52d0d14be",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#4A3B33",
-    "hair_style": "short",
-    "shirt": "#FDD835",
-    "pants": "#283149",
-    "accessory": "collar"
-   },
-   "seed": "The lethal 1986 Lake Nyos disaster that suffocated 1,700 peo"
-  },
-  {
-   "fp": "37b3e4d0cc89",
-   "look": {
-    "skin": "#F6C9A7",
-    "hair": "#1E1B1A",
-    "hair_style": "short",
-    "shirt": "#FF3D7F",
-    "pants": "#4E342E",
-    "accessory": "glasses"
-   },
-   "seed": "Point Nemo: The Most Inaccessible Place on Planet Earth|2026"
-  },
-  {
-   "fp": "4967f2c1e1e5",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#5C3A6E",
-    "hair_style": "curly",
-    "shirt": "#5C6BC0",
-    "pants": "#2E3A59",
-    "accessory": "glasses"
-   },
-   "seed": "3 Materials That Seem to Break the Laws of Physics|2026-12-2"
-  },
-  {
-   "fp": "5dee7324f343",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#D9A441",
-    "hair_style": "curly",
-    "shirt": "#00BFA5",
-    "pants": "#4E342E",
-    "accessory": "collar"
-   },
-   "seed": "The Bizarre Chemistry of Life Hidden on Saturn's Moon Titan|"
-  },
-  {
-   "fp": "2cf0cf3d7e67",
-   "look": {
-    "skin": "#D9A27A",
-    "hair": "#5C3A6E",
-    "hair_style": "bob",
-    "shirt": "#26C6DA",
-    "pants": "#263238",
-    "accessory": "collar"
-   },
-   "seed": "Deep-Sea Pressure vs. A Falling Commercial Airliner: Which F"
-  },
-  {
-   "fp": "c7dde90f074c",
-   "look": {
-    "skin": "#E3A87F",
-    "hair": "#4A3B33",
-    "hair_style": "short",
-    "shirt": "#FF3D7F",
-    "pants": "#311B92",
-    "accessory": "scarf"
-   },
-   "seed": "5 Prehistoric Predators That Hunted Early Humans|2026-12-20T"
-  },
-  {
-   "fp": "bddc74427c3f",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#1E1B1A",
-    "hair_style": "short",
-    "shirt": "#5C6BC0",
-    "pants": "#1B5E20",
-    "accessory": "stripes"
-   },
-   "seed": "What Happens When You Blast Diamond at 6,500 MPH?|2026-12-21"
-  },
-  {
-   "fp": "5e3478aa116c",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#1E1B1A",
-    "hair_style": "curly",
-    "shirt": "#6D4C41",
-    "pants": "#5D4037",
-    "accessory": "mustache"
-   },
-   "seed": "5 Deep-Sea Creatures with Capabilities That Sound Like Super"
-  },
-  {
-   "fp": "2dbff0cee9e1",
-   "look": {
-    "skin": "#D9A27A",
-    "hair": "#3B2A20",
-    "hair_style": "bun",
-    "shirt": "#EC407A",
-    "pants": "#37474F",
-    "accessory": "safari"
-   },
-   "seed": "The Sahara Desert has always been a vast, dry ocean of sand "
-  },
-  {
-   "fp": "2fa8e6728c3c",
-   "look": {
-    "skin": "#D9A27A",
-    "hair": "#3B2A20",
-    "hair_style": "spiky",
-    "shirt": "#43A047",
-    "pants": "#37474F",
-    "accessory": "collar"
-   },
-   "seed": "Cleopatra's timeline vs. The construction of the Great Pyram"
-  },
-  {
-   "fp": "edbdd3469056",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#3B2A20",
-    "hair_style": "short",
-    "shirt": "#5C6BC0",
-    "pants": "#4E342E",
-    "accessory": "plain"
-   },
-   "seed": "Your bones are actually stronger than solid concrete pound f"
-  },
-  {
-   "fp": "552e97d95a03",
-   "look": {
-    "skin": "#E3A87F",
-    "hair": "#1E1B1A",
-    "hair_style": "curly",
-    "shirt": "#7C4DFF",
-    "pants": "#4E342E",
-    "accessory": "belt"
-   },
-   "seed": "Whale Fall vs Meteor Impact: Which Creates More Life in the "
-  },
-  {
-   "fp": "ed7baca26caa",
-   "look": {
-    "skin": "#FFDCC2",
-    "hair": "#5C3A6E",
-    "hair_style": "curly",
-    "shirt": "#6D4C41",
-    "pants": "#2E3A59",
-    "accessory": "backpack"
-   },
-   "seed": "The Deep-Sea Monster That Can Regenerate Its Entire Brain|20"
-  },
-  {
-   "fp": "9ac4de15e216",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#1E1B1A",
-    "hair_style": "spiky",
-    "shirt": "#FDD835",
-    "pants": "#283149",
-    "accessory": "plain"
-   },
-   "seed": "The Rare Christmas Eve Supermoon That Defies Expectations|20"
-  },
-  {
-   "fp": "f9b4255e916d",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#BDBDBD",
-    "hair_style": "spiky",
-    "shirt": "#00BFA5",
-    "pants": "#311B92",
-    "accessory": "safari"
-   },
-   "seed": "An invisible river flowing through the sky carries more wate"
-  },
-  {
-   "fp": "f48ec3203c6f",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#A23E2B",
-    "hair_style": "spiky",
-    "shirt": "#5C6BC0",
-    "pants": "#4E342E",
-    "accessory": "belt"
-   },
-   "seed": "Sharks Existed Before Trees and Saturn's Rings|2026-12-23T10"
-  },
-  {
-   "fp": "803a220da6a8",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#4A3B33",
-    "hair_style": "bun",
-    "shirt": "#E53935",
-    "pants": "#263238",
-    "accessory": "belt"
-   },
-   "seed": "Lightning Bolts vs. Solar Surface: Which Generates Higher Te"
-  },
-  {
-   "fp": "948182b27143",
-   "look": {
-    "skin": "#FFDCC2",
-    "hair": "#D9A441",
-    "hair_style": "curly",
-    "shirt": "#FDD835",
-    "pants": "#1B5E20",
-    "accessory": "backpack"
-   },
-   "seed": "Why White-Tailed Deer Glow Under UV Light|2026-12-23T15:19:2"
-  },
-  {
-   "fp": "8681f4308af3",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#A23E2B",
-    "hair_style": "bob",
-    "shirt": "#FF3D7F",
-    "pants": "#4E342E",
-    "accessory": "glasses"
-   },
-   "seed": "Lightning Actually Strikes the Ground From the Bottom Up|202"
-  },
-  {
-   "fp": "33c655ce8cb7",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#D9A441",
-    "hair_style": "bob",
-    "shirt": "#43A047",
-    "pants": "#283149",
-    "accessory": "backpack"
-   },
-   "seed": "Mount Everest Is Not the Tallest Mountain on Earth|2026-12-2"
-  },
-  {
-   "fp": "7483ebca9ffc",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#3B2A20",
-    "hair_style": "spiky",
-    "shirt": "#FDD835",
-    "pants": "#37474F",
-    "accessory": "safari"
-   },
-   "seed": "The Wood Frog That Freezes Solid and Stops Its Heart Every W"
-  },
-  {
-   "fp": "4d9ad1303ab4",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#D9A441",
-    "hair_style": "curly",
-    "shirt": "#00BFA5",
-    "pants": "#263238",
-    "accessory": "backpack"
-   },
-   "seed": "5 Mind-Blowing Discoveries Made by the James Webb Space Tele"
-  }
- ],
- "videos": []
+  "used": [
+    "a575786f09a1",
+    "aa97103e35c5",
+    "51389383bbfa",
+    "4a44d7b12552",
+    "e3317bd38958",
+    "8ea103a2258c",
+    "da01b104c9a2",
+    "b604ebe0b80e",
+    "4dba7b747cbd",
+    "372844b70284",
+    "02c6f9fec705",
+    "2054678b0353",
+    "32a33439bf18",
+    "02556c1ce87e",
+    "7ab1c9909adf",
+    "95ab60626650",
+    "ce65e0c31510",
+    "7facd6508736",
+    "183de4769297",
+    "67767e193cfc",
+    "a7d67368440f",
+    "267de6fc35b5",
+    "2ba579601316",
+    "ccb2d4429d7d",
+    "6a40688bc28f",
+    "4d8854b9a330",
+    "4ed03eadacaf",
+    "27fe53914041",
+    "5ffdd044ca7a",
+    "96fd187949b0",
+    "55225a83fb22",
+    "6be4896d5150",
+    "b834c24724fc",
+    "1c0b4b51a8d5",
+    "18be3fd3943a",
+    "83fff019065e",
+    "2737e7473b1a",
+    "5c67e406832f",
+    "a3c8f7d4cb6b",
+    "04cec3e2b792",
+    "f67a83d38868",
+    "36b4e6eba426",
+    "5699163586c8",
+    "125007cca116",
+    "5a7457378ab5",
+    "77dda86b385f",
+    "df44a7f368b1",
+    "9d337bbda087",
+    "135a6f19969c",
+    "a7f5f3d6178b",
+    "131960a4011c",
+    "00b1a2e7efaa",
+    "8dc9aabf8d4d",
+    "c7569b58c312",
+    "0f4cbb82cb64",
+    "20f28f1a5b4a",
+    "fb4950dfde71",
+    "3f357684afdf",
+    "eec23a4d4082",
+    "0a1fb9505e8b",
+    "7dea6e6e9fcc",
+    "c895ef2a0e54",
+    "a9e93c240b9b",
+    "6c66635a46c7",
+    "10312c668e2a",
+    "aede22ad1568",
+    "f6c6e76f301e",
+    "49968a3d9a71",
+    "785dd8de41bb",
+    "e0f2f8e34d70",
+    "22c90ed1acc8",
+    "ef769425e04c",
+    "55bb6176b2ab",
+    "aa7d5c6b3013",
+    "22ded3029ffb",
+    "ccb02b74e37a",
+    "666ae73613f9",
+    "733e9df0226b",
+    "9e150141bd54",
+    "ec04c3001ad8",
+    "2b0853f2f29d",
+    "cee3aa64a46c",
+    "3dababdbb261",
+    "05deb8ce2b85",
+    "a9793b0e0ef7",
+    "e42cfc234f9c",
+    "24be6a69cd56",
+    "eee880b5b514",
+    "2fd1156f9816",
+    "41a040168877",
+    "a33b8fea6dcf",
+    "81faddf54586",
+    "6645df76c09a",
+    "ec15e76d1a5e",
+    "6507e6967c2b",
+    "889a098f6439",
+    "b6b06fe01388",
+    "5e58cdb98a67",
+    "ef6d8e1fd915",
+    "fb18e96ae308",
+    "ba24c4790d2c",
+    "cac496591210",
+    "9b98b5fee0f2",
+    "77620c722b42",
+    "ba90ad62d8a2",
+    "40b5471b9e25",
+    "f57441af0967",
+    "1aa83c890006",
+    "6bd52d0d14be",
+    "37b3e4d0cc89",
+    "4967f2c1e1e5",
+    "5dee7324f343",
+    "2cf0cf3d7e67",
+    "c7dde90f074c",
+    "bddc74427c3f",
+    "5e3478aa116c",
+    "2dbff0cee9e1",
+    "2fa8e6728c3c",
+    "edbdd3469056",
+    "552e97d95a03",
+    "ed7baca26caa",
+    "9ac4de15e216",
+    "f9b4255e916d",
+    "f48ec3203c6f",
+    "803a220da6a8",
+    "948182b27143",
+    "8681f4308af3",
+    "33c655ce8cb7",
+    "7483ebca9ffc",
+    "76ac2bac5afb"
+  ],
+  "recent": [
+    {
+      "fp": "22c90ed1acc8",
+      "look": {
+        "skin": "#FFDCC2",
+        "hair": "#4A3B33",
+        "hair_style": "curly",
+        "shirt": "#FDD835",
+        "pants": "#1B5E20",
+        "accessory": "backpack"
+      },
+      "seed": "5 Bizarre Body Parts That Reveal Our Evolutionary Past|2026-"
+    },
+    {
+      "fp": "ef769425e04c",
+      "look": {
+        "skin": "#F6C9A7",
+        "hair": "#A23E2B",
+        "hair_style": "bob",
+        "shirt": "#6D4C41",
+        "pants": "#263238",
+        "accessory": "safari"
+      },
+      "seed": "5 Bizarre Animal Defenses That Sound Like Sci-Fi|2026-12-12T"
+    },
+    {
+      "fp": "55bb6176b2ab",
+      "look": {
+        "skin": "#F6C9A7",
+        "hair": "#A23E2B",
+        "hair_style": "curly",
+        "shirt": "#FDD835",
+        "pants": "#37474F",
+        "accessory": "plain"
+      },
+      "seed": "The 8-Year Journey to Mercury: Why Reaching the Nearest Plan"
+    },
+    {
+      "fp": "aa7d5c6b3013",
+      "look": {
+        "skin": "#D9A27A",
+        "hair": "#D9A441",
+        "hair_style": "spiky",
+        "shirt": "#8D6E63",
+        "pants": "#311B92",
+        "accessory": "belt"
+      },
+      "seed": "How Engineers Fixed Voyager 1 from 15 Billion Miles Away|202"
+    },
+    {
+      "fp": "22ded3029ffb",
+      "look": {
+        "skin": "#6B4226",
+        "hair": "#7A4A24",
+        "hair_style": "bob",
+        "shirt": "#43A047",
+        "pants": "#5D4037",
+        "accessory": "glasses"
+      },
+      "seed": "3 Body Parts Humans Have Technically Outgrown But Still Carr"
+    },
+    {
+      "fp": "ccb02b74e37a",
+      "look": {
+        "skin": "#FFDCC2",
+        "hair": "#7A4A24",
+        "hair_style": "curly",
+        "shirt": "#FF3D7F",
+        "pants": "#4E342E",
+        "accessory": "glasses"
+      },
+      "seed": "The bizarre mechanism of pistol shrimp shooting plasma bubbl"
+    },
+    {
+      "fp": "666ae73613f9",
+      "look": {
+        "skin": "#D9A27A",
+        "hair": "#1E1B1A",
+        "hair_style": "spiky",
+        "shirt": "#FF3D7F",
+        "pants": "#283149",
+        "accessory": "plain"
+      },
+      "seed": "3 Terrifying Cosmic Events That Could Destroy Earth Without "
+    },
+    {
+      "fp": "733e9df0226b",
+      "look": {
+        "skin": "#E3A87F",
+        "hair": "#7A4A24",
+        "hair_style": "spiky",
+        "shirt": "#FF3D7F",
+        "pants": "#263238",
+        "accessory": "backpack"
+      },
+      "seed": "The Prehistoric Era When Ancient Crocodiles Ran Fast on Land"
+    },
+    {
+      "fp": "9e150141bd54",
+      "look": {
+        "skin": "#D9A27A",
+        "hair": "#4A3B33",
+        "hair_style": "bob",
+        "shirt": "#5C6BC0",
+        "pants": "#5D4037",
+        "accessory": "safari"
+      },
+      "seed": "Cleopatra Was Not Egyptian and Did Not Live in Desert Mud Br"
+    },
+    {
+      "fp": "ec04c3001ad8",
+      "look": {
+        "skin": "#FFDCC2",
+        "hair": "#7A4A24",
+        "hair_style": "curly",
+        "shirt": "#43A047",
+        "pants": "#2E3A59",
+        "accessory": "cap"
+      },
+      "seed": "3 Extreme Weather Events That Rained Down Bizarre Living Ani"
+    },
+    {
+      "fp": "2b0853f2f29d",
+      "look": {
+        "skin": "#D9A27A",
+        "hair": "#1E1B1A",
+        "hair_style": "curly",
+        "shirt": "#00BFA5",
+        "pants": "#263238",
+        "accessory": "mustache"
+      },
+      "seed": "Could humanity survive if the Moon suddenly vanished from or"
+    },
+    {
+      "fp": "cee3aa64a46c",
+      "look": {
+        "skin": "#8D5A3B",
+        "hair": "#4A3B33",
+        "hair_style": "curly",
+        "shirt": "#43A047",
+        "pants": "#283149",
+        "accessory": "jacket"
+      },
+      "seed": "6 Mind-Blowing Astronomical Objects That Shouldn't Even Exis"
+    },
+    {
+      "fp": "3dababdbb261",
+      "look": {
+        "skin": "#6B4226",
+        "hair": "#7A4A24",
+        "hair_style": "spiky",
+        "shirt": "#E53935",
+        "pants": "#283149",
+        "accessory": "mustache"
+      },
+      "seed": "4 Extreme Animal Camouflages That Merge Living Tissue Direct"
+    },
+    {
+      "fp": "05deb8ce2b85",
+      "look": {
+        "skin": "#F6C9A7",
+        "hair": "#BDBDBD",
+        "hair_style": "bob",
+        "shirt": "#FF9100",
+        "pants": "#283149",
+        "accessory": "scarf"
+      },
+      "seed": "4 Strange Weather Events That Rain Down Bizarre Objects From"
+    },
+    {
+      "fp": "a9793b0e0ef7",
+      "look": {
+        "skin": "#6B4226",
+        "hair": "#D9A441",
+        "hair_style": "bun",
+        "shirt": "#EC407A",
+        "pants": "#311B92",
+        "accessory": "scarf"
+      },
+      "seed": "Deep inside the Earth's mantle lies an ancient ocean of wate"
+    },
+    {
+      "fp": "e42cfc234f9c",
+      "look": {
+        "skin": "#6B4226",
+        "hair": "#7A4A24",
+        "hair_style": "bob",
+        "shirt": "#26C6DA",
+        "pants": "#263238",
+        "accessory": "stripes"
+      },
+      "seed": "Venice vs. Mexico City: Which Historic Metropolis Sinks Into"
+    },
+    {
+      "fp": "24be6a69cd56",
+      "look": {
+        "skin": "#6B4226",
+        "hair": "#A23E2B",
+        "hair_style": "bun",
+        "shirt": "#43A047",
+        "pants": "#37474F",
+        "accessory": "mustache"
+      },
+      "seed": "4 Cosmic Disasters That Almost Destroyed Earth Entirely|2026"
+    },
+    {
+      "fp": "eee880b5b514",
+      "look": {
+        "skin": "#8D5A3B",
+        "hair": "#5C3A6E",
+        "hair_style": "bun",
+        "shirt": "#5C6BC0",
+        "pants": "#2E3A59",
+        "accessory": "mustache"
+      },
+      "seed": "The untold story of the night the entire planet lost its sha"
+    },
+    {
+      "fp": "2fd1156f9816",
+      "look": {
+        "skin": "#8D5A3B",
+        "hair": "#1E1B1A",
+        "hair_style": "bob",
+        "shirt": "#5C6BC0",
+        "pants": "#283149",
+        "accessory": "belt"
+      },
+      "seed": "The 47-Year-Old Machine Sending Signals from Interstellar Sp"
+    },
+    {
+      "fp": "41a040168877",
+      "look": {
+        "skin": "#B57850",
+        "hair": "#1E1B1A",
+        "hair_style": "bun",
+        "shirt": "#26C6DA",
+        "pants": "#311B92",
+        "accessory": "glasses"
+      },
+      "seed": "Could a Solar Superstorm Permanently Wipe Out the Global Int"
+    },
+    {
+      "fp": "a33b8fea6dcf",
+      "look": {
+        "skin": "#C68A62",
+        "hair": "#5C3A6E",
+        "hair_style": "bob",
+        "shirt": "#EC407A",
+        "pants": "#311B92",
+        "accessory": "plain"
+      },
+      "seed": "The Mysterious Planet Hiding Beyond Neptune That Scientists "
+    },
+    {
+      "fp": "81faddf54586",
+      "look": {
+        "skin": "#D9A27A",
+        "hair": "#A23E2B",
+        "hair_style": "bun",
+        "shirt": "#26C6DA",
+        "pants": "#311B92",
+        "accessory": "plain"
+      },
+      "seed": "The Mysterious Structure Found at the Edge of Our Solar Syst"
+    },
+    {
+      "fp": "6645df76c09a",
+      "look": {
+        "skin": "#8D5A3B",
+        "hair": "#BDBDBD",
+        "hair_style": "bob",
+        "shirt": "#8D6E63",
+        "pants": "#37474F",
+        "accessory": "collar"
+      },
+      "seed": "Chameleons Do Not Change Color to Blend into Their Surroundi"
+    },
+    {
+      "fp": "ec15e76d1a5e",
+      "look": {
+        "skin": "#B57850",
+        "hair": "#BDBDBD",
+        "hair_style": "bob",
+        "shirt": "#E53935",
+        "pants": "#283149",
+        "accessory": "collar"
+      },
+      "seed": "The parasitic wasp that forces host spiders to build protect"
+    },
+    {
+      "fp": "6507e6967c2b",
+      "look": {
+        "skin": "#D9A27A",
+        "hair": "#1E1B1A",
+        "hair_style": "bun",
+        "shirt": "#8D6E63",
+        "pants": "#4E342E",
+        "accessory": "backpack"
+      },
+      "seed": "The Surprise New Mammal Discovered in North America|2026-12-"
+    },
+    {
+      "fp": "889a098f6439",
+      "look": {
+        "skin": "#FFDCC2",
+        "hair": "#D9A441",
+        "hair_style": "bob",
+        "shirt": "#00BFA5",
+        "pants": "#2E3A59",
+        "accessory": "glasses"
+      },
+      "seed": "5 Bizarre Medical Anomalies That Defied Modern Science|2026-"
+    },
+    {
+      "fp": "b6b06fe01388",
+      "look": {
+        "skin": "#C68A62",
+        "hair": "#BDBDBD",
+        "hair_style": "spiky",
+        "shirt": "#FF9100",
+        "pants": "#263238",
+        "accessory": "belt"
+      },
+      "seed": "The deep-sea siphonophore that is actually millions of clone"
+    },
+    {
+      "fp": "5e58cdb98a67",
+      "look": {
+        "skin": "#E3A87F",
+        "hair": "#4A3B33",
+        "hair_style": "short",
+        "shirt": "#8D6E63",
+        "pants": "#2E3A59",
+        "accessory": "backpack"
+      },
+      "seed": "Trees that talk to each other underground using fungal fiber"
+    },
+    {
+      "fp": "ef6d8e1fd915",
+      "look": {
+        "skin": "#B57850",
+        "hair": "#1E1B1A",
+        "hair_style": "curly",
+        "shirt": "#00B0FF",
+        "pants": "#37474F",
+        "accessory": "glasses"
+      },
+      "seed": "The Brainless Organism That Solves Complex Math Problems|202"
+    },
+    {
+      "fp": "fb18e96ae308",
+      "look": {
+        "skin": "#8D5A3B",
+        "hair": "#3B2A20",
+        "hair_style": "spiky",
+        "shirt": "#6D4C41",
+        "pants": "#2E3A59",
+        "accessory": "plain"
+      },
+      "seed": "4 Microscopic Organisms That Can Survive the Vacuum of Space"
+    },
+    {
+      "fp": "ba24c4790d2c",
+      "look": {
+        "skin": "#C68A62",
+        "hair": "#A23E2B",
+        "hair_style": "spiky",
+        "shirt": "#FF3D7F",
+        "pants": "#5D4037",
+        "accessory": "apron"
+      },
+      "seed": "How Honeybee Ejaculate Fights Deadly Colony Fungus|2026-12-1"
+    },
+    {
+      "fp": "cac496591210",
+      "look": {
+        "skin": "#6B4226",
+        "hair": "#3B2A20",
+        "hair_style": "spiky",
+        "shirt": "#00B0FF",
+        "pants": "#5D4037",
+        "accessory": "apron"
+      },
+      "seed": "The Surprising Medical Defense of Honeybees|2026-12-18T10:10"
+    },
+    {
+      "fp": "9b98b5fee0f2",
+      "look": {
+        "skin": "#FFDCC2",
+        "hair": "#BDBDBD",
+        "hair_style": "bun",
+        "shirt": "#FF3D7F",
+        "pants": "#2E3A59",
+        "accessory": "belt"
+      },
+      "seed": "3 Extreme Places in the Universe That Shouldn't Exist|2026-1"
+    },
+    {
+      "fp": "77620c722b42",
+      "look": {
+        "skin": "#D9A27A",
+        "hair": "#5C3A6E",
+        "hair_style": "short",
+        "shirt": "#26C6DA",
+        "pants": "#37474F",
+        "accessory": "safari"
+      },
+      "seed": "The Mysterious Boiling River Deep Inside the Amazon Rainfore"
+    },
+    {
+      "fp": "ba90ad62d8a2",
+      "look": {
+        "skin": "#FFDCC2",
+        "hair": "#A23E2B",
+        "hair_style": "bob",
+        "shirt": "#FF9100",
+        "pants": "#4E342E",
+        "accessory": "cap"
+      },
+      "seed": "Did Life Come From Space? What Scientists Found Inside Aster"
+    },
+    {
+      "fp": "40b5471b9e25",
+      "look": {
+        "skin": "#E3A87F",
+        "hair": "#D9A441",
+        "hair_style": "bun",
+        "shirt": "#43A047",
+        "pants": "#283149",
+        "accessory": "jacket"
+      },
+      "seed": "How Scientists Created Living Wood That Glows in the Dark fo"
+    },
+    {
+      "fp": "f57441af0967",
+      "look": {
+        "skin": "#C68A62",
+        "hair": "#7A4A24",
+        "hair_style": "curly",
+        "shirt": "#5C6BC0",
+        "pants": "#263238",
+        "accessory": "stripes"
+      },
+      "seed": "Your brain physically cleans its own toxic waste while you s"
+    },
+    {
+      "fp": "1aa83c890006",
+      "look": {
+        "skin": "#F6C9A7",
+        "hair": "#7A4A24",
+        "hair_style": "bob",
+        "shirt": "#43A047",
+        "pants": "#1B5E20",
+        "accessory": "beard"
+      },
+      "seed": "Detonating a nuclear bomb inside the Mariana Trench would pr"
+    },
+    {
+      "fp": "6bd52d0d14be",
+      "look": {
+        "skin": "#6B4226",
+        "hair": "#4A3B33",
+        "hair_style": "short",
+        "shirt": "#FDD835",
+        "pants": "#283149",
+        "accessory": "collar"
+      },
+      "seed": "The lethal 1986 Lake Nyos disaster that suffocated 1,700 peo"
+    },
+    {
+      "fp": "37b3e4d0cc89",
+      "look": {
+        "skin": "#F6C9A7",
+        "hair": "#1E1B1A",
+        "hair_style": "short",
+        "shirt": "#FF3D7F",
+        "pants": "#4E342E",
+        "accessory": "glasses"
+      },
+      "seed": "Point Nemo: The Most Inaccessible Place on Planet Earth|2026"
+    },
+    {
+      "fp": "4967f2c1e1e5",
+      "look": {
+        "skin": "#8D5A3B",
+        "hair": "#5C3A6E",
+        "hair_style": "curly",
+        "shirt": "#5C6BC0",
+        "pants": "#2E3A59",
+        "accessory": "glasses"
+      },
+      "seed": "3 Materials That Seem to Break the Laws of Physics|2026-12-2"
+    },
+    {
+      "fp": "5dee7324f343",
+      "look": {
+        "skin": "#6B4226",
+        "hair": "#D9A441",
+        "hair_style": "curly",
+        "shirt": "#00BFA5",
+        "pants": "#4E342E",
+        "accessory": "collar"
+      },
+      "seed": "The Bizarre Chemistry of Life Hidden on Saturn's Moon Titan|"
+    },
+    {
+      "fp": "2cf0cf3d7e67",
+      "look": {
+        "skin": "#D9A27A",
+        "hair": "#5C3A6E",
+        "hair_style": "bob",
+        "shirt": "#26C6DA",
+        "pants": "#263238",
+        "accessory": "collar"
+      },
+      "seed": "Deep-Sea Pressure vs. A Falling Commercial Airliner: Which F"
+    },
+    {
+      "fp": "c7dde90f074c",
+      "look": {
+        "skin": "#E3A87F",
+        "hair": "#4A3B33",
+        "hair_style": "short",
+        "shirt": "#FF3D7F",
+        "pants": "#311B92",
+        "accessory": "scarf"
+      },
+      "seed": "5 Prehistoric Predators That Hunted Early Humans|2026-12-20T"
+    },
+    {
+      "fp": "bddc74427c3f",
+      "look": {
+        "skin": "#C68A62",
+        "hair": "#1E1B1A",
+        "hair_style": "short",
+        "shirt": "#5C6BC0",
+        "pants": "#1B5E20",
+        "accessory": "stripes"
+      },
+      "seed": "What Happens When You Blast Diamond at 6,500 MPH?|2026-12-21"
+    },
+    {
+      "fp": "5e3478aa116c",
+      "look": {
+        "skin": "#C68A62",
+        "hair": "#1E1B1A",
+        "hair_style": "curly",
+        "shirt": "#6D4C41",
+        "pants": "#5D4037",
+        "accessory": "mustache"
+      },
+      "seed": "5 Deep-Sea Creatures with Capabilities That Sound Like Super"
+    },
+    {
+      "fp": "2dbff0cee9e1",
+      "look": {
+        "skin": "#D9A27A",
+        "hair": "#3B2A20",
+        "hair_style": "bun",
+        "shirt": "#EC407A",
+        "pants": "#37474F",
+        "accessory": "safari"
+      },
+      "seed": "The Sahara Desert has always been a vast, dry ocean of sand "
+    },
+    {
+      "fp": "2fa8e6728c3c",
+      "look": {
+        "skin": "#D9A27A",
+        "hair": "#3B2A20",
+        "hair_style": "spiky",
+        "shirt": "#43A047",
+        "pants": "#37474F",
+        "accessory": "collar"
+      },
+      "seed": "Cleopatra's timeline vs. The construction of the Great Pyram"
+    },
+    {
+      "fp": "edbdd3469056",
+      "look": {
+        "skin": "#8D5A3B",
+        "hair": "#3B2A20",
+        "hair_style": "short",
+        "shirt": "#5C6BC0",
+        "pants": "#4E342E",
+        "accessory": "plain"
+      },
+      "seed": "Your bones are actually stronger than solid concrete pound f"
+    },
+    {
+      "fp": "552e97d95a03",
+      "look": {
+        "skin": "#E3A87F",
+        "hair": "#1E1B1A",
+        "hair_style": "curly",
+        "shirt": "#7C4DFF",
+        "pants": "#4E342E",
+        "accessory": "belt"
+      },
+      "seed": "Whale Fall vs Meteor Impact: Which Creates More Life in the "
+    },
+    {
+      "fp": "ed7baca26caa",
+      "look": {
+        "skin": "#FFDCC2",
+        "hair": "#5C3A6E",
+        "hair_style": "curly",
+        "shirt": "#6D4C41",
+        "pants": "#2E3A59",
+        "accessory": "backpack"
+      },
+      "seed": "The Deep-Sea Monster That Can Regenerate Its Entire Brain|20"
+    },
+    {
+      "fp": "9ac4de15e216",
+      "look": {
+        "skin": "#8D5A3B",
+        "hair": "#1E1B1A",
+        "hair_style": "spiky",
+        "shirt": "#FDD835",
+        "pants": "#283149",
+        "accessory": "plain"
+      },
+      "seed": "The Rare Christmas Eve Supermoon That Defies Expectations|20"
+    },
+    {
+      "fp": "f9b4255e916d",
+      "look": {
+        "skin": "#C68A62",
+        "hair": "#BDBDBD",
+        "hair_style": "spiky",
+        "shirt": "#00BFA5",
+        "pants": "#311B92",
+        "accessory": "safari"
+      },
+      "seed": "An invisible river flowing through the sky carries more wate"
+    },
+    {
+      "fp": "f48ec3203c6f",
+      "look": {
+        "skin": "#C68A62",
+        "hair": "#A23E2B",
+        "hair_style": "spiky",
+        "shirt": "#5C6BC0",
+        "pants": "#4E342E",
+        "accessory": "belt"
+      },
+      "seed": "Sharks Existed Before Trees and Saturn's Rings|2026-12-23T10"
+    },
+    {
+      "fp": "803a220da6a8",
+      "look": {
+        "skin": "#6B4226",
+        "hair": "#4A3B33",
+        "hair_style": "bun",
+        "shirt": "#E53935",
+        "pants": "#263238",
+        "accessory": "belt"
+      },
+      "seed": "Lightning Bolts vs. Solar Surface: Which Generates Higher Te"
+    },
+    {
+      "fp": "948182b27143",
+      "look": {
+        "skin": "#FFDCC2",
+        "hair": "#D9A441",
+        "hair_style": "curly",
+        "shirt": "#FDD835",
+        "pants": "#1B5E20",
+        "accessory": "backpack"
+      },
+      "seed": "Why White-Tailed Deer Glow Under UV Light|2026-12-23T15:19:2"
+    },
+    {
+      "fp": "8681f4308af3",
+      "look": {
+        "skin": "#C68A62",
+        "hair": "#A23E2B",
+        "hair_style": "bob",
+        "shirt": "#FF3D7F",
+        "pants": "#4E342E",
+        "accessory": "glasses"
+      },
+      "seed": "Lightning Actually Strikes the Ground From the Bottom Up|202"
+    },
+    {
+      "fp": "33c655ce8cb7",
+      "look": {
+        "skin": "#8D5A3B",
+        "hair": "#D9A441",
+        "hair_style": "bob",
+        "shirt": "#43A047",
+        "pants": "#283149",
+        "accessory": "backpack"
+      },
+      "seed": "Mount Everest Is Not the Tallest Mountain on Earth|2026-12-2"
+    },
+    {
+      "fp": "7483ebca9ffc",
+      "look": {
+        "skin": "#C68A62",
+        "hair": "#3B2A20",
+        "hair_style": "spiky",
+        "shirt": "#FDD835",
+        "pants": "#37474F",
+        "accessory": "safari"
+      },
+      "seed": "The Wood Frog That Freezes Solid and Stops Its Heart Every W"
+    },
+    {
+      "fp": "76ac2bac5afb",
+      "look": {
+        "skin": "#8D5A3B",
+        "hair": "#5C3A6E",
+        "hair_style": "bun",
+        "shirt": "#EC407A",
+        "pants": "#283149",
+        "accessory": "cap"
+      },
+      "seed": "3 Superhuman Traits Hidden Inside Human DNA|2026-12-26T12:40"
+    }
+  ],
+  "videos": []
 }
