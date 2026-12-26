@@ -130,21 +130,10 @@
   "33c655ce8cb7",
   "7483ebca9ffc",
   "1f07979ac76e",
-  "623751ccb610"
+  "623751ccb610",
+  "f1e979312e26"
  ],
  "recent": [
-  {
-   "fp": "ef769425e04c",
-   "look": {
-    "skin": "#F6C9A7",
-    "hair": "#A23E2B",
-    "hair_style": "bob",
-    "shirt": "#6D4C41",
-    "pants": "#263238",
-    "accessory": "safari"
-   },
-   "seed": "5 Bizarre Animal Defenses That Sound Like Sci-Fi|2026-12-12T"
-  },
   {
    "fp": "55bb6176b2ab",
    "look": {
@@ -852,6 +841,18 @@
     "accessory": "glasses"
    },
    "seed": "A teaspoon of Neutron Star material (6 billion tons) vs. Mou"
+  },
+  {
+   "fp": "f1e979312e26",
+   "look": {
+    "skin": "#F6C9A7",
+    "hair": "#5C3A6E",
+    "hair_style": "spiky",
+    "shirt": "#43A047",
+    "pants": "#1B5E20",
+    "accessory": "collar"
+   },
+   "seed": "Turtles Cannot Step Out of Their Shells Like in Cartoons|202"
   }
  ],
  "videos": []

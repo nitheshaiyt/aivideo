@@ -1,0 +1,253 @@
+{
+  "day": "2026-12-26",
+  "run": "51928118322-1",
+  "used": 1553,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-26T09:38:34+00:00",
+      "note": "Why Turtles Can Never Leave Their Shells #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:37+00:00",
+      "note": "gGWA5_ExEDk"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-26T09:38:49+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:49+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:49+00:00",
+      "note": "space and astronomy facts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:50+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:50+00:00",
+      "note": "human body facts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:51+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:51+00:00",
+      "note": "ocean and deep-sea mysteries"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:52+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:52+00:00",
+      "note": "technology and invention origins"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:53+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:53+00:00",
+      "note": "geography and strange places on Earth"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:54+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:54+00:00",
+      "note": "space and astronomy facts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:55+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:55+00:00",
+      "note": "space and astronomy facts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:55+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:56+00:00",
+      "note": "technology and invention origins"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:56+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:57+00:00",
+      "note": "ocean and deep-sea mysteries"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:57+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:38:58+00:00",
+      "note": "ocean and deep-sea mysteries"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-26T09:39:06+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:39:07+00:00",
+      "note": "7Wu2naiFZFg"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:39:08+00:00",
+      "note": "BNpNXsHlG9s"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:39:08+00:00",
+      "note": "FQV4xZ5_RCw"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:39:09+00:00",
+      "note": "GnqWR9LJNxs"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:39:09+00:00",
+      "note": "NfUkPMlQUSk"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:39:10+00:00",
+      "note": "V0NWz-Dkrcs"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:39:11+00:00",
+      "note": "firfEaiDQtQ"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:39:11+00:00",
+      "note": "tH1deHrHM_4"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:39:12+00:00",
+      "note": "wq-o8rkHJO4"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-26T09:39:13+00:00",
+      "note": "zIHvsXZCRj8"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-26T09:39:13+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 0,
+  "category_index": 1,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5166,6 +5166,44 @@
       "preview": "data/previews/20261226-130433-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-26T13:08:21+05:30"
+    },
+    {
+      "topic": "Turtles Cannot Step Out of Their Shells Like in Cartoons",
+      "title": "Why Turtles Can Never Leave Their Shells",
+      "category": "amazing animal facts",
+      "hook": "TURTLES CANNOT LEAVE THEIR SHELLS",
+      "subject": "turtle anatomy",
+      "score": 8.3,
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 95.3,
+      "keywords": [
+        "turtle shell myth",
+        "can turtles leave their shells",
+        "turtle anatomy",
+        "amazing animal facts",
+        "interesting facts",
+        "myth vs fact",
+        "sea turtle facts",
+        "science facts"
+      ],
+      "publish_at": "2026-12-26T20:00:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "gGWA5_ExEDk",
+      "facebook_id": "1864493634839660",
+      "ab_titles": [
+        "The Truth About Turtle Shells Cartoons Lied About"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261226-150432-short",
+      "preview": "data/previews/20261226-150432-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-26T15:08:48+05:30"
     }
   ]
 }

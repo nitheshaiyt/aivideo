@@ -3531,10 +3531,14 @@
       "item_id": "20261226-123911-short",
       "story": "how_it_works",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261226-123911-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-26T15:08+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
     },
     {
       "date": "2026-12-26T12:43:37+05:30",
@@ -3569,10 +3573,14 @@
       "item_id": "20261226-123742-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261226-123742-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-26T15:08+05:30",
+      "playlists": [
+        "Shorts",
+        "human body facts"
+      ]
     },
     {
       "date": "2026-12-26T12:44:49+05:30",
@@ -3593,10 +3601,14 @@
       "item_id": "20261226-123623-short",
       "story": "extreme_comparison",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261226-123623-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-26T15:08+05:30",
+      "playlists": [
+        "Shorts",
+        "ocean and deep-sea mysteries"
+      ]
     },
     {
       "date": "2026-12-26T12:44:52+05:30",
@@ -3617,10 +3629,14 @@
       "item_id": "20261226-124108-short",
       "story": "how_it_works",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261226-124108-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-26T15:08+05:30",
+      "playlists": [
+        "Shorts",
+        "technology and invention origins"
+      ]
     },
     {
       "date": "2026-12-26T12:45:36+05:30",
@@ -3641,10 +3657,14 @@
       "item_id": "20261226-123736-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261226-123736-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-26T15:08+05:30",
+      "playlists": [
+        "Shorts",
+        "geography and strange places on Earth"
+      ]
     },
     {
       "date": "2026-12-26T12:45:40+05:30",
@@ -3665,10 +3685,14 @@
       "item_id": "20261226-124217-short",
       "story": "extreme_comparison",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261226-124217-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-26T15:08+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
     },
     {
       "date": "2026-12-26T12:45:49+05:30",
@@ -3695,10 +3719,14 @@
       "item_id": "20261226-124106-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261226-124106-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-26T15:08+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
     },
     {
       "date": "2026-12-26T12:47:01+05:30",
@@ -3725,10 +3753,14 @@
       "item_id": "20261226-124039-short",
       "story": "what_would_happen",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261226-124039-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-26T15:08+05:30",
+      "playlists": [
+        "Shorts",
+        "technology and invention origins"
+      ]
     },
     {
       "date": "2026-12-26T12:47:27+05:30",
@@ -3749,10 +3781,14 @@
       "item_id": "20261226-123949-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261226-123949-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-26T15:08+05:30",
+      "playlists": [
+        "Shorts",
+        "ocean and deep-sea mysteries"
+      ]
     },
     {
       "date": "2026-12-26T12:47:41+05:30",
@@ -3773,10 +3809,14 @@
       "item_id": "20261226-123812-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261226-123812-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-26T15:08+05:30",
+      "playlists": [
+        "Shorts",
+        "ocean and deep-sea mysteries"
+      ]
     },
     {
       "date": "2026-12-26T13:08:21+05:30",
@@ -3800,6 +3840,30 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261226-130433-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-26T15:08:48+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "Turtles Cannot Step Out of Their Shells Like in Cartoons",
+      "title": "Why Turtles Can Never Leave Their Shells",
+      "subject": "turtle anatomy",
+      "category": "amazing animal facts",
+      "youtube_id": "gGWA5_ExEDk",
+      "facebook_id": "1864493634839660",
+      "publish_at": "2026-12-26T20:00:00+05:30",
+      "ab_titles": [
+        "The Truth About Turtle Shells Cartoons Lied About"
+      ],
+      "duration": 95.3,
+      "item_id": "20261226-150432-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261226-150432-short.jpg",
       "style": "flat-cartoon"
     }
   ]
