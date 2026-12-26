@@ -1010,69 +1010,108 @@
     "winner": "B"
   },
   "NuC8FrpKEHY": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Why Everest Isn't Actually Earth's Tallest Mountain #Shorts",
     "title_b": "Why Everest Isn't Actually Earth's Tallest Mountain",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-26T07:17:51.168095+00:00"
+    "swapped_at": "2026-12-26T07:17:51.168095+00:00",
+    "rate_b": 0.0,
+    "winner": "B"
   },
   "Odm64KbNdtU": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "How This North American Frog Dies Every Winter and Revives #Shorts",
     "title_b": "How This North American Frog Dies Every Winter and Revives",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-26T07:17:51.168095+00:00"
+    "swapped_at": "2026-12-26T07:17:51.168095+00:00",
+    "rate_b": 0.16666666666666666,
+    "winner": "B"
   },
   "firfEaiDQtQ": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "5 Mind-Blowing Discoveries by JWST in 5 Years #Shorts",
-    "title_b": "JWST’s 5 Years of Cosmic Revelations"
+    "title_b": "JWST’s 5 Years of Cosmic Revelations",
+    "views_a": 5,
+    "rate_a": 0.8333333333333334,
+    "swapped_at": "2026-12-26T14:49:08.874623+00:00"
   },
   "GnqWR9LJNxs": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "3 Superhuman Traits Hidden in Human DNA #Shorts",
-    "title_b": "Real Genetic Mutations That Grant Superpowers"
+    "title_b": "Real Genetic Mutations That Grant Superpowers",
+    "views_a": 1,
+    "rate_a": 0.16666666666666666,
+    "swapped_at": "2026-12-26T14:49:08.874623+00:00"
   },
   "wq-o8rkHJO4": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Two Ways to Cheat Death in the Ocean #Shorts",
-    "title_b": "Can This Tiny Jellyfish Live Forever?"
+    "title_b": "Can This Tiny Jellyfish Live Forever?",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-26T14:49:08.874623+00:00"
   },
   "BNpNXsHlG9s": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "4 Massive Disasters Caused by Tiny Math Errors #Shorts",
-    "title_b": "How a Single Math Mistake Can Destroy a Million-Dollar Bridge"
+    "title_b": "How a Single Math Mistake Can Destroy a Million-Dollar Bridge",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-26T14:49:08.874623+00:00"
   },
   "FQV4xZ5_RCw": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "What If the Moon Disappeared in 5 Seconds? #Shorts",
-    "title_b": "Why Earth Needs the Moon to Survive"
+    "title_b": "Why Earth Needs the Moon to Survive",
+    "views_a": 1,
+    "rate_a": 0.16666666666666666,
+    "swapped_at": "2026-12-26T14:49:08.874623+00:00"
   },
   "NfUkPMlQUSk": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Asteroid 16 Psyche Holds More Gold Than Earth’s Entire Supply #Shorts",
-    "title_b": "The Space Rock Worth Quadrillions vs All Earth’s Gold"
+    "title_b": "The Space Rock Worth Quadrillions vs All Earth’s Gold",
+    "views_a": 1,
+    "rate_a": 0.16666666666666666,
+    "swapped_at": "2026-12-26T14:49:08.874623+00:00"
   },
   "tH1deHrHM_4": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "What Did the James Webb Telescope Just Find? #Shorts",
-    "title_b": "5 Deep Space Mysteries Solved by James Webb"
+    "title_b": "5 Deep Space Mysteries Solved by James Webb",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-26T14:49:08.874623+00:00"
   },
   "zIHvsXZCRj8": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "How a Car-Sized Robot Still Runs on Mars #Shorts",
-    "title_b": "The Robot That Refuses to Die on Mars"
+    "title_b": "The Robot That Refuses to Die on Mars",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-26T14:49:08.874623+00:00"
   },
   "V0NWz-Dkrcs": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "3 Terrifying Things That Hide Beneath the Mariana Trench #Shorts",
-    "title_b": "Plastic, Crawler, Pressure: 3 Shocking Deep-Sea Secrets"
+    "title_b": "Plastic, Crawler, Pressure: 3 Shocking Deep-Sea Secrets",
+    "views_a": 1,
+    "rate_a": 0.16666666666666666,
+    "swapped_at": "2026-12-26T14:49:08.874623+00:00"
   },
   "7Wu2naiFZFg": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "3 Hidden Underwater Lakes You Won’t Believe Exist #Shorts",
-    "title_b": "Deep-Sea Brine Pools: The Ocean’s Secret Lakes"
+    "title_b": "Deep-Sea Brine Pools: The Ocean’s Secret Lakes",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-26T14:49:08.874623+00:00"
+  },
+  "fYq41Sf_8GA": {
+    "phase": "A",
+    "title_a": "A Teaspoon That Weighs As Much As Mount Everest #Shorts",
+    "title_b": "Neutron Star Spoonful vs Mount Everest: Heavy Weight"
   }
 }

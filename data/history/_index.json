@@ -3837,10 +3837,14 @@
       "item_id": "20261226-130433-short",
       "story": "extreme_comparison",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261226-130433-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-26T20:19+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
     },
     {
       "date": "2026-12-26T15:08:48+05:30",
