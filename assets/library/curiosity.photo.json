@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Curiosity - Robot Geologist and Chemist in One!.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Curiosity_-_Robot_Geologist_and_Chemist_in_One!.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA/JPL-Caltech",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Curiosity",
+  "slug": "curiosity",
+  "style": "photo",
+  "file": "curiosity.photo.webp",
+  "aliases": [
+    "curiosity rover"
+  ],
+  "created": "2026-12-26",
+  "size": [
+    504,
+    367
+  ]
+}

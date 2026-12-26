@@ -5000,6 +5000,52 @@
       "preview": "data/previews/20261226-124106-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-26T12:45:49+05:30"
+    },
+    {
+      "topic": "How the Curiosity Rover Keeps Surviving on Mars Long Past Its Lifespan",
+      "title": "How a Car-Sized Robot Still Runs on Mars",
+      "category": "technology and invention origins",
+      "hook": "IT OUTLIVED ITS DESIGN",
+      "subject": "Mars Rover",
+      "score": 7.65,
+      "trend": {
+        "title": "The Curiosity Rover Becomes Longest Operating Mars Surface Mission - Hackaday",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNaFdwbGZIaENPTW0wdXoyV1BLTUdmUkNMdXB3UXUzaXJYRFFHODZKVUpjbGhEalZGUGIwNmVmY3NZRGtCSjViVTVoYU9TZ0RxQmF3NUt0Nm92eG1lenNlSVlzUGN0MkowUkNYdmRYQ1lfVzJlejJLZzhMM0FmbW9qUUlWRXZlTy1zZWFGSTl5Ym9hdm9mX2Rkenk5UFlpX090?oc=5"
+      },
+      "format": "what_if",
+      "story": "what_would_happen",
+      "kind": "general",
+      "mode": "short",
+      "duration": 88.6,
+      "keywords": [
+        "Curiosity rover",
+        "Mars exploration",
+        "nuclear power on Mars",
+        "NASA facts",
+        "space technology",
+        "longest running rover",
+        "plutonium battery",
+        "Gale crater",
+        "Mount Sharp",
+        "space engineering"
+      ],
+      "publish_at": "2026-12-26T13:46:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "zIHvsXZCRj8",
+      "facebook_id": "1464577345657770",
+      "ab_titles": [
+        "The Robot That Refuses to Die on Mars"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261226-124039-short",
+      "preview": "data/previews/20261226-124039-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-26T12:47:01+05:30"
     }
   ]
 }

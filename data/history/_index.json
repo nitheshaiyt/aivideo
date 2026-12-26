@@ -2900,7 +2900,7 @@
       "parent": "iEB3ts3LKeA",
       "headsup": 2,
       "verified": true,
-      "public_at": "2026-12-26T12:45+05:30",
+      "public_at": "2026-12-26T12:47+05:30",
       "playlists": [
         "Shorts"
       ]
@@ -3458,7 +3458,7 @@
       "preview": "data/previews/20261224-075154-short.jpg",
       "style": "flat-cartoon",
       "verified": true,
-      "public_at": "2026-12-26T12:45+05:30",
+      "public_at": "2026-12-26T12:47+05:30",
       "playlists": [
         "Shorts",
         "geography and strange places on Earth"
@@ -3500,7 +3500,7 @@
       "preview": "data/previews/20261224-101135-short.jpg",
       "style": "flat-cartoon",
       "verified": true,
-      "public_at": "2026-12-26T12:45+05:30",
+      "public_at": "2026-12-26T12:47+05:30",
       "playlists": [
         "Shorts",
         "amazing animal facts"
@@ -3698,6 +3698,36 @@
       "log_pending": true,
       "playlist_pending": true,
       "preview": "data/previews/20261226-124106-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-26T12:47:01+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "How the Curiosity Rover Keeps Surviving on Mars Long Past Its Lifespan",
+      "title": "How a Car-Sized Robot Still Runs on Mars",
+      "subject": "Mars Rover",
+      "category": "technology and invention origins",
+      "youtube_id": "zIHvsXZCRj8",
+      "facebook_id": "1464577345657770",
+      "publish_at": "2026-12-26T13:46:00+05:30",
+      "ab_titles": [
+        "The Robot That Refuses to Die on Mars"
+      ],
+      "duration": 88.6,
+      "trend": {
+        "title": "The Curiosity Rover Becomes Longest Operating Mars Surface Mission - Hackaday",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNaFdwbGZIaENPTW0wdXoyV1BLTUdmUkNMdXB3UXUzaXJYRFFHODZKVUpjbGhEalZGUGIwNmVmY3NZRGtCSjViVTVoYU9TZ0RxQmF3NUt0Nm92eG1lenNlSVlzUGN0MkowUkNYdmRYQ1lfVzJlejJLZzhMM0FmbW9qUUlWRXZlTy1zZWFGSTl5Ym9hdm9mX2Rkenk5UFlpX090?oc=5"
+      },
+      "item_id": "20261226-124039-short",
+      "story": "what_would_happen",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261226-124039-short.jpg",
       "style": "flat-cartoon"
     }
   ]

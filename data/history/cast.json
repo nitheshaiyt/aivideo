@@ -129,7 +129,7 @@
     "8681f4308af3",
     "33c655ce8cb7",
     "7483ebca9ffc",
-    "a6edb478da5a"
+    "c155f03a7aa8"
   ],
   "recent": [
     {
@@ -841,16 +841,16 @@
       "seed": "The Wood Frog That Freezes Solid and Stops Its Heart Every W"
     },
     {
-      "fp": "a6edb478da5a",
+      "fp": "c155f03a7aa8",
       "look": {
-        "skin": "#FFDCC2",
-        "hair": "#BDBDBD",
+        "skin": "#E3A87F",
+        "hair": "#7A4A24",
         "hair_style": "curly",
-        "shirt": "#6D4C41",
-        "pants": "#263238",
-        "accessory": "glasses"
+        "shirt": "#00B0FF",
+        "pants": "#1B5E20",
+        "accessory": "cap"
       },
-      "seed": "5 Cosmic Mysteries Uncovered by the James Webb Space Telesco"
+      "seed": "How the Curiosity Rover Keeps Surviving on Mars Long Past It"
     }
   ],
   "videos": []

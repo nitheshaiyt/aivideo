@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "NASA Mars Rover.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:NASA_Mars_Rover.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA/JPL/Cornell University, Maas Digital LLC",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Opportunity",
+  "slug": "opportunity",
+  "style": "photo",
+  "file": "opportunity.photo.webp",
+  "aliases": [],
+  "created": "2026-12-26",
+  "size": [
+    512,
+    352
+  ]
+}
