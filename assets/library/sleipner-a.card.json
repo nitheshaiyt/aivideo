@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Sleipner oil field",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=26802430",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Bair175",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "Sleipner A",
+  "slug": "sleipner-a",
+  "style": "card",
+  "file": "sleipner-a.card.webp",
+  "aliases": [],
+  "created": "2026-12-26",
+  "size": [
+    512,
+    384
+  ]
+}

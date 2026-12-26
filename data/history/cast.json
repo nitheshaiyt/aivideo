@@ -129,7 +129,7 @@
     "8681f4308af3",
     "33c655ce8cb7",
     "7483ebca9ffc",
-    "0d3b98760d27"
+    "53441a50b8d9"
   ],
   "recent": [
     {
@@ -841,16 +841,16 @@
       "seed": "The Wood Frog That Freezes Solid and Stops Its Heart Every W"
     },
     {
-      "fp": "0d3b98760d27",
+      "fp": "53441a50b8d9",
       "look": {
         "skin": "#8D5A3B",
-        "hair": "#BDBDBD",
-        "hair_style": "bun",
-        "shirt": "#00BFA5",
+        "hair": "#5C3A6E",
+        "hair_style": "bob",
+        "shirt": "#FF3D7F",
         "pants": "#2E3A59",
         "accessory": "glasses"
       },
-      "seed": "The Immortal Jellyfish vs. The Bowhead Whale: Which creature"
+      "seed": "4 Disasters Caused by a Single Tiny Math Error|2026-12-26T12"
     }
   ],
   "videos": []
