@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "M42-M43, NGC 1976, Orion Nebula (noao-02677)",
+  "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/137750000",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Bill Schoening/NOIRLab/NSF/AURA",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "Orion Nebula",
+  "slug": "orion-nebula",
+  "style": "card",
+  "file": "orion-nebula.card.webp",
+  "aliases": [],
+  "created": "2026-12-27",
+  "size": [
+    512,
+    384
+  ]
+}

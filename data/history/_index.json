@@ -3899,10 +3899,14 @@
       "item_id": "20261227-074724-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261227-074724-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-27T13:09+05:30",
+      "playlists": [
+        "Shorts",
+        "psychology and brain facts"
+      ]
     },
     {
       "date": "2026-12-27T10:18:12+05:30",
@@ -3923,9 +3927,43 @@
       "item_id": "20261227-101215-short",
       "story": "extreme_comparison",
       "kind": "general",
+      "preview": "data/previews/20261227-101215-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-27T13:09+05:30",
+      "playlists": [
+        "Shorts",
+        "geography and strange places on Earth"
+      ]
+    },
+    {
+      "date": "2026-12-27T13:09:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Inside NASA's New Roman Space Telescope and Its First Mind-Blowing Images",
+      "title": "Inside NASA's New Roman Space Telescope and Its First Mind-Blowing Images Revealed",
+      "subject": "Roman Space Telescope",
+      "category": "space and astronomy facts",
+      "youtube_id": "kzDl1VJ3Nbk",
+      "facebook_id": "2768795250203698",
+      "publish_at": "2026-12-27T16:30:00+05:30",
+      "ab_titles": [
+        "How NASA's Roman Telescope Unlocked Hidden Galaxies in Its Debut Shots"
+      ],
+      "duration": 91.6,
+      "trend": {
+        "title": "NASA’s Powerful New Roman Space Telescope Unveils Its First Stunning Images - SciTechDaily",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVzZfX2FIVWxOVVEzcE9tNnRMSEFHWE5td0p4bVYwcmlSanBySGFFdXFYNVRnV05yVUZaalhMRmJ1N3JyYnJDb0t3LVhuZVVmdGRYWXZIWWNVelk3cTJtRDUtTGZhdXlPMGZwVkUwaFAtWGVGMjJMZU82X0lObS1BNW4ybFBqVnhVYm5PUklFWkhtREwtTWF0TE5YR04wa2ZiQ3c?oc=5"
+      },
+      "item_id": "20261227-130343-short",
+      "story": "nobody_expected",
+      "kind": "news",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261227-101215-short.jpg",
+      "preview": "data/previews/20261227-130343-short.jpg",
       "style": "flat-cartoon"
     }
   ]

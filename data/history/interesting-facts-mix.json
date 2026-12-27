@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 3,
+  "category_index": 4,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5284,6 +5284,52 @@
       "preview": "data/previews/20261227-101215-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-27T10:18:12+05:30"
+    },
+    {
+      "topic": "Inside NASA's New Roman Space Telescope and Its First Mind-Blowing Images",
+      "title": "Inside NASA's New Roman Space Telescope and Its First Mind-Blowing Images Revealed",
+      "category": "space and astronomy facts",
+      "hook": "FIRST COSMIC VISTAS UNVEILED",
+      "subject": "Roman Space Telescope",
+      "score": 8.0,
+      "trend": {
+        "title": "NASA’s Powerful New Roman Space Telescope Unveils Its First Stunning Images - SciTechDaily",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVzZfX2FIVWxOVVEzcE9tNnRMSEFHWE5td0p4bVYwcmlSanBySGFFdXFYNVRnV05yVUZaalhMRmJ1N3JyYnJDb0t3LVhuZVVmdGRYWXZIWWNVelk3cTJtRDUtTGZhdXlPMGZwVkUwaFAtWGVGMjJMZU82X0lObS1BNW4ybFBqVnhVYm5PUklFWkhtREwtTWF0TE5YR04wa2ZiQ3c?oc=5"
+      },
+      "format": "standard",
+      "story": "nobody_expected",
+      "kind": "news",
+      "mode": "short",
+      "duration": 91.6,
+      "keywords": [
+        "Nancy Grace Roman Space Telescope",
+        "Roman Telescope images",
+        "2026 launch",
+        "L2 orbit",
+        "infrared astronomy",
+        "Orion Nebula",
+        "Large Magellanic Cloud",
+        "dark matter mapping",
+        "NASA telescope",
+        "billion pixel"
+      ],
+      "publish_at": "2026-12-27T16:30:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "kzDl1VJ3Nbk",
+      "facebook_id": "2768795250203698",
+      "ab_titles": [
+        "How NASA's Roman Telescope Unlocked Hidden Galaxies in Its Debut Shots"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261227-130343-short",
+      "preview": "data/previews/20261227-130343-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-27T13:09:00+05:30"
     }
   ]
 }

@@ -133,21 +133,10 @@
   "623751ccb610",
   "f1e979312e26",
   "14e7770687a2",
-  "a6fd4519c1d9"
+  "a6fd4519c1d9",
+  "d45da812378d"
  ],
  "recent": [
-  {
-   "fp": "22ded3029ffb",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#7A4A24",
-    "hair_style": "bob",
-    "shirt": "#43A047",
-    "pants": "#5D4037",
-    "accessory": "glasses"
-   },
-   "seed": "3 Body Parts Humans Have Technically Outgrown But Still Carr"
-  },
   {
    "fp": "ccb02b74e37a",
    "look": {
@@ -855,6 +844,18 @@
     "accessory": "safari"
    },
    "seed": "Sahara Desert Sand vs. Amazon Rainforest Soil: How Does Afri"
+  },
+  {
+   "fp": "d45da812378d",
+   "look": {
+    "skin": "#C68A62",
+    "hair": "#D9A441",
+    "hair_style": "short",
+    "shirt": "#26C6DA",
+    "pants": "#4E342E",
+    "accessory": "jacket"
+   },
+   "seed": "Inside NASA's New Roman Space Telescope and Its First Mind-B"
   }
  ],
  "videos": []

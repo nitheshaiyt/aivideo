@@ -1,0 +1,85 @@
+{
+  "day": "2026-12-26",
+  "run": "52075561758-1",
+  "used": 353,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-27T07:38:47+00:00",
+      "note": "Inside NASA's New Roman Space Telescope and Its First Mind-B"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T07:38:50+00:00",
+      "note": "kzDl1VJ3Nbk"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T07:39:01+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T07:39:02+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T07:39:02+00:00",
+      "note": "psychology and brain facts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T07:39:03+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T07:39:03+00:00",
+      "note": "geography and strange places on Earth"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T07:39:05+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T07:39:05+00:00",
+      "note": "5axunQSRfGg"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T07:39:06+00:00",
+      "note": "W_-G_uSVfhw"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T07:39:06+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}
