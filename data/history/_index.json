@@ -3879,6 +3879,30 @@
         "Shorts",
         "amazing animal facts"
       ]
+    },
+    {
+      "date": "2026-12-27T07:53:44+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "3 Strangest Psychological Conditions That Warp Human Perception",
+      "title": "5 Strange Psychological Conditions That Warp Reality",
+      "subject": "psychological anomalies",
+      "category": "psychology and brain facts",
+      "youtube_id": "5axunQSRfGg",
+      "facebook_id": "1537299604951555",
+      "publish_at": "2026-12-27T10:55:00+05:30",
+      "ab_titles": [
+        "5 Mind-Bending Brain Glitches That Change Human Perception"
+      ],
+      "duration": 97.5,
+      "item_id": "20261227-074724-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261227-074724-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

@@ -1,0 +1,78 @@
+{
+  "day": "2026-12-26",
+  "run": "52042933644-1",
+  "used": 205,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-27T02:23:28+00:00",
+      "note": "5 Strange Psychological Conditions That Warp Reality #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T02:23:30+00:00",
+      "note": "5axunQSRfGg"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T02:23:45+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T02:23:45+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T02:23:46+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T02:23:47+00:00",
+      "note": "firfEaiDQtQ"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T02:23:52+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T02:23:53+00:00",
+      "note": "V0NWz-Dkrcs"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T02:23:55+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T02:23:56+00:00",
+      "note": "gGWA5_ExEDk"
+    }
+  ],
+  "uploads": 1
+}

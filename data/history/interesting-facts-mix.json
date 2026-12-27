@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 1,
+  "category_index": 2,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5204,6 +5204,46 @@
       "preview": "data/previews/20261226-150432-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-26T15:08:48+05:30"
+    },
+    {
+      "topic": "3 Strangest Psychological Conditions That Warp Human Perception",
+      "title": "5 Strange Psychological Conditions That Warp Reality",
+      "category": "psychology and brain facts",
+      "hook": "YOUR BRAIN CAN WARP REALITY",
+      "subject": "psychological anomalies",
+      "score": 7.6,
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "short",
+      "duration": 97.5,
+      "keywords": [
+        "psychological conditions",
+        "brain glitches",
+        "strangest syndromes",
+        "capgras delusion",
+        "cotard syndrome",
+        "anton syndrome",
+        "alice in wonderland syndrome",
+        "alien hand syndrome",
+        "psychology facts",
+        "mind bending facts"
+      ],
+      "publish_at": "2026-12-27T10:55:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "5axunQSRfGg",
+      "facebook_id": "1537299604951555",
+      "ab_titles": [
+        "5 Mind-Bending Brain Glitches That Change Human Perception"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261227-074724-short",
+      "preview": "data/previews/20261227-074724-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-27T07:53:44+05:30"
     }
   ]
 }

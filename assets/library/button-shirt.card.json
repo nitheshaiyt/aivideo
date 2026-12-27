@@ -1,0 +1,20 @@
+{
+  "source": "openverse/rawpixel",
+  "title": "man wearing button shirt jeans",
+  "page": "https://www.rawpixel.com/image/5927839/photo-image-public-domain-shirt-person",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "author": "unknown",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "button shirt",
+  "slug": "button-shirt",
+  "style": "card",
+  "file": "button-shirt.card.webp",
+  "aliases": [],
+  "created": "2026-12-27",
+  "size": [
+    512,
+    384
+  ]
+}
