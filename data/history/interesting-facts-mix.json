@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 4,
+  "category_index": 5,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5330,6 +5330,45 @@
       "preview": "data/previews/20261227-130343-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-27T13:09:00+05:30"
+    },
+    {
+      "topic": "Woolly Mammoth Extinction Timeline vs. Great Pyramid Construction: Which event overlapped in history?",
+      "title": "Mammoths Walked While Pyramids Were Built?",
+      "category": "ancient civilizations",
+      "hook": "MAMMOTHS MET THE PHARAOHS?",
+      "subject": "woolly mammoth",
+      "score": 8.2,
+      "format": "versus",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "mode": "short",
+      "duration": 89.0,
+      "keywords": [
+        "woolly mammoth extinction",
+        "great pyramid construction",
+        "historical timeline overlap",
+        "wrangel island mammoths",
+        "ancient egypt facts",
+        "prehistoric animals",
+        "mind blowing facts",
+        "history trivia",
+        "science facts shorts"
+      ],
+      "publish_at": "2026-12-27T19:25:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "gVrDJAkQ9SM",
+      "facebook_id": "2398037320736871",
+      "ab_titles": [
+        "Did Woolly Mammoths See the Great Pyramid?"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261227-150350-short",
+      "preview": "data/previews/20261227-150350-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-27T15:11:04+05:30"
     }
   ]
 }

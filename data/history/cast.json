@@ -134,21 +134,10 @@
   "f1e979312e26",
   "14e7770687a2",
   "a6fd4519c1d9",
-  "d45da812378d"
+  "d45da812378d",
+  "8e05a4b9721e"
  ],
  "recent": [
-  {
-   "fp": "ccb02b74e37a",
-   "look": {
-    "skin": "#FFDCC2",
-    "hair": "#7A4A24",
-    "hair_style": "curly",
-    "shirt": "#FF3D7F",
-    "pants": "#4E342E",
-    "accessory": "glasses"
-   },
-   "seed": "The bizarre mechanism of pistol shrimp shooting plasma bubbl"
-  },
   {
    "fp": "666ae73613f9",
    "look": {
@@ -856,6 +845,18 @@
     "accessory": "jacket"
    },
    "seed": "Inside NASA's New Roman Space Telescope and Its First Mind-B"
+  },
+  {
+   "fp": "8e05a4b9721e",
+   "look": {
+    "skin": "#E3A87F",
+    "hair": "#1E1B1A",
+    "hair_style": "spiky",
+    "shirt": "#00B0FF",
+    "pants": "#1B5E20",
+    "accessory": "cap"
+   },
+   "seed": "Woolly Mammoth Extinction Timeline vs. Great Pyramid Constru"
   }
  ],
  "videos": []

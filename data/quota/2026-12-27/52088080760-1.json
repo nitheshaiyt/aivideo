@@ -1,0 +1,50 @@
+{
+  "day": "2026-12-27",
+  "run": "52088080760-1",
+  "used": 103,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-27T09:40:51+00:00",
+      "note": "Mammoths Walked While Pyramids Were Built? #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T09:40:55+00:00",
+      "note": "gVrDJAkQ9SM"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T09:41:06+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T09:41:06+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T09:41:06+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T09:41:07+00:00",
+      "note": "gGWA5_ExEDk"
+    }
+  ],
+  "uploads": 1
+}

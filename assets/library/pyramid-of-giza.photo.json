@@ -1,0 +1,22 @@
+{
+  "source": "openverse/flickr",
+  "title": "Great Pyramid of Giza",
+  "page": "https://www.flickr.com/photos/91241612@N00/2427530661",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "girolame",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Pyramid of Giza",
+  "slug": "pyramid-of-giza",
+  "style": "photo",
+  "file": "pyramid-of-giza.photo.webp",
+  "aliases": [
+    "great pyramid"
+  ],
+  "created": "2026-12-27",
+  "size": [
+    512,
+    224
+  ]
+}

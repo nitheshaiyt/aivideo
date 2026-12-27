@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Unnamed island, Cheow Lan Lake.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Unnamed_island,_Cheow_Lan_Lake.jpg",
+  "license": "CC BY-SA 2.5 ca",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en",
+  "author": "The Cosmonaut",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "island",
+  "slug": "island",
+  "style": "card",
+  "file": "island.card.webp",
+  "aliases": [],
+  "created": "2026-12-27",
+  "size": [
+    512,
+    384
+  ]
+}
