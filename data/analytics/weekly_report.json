@@ -1,33 +1,33 @@
 {
-  "week": "2026-W51",
-  "sent": "2026-12-20T06:59+05:30",
+  "week": "2026-W52",
+  "sent": "2026-12-27T07:04+05:30",
   "report": {
-    "at": "2026-12-20T06:59+05:30",
-    "videos": 94,
-    "total_views": 9304,
-    "week_views": 282,
+    "at": "2026-12-27T07:05+05:30",
+    "videos": 131,
+    "total_views": 10316,
+    "week_views": 140,
     "top": {
-      "id": "ASeTHfzxCqY",
-      "title": "3 Human Body Parts We’re Still Carrying (But Don’t Need) #Shorts",
-      "topic": "3 Body Parts Humans Have Technically Outgrown But Still Carry",
+      "id": "_0XF9IB9LoI",
+      "title": "Nuking the Mariana Trench: What Actually Happens? #Shorts",
+      "topic": "Detonating a nuclear bomb inside the Mariana Trench would produce a shocking result",
       "style": "flat-cartoon",
       "mode": "short",
-      "views": 997,
-      "week_views": 189,
-      "publish_at": "2026-12-12T19:45:00+05:30"
+      "views": 75,
+      "week_views": 29,
+      "publish_at": "2026-12-19T15:10:00+05:30"
     },
     "subs_net": null,
     "watch_minutes": null,
-    "analytics_note": "YouTube Analytics unavailable: <HttpError 403 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2026-12-12&endDate=2026-12-18&metrics=views%2C - the token may lack yt-analytics.readonly: re-run get_youtube_token.py and update the secret",
+    "analytics_note": "YouTube Analytics unavailable: <HttpError 403 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2026-12-19&endDate=2026-12-25&metrics=views%2C - the token may lack yt-analytics.readonly: re-run get_youtube_token.py and update the secret",
     "best_topic": [
-      "3 Body Parts Humans Have Technically Outgrown But Still Carry",
-      189.0,
+      "Detonating a nuclear bomb inside the Mariana Trench would produce a shocking result",
+      29.0,
       1
     ],
     "best_style": [
       "flat-cartoon",
-      4.344262295081967,
-      61
+      1.2043010752688172,
+      93
     ],
     "best_hour": "19:00 IST",
     "best_weekday": null
