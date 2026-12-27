@@ -3961,10 +3961,14 @@
       "item_id": "20261227-130343-short",
       "story": "nobody_expected",
       "kind": "news",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261227-130343-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-27T20:19+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
     },
     {
       "date": "2026-12-27T15:11:04+05:30",
@@ -3985,10 +3989,14 @@
       "item_id": "20261227-150350-short",
       "story": "extreme_comparison",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261227-150350-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-27T20:19+05:30",
+      "playlists": [
+        "Shorts",
+        "ancient civilizations"
+      ]
     },
     {
       "date": "2026-12-27T18:03:58+05:30",
