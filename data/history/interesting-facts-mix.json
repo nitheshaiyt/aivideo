@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 5,
+  "category_index": 6,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5369,6 +5369,46 @@
       "preview": "data/previews/20261227-150350-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-27T15:11:04+05:30"
+    },
+    {
+      "topic": "5 Underground Mega-Structures Built in Complete Secrecy Throughout History",
+      "title": "5 Massive Underground Cities Built in Total Secrecy",
+      "category": "unsolved history mysteries",
+      "hook": "HIDDEN BENEATH OUR FEET",
+      "subject": "secret underground structures",
+      "score": 8.5,
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "long",
+      "duration": 456.1,
+      "keywords": [
+        "underground city",
+        "secret bunkers",
+        "project riese",
+        "project greek island",
+        "burlington bunker",
+        "metro 2 moscow",
+        "underground city 131",
+        "secret mega structures",
+        "hidden underground worlds",
+        "cold war secrets"
+      ],
+      "publish_at": "2026-12-27T20:00:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "D3JhIymw6xU",
+      "facebook_id": "1587500073138594",
+      "ab_titles": [
+        "Why Did Governments Carve Secret Mega-Cities Underground?"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261227-173409-long",
+      "preview": "data/previews/20261227-173409-long.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-27T18:03:58+05:30"
     }
   ]
 }
