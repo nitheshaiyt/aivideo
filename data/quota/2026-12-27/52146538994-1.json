@@ -1,0 +1,56 @@
+{
+  "day": "2026-12-27",
+  "run": "52146538994-1",
+  "used": 154,
+  "calls": [
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T17:40:29+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T17:40:30+00:00",
+      "note": "Full Videos"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T17:40:31+00:00",
+      "note": "unsolved history mysteries"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T17:40:31+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T17:40:32+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T17:40:32+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T17:40:33+00:00",
+      "note": "kzDl1VJ3Nbk"
+    }
+  ]
+}

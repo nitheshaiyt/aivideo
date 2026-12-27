@@ -4017,10 +4017,14 @@
       "item_id": "20261227-173409-long",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261227-173409-long.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-27T23:10+05:30",
+      "playlists": [
+        "Full Videos",
+        "unsolved history mysteries"
+      ]
     }
   ]
 }
