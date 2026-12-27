@@ -1,0 +1,36 @@
+{
+  "day": "2026-12-26",
+  "run": "52057673692-1",
+  "used": 52,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-27T04:47:54+00:00",
+      "note": "How the Sahara Desert Feeds the Amazon Rainforest #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-27T04:47:57+00:00",
+      "note": "W_-G_uSVfhw"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T04:48:13+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-27T04:48:13+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

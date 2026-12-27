@@ -1,83 +1,11 @@
 {
-  "at": "2026-12-27T07:53+05:30",
+  "at": "2026-12-27T10:18+05:30",
   "verify_public": [],
   "playlists": [],
   "log_channel": [],
   "comments": [],
   "headsup": [],
-  "ab_titles": [
-    {
-      "id": "firfEaiDQtQ",
-      "winner": "A",
-      "rate_a": 0.8,
-      "rate_b": 0.0
-    },
-    {
-      "id": "GnqWR9LJNxs",
-      "winner": "B",
-      "rate_a": 0.2,
-      "rate_b": 0.5
-    },
-    {
-      "id": "wq-o8rkHJO4",
-      "winner": "B",
-      "rate_a": 0.0,
-      "rate_b": 0.0
-    },
-    {
-      "id": "BNpNXsHlG9s",
-      "winner": "B",
-      "rate_a": 0.0,
-      "rate_b": 0.0
-    },
-    {
-      "id": "FQV4xZ5_RCw",
-      "winner": "B",
-      "rate_a": 0.2,
-      "rate_b": 0.3
-    },
-    {
-      "id": "NfUkPMlQUSk",
-      "winner": "B",
-      "rate_a": 0.2,
-      "rate_b": 0.2
-    },
-    {
-      "id": "tH1deHrHM_4",
-      "winner": "B",
-      "rate_a": 0.0,
-      "rate_b": 0.2
-    },
-    {
-      "id": "zIHvsXZCRj8",
-      "winner": "B",
-      "rate_a": 0.0,
-      "rate_b": 0.3
-    },
-    {
-      "id": "V0NWz-Dkrcs",
-      "winner": "A",
-      "rate_a": 0.2,
-      "rate_b": 0.0
-    },
-    {
-      "id": "7Wu2naiFZFg",
-      "winner": "B",
-      "rate_a": 0.0,
-      "rate_b": 0.0
-    },
-    {
-      "id": "fYq41Sf_8GA",
-      "winner": "B",
-      "rate_a": 0.0,
-      "rate_b": 0.0
-    },
-    {
-      "id": "gGWA5_ExEDk",
-      "swap": "A->B",
-      "rate_a": 0.2
-    }
-  ],
+  "ab_titles": [],
   "followups": [],
   "clips": [],
   "series": []

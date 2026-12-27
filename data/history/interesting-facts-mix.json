@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 2,
+  "category_index": 3,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5244,6 +5244,46 @@
       "preview": "data/previews/20261227-074724-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-27T07:53:44+05:30"
+    },
+    {
+      "topic": "Sahara Desert Sand vs. Amazon Rainforest Soil: How Does Africa Feed South America?",
+      "title": "How the Sahara Desert Feeds the Amazon Rainforest",
+      "category": "geography and strange places on Earth",
+      "hook": "DESERT SAND FEEDS JUNGLES",
+      "subject": "Sahara dust",
+      "score": 8.9,
+      "format": "versus",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "mode": "short",
+      "duration": 84.8,
+      "keywords": [
+        "Sahara Desert",
+        "Amazon Rainforest",
+        "desert dust",
+        "earth science",
+        "geography facts",
+        "Atlantic ocean wind",
+        "nutrient cycle",
+        "extreme environments",
+        "nature mysteries",
+        "phosphorus cycle"
+      ],
+      "publish_at": "2026-12-27T12:10:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "W_-G_uSVfhw",
+      "facebook_id": "1743382753838367",
+      "ab_titles": [
+        "The Secret Dust Bridge Between Africa and South America"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261227-101215-short",
+      "preview": "data/previews/20261227-101215-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-27T10:18:12+05:30"
     }
   ]
 }
