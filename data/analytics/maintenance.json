@@ -1,51 +1,15 @@
 {
-  "at": "2026-12-28T20:33+05:30",
+  "at": "2026-12-28T23:23+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "v7ik98spWC8",
-      "playlists": [
-        "Shorts",
-        "science facts that sound fake"
-      ]
-    },
-    {
-      "id": "kCIxX4VZYDk",
-      "playlists": [
-        "Shorts",
-        "psychology and brain facts"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "v7ik98spWC8"
-    },
-    {
-      "id": "kCIxX4VZYDk"
-    }
-  ],
-  "comments": [
-    {
-      "id": "kCIxX4VZYDk",
-      "comment_id": "UgxTZUbCmp36RUvC4kx4AaABAg"
-    },
-    {
-      "id": "v7ik98spWC8",
-      "comment_id": "UgxTvRSFeTRsXkp2MJp4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
   "ab_titles": [
     {
-      "id": "-eBrj4Wm3FU",
+      "id": "v7ik98spWC8",
       "swap": "A->B",
-      "rate_a": 0.3
-    },
-    {
-      "id": "cKGvH60Oy3Y",
-      "swap": "A->B",
-      "rate_a": 0.3
+      "rate_a": 0.0
     }
   ],
   "followups": [],
