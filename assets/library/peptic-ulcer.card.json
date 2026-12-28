@@ -1,0 +1,23 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Peptic ulcer",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=146455998",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+  "author": "డా. గన్నవరపు నరసింహమూర్తి",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "peptic ulcer",
+  "slug": "peptic-ulcer",
+  "style": "card",
+  "file": "peptic-ulcer.card.webp",
+  "aliases": [
+    "damaged stomach lining",
+    "ulcer warning"
+  ],
+  "created": "2026-12-28",
+  "size": [
+    512,
+    384
+  ]
+}

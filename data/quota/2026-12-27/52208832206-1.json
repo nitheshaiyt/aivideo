@@ -1,0 +1,71 @@
+{
+  "day": "2026-12-27",
+  "run": "52208832206-1",
+  "used": 154,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-28T02:31:26+00:00",
+      "note": "Why Your Stomach Doesn't Digest Itself #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T02:31:30+00:00",
+      "note": "-eBrj4Wm3FU"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-28T02:31:51+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-28T02:31:57+00:00",
+      "note": "Secret Nuclear Bunker Hidden Under a Luxury Hotel #Shorts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-28T02:32:08+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-28T02:32:10+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T02:32:11+00:00",
+      "note": "gVrDJAkQ9SM"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-28T02:32:11+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T02:32:11+00:00",
+      "note": "D3JhIymw6xU"
+    }
+  ],
+  "uploads": 2
+}

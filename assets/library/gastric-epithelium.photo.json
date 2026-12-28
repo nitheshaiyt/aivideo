@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Gastric foveolar epithelium, low mag",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=69313329",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "author": "CoRus13",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "gastric epithelium",
+  "slug": "gastric-epithelium",
+  "style": "photo",
+  "file": "gastric-epithelium.photo.webp",
+  "aliases": [],
+  "created": "2026-12-28",
+  "size": [
+    512,
+    388
+  ]
+}

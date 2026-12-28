@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 6,
+  "category_index": 7,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5409,6 +5409,60 @@
       "preview": "data/previews/20261227-173409-long.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-27T18:03:58+05:30"
+    },
+    {
+      "topic": "The human stomach lining completely replaces itself every few days to avoid digesting itself",
+      "title": "Why Your Stomach Doesn't Digest Itself",
+      "category": "human body facts",
+      "hook": "YOUR STOMACH DISSOLVES METAL",
+      "subject": "stomach lining",
+      "score": 7.9,
+      "format": "standard",
+      "story": "science_behind",
+      "kind": "general",
+      "mode": "short",
+      "duration": 99.4,
+      "keywords": [
+        "human stomach lining",
+        "stomach acid facts",
+        "biology facts",
+        "human body science",
+        "how the stomach works",
+        "body defense mechanisms",
+        "stomach cell replacement",
+        "interesting facts mix",
+        "science shorts",
+        "medical facts"
+      ],
+      "publish_at": "2026-12-28T10:20:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "-eBrj4Wm3FU",
+      "facebook_id": "1206029118543122",
+      "ab_titles": [
+        "How Your Stomach Replaces Itself Every Few Days"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261228-075428-short",
+      "preview": "data/previews/20261228-075428-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-28T08:01:50+05:30"
+    },
+    {
+      "title": "Secret Nuclear Bunker Hidden Under a Luxury Hotel",
+      "topic": "Secret Nuclear Bunker Hidden Under a Luxury Hotel",
+      "mode": "clip",
+      "niche": "Interesting Facts Mix",
+      "publish_at": "2026-12-30T21:30+05:30",
+      "parent": "D3JhIymw6xU",
+      "youtube_id": "9Q3auE0BuaM",
+      "facebook_id": "1176181821794329",
+      "log_pending": true,
+      "playlist_pending": true,
+      "headsup": 1,
+      "date": "2026-12-28T08:02:07+05:30"
     }
   ]
 }

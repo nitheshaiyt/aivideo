@@ -1150,37 +1150,49 @@
     "winner": "A"
   },
   "5axunQSRfGg": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "5 Strange Psychological Conditions That Warp Reality #Shorts",
     "title_b": "5 Mind-Bending Brain Glitches That Change Human Perception",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-27T14:49:25.571655+00:00"
+    "swapped_at": "2026-12-27T14:49:25.571655+00:00",
+    "rate_b": 0.16666666666666666,
+    "winner": "B"
   },
   "W_-G_uSVfhw": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "How the Sahara Desert Feeds the Amazon Rainforest #Shorts",
     "title_b": "The Secret Dust Bridge Between Africa and South America",
     "views_a": 1,
     "rate_a": 0.16666666666666666,
-    "swapped_at": "2026-12-27T14:49:25.571655+00:00"
+    "swapped_at": "2026-12-27T14:49:25.571655+00:00",
+    "rate_b": 0.16666666666666666,
+    "winner": "B"
   },
   "kzDl1VJ3Nbk": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Inside NASA's New Roman Space Telescope and Its First Mind-Blowing Images Revealed #Shorts",
     "title_b": "How NASA's Roman Telescope Unlocked Hidden Galaxies in Its Debut Shots",
     "views_a": 2,
     "rate_a": 0.3333333333333333,
-    "swapped_at": "2026-12-27T17:40:32.396770+00:00"
+    "swapped_at": "2026-12-27T17:40:32.396770+00:00",
+    "rate_b": 1.5,
+    "winner": "B"
   },
   "gVrDJAkQ9SM": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Mammoths Walked While Pyramids Were Built? #Shorts",
-    "title_b": "Did Woolly Mammoths See the Great Pyramid?"
+    "title_b": "Did Woolly Mammoths See the Great Pyramid?",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-28T02:32:08.210182+00:00"
   },
   "D3JhIymw6xU": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "5 Massive Underground Cities Built in Total Secrecy",
-    "title_b": "Why Did Governments Carve Secret Mega-Cities Underground?"
+    "title_b": "Why Did Governments Carve Secret Mega-Cities Underground?",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-28T02:32:08.210182+00:00"
   }
 }

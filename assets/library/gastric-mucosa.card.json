@@ -1,0 +1,22 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Normal gastric mucosa intermed mag.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Normal_gastric_mucosa_intermed_mag.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Nephron",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "gastric mucosa",
+  "slug": "gastric-mucosa",
+  "style": "card",
+  "file": "gastric-mucosa.card.webp",
+  "aliases": [
+    "mucus barrier"
+  ],
+  "created": "2026-12-28",
+  "size": [
+    512,
+    384
+  ]
+}

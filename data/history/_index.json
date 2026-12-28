@@ -4025,6 +4025,44 @@
         "Full Videos",
         "unsolved history mysteries"
       ]
+    },
+    {
+      "date": "2026-12-28T08:01:50+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The human stomach lining completely replaces itself every few days to avoid digesting itself",
+      "title": "Why Your Stomach Doesn't Digest Itself",
+      "subject": "stomach lining",
+      "category": "human body facts",
+      "youtube_id": "-eBrj4Wm3FU",
+      "facebook_id": "1206029118543122",
+      "publish_at": "2026-12-28T10:20:00+05:30",
+      "ab_titles": [
+        "How Your Stomach Replaces Itself Every Few Days"
+      ],
+      "duration": 99.4,
+      "item_id": "20261228-075428-short",
+      "story": "science_behind",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261228-075428-short.jpg",
+      "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-28T08:02:07+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "topic": "Secret Nuclear Bunker Hidden Under a Luxury Hotel",
+      "title": "Secret Nuclear Bunker Hidden Under a Luxury Hotel",
+      "youtube_id": "9Q3auE0BuaM",
+      "facebook_id": "1176181821794329",
+      "publish_at": "2026-12-30T21:30+05:30",
+      "parent": "D3JhIymw6xU",
+      "headsup": 1,
+      "log_pending": true,
+      "playlist_pending": true
     }
   ]
 }

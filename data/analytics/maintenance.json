@@ -1,27 +1,57 @@
 {
-  "at": "2026-12-27T23:10+05:30",
+  "at": "2026-12-28T08:02+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "D3JhIymw6xU",
-      "playlists": [
-        "Full Videos",
-        "unsolved history mysteries"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "D3JhIymw6xU"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
   "comments": [],
-  "headsup": [],
+  "headsup": [
+    {
+      "id": "20261227-173409-long-h1",
+      "result": {
+        "youtube": {
+          "publish_at": "2026-12-30T21:30+05:30",
+          "privacy": "private",
+          "id": "9Q3auE0BuaM",
+          "url": "https://youtu.be/9Q3auE0BuaM",
+          "comment_pending": true
+        },
+        "facebook": {
+          "id": "1176181821794329",
+          "type": "reel",
+          "scheduled": true,
+          "publish_at": "2026-12-30T21:30+05:30"
+        }
+      }
+    }
+  ],
   "ab_titles": [
     {
+      "id": "5axunQSRfGg",
+      "winner": "B",
+      "rate_a": 0.0,
+      "rate_b": 0.2
+    },
+    {
+      "id": "W_-G_uSVfhw",
+      "winner": "B",
+      "rate_a": 0.2,
+      "rate_b": 0.2
+    },
+    {
       "id": "kzDl1VJ3Nbk",
+      "winner": "B",
+      "rate_a": 0.3,
+      "rate_b": 1.5
+    },
+    {
+      "id": "gVrDJAkQ9SM",
       "swap": "A->B",
-      "rate_a": 0.3
+      "rate_a": 0.0
+    },
+    {
+      "id": "D3JhIymw6xU",
+      "swap": "A->B",
+      "rate_a": 0.0
     }
   ],
   "followups": [],
