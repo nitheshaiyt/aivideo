@@ -4063,6 +4063,36 @@
       "headsup": 1,
       "log_pending": true,
       "playlist_pending": true
+    },
+    {
+      "date": "2026-12-28T10:29:41+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Mystery of Planet Nine: The Hidden Giant at the Edge of Our Solar System",
+      "title": "Is a Hidden Giant Hiding in Our Solar System?",
+      "subject": "Planet Nine",
+      "category": "space and astronomy facts",
+      "youtube_id": "cKGvH60Oy3Y",
+      "facebook_id": "1158279906825958",
+      "publish_at": "2026-12-28T12:35:00+05:30",
+      "ab_titles": [
+        "The Strange Truth About Planet Nine in Our Solar System"
+      ],
+      "duration": 89.1,
+      "trend": {
+        "title": "Has Planet 9 finally shown up? Why astronomers may have fresh evidence of a new world in our Solar System - BBC Sky at Night Magazine",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1YMVlMWEhaSEw1N1p6YVZ0R2dTeGg1VXFzZk9XeGJScmd0TWg5b0d4N01SVy1EMVgzeUVFR3JwUHA0OUZHTUNPT24yM1RIVEdIYnR4Zl9MSzI5T3dtR19wSzE2dVd0R2lDNUtjY1FEMXQ5alVaNEphNQ?oc=5"
+      },
+      "item_id": "20261228-102604-short",
+      "story": "real_story",
+      "kind": "media",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261228-102604-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

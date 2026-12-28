@@ -1,0 +1,43 @@
+{
+  "day": "2026-12-27",
+  "run": "52227353992-1",
+  "used": 102,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-28T04:59:31+00:00",
+      "note": "Is a Hidden Giant Hiding in Our Solar System? #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T04:59:34+00:00",
+      "note": "cKGvH60Oy3Y"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-28T04:59:42+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T04:59:43+00:00",
+      "note": "-eBrj4Wm3FU"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-28T04:59:43+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 7,
+  "category_index": 8,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5463,6 +5463,52 @@
       "playlist_pending": true,
       "headsup": 1,
       "date": "2026-12-28T08:02:07+05:30"
+    },
+    {
+      "topic": "The Mystery of Planet Nine: The Hidden Giant at the Edge of Our Solar System",
+      "title": "Is a Hidden Giant Hiding in Our Solar System?",
+      "category": "space and astronomy facts",
+      "hook": "A HIDDEN GIANT LURKS",
+      "subject": "Planet Nine",
+      "score": 8.0,
+      "trend": {
+        "title": "Has Planet 9 finally shown up? Why astronomers may have fresh evidence of a new world in our Solar System - BBC Sky at Night Magazine",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1YMVlMWEhaSEw1N1p6YVZ0R2dTeGg1VXFzZk9XeGJScmd0TWg5b0d4N01SVy1EMVgzeUVFR3JwUHA0OUZHTUNPT24yM1RIVEdIYnR4Zl9MSzI5T3dtR19wSzE2dVd0R2lDNUtjY1FEMXQ5alVaNEphNQ?oc=5"
+      },
+      "format": "standard",
+      "story": "real_story",
+      "kind": "media",
+      "mode": "short",
+      "duration": 89.1,
+      "keywords": [
+        "Solar System",
+        "Planet Nine",
+        "trans-Neptunian objects",
+        "astronomy facts",
+        "space mysteries",
+        "outer solar system",
+        "hidden planet",
+        "orbits",
+        "astronomy",
+        "science facts"
+      ],
+      "publish_at": "2026-12-28T12:35:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "cKGvH60Oy3Y",
+      "facebook_id": "1158279906825958",
+      "ab_titles": [
+        "The Strange Truth About Planet Nine in Our Solar System"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261228-102604-short",
+      "preview": "data/previews/20261228-102604-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-28T10:29:41+05:30"
     }
   ]
 }

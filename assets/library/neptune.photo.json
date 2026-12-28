@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Neptune Full.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Neptune_Full.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "NASA",
+  "cutout": "u2netp",
+  "quality": 1.0,
+  "subject": "Neptune",
+  "slug": "neptune",
+  "style": "photo",
+  "file": "neptune.photo.webp",
+  "aliases": [],
+  "created": "2026-12-28",
+  "size": [
+    507,
+    512
+  ]
+}
