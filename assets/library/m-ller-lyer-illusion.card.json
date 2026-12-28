@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Müller-Lyer illusion 2021 (1).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:M%C3%BCller-Lyer_illusion_2021_(1).jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Hamaredha",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "Müller-Lyer illusion",
+  "slug": "m-ller-lyer-illusion",
+  "style": "card",
+  "file": "m-ller-lyer-illusion.card.webp",
+  "aliases": [],
+  "created": "2026-12-28",
+  "size": [
+    512,
+    384
+  ]
+}

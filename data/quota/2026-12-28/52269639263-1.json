@@ -1,0 +1,36 @@
+{
+  "day": "2026-12-28",
+  "run": "52269639263-1",
+  "used": 52,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-28T10:02:53+00:00",
+      "note": "3 Visual Illusions That Prove Your Eyes Are Lying #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T10:02:59+00:00",
+      "note": "kCIxX4VZYDk"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-28T10:03:10+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-28T10:03:10+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

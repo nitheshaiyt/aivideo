@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 9,
+  "category_index": 10,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5549,6 +5549,46 @@
       "preview": "data/previews/20261228-133133-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-28T13:35:37+05:30"
+    },
+    {
+      "topic": "3 Psychological Illusions That Prove Your Eyes Are Lying to You",
+      "title": "3 Visual Illusions That Prove Your Eyes Are Lying",
+      "category": "psychology and brain facts",
+      "hook": "YOUR EYES ARE LYING",
+      "subject": "perceptual illusions",
+      "score": 8.45,
+      "format": "top_list",
+      "story": "five_things",
+      "kind": "general",
+      "mode": "short",
+      "duration": 83.3,
+      "keywords": [
+        "psychological illusion",
+        "visual perception",
+        "Müller‑Lyer",
+        "Ponzo illusion",
+        "Ames room",
+        "brain tricks",
+        "optical illusion",
+        "eye deception",
+        "psychology facts",
+        "mind tricks"
+      ],
+      "publish_at": "2026-12-28T18:40:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "kCIxX4VZYDk",
+      "facebook_id": "1686375202780301",
+      "ab_titles": [
+        "Why Your Brain Tricks You With Simple Images"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261228-152406-short",
+      "preview": "data/previews/20261228-152406-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-28T15:33:08+05:30"
     }
   ]
 }
