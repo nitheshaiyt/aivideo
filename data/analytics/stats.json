@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T07:04+05:30",
+  "at": "2026-12-28T07:16+05:30",
   "videos": [
     {
       "id": null,
@@ -1141,7 +1141,7 @@
       "topic": "Could a Solar Superstorm Permanently Wipe Out the Global Internet?",
       "published": "2026-12-15T16:25:00+05:30",
       "privacy": "public",
-      "views": 3,
+      "views": 4,
       "likes": 0,
       "comments": 1
     },
@@ -1557,7 +1557,7 @@
       "topic": "The Sahara Desert has always been a vast, dry ocean of sand for millions of years",
       "published": "2026-12-21T16:45:00+05:30",
       "privacy": "public",
-      "views": 2,
+      "views": 4,
       "likes": 0,
       "comments": 1
     },
@@ -1596,7 +1596,7 @@
       "topic": "What Extinguished History's Deadliest Predators?",
       "published": "2026-12-26T21:30+05:30",
       "privacy": "public",
-      "views": 3,
+      "views": 4,
       "likes": 0,
       "comments": 1
     },
@@ -1745,7 +1745,7 @@
     },
     {
       "id": "firfEaiDQtQ",
-      "title": "JWST’s 5 Years of Cosmic Revelations #Shorts",
+      "title": "5 Mind-Blowing Discoveries by JWST in 5 Years #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "standard",
@@ -1778,7 +1778,7 @@
       "topic": "3 Superhuman Traits Hidden Inside Human DNA",
       "published": "2026-12-26T13:49:00+05:30",
       "privacy": "public",
-      "views": 3,
+      "views": 6,
       "likes": 2,
       "comments": 1
     },
@@ -1843,7 +1843,7 @@
       "topic": "5 Cosmic Mysteries Uncovered by the James Webb Space Telescope",
       "published": "2026-12-26T13:48:00+05:30",
       "privacy": "public",
-      "views": 1,
+      "views": 2,
       "likes": 0,
       "comments": 1
     },
@@ -1856,13 +1856,13 @@
       "topic": "How the Curiosity Rover Keeps Surviving on Mars Long Past Its Lifespan",
       "published": "2026-12-26T13:46:00+05:30",
       "privacy": "public",
-      "views": 2,
+      "views": 3,
       "likes": 0,
       "comments": 1
     },
     {
       "id": "V0NWz-Dkrcs",
-      "title": "Plastic, Crawler, Pressure: 3 Shocking Deep-Sea Secrets #Shorts",
+      "title": "3 Terrifying Things That Hide Beneath the Mariana Trench #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "top_list",
@@ -1908,6 +1908,71 @@
       "topic": "Turtles Cannot Step Out of Their Shells Like in Cartoons",
       "published": "2026-12-26T20:00:00+05:30",
       "privacy": "public",
+      "views": 1,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "5axunQSRfGg",
+      "title": "5 Mind-Bending Brain Glitches That Change Human Perception #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "3 Strangest Psychological Conditions That Warp Human Perception",
+      "published": "2026-12-27T10:55:00+05:30",
+      "privacy": "public",
+      "views": 1,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "W_-G_uSVfhw",
+      "title": "The Secret Dust Bridge Between Africa and South America #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Sahara Desert Sand vs. Amazon Rainforest Soil: How Does Africa Feed South America?",
+      "published": "2026-12-27T12:10:00+05:30",
+      "privacy": "public",
+      "views": 2,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "kzDl1VJ3Nbk",
+      "title": "How NASA's Roman Telescope Unlocked Hidden Galaxies in Its Debut Shots #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Inside NASA's New Roman Space Telescope and Its First Mind-Blowing Images",
+      "published": "2026-12-27T16:30:00+05:30",
+      "privacy": "public",
+      "views": 6,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "gVrDJAkQ9SM",
+      "title": "Mammoths Walked While Pyramids Were Built? #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Woolly Mammoth Extinction Timeline vs. Great Pyramid Construction: Which event overlapped in history?",
+      "published": "2026-12-27T19:25:00+05:30",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "D3JhIymw6xU",
+      "title": "5 Massive Underground Cities Built in Total Secrecy",
+      "niche": "Interesting Facts Mix",
+      "mode": "long",
+      "format": "top_list",
+      "topic": "5 Underground Mega-Structures Built in Complete Secrecy Throughout History",
+      "published": "2026-12-27T20:00:00+05:30",
+      "privacy": "public",
       "views": 0,
       "likes": 0,
       "comments": 1
@@ -1915,10 +1980,10 @@
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 147,
-      "views": 10318,
+      "videos": 152,
+      "views": 10337,
       "likes": 215,
-      "comments": 163
+      "comments": 168
     }
   },
   "top": [
@@ -2119,31 +2184,31 @@
     }
   ],
   "totals": {
-    "views": 10318,
+    "views": 10337,
     "likes": 215,
-    "comments": 163
+    "comments": 168
   },
-  "count": 147,
+  "count": 152,
   "by_format": {
     "what_if": {
       "videos": 16,
-      "views": 3360
+      "views": 3361
     },
     "top_list": {
-      "videos": 31,
-      "views": 2809
+      "videos": 33,
+      "views": 2814
     },
     "standard": {
-      "videos": 60,
-      "views": 3602
+      "videos": 61,
+      "views": 3610
     },
     "myth_fact": {
       "videos": 25,
-      "views": 285
+      "views": 288
     },
     "versus": {
-      "videos": 15,
-      "views": 262
+      "videos": 17,
+      "views": 264
     }
   }
 }
