@@ -1,0 +1,78 @@
+{
+  "day": "2026-12-28",
+  "run": "52252184659-1",
+  "used": 303,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-28T08:05:21+00:00",
+      "note": "The CIA's Top-Secret Cat Spy Catastrophe #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T08:05:27+00:00",
+      "note": "v7ik98spWC8"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-28T08:05:39+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T08:05:39+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T08:05:40+00:00",
+      "note": "human body facts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T08:05:40+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T08:05:41+00:00",
+      "note": "space and astronomy facts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-28T08:05:43+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T08:05:43+00:00",
+      "note": "cKGvH60Oy3Y"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-28T08:05:44+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

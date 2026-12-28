@@ -4045,10 +4045,14 @@
       "item_id": "20261228-075428-short",
       "story": "science_behind",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261228-075428-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-28T13:35+05:30",
+      "playlists": [
+        "Shorts",
+        "human body facts"
+      ]
     },
     {
       "date": "2026-12-28T08:02:07+05:30",
@@ -4089,9 +4093,37 @@
       "item_id": "20261228-102604-short",
       "story": "real_story",
       "kind": "media",
+      "preview": "data/previews/20261228-102604-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-28T13:35+05:30",
+      "playlists": [
+        "Shorts",
+        "space and astronomy facts"
+      ]
+    },
+    {
+      "date": "2026-12-28T13:35:37+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Cold War Project That Tried to Listen to Soviet Secrets Using Domestic Cats",
+      "title": "The CIA's Top-Secret Cat Spy Catastrophe",
+      "subject": "Acoustic Kitty",
+      "category": "science facts that sound fake",
+      "youtube_id": "v7ik98spWC8",
+      "facebook_id": "3112703795788495",
+      "publish_at": "2026-12-28T16:00:00+05:30",
+      "ab_titles": [
+        "Why the CIA's Spy Cat Project Failed Miserably"
+      ],
+      "duration": 77.6,
+      "item_id": "20261228-133133-short",
+      "story": "how_it_works",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261228-102604-short.jpg",
+      "preview": "data/previews/20261228-133133-short.jpg",
       "style": "flat-cartoon"
     }
   ]

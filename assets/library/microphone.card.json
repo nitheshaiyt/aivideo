@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "GA100 Mic.png",
+  "page": "https://commons.wikimedia.org/wiki/File:GA100_Mic.png",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "多多123",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "microphone",
+  "slug": "microphone",
+  "style": "card",
+  "file": "microphone.card.webp",
+  "aliases": [],
+  "created": "2026-12-28",
+  "size": [
+    512,
+    384
+  ]
+}

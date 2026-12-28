@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 8,
+  "category_index": 9,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5509,6 +5509,46 @@
       "preview": "data/previews/20261228-102604-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-28T10:29:41+05:30"
+    },
+    {
+      "topic": "The Cold War Project That Tried to Listen to Soviet Secrets Using Domestic Cats",
+      "title": "The CIA's Top-Secret Cat Spy Catastrophe",
+      "category": "science facts that sound fake",
+      "hook": "THE CIA'S CAT SPY",
+      "subject": "Acoustic Kitty",
+      "score": 8.55,
+      "format": "standard",
+      "story": "how_it_works",
+      "kind": "general",
+      "mode": "short",
+      "duration": 77.6,
+      "keywords": [
+        "Acoustic Kitty",
+        "CIA spy cats",
+        "Cold War history",
+        "bizarre facts",
+        "weird history",
+        "espionage failures",
+        "secret projects",
+        "animal spies",
+        "history facts",
+        "science facts"
+      ],
+      "publish_at": "2026-12-28T16:00:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "v7ik98spWC8",
+      "facebook_id": "3112703795788495",
+      "ab_titles": [
+        "Why the CIA's Spy Cat Project Failed Miserably"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261228-133133-short",
+      "preview": "data/previews/20261228-133133-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-28T13:35:37+05:30"
     }
   ]
 }
