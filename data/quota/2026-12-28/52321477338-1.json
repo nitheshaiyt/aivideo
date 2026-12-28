@@ -1,0 +1,98 @@
+{
+  "day": "2026-12-28",
+  "run": "52321477338-1",
+  "used": 405,
+  "calls": [
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-28T15:03:40+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T15:03:41+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T15:03:41+00:00",
+      "note": "science facts that sound fake"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T15:03:42+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T15:03:43+00:00",
+      "note": "psychology and brain facts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-28T15:03:44+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T15:03:45+00:00",
+      "note": "kCIxX4VZYDk"
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T15:03:46+00:00",
+      "note": "v7ik98spWC8"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-28T15:03:46+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-28T15:03:47+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T15:03:47+00:00",
+      "note": "-eBrj4Wm3FU"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-28T15:03:48+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-28T15:03:48+00:00",
+      "note": "cKGvH60Oy3Y"
+    }
+  ]
+}

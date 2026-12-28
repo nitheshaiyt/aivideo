@@ -4121,10 +4121,14 @@
       "item_id": "20261228-133133-short",
       "story": "how_it_works",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261228-133133-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-28T20:33+05:30",
+      "playlists": [
+        "Shorts",
+        "science facts that sound fake"
+      ]
     },
     {
       "date": "2026-12-28T15:33:08+05:30",
@@ -4145,10 +4149,14 @@
       "item_id": "20261228-152406-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261228-152406-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-28T20:33+05:30",
+      "playlists": [
+        "Shorts",
+        "psychology and brain facts"
+      ]
     }
   ]
 }
