@@ -1200,32 +1200,41 @@
     "winner": "B"
   },
   "-eBrj4Wm3FU": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Why Your Stomach Doesn't Digest Itself #Shorts",
     "title_b": "How Your Stomach Replaces Itself Every Few Days",
     "views_a": 2,
     "rate_a": 0.3333333333333333,
-    "swapped_at": "2026-12-28T15:03:46.534359+00:00"
+    "swapped_at": "2026-12-28T15:03:46.534359+00:00",
+    "rate_b": 0.5,
+    "winner": "B"
   },
   "cKGvH60Oy3Y": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Is a Hidden Giant Hiding in Our Solar System? #Shorts",
     "title_b": "The Strange Truth About Planet Nine in Our Solar System",
     "views_a": 2,
     "rate_a": 0.3333333333333333,
-    "swapped_at": "2026-12-28T15:03:46.534359+00:00"
+    "swapped_at": "2026-12-28T15:03:46.534359+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "v7ik98spWC8": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "The CIA's Top-Secret Cat Spy Catastrophe #Shorts",
     "title_b": "Why the CIA's Spy Cat Project Failed Miserably",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-28T17:53:48.552519+00:00"
+    "swapped_at": "2026-12-28T17:53:48.552519+00:00",
+    "rate_b": 0.16666666666666666,
+    "winner": "B"
   },
   "kCIxX4VZYDk": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "3 Visual Illusions That Prove Your Eyes Are Lying #Shorts",
-    "title_b": "Why Your Brain Tricks You With Simple Images"
+    "title_b": "Why Your Brain Tricks You With Simple Images",
+    "views_a": 2,
+    "rate_a": 0.3333333333333333,
+    "swapped_at": "2026-12-29T03:33:42.097116+00:00"
   }
 }

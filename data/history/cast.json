@@ -140,21 +140,10 @@
   "4856626987d7",
   "fd5f121242ff",
   "9d1432639973",
-  "f6e931eb03d9"
+  "f6e931eb03d9",
+  "b15bc18db2b8"
  ],
  "recent": [
-  {
-   "fp": "cee3aa64a46c",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#4A3B33",
-    "hair_style": "curly",
-    "shirt": "#43A047",
-    "pants": "#283149",
-    "accessory": "jacket"
-   },
-   "seed": "6 Mind-Blowing Astronomical Objects That Shouldn't Even Exis"
-  },
   {
    "fp": "3dababdbb261",
    "look": {
@@ -862,6 +851,18 @@
     "accessory": "plain"
    },
    "seed": "3 Psychological Illusions That Prove Your Eyes Are Lying to "
+  },
+  {
+   "fp": "b15bc18db2b8",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#3B2A20",
+    "hair_style": "curly",
+    "shirt": "#FDD835",
+    "pants": "#5D4037",
+    "accessory": "backpack"
+   },
+   "seed": "How Ducks Walk on Sub-Zero Ice Without Freezing Their Feet|2"
   }
  ],
  "videos": []

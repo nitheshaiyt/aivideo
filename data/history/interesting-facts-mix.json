@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 10,
+  "category_index": 11,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5589,6 +5589,64 @@
       "preview": "data/previews/20261228-152406-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-28T15:33:08+05:30"
+    },
+    {
+      "topic": "How Ducks Walk on Sub-Zero Ice Without Freezing Their Feet",
+      "title": "Why Duck Feet Never Freeze on Solid Ice",
+      "category": "amazing animal facts",
+      "hook": "ICE CANNOT FREEZE THEM",
+      "subject": "Countercurrent exchange",
+      "score": 7.35,
+      "trend": {
+        "title": "Scientists put a duck's bare feet in a tank colder than ice water. Then the bird started burning more energy to save its toes - A-Z Animals",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOV3pRYWxKZjF0NG04c0Q4RDNSQmV5ZGMwcVFKMDlNbjA2TUh2V01hQXIzaHVPckRyUDlEYzRIQThzYXlWT245SjY2U19hcTVLVVJGMGFSdFpmNDZvOTNtcEdDX0l4NmxvR3R4VFV3cTl5bUxKLXVLSzgyNnYyQ0Uwb0Vn?oc=5"
+      },
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 80.5,
+      "keywords": [
+        "duck feet ice",
+        "how ducks survive cold",
+        "countercurrent exchange",
+        "duck feet freezing",
+        "animal adaptations",
+        "science facts",
+        "winter animal facts",
+        "bird biology"
+      ],
+      "publish_at": "2026-12-29T10:17:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "H8zTOEQTXXU",
+      "facebook_id": "2666652430451272",
+      "ab_titles": [
+        "How Ducks Walk on Frozen Lakes Without Boots"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261229-085815-short",
+      "preview": "data/previews/20261229-085815-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-29T09:03:23+05:30"
+    },
+    {
+      "title": "Stalin's Secret Underground Railway Beneath Moscow",
+      "topic": "Stalin's Secret Underground Railway Beneath Moscow",
+      "mode": "clip",
+      "niche": "Interesting Facts Mix",
+      "publish_at": "2027-01-02T21:30+05:30",
+      "parent": "D3JhIymw6xU",
+      "youtube_id": "PnKlL9y7Q4I",
+      "facebook_id": "1729524165194063",
+      "log_pending": true,
+      "playlist_pending": true,
+      "headsup": 2,
+      "date": "2026-12-29T09:03:41+05:30"
     }
   ]
 }

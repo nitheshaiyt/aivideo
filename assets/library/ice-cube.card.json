@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Ice cube (143761739).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ice_cube_(143761739).jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Matthew Bellemare",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "ice cube",
+  "slug": "ice-cube",
+  "style": "card",
+  "file": "ice-cube.card.webp",
+  "aliases": [],
+  "created": "2026-12-29",
+  "size": [
+    512,
+    384
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "day": "2026-12-28",
+  "run": "52440297643-1",
+  "used": 154,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-29T03:33:09+00:00",
+      "note": "Why Duck Feet Never Freeze on Solid Ice #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-29T03:33:13+00:00",
+      "note": "H8zTOEQTXXU"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-29T03:33:24+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-29T03:33:30+00:00",
+      "note": "Stalin's Secret Underground Railway Beneath Moscow #Shorts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-29T03:33:42+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-29T03:33:43+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-29T03:33:43+00:00",
+      "note": "cKGvH60Oy3Y"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-29T03:33:45+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-29T03:33:45+00:00",
+      "note": "kCIxX4VZYDk"
+    }
+  ],
+  "uploads": 2
+}
