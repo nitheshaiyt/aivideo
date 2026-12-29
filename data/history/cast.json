@@ -141,21 +141,10 @@
   "fd5f121242ff",
   "9d1432639973",
   "f6e931eb03d9",
-  "b15bc18db2b8"
+  "b15bc18db2b8",
+  "d4f8e6f04ffe"
  ],
  "recent": [
-  {
-   "fp": "3dababdbb261",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#7A4A24",
-    "hair_style": "spiky",
-    "shirt": "#E53935",
-    "pants": "#283149",
-    "accessory": "mustache"
-   },
-   "seed": "4 Extreme Animal Camouflages That Merge Living Tissue Direct"
-  },
   {
    "fp": "05deb8ce2b85",
    "look": {
@@ -863,6 +852,18 @@
     "accessory": "backpack"
    },
    "seed": "How Ducks Walk on Sub-Zero Ice Without Freezing Their Feet|2"
+  },
+  {
+   "fp": "d4f8e6f04ffe",
+   "look": {
+    "skin": "#FFDCC2",
+    "hair": "#3B2A20",
+    "hair_style": "curly",
+    "shirt": "#EC407A",
+    "pants": "#37474F",
+    "accessory": "safari"
+   },
+   "seed": "Grip Strength of a Coconut Crab vs. The Bite Force of a Lion"
   }
  ],
  "videos": []

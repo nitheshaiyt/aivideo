@@ -4183,10 +4183,14 @@
       "item_id": "20261229-085815-short",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261229-085815-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-29T11:17+05:30",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
     },
     {
       "date": "2026-12-29T09:03:41+05:30",
@@ -4201,6 +4205,30 @@
       "headsup": 2,
       "log_pending": true,
       "playlist_pending": true
+    },
+    {
+      "date": "2026-12-29T11:17:43+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Grip Strength of a Coconut Crab vs. The Bite Force of a Lion",
+      "title": "Can a Crab Crush a Lion?",
+      "subject": "coconut crab grip",
+      "category": "amazing animal facts",
+      "youtube_id": "UUgitz8zg1w",
+      "facebook_id": "1675358574137046",
+      "publish_at": "2026-12-29T12:10:00+05:30",
+      "ab_titles": [
+        "Coconut Crab vs. Lion: Who Has a Stronger Bite?"
+      ],
+      "duration": 74.9,
+      "item_id": "20261229-111121-short",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261229-111121-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

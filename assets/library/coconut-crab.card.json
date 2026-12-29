@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Coconut Crab Birgus latro",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=9861915",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Drew Avery",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "coconut crab",
+  "slug": "coconut-crab",
+  "style": "card",
+  "file": "coconut-crab.card.webp",
+  "aliases": [],
+  "created": "2026-12-29",
+  "size": [
+    512,
+    384
+  ]
+}

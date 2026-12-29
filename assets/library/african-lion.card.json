@@ -1,0 +1,22 @@
+{
+  "source": "openverse/flickr",
+  "title": "African Lion",
+  "page": "https://www.flickr.com/photos/53637118@N06/4956306821",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Tasshu Rikimara",
+  "cutout": "card",
+  "quality": 0.6,
+  "subject": "African lion",
+  "slug": "african-lion",
+  "style": "card",
+  "file": "african-lion.card.webp",
+  "aliases": [
+    "lion"
+  ],
+  "created": "2026-12-29",
+  "size": [
+    512,
+    384
+  ]
+}

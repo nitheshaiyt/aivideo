@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 11,
+  "category_index": 0,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5647,6 +5647,44 @@
       "playlist_pending": true,
       "headsup": 2,
       "date": "2026-12-29T09:03:41+05:30"
+    },
+    {
+      "topic": "Grip Strength of a Coconut Crab vs. The Bite Force of a Lion",
+      "title": "Can a Crab Crush a Lion?",
+      "category": "amazing animal facts",
+      "hook": "CRAB CRUSHES LION BITE",
+      "subject": "coconut crab grip",
+      "score": 8.5,
+      "format": "versus",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "mode": "short",
+      "duration": 74.9,
+      "keywords": [
+        "coconut crab grip strength",
+        "lion bite force",
+        "animal facts",
+        "strongest animals",
+        "coconut crab vs lion",
+        "amazing nature",
+        "science facts",
+        "extreme animals"
+      ],
+      "publish_at": "2026-12-29T12:10:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "UUgitz8zg1w",
+      "facebook_id": "1675358574137046",
+      "ab_titles": [
+        "Coconut Crab vs. Lion: Who Has a Stronger Bite?"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261229-111121-short",
+      "preview": "data/previews/20261229-111121-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-29T11:17:43+05:30"
     }
   ]
 }

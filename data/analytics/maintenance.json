@@ -1,54 +1,28 @@
 {
-  "at": "2026-12-29T09:03+05:30",
+  "at": "2026-12-29T11:17+05:30",
   "verify_public": [],
-  "playlists": [],
-  "log_channel": [],
-  "comments": [],
-  "headsup": [
+  "playlists": [
     {
-      "id": "20261227-173409-long-h2",
-      "result": {
-        "youtube": {
-          "publish_at": "2027-01-02T21:30+05:30",
-          "privacy": "private",
-          "id": "PnKlL9y7Q4I",
-          "url": "https://youtu.be/PnKlL9y7Q4I",
-          "comment_pending": true
-        },
-        "facebook": {
-          "id": "1729524165194063",
-          "type": "reel",
-          "scheduled": true,
-          "publish_at": "2027-01-02T21:30+05:30"
-        }
-      }
+      "id": "H8zTOEQTXXU",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
     }
   ],
-  "ab_titles": [
+  "log_channel": [
     {
-      "id": "-eBrj4Wm3FU",
-      "winner": "B",
-      "rate_a": 0.3,
-      "rate_b": 0.5
-    },
-    {
-      "id": "cKGvH60Oy3Y",
-      "winner": "A",
-      "rate_a": 0.3,
-      "rate_b": 0.0
-    },
-    {
-      "id": "v7ik98spWC8",
-      "winner": "B",
-      "rate_a": 0.0,
-      "rate_b": 0.2
-    },
-    {
-      "id": "kCIxX4VZYDk",
-      "swap": "A->B",
-      "rate_a": 0.3
+      "id": "H8zTOEQTXXU"
     }
   ],
+  "comments": [
+    {
+      "id": "H8zTOEQTXXU",
+      "comment_id": "UgxUJUBD8VXHbNEDSLB4AaABAg"
+    }
+  ],
+  "headsup": [],
+  "ab_titles": [],
   "followups": [],
   "clips": [],
   "series": []
