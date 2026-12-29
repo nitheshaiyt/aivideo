@@ -4257,6 +4257,36 @@
       "playlist_pending": true,
       "preview": "data/previews/20261229-132142-short.jpg",
       "style": "flat-cartoon"
+    },
+    {
+      "date": "2026-12-29T15:24:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Real Science Behind 'The Last of Us' Zombie-Ant Fungus",
+      "title": "The Real Science Behind 'The Last of Us' Zombie-Ant Fungus",
+      "subject": "Zombie ant fungus",
+      "category": "amazing animal facts",
+      "youtube_id": "pE9fuQDjKO0",
+      "facebook_id": "1602803565005884",
+      "publish_at": "2026-12-29T19:20:00+05:30",
+      "ab_titles": [
+        "Real Zombie Fungus: Inside 'The Last of Us' Parasite"
+      ],
+      "duration": 96.7,
+      "trend": {
+        "title": "'The Last of Us' fungus: Zombie-ant corpses really do last - Phys.org",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9CSEhEZ1lQRlhiSU1EOWF0RVp1aTBnMFhXSEdCQTVfX1ZBWUswNlhNT0Flbm9HbHF1MHFaR2d5TUhfdFlIMjR4SW1oQndDb3drTjhXN3RiZUNEZGtNUUx3SGlOcUk5S0o0aTRMZA?oc=5"
+      },
+      "item_id": "20261229-151740-short",
+      "story": "before_after",
+      "kind": "news",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261229-151740-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

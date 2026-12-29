@@ -1,0 +1,22 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Ant infected by Ophiocordyceps unilateralis",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=194869307",
+  "license": "CC BY 2.5",
+  "license_url": "https://creativecommons.org/licenses/by/2.5/",
+  "author": "David P. Hughes, Maj-Britt Pontoppidan",
+  "cutout": "u2netp",
+  "quality": 0.75,
+  "subject": "Ophiocordyceps unilateralis",
+  "slug": "ophiocordyceps-unilateralis",
+  "style": "photo",
+  "file": "ophiocordyceps-unilateralis.photo.webp",
+  "aliases": [
+    "fungal stalk"
+  ],
+  "created": "2026-12-29",
+  "size": [
+    328,
+    366
+  ]
+}

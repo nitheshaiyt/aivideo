@@ -143,21 +143,10 @@
   "f6e931eb03d9",
   "b15bc18db2b8",
   "d4f8e6f04ffe",
-  "19c0953cc1bc"
+  "19c0953cc1bc",
+  "fbe37b804073"
  ],
  "recent": [
-  {
-   "fp": "a9793b0e0ef7",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#D9A441",
-    "hair_style": "bun",
-    "shirt": "#EC407A",
-    "pants": "#311B92",
-    "accessory": "scarf"
-   },
-   "seed": "Deep inside the Earth's mantle lies an ancient ocean of wate"
-  },
   {
    "fp": "e42cfc234f9c",
    "look": {
@@ -865,6 +854,18 @@
     "accessory": "backpack"
    },
    "seed": "3 Terrifying Scenarios If Earth Lost Its Magnetic Field|2026"
+  },
+  {
+   "fp": "fbe37b804073",
+   "look": {
+    "skin": "#FFDCC2",
+    "hair": "#1E1B1A",
+    "hair_style": "bun",
+    "shirt": "#FF3D7F",
+    "pants": "#5D4037",
+    "accessory": "backpack"
+   },
+   "seed": "The Real Science Behind 'The Last of Us' Zombie-Ant Fungus|2"
   }
  ],
  "videos": []

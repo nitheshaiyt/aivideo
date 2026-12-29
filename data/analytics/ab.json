@@ -1230,12 +1230,14 @@
     "winner": "B"
   },
   "kCIxX4VZYDk": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "3 Visual Illusions That Prove Your Eyes Are Lying #Shorts",
     "title_b": "Why Your Brain Tricks You With Simple Images",
     "views_a": 2,
     "rate_a": 0.3333333333333333,
-    "swapped_at": "2026-12-29T03:33:42.097116+00:00"
+    "swapped_at": "2026-12-29T03:33:42.097116+00:00",
+    "rate_b": 0.0,
+    "winner": "A"
   },
   "H8zTOEQTXXU": {
     "phase": "A",

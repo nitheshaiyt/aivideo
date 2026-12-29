@@ -1,0 +1,57 @@
+{
+  "day": "2026-12-29",
+  "run": "52493634740-1",
+  "used": 153,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-29T09:53:46+00:00",
+      "note": "The Real Science Behind 'The Last of Us' Zombie-Ant Fungus #"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-29T09:53:50+00:00",
+      "note": "pE9fuQDjKO0"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-29T09:54:01+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-29T09:54:02+00:00",
+      "note": "s-YeSGUHH24"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-29T09:54:02+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-29T09:54:03+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-29T09:54:03+00:00",
+      "note": "kCIxX4VZYDk"
+    }
+  ],
+  "uploads": 1
+}
