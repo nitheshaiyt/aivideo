@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T07:16+05:30",
+  "at": "2026-12-29T08:01+05:30",
   "videos": [
     {
       "id": null,
@@ -933,7 +933,7 @@
       "topic": "The terrifying Lake Natron turns animals into stone the moment they touch its water",
       "published": "2026-12-11T17:00:00+05:30",
       "privacy": "public",
-      "views": 8,
+      "views": 9,
       "likes": 0,
       "comments": 1
     },
@@ -1583,7 +1583,7 @@
       "topic": "Your bones are actually stronger than solid concrete pound for pound",
       "published": "2026-12-22T09:40:00+05:30",
       "privacy": "public",
-      "views": 0,
+      "views": 2,
       "likes": 0,
       "comments": 1
     },
@@ -1856,7 +1856,7 @@
       "topic": "How the Curiosity Rover Keeps Surviving on Mars Long Past Its Lifespan",
       "published": "2026-12-26T13:46:00+05:30",
       "privacy": "public",
-      "views": 3,
+      "views": 4,
       "likes": 0,
       "comments": 1
     },
@@ -1882,7 +1882,7 @@
       "topic": "3 Deep-Sea Places Where Water Forms Underwater Lakes",
       "published": "2026-12-26T13:47:00+05:30",
       "privacy": "public",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 1
     },
@@ -1934,7 +1934,7 @@
       "topic": "Sahara Desert Sand vs. Amazon Rainforest Soil: How Does Africa Feed South America?",
       "published": "2026-12-27T12:10:00+05:30",
       "privacy": "public",
-      "views": 2,
+      "views": 1,
       "likes": 0,
       "comments": 1
     },
@@ -1947,13 +1947,13 @@
       "topic": "Inside NASA's New Roman Space Telescope and Its First Mind-Blowing Images",
       "published": "2026-12-27T16:30:00+05:30",
       "privacy": "public",
-      "views": 6,
+      "views": 14,
       "likes": 0,
       "comments": 1
     },
     {
       "id": "gVrDJAkQ9SM",
-      "title": "Mammoths Walked While Pyramids Were Built? #Shorts",
+      "title": "Did Woolly Mammoths See the Great Pyramid? #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "versus",
@@ -1966,7 +1966,7 @@
     },
     {
       "id": "D3JhIymw6xU",
-      "title": "5 Massive Underground Cities Built in Total Secrecy",
+      "title": "Why Did Governments Carve Secret Mega-Cities Underground?",
       "niche": "Interesting Facts Mix",
       "mode": "long",
       "format": "top_list",
@@ -1976,14 +1976,79 @@
       "views": 0,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "id": "-eBrj4Wm3FU",
+      "title": "How Your Stomach Replaces Itself Every Few Days #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The human stomach lining completely replaces itself every few days to avoid digesting itself",
+      "published": "2026-12-28T10:20:00+05:30",
+      "privacy": "public",
+      "views": 5,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "9Q3auE0BuaM",
+      "title": "Secret Nuclear Bunker Hidden Under a Luxury Hotel #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "clip",
+      "format": null,
+      "topic": "Secret Nuclear Bunker Hidden Under a Luxury Hotel",
+      "published": "2026-12-30T21:30+05:30",
+      "privacy": "private",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "cKGvH60Oy3Y",
+      "title": "The Strange Truth About Planet Nine in Our Solar System #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Mystery of Planet Nine: The Hidden Giant at the Edge of Our Solar System",
+      "published": "2026-12-28T12:35:00+05:30",
+      "privacy": "public",
+      "views": 2,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "v7ik98spWC8",
+      "title": "Why the CIA's Spy Cat Project Failed Miserably #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Cold War Project That Tried to Listen to Soviet Secrets Using Domestic Cats",
+      "published": "2026-12-28T16:00:00+05:30",
+      "privacy": "public",
+      "views": 1,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "kCIxX4VZYDk",
+      "title": "3 Visual Illusions That Prove Your Eyes Are Lying #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "3 Psychological Illusions That Prove Your Eyes Are Lying to You",
+      "published": "2026-12-28T18:40:00+05:30",
+      "privacy": "public",
+      "views": 2,
+      "likes": 0,
+      "comments": 1
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 152,
-      "views": 10337,
+      "videos": 157,
+      "views": 10359,
       "likes": 215,
-      "comments": 168
+      "comments": 172
     }
   },
   "top": [
@@ -2184,23 +2249,23 @@
     }
   ],
   "totals": {
-    "views": 10337,
+    "views": 10359,
     "likes": 215,
-    "comments": 168
+    "comments": 172
   },
-  "count": 152,
+  "count": 157,
   "by_format": {
     "what_if": {
       "videos": 16,
-      "views": 3361
+      "views": 3365
     },
     "top_list": {
-      "videos": 33,
-      "views": 2814
+      "videos": 34,
+      "views": 2817
     },
     "standard": {
-      "videos": 61,
-      "views": 3610
+      "videos": 65,
+      "views": 3626
     },
     "myth_fact": {
       "videos": 25,
@@ -2208,7 +2273,7 @@
     },
     "versus": {
       "videos": 17,
-      "views": 264
+      "views": 263
     }
   }
 }

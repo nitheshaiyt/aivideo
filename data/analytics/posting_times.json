@@ -1,21 +1,24 @@
 {
-  "updated": "2026-12-21T07:27+05:30",
+  "updated": "2026-12-29T08:02+05:30",
   "analytics_ok": false,
-  "analytics_note": "YouTube Analytics unavailable: <HttpError 403 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2026-11-22&endDate=2026-12-19&metrics=views%2C - the token may lack yt-analytics.readonly: re-run get_youtube_token.py and update the secret",
+  "analytics_note": "YouTube Analytics unavailable: <HttpError 403 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2026-11-30&endDate=2026-12-27&metrics=views%2C - the token may lack yt-analytics.readonly: re-run get_youtube_token.py and update the secret",
   "hour_scores": {
     "short": {
-      "9": 3.278,
-      "10": 20.12,
-      "11": 1.489,
-      "12": 15.056,
-      "13": 12.476,
-      "14": 2.778,
-      "15": 5.778,
-      "16": 12.022,
-      "17": 0.972,
-      "18": 9.96,
-      "19": 28.815,
-      "20": 3.148
+      "9": 3.444,
+      "10": 24.729,
+      "11": 1.81,
+      "12": 24.154,
+      "13": 7.62,
+      "14": 4.278,
+      "15": 8.667,
+      "16": 12.289,
+      "17": 1.3,
+      "18": 15.015,
+      "19": 30.564,
+      "20": 2.9
+    },
+    "long": {
+      "20": 1.429
     }
   },
   "weekday_scores": {},
