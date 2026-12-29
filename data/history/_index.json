@@ -4253,10 +4253,14 @@
       "item_id": "20261229-132142-short",
       "story": "five_things",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261229-132142-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-29T20:31+05:30",
+      "playlists": [
+        "'what if' scenarios",
+        "Shorts"
+      ]
     },
     {
       "date": "2026-12-29T15:24:00+05:30",
@@ -4283,10 +4287,14 @@
       "item_id": "20261229-151740-short",
       "story": "before_after",
       "kind": "news",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261229-151740-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-29T20:31+05:30",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
     }
   ]
 }

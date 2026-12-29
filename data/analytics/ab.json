@@ -1240,13 +1240,29 @@
     "winner": "A"
   },
   "H8zTOEQTXXU": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Why Duck Feet Never Freeze on Solid Ice #Shorts",
-    "title_b": "How Ducks Walk on Frozen Lakes Without Boots"
+    "title_b": "How Ducks Walk on Frozen Lakes Without Boots",
+    "views_a": 123,
+    "rate_a": 20.5,
+    "swapped_at": "2026-12-29T15:01:08.504549+00:00"
   },
   "UUgitz8zg1w": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Can a Crab Crush a Lion? #Shorts",
-    "title_b": "Coconut Crab vs. Lion: Who Has a Stronger Bite?"
+    "title_b": "Coconut Crab vs. Lion: Who Has a Stronger Bite?",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-29T15:01:08.504549+00:00"
+  },
+  "s-YeSGUHH24": {
+    "phase": "A",
+    "title_a": "What If Earth Lost Its Magnetic Field? #Shorts",
+    "title_b": "3 Terrifying Things If Earth's Shield Collapsed"
+  },
+  "pE9fuQDjKO0": {
+    "phase": "A",
+    "title_a": "The Real Science Behind 'The Last of Us' Zombie-Ant Fungus #Shorts",
+    "title_b": "Real Zombie Fungus: Inside 'The Last of Us' Parasite"
   }
 }
