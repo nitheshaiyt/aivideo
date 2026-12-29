@@ -4225,9 +4225,37 @@
       "item_id": "20261229-111121-short",
       "story": "extreme_comparison",
       "kind": "general",
+      "preview": "data/previews/20261229-111121-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-29T13:26+05:30",
+      "playlists": [
+        "Shorts",
+        "amazing animal facts"
+      ]
+    },
+    {
+      "date": "2026-12-29T13:26:35+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "3 Terrifying Scenarios If Earth Lost Its Magnetic Field",
+      "title": "What If Earth Lost Its Magnetic Field?",
+      "subject": "magnetic field loss",
+      "category": "'what if' scenarios",
+      "youtube_id": "s-YeSGUHH24",
+      "facebook_id": "1163548996681482",
+      "publish_at": "2026-12-29T15:15:00+05:30",
+      "ab_titles": [
+        "3 Terrifying Things If Earth's Shield Collapsed"
+      ],
+      "duration": 107.1,
+      "item_id": "20261229-132142-short",
+      "story": "five_things",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261229-111121-short.jpg",
+      "preview": "data/previews/20261229-132142-short.jpg",
       "style": "flat-cartoon"
     }
   ]

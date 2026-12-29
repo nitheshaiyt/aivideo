@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "Mother and baby sperm whale.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Gabriel Barathieu",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "whale",
+  "slug": "whale",
+  "style": "card",
+  "file": "whale.card.webp",
+  "aliases": [],
+  "created": "2026-12-29",
+  "size": [
+    512,
+    384
+  ]
+}

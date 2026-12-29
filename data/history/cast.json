@@ -142,21 +142,10 @@
   "9d1432639973",
   "f6e931eb03d9",
   "b15bc18db2b8",
-  "d4f8e6f04ffe"
+  "d4f8e6f04ffe",
+  "19c0953cc1bc"
  ],
  "recent": [
-  {
-   "fp": "05deb8ce2b85",
-   "look": {
-    "skin": "#F6C9A7",
-    "hair": "#BDBDBD",
-    "hair_style": "bob",
-    "shirt": "#FF9100",
-    "pants": "#283149",
-    "accessory": "scarf"
-   },
-   "seed": "4 Strange Weather Events That Rain Down Bizarre Objects From"
-  },
   {
    "fp": "a9793b0e0ef7",
    "look": {
@@ -864,6 +853,18 @@
     "accessory": "safari"
    },
    "seed": "Grip Strength of a Coconut Crab vs. The Bite Force of a Lion"
+  },
+  {
+   "fp": "19c0953cc1bc",
+   "look": {
+    "skin": "#F6C9A7",
+    "hair": "#D9A441",
+    "hair_style": "bun",
+    "shirt": "#EC407A",
+    "pants": "#1B5E20",
+    "accessory": "backpack"
+   },
+   "seed": "3 Terrifying Scenarios If Earth Lost Its Magnetic Field|2026"
   }
  ],
  "videos": []
