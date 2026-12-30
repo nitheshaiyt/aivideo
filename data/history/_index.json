@@ -4324,9 +4324,37 @@
       "item_id": "20261230-135015-short",
       "story": "hidden_truth",
       "kind": "news",
+      "preview": "data/previews/20261230-135015-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-30T17:05+05:30",
+      "playlists": [
+        "Shorts",
+        "geography and strange places on Earth"
+      ]
+    },
+    {
+      "date": "2026-12-30T17:04:59+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "How Your Brain Secretly Edits Out Your Blind Spots Every Single Second",
+      "title": "Why Your Brain Secretly Edits Out Your Blind Spots",
+      "subject": "brain blind spots",
+      "category": "human body facts",
+      "youtube_id": "Jbq6LVHH2L4",
+      "facebook_id": "1237390505619785",
+      "publish_at": "2026-12-30T17:25:00+05:30",
+      "ab_titles": [
+        "The Hidden Blind Spot Inside Your Eyes Right Now"
+      ],
+      "duration": 76.7,
+      "item_id": "20261230-165941-short",
+      "story": "five_things",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261230-135015-short.jpg",
+      "preview": "data/previews/20261230-165941-short.jpg",
       "style": "flat-cartoon"
     }
   ]

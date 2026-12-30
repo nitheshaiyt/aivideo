@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-30",
+  "run": "52739975594-1",
+  "used": 203,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-30T11:34:47+00:00",
+      "note": "Why Your Brain Secretly Edits Out Your Blind Spots #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-30T11:34:51+00:00",
+      "note": "Jbq6LVHH2L4"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-30T11:35:00+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-30T11:35:02+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-30T11:35:03+00:00",
+      "note": "geography and strange places on Earth"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-30T11:35:04+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-30T11:35:05+00:00",
+      "note": "h2G_-q7DSx0"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-30T11:35:05+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

@@ -145,21 +145,10 @@
   "d4f8e6f04ffe",
   "19c0953cc1bc",
   "fbe37b804073",
-  "2686b9dc737a"
+  "2686b9dc737a",
+  "1cf79abd557b"
  ],
  "recent": [
-  {
-   "fp": "24be6a69cd56",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#A23E2B",
-    "hair_style": "bun",
-    "shirt": "#43A047",
-    "pants": "#37474F",
-    "accessory": "mustache"
-   },
-   "seed": "4 Cosmic Disasters That Almost Destroyed Earth Entirely|2026"
-  },
   {
    "fp": "eee880b5b514",
    "look": {
@@ -867,6 +856,18 @@
     "accessory": "backpack"
    },
    "seed": "The Missing Billion Years Hidden in the Grand Canyon|2026-12"
+  },
+  {
+   "fp": "1cf79abd557b",
+   "look": {
+    "skin": "#C68A62",
+    "hair": "#5C3A6E",
+    "hair_style": "curly",
+    "shirt": "#EC407A",
+    "pants": "#263238",
+    "accessory": "stripes"
+   },
+   "seed": "How Your Brain Secretly Edits Out Your Blind Spots Every Sin"
   }
  ],
  "videos": []

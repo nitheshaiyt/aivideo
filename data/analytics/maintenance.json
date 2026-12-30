@@ -1,35 +1,28 @@
 {
-  "at": "2026-12-30T14:01+05:30",
+  "at": "2026-12-30T17:05+05:30",
   "verify_public": [],
-  "playlists": [],
-  "log_channel": [],
-  "comments": [],
-  "headsup": [],
-  "ab_titles": [
+  "playlists": [
     {
-      "id": "H8zTOEQTXXU",
-      "winner": "A",
-      "rate_a": 20.5,
-      "rate_b": -4.2
-    },
-    {
-      "id": "UUgitz8zg1w",
-      "winner": "B",
-      "rate_a": 0.0,
-      "rate_b": 0.5
-    },
-    {
-      "id": "s-YeSGUHH24",
-      "winner": "B",
-      "rate_a": 0.0,
-      "rate_b": 0.0
-    },
-    {
-      "id": "pE9fuQDjKO0",
-      "swap": "A->B",
-      "rate_a": 0.7
+      "id": "h2G_-q7DSx0",
+      "playlists": [
+        "Shorts",
+        "geography and strange places on Earth"
+      ]
     }
   ],
+  "log_channel": [
+    {
+      "id": "h2G_-q7DSx0"
+    }
+  ],
+  "comments": [
+    {
+      "id": "h2G_-q7DSx0",
+      "comment_id": "UgzB8HnHFY7hHzcgcPZ4AaABAg"
+    }
+  ],
+  "headsup": [],
+  "ab_titles": [],
   "followups": [],
   "clips": [],
   "series": []
