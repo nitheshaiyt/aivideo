@@ -1,0 +1,384 @@
+{
+  "date": "2026-12-30",
+  "at": "2026-12-30T12:33+05:30",
+  "niche": "Interesting Facts Mix",
+  "keywords": [
+    "interesting",
+    "rotating",
+    "mind",
+    "blowing",
+    "curiosity",
+    "driven",
+    "topics",
+    "general",
+    "english",
+    "speaking",
+    "audience",
+    "every",
+    "video",
+    "should",
+    "make",
+    "viewer",
+    "wait",
+    "what",
+    "scenarios",
+    "space",
+    "astronomy",
+    "unsolved",
+    "history",
+    "mysteries",
+    "amazing",
+    "animal",
+    "science",
+    "sound",
+    "fake",
+    "human",
+    "body",
+    "ocean",
+    "deep",
+    "ancient",
+    "civilizations",
+    "geography",
+    "strange",
+    "places",
+    "earth",
+    "technology"
+  ],
+  "sources_checked": 123,
+  "topics": [
+    {
+      "id": 1,
+      "topic": "The 'Impossible' LED Breakthrough",
+      "why": "Scientific journals and news outlets are reporting on a recent material science breakthrough involving efficient LED technology.",
+      "angle": "Explore how physics and material science breakthroughs made an 'impossible' light-emitting diode a reality, changing future energy efficiency.",
+      "source": "Google News SCIENCE",
+      "source_title": "The “impossible” LED breakthrough that could change everything - Science Daily",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9Jb24tMnRfQnQ0aGViOEVVeVozTHNyVy1VT2RiOWxTVEhDeDJRMGVRUlZGVWdpMDFSZW1ocEpkUDFNWnV0d1JnVHBtLXlYWUZidUMxMkpXYW1CVzhXTHVwaF9IQmdXc0t1R3ZsQTF3SQ?oc=5"
+    },
+    {
+      "id": 2,
+      "topic": "Real-Life 'Zombie-Ant' Fungus Longevity",
+      "why": "New biological research highlights how Ophiocordyceps fungus corpses persist in forest ecosystems longer than previously thought.",
+      "angle": "Unpack the terrifying science behind Ophiocordyceps fungi and how they manipulate insect hosts to create long-lasting zombie ants.",
+      "source": "Google News SCIENCE",
+      "source_title": "'The Last of Us' fungus: Zombie-ant corpses really do last - Phys.org",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9CSEhEZ1lQRlhiSU1EOWF0RVp1aTBnMFhXSEdCQTVfX1ZBWUswNlhNT0Flbm9HbHF1MHFaR2d5TUhfdFlIMjR4SW1oQndDb3drTjhXN3RiZUNEZGtNUUx3SGlOcUk5S0o0aTRMZA?oc=5"
+    },
+    {
+      "id": 3,
+      "topic": "Hidden Insects Living in Human Homes",
+      "why": "A recent study revealed that up to 2,000 species of arthropods share typical indoor household environments.",
+      "angle": "Reveal the mind-blowing unseen ecosystem thriving inside ordinary living rooms, from harmless micro-beetles to hidden spiders.",
+      "source": "Google News SCIENCE",
+      "source_title": "Beetles, spiders and flies, oh my. Scientists find 2,000 critter species sharing our homes - AP News",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMkx5SlFNYVh4RDlIemZOYXJCQUp0T2xtc093ZnVVeEJ1c3hFdW9zNkVjYUpvdmg0ZkV6dzZ0cUR5eHd2U0h4QTAxNmJ3WFpWRkpub2ZNUU5lN0tpaW5ZX0FocHR2YkVvcTk1UEhEek5yemFQMjY5VGQwMnlJN1VDU0l6NjY4WllGSzYxMExjWVFHYTM2RzEtMWVEbUU5WFpROWotQjhybnRXVi1xT2c?oc=5"
+    },
+    {
+      "id": 4,
+      "topic": "The Pitch Drop Experiment 100th Anniversary",
+      "why": "The world's longest-running continuous laboratory experiment reaches its centenary milestone.",
+      "angle": "Examine the world's slowest science experiment, showing why pitch looks like a solid glass-like rock but flows extremely slowly as a liquid.",
+      "source": "Google News SCIENCE",
+      "source_title": "Queensland Pitch Drop Experiment Reaches Its 100th Anniversary - The New York Times",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUS0xYkxYNEJqVGVxMURDNTQxaXhXVUlGemJGWnlQRndPcmRfQkJielpnbUsxaHBKMm1EN1hDTnRoeHlwUkU1YjNaLWVCRVJkUTI2UXdTU0hZZmszOGVXa3NyenI5LUlGUFhWaHZZUnJMNWYzMExFRWFjTFFtcmMzODNuWnJQMktOMnN6RmJn?oc=5"
+    },
+    {
+      "id": 5,
+      "topic": "The Grand Canyon's Great Unconformity",
+      "why": "Geologists published new dating findings on the massive gap of missing time between rock layers in the Grand Canyon.",
+      "angle": "Explain the mystery of over a billion missing years of Earth's geological record hidden directly inside the Grand Canyon's rock strata.",
+      "source": "Google News SCIENCE",
+      "source_title": "In the Grand Canyon, rocks 500 million years old sit directly on rocks 1.6 billion years old. A new study dates most of the erosion that removed the layers between to more than 1.6 billion years ago - Futura, le média qui explore le monde",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMi2wJBVV95cUxOUXRzWHhtWXVVQVVWdUh6bjA4aGtxQWhuVTk5OWRXa2xRdWdZYmE5NzJIUm5SUE13YWRyak1hUmFhejlMa2xDMHg5UE92TEJIM3h1bkc2b1Y2QVUzN014OGdOMFE5Q2ZZQU5WSFNvTTBXZzFHQktBTDRoQjBwSnJ0eWZyaFlHSDFoY0VPa1ZTRHc1Ukk4WjZvUEVteVNjWU51XzAwRzBqTTlsdDZVaEd2ZHpybjVrXzhhOG8xNEpKa3poNnlWLWpfc0xyVzBtcVdrMDBhWlBRUFNONVhnd1BuTG9vTHpDNGdOd0JFcV8xZ0t1cmZla09sd2dOeHUxLTZmRzhoNVVxZGJsRjJGcTlicFIta2x1Qkl1SHRLWGk3TTFTMWxhRG9kRjBQVk9BdlE2TmVrd1pLM1RpSXBqMnZweVRkcmp4UFRlaU1RazUzNG9HYlBnbWFiLVV0VQ?oc=5"
+    },
+    {
+      "id": 6,
+      "topic": "AI Discoveries in Historic Space Photography",
+      "why": "Researchers used advanced AI vision models to spot previously overlooked details in 60-year-old Apollo space mission photos.",
+      "angle": "Show how modern artificial intelligence is re-examining historic NASA satellite images to uncover secrets hidden in plain sight for decades.",
+      "source": "Google News SCIENCE",
+      "source_title": "An AI Model Spotted a Hidden Nuclear Test Inside a 60-Year-Old Apollo 8 Photo - ZME Science",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQMk9YekxBVGZkb1lWZ0FzbUt2UFdmMmdhTkFjMlktbC1VQWF2dVp0bzJucU0yZEVQY1ZJVTZfZlBPc09KQVJ1UzcxV3RVTlhJSkZjTGY2WWdHZzdYRURPR3J4Q3ZfRDR6Z010VjlfUE55bHpmZXRTa2Naa1dKV0xndl9CejN4bkRobk0tWTQ5ZTBqZS1CWFlDMnFfUDFWbm50ckJqRXRpRllsNFV6OUxmc1ZhcVdqOUNqX1dENmFTaU1jX0h3aE9NdTdR?oc=5"
+    }
+  ],
+  "pool": [
+    {
+      "id": 100,
+      "topic": "Rings and Moons of Uranus",
+      "why": "NASA's Astronomy Picture of the Day recently featured updated imaging and observations of Uranus's outer ring system.",
+      "angle": "Dive into the bizarre orbital mechanics and dark ring structures of Uranus, the sideways-spinning ice giant of our solar system.",
+      "source": "Google News SCIENCE",
+      "source_title": "APOD: 2026 December 29 - The Rings and Moons of Uranus - NASA Science (.gov)",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRzNvVVAtMGQwQi1FSm94cFJQUDdtTU94T3VhMlRMMWt1UlRCcm5uOVVJSWRIRzdHQk9VdjZ2NzYxblAtaXZ0dEpBcG01clFWSWVyMW5YTGRmbmRCalh4T1F3UmxlQ2VHRUVkRGpXSFluTURBczVlOUdIMDZLdklfZ0pMTEFINWVjM0lmNVNoQ2R6WWR6dlE?oc=5"
+    },
+    {
+      "id": 101,
+      "topic": "Hypothetical Planet Between Mars and Jupiter",
+      "why": "Astrophysicists ran supercomputer simulations exploring how an extra terrestrial planet in the asteroid belt would alter Earth's orbit.",
+      "angle": "Investigate the delicate gravitational balance of our solar system and how a 'missing link' planet could destabilize Earth's orbit completely.",
+      "source": "Google News SCIENCE",
+      "source_title": "A planet between Mars and Jupiter could mean the end of life on Earth - The Brighter Side of News",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUzBBNy15dk1TRmFTZWFZa1BuVU5uaTlHcllGWmxUZ2xrdmJCeUtWVXg3aC0yb1p4M3lhNmUwdHB1Mi03ZE13Ul9tLW8xQWpkeGFpdk1mcE5Xc0xlQ1huLTlhdGF4UnYzdjdYZHJTYmZaZ2Q4TmI2MHZjOGFiLTdFV0VXUk9jS2hmMmkxOU4yM1NILTNwbHhmZF9aTVBkaTBCY29GUlMxbHlvaHpY?oc=5"
+    },
+    {
+      "id": 102,
+      "topic": "The Windows XP Bliss Wallpaper Origin",
+      "why": "The iconic nature photograph used as the default Windows XP background remains a viral topic of tech history curiosity.",
+      "angle": "Tell the surprising story of Charles O'Rear's unedited medium-format photo taken in Napa Valley that became the most viewed image in human history.",
+      "source": "YouTube trending IN",
+      "source_title": "Windows XP ka Wallpaper Yaad Hai",
+      "traffic": "847704",
+      "url": "https://youtu.be/LKV_ajKGNCQ"
+    }
+  ],
+  "raw": [
+    {
+      "topic": "fresno weather",
+      "source": "Google Trends US",
+      "url": "https://www.sfgate.com/news/bayarea/article/sf-zoo-to-close-saturday-because-of-stormy-22597748.php",
+      "traffic": "100+"
+    },
+    {
+      "topic": "a24",
+      "source": "Google Trends US",
+      "url": "https://movieweb.com/elden-ring-movie-cailee-spaeny-lynchian-a24/",
+      "traffic": "200+"
+    },
+    {
+      "topic": "sfgate",
+      "source": "Google Trends US",
+      "url": "https://www.abc10.com/article/money/business/chevys-in-roseville-says-goodbye-after-more-than-30-years/103-17dc030a-483f-4dee-9c2a-d72b7b27b385",
+      "traffic": "100+"
+    },
+    {
+      "topic": "ryan gosling movies",
+      "source": "Google Trends US",
+      "url": "https://slate.com/culture/2026/12/project-hail-mary-ryan-gosling-movie-box-office-doomsday.html",
+      "traffic": "100+"
+    },
+    {
+      "topic": "rebecca ferguson",
+      "source": "Google Trends US",
+      "url": "https://www.cbr.com/apple-tv-changing-silo-genre-final-season/",
+      "traffic": "200+"
+    },
+    {
+      "topic": "aaron taylor johnson",
+      "source": "Google Trends US",
+      "url": "https://gizmodo.com/aaron-taylor-johnson-spent-6-months-learning-to-run-on-all-fours-for-werwulf-2000857350",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "quentin grimes",
+      "source": "Google Trends US",
+      "url": "https://www.yardbarker.com/nba/articles/collin_sexton_praises_quentin_grimes_for_always_stepping_up_when_lakers_are_shorthanded/s1_17074_44775157",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "lebron james age",
+      "source": "Google Trends US",
+      "url": "https://sports.yahoo.com/nba/articles/played-82-age-40-lebron-115000588.html",
+      "traffic": "200+"
+    },
+    {
+      "topic": "अटल पेंशन योजना",
+      "source": "Google Trends IN",
+      "url": "https://hindi.news18.com/news/uttar-pradesh/sambhal-pension-scheme-for-unorganized-sector-workers-sambhal-providing-3000-rupees-monthly-after-age-60-local18-ws-l-11095133.html",
+      "traffic": "200+"
+    },
+    {
+      "topic": "spirit movie prabhas sandeep vanga",
+      "source": "Google Trends IN",
+      "url": "https://www.ndtv.com/entertainment/no-new-year-break-for-sandeep-reddy-vanga-and-prabhas-as-team-spirit-heads-to-mussoorie-for-next-schedule-report-12520584",
+      "traffic": "200+"
+    },
+    {
+      "topic": "രാഹുല് ഗാന്ധി",
+      "source": "Google Trends IN",
+      "url": "https://www.mathrubhumi.com/news/india/rahul-gandhi-pm-modi-secret-us-meeting-allegations-ubybu1xm",
+      "traffic": "200+"
+    },
+    {
+      "topic": "விலை",
+      "source": "Google Trends IN",
+      "url": "https://www.dinamani.com/tamilnadu/2026/Dec/30/gold-price-drops-sharply-todays-status-dec-30",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "wtc points table",
+      "source": "Google Trends IN",
+      "url": "https://www.icc-cricket.com/tournaments/world-test-championship/news/road-to-wtc27-final-scenarios-for-each-team-in-the-running",
+      "traffic": "5000+"
+    },
+    {
+      "topic": "રાશિ",
+      "source": "Google Trends IN",
+      "url": "https://www.divyabhaskar.co.in/dharm-darshan/news/daily-horoscope-30-december-2026-astrology-predictions-140135045.html",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "22k gold rate december 30",
+      "source": "Google Trends IN",
+      "url": "https://www.thehindubusinessline.com/gold-rate-today/gold-price-today-in-delhi-mumbai-kolkata-chennai-bengaluru-hyderabad-pune-gold-rates-metro-cities-december-29-2026/article71868001.ece",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "സ്വര്ണം",
+      "source": "Google Trends IN",
+      "url": "https://www.manoramaonline.com/business/commodity/2026/12/30/kerala-gold-rate-falls-december-30-2026.html",
+      "traffic": "5000+"
+    },
+    {
+      "topic": "ভারত",
+      "source": "Google Trends IN",
+      "url": "https://www.anandabazar.com/world/the-complexities-after-the-petrapole-episode-and-the-future-of-india-bangladesh-relation-dgtls/cid/1736156",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "விமல்",
+      "source": "Google Trends IN",
+      "url": "https://www.dinamani.com/cinema/cinema-news/2026/Dec/28/actor-vemal-about-tvk",
+      "traffic": "200+"
+    },
+    {
+      "topic": "eastenders eastenders",
+      "source": "Google Trends GB",
+      "url": "https://www.bbc.co.uk/news/articles/c65yyv74y2vqo",
+      "traffic": "200+"
+    },
+    {
+      "topic": "darts results yesterday",
+      "source": "Google Trends GB",
+      "url": "https://www.bbc.co.uk/sport/darts/articles/crwyywd0p0d7o",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "playstation 5",
+      "source": "Google Trends GB",
+      "url": "https://www.bbc.co.uk/news/articles/c920x27re746o",
+      "traffic": "200+"
+    },
+    {
+      "topic": "ricky morton",
+      "source": "Google Trends GB",
+      "url": "https://www.thesun.co.uk/sport/41544417/wwe-legend-70-ricky-morton-hospital-update-wife/",
+      "traffic": "1000+"
+    },
+    {
+      "topic": ".xxx",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/.xxx",
+      "traffic": "433802"
+    },
+    {
+      "topic": "Avengers: Doomsday",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
+      "traffic": "332375"
+    },
+    {
+      "topic": "National Payments Corporation of India",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/National_Payments_Corporation_of_India",
+      "traffic": "324263"
+    },
+    {
+      "topic": "King (2026 film)",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/King_%282026_film%29",
+      "traffic": "310490"
+    },
+    {
+      "topic": "Werwulf",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Werwulf",
+      "traffic": "205728"
+    },
+    {
+      "topic": "Harry Potter (TV series)",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Harry_Potter_%28TV_series%29",
+      "traffic": "205443"
+    },
+    {
+      "topic": "Cuba",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Cuba",
+      "traffic": "177047"
+    },
+    {
+      "topic": "Clint Eastwood",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Clint_Eastwood",
+      "traffic": "164781"
+    },
+    {
+      "topic": "Irandu Vaanam",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Irandu_Vaanam",
+      "traffic": "157633"
+    },
+    {
+      "topic": "Jarman Impey",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Jarman_Impey",
+      "traffic": "156184"
+    },
+    {
+      "topic": "Fidel Castro",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Fidel_Castro",
+      "traffic": "147983"
+    },
+    {
+      "topic": "Dune: Part Three",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Dune%3A_Part_Three",
+      "traffic": "138308"
+    },
+    {
+      "topic": "2027 PDC World Darts Championship",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
+      "traffic": "133870"
+    },
+    {
+      "topic": "Aakasamlo Oka Tara",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Aakasamlo_Oka_Tara",
+      "traffic": "118864"
+    },
+    {
+      "topic": "The Further Mis-Adventures of Cliff Booth",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/The_Further_Mis-Adventures_of_Cliff_Booth",
+      "traffic": "116880"
+    },
+    {
+      "topic": "Raúl Castro",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Castro",
+      "traffic": "103489"
+    },
+    {
+      "topic": "Eve Brenner",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Eve_Brenner",
+      "traffic": "94081"
+    },
+    {
+      "topic": "Miguel Díaz-Canel",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Miguel_D%C3%ADaz-Canel",
+      "traffic": "89447"
+    }
+  ]
+}
