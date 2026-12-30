@@ -146,21 +146,10 @@
   "19c0953cc1bc",
   "fbe37b804073",
   "2686b9dc737a",
-  "1cf79abd557b"
+  "1cf79abd557b",
+  "09b87ac4c048"
  ],
  "recent": [
-  {
-   "fp": "eee880b5b514",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#5C3A6E",
-    "hair_style": "bun",
-    "shirt": "#5C6BC0",
-    "pants": "#2E3A59",
-    "accessory": "mustache"
-   },
-   "seed": "The untold story of the night the entire planet lost its sha"
-  },
   {
    "fp": "2fd1156f9816",
    "look": {
@@ -868,6 +857,18 @@
     "accessory": "stripes"
    },
    "seed": "How Your Brain Secretly Edits Out Your Blind Spots Every Sin"
+  },
+  {
+   "fp": "09b87ac4c048",
+   "look": {
+    "skin": "#8D5A3B",
+    "hair": "#7A4A24",
+    "hair_style": "bob",
+    "shirt": "#8D6E63",
+    "pants": "#1B5E20",
+    "accessory": "mustache"
+   },
+   "seed": "Plants Silently Scream When They Are Thirsty|2026-12-30T20:1"
   }
  ],
  "videos": []

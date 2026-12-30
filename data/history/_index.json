@@ -4352,9 +4352,37 @@
       "item_id": "20261230-165941-short",
       "story": "five_things",
       "kind": "general",
+      "preview": "data/previews/20261230-165941-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-30T20:24+05:30",
+      "playlists": [
+        "Shorts",
+        "human body facts"
+      ]
+    },
+    {
+      "date": "2026-12-30T20:24:43+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "Plants Silently Scream When They Are Thirsty",
+      "title": "Why Thirsty Plants Are Loudly Screaming Right Now",
+      "subject": "Plant Sounds",
+      "category": "ocean and deep-sea mysteries",
+      "youtube_id": "n1klpmN4V4Q",
+      "facebook_id": "1566603475290189",
+      "publish_at": "2026-12-30T20:35:00+05:30",
+      "ab_titles": [
+        "The Silent Scream of Plants Explained by Science"
+      ],
+      "duration": 83.9,
+      "item_id": "20261230-201733-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261230-165941-short.jpg",
+      "preview": "data/previews/20261230-201733-short.jpg",
       "style": "flat-cartoon"
     }
   ]

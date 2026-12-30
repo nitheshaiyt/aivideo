@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 4,
+  "category_index": 5,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5853,6 +5853,46 @@
       "preview": "data/previews/20261230-165941-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-30T17:04:59+05:30"
+    },
+    {
+      "topic": "Plants Silently Scream When They Are Thirsty",
+      "title": "Why Thirsty Plants Are Loudly Screaming Right Now",
+      "category": "ocean and deep-sea mysteries",
+      "hook": "PLANTS ARE SCREAMING AT YOU",
+      "subject": "Plant Sounds",
+      "score": 8.7,
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 83.9,
+      "keywords": [
+        "plants screaming",
+        "plant facts",
+        "thirsty plants sounds",
+        "plant science",
+        "ultrasonic plant sounds",
+        "do plants feel pain",
+        "botany mysteries",
+        "nature facts",
+        "interesting facts",
+        "science facts"
+      ],
+      "publish_at": "2026-12-30T20:35:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "n1klpmN4V4Q",
+      "facebook_id": "1566603475290189",
+      "ab_titles": [
+        "The Silent Scream of Plants Explained by Science"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261230-201733-short",
+      "preview": "data/previews/20261230-201733-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-30T20:24:43+05:30"
     }
   ]
 }

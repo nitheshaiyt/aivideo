@@ -1270,16 +1270,26 @@
     "winner": "B"
   },
   "pE9fuQDjKO0": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "The Real Science Behind 'The Last of Us' Zombie-Ant Fungus #Shorts",
     "title_b": "Real Zombie Fungus: Inside 'The Last of Us' Parasite",
     "views_a": 4,
     "rate_a": 0.6666666666666666,
-    "swapped_at": "2026-12-30T08:31:11.890239+00:00"
+    "swapped_at": "2026-12-30T08:31:11.890239+00:00",
+    "rate_b": 0.16666666666666666,
+    "winner": "A"
   },
   "h2G_-q7DSx0": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "The Missing Billion Years Hidden in the Grand Canyon #Shorts",
-    "title_b": "Why a Billion Years Vanished From the Grand Canyon"
+    "title_b": "Why a Billion Years Vanished From the Grand Canyon",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-30T14:54:48.017353+00:00"
+  },
+  "Jbq6LVHH2L4": {
+    "phase": "A",
+    "title_a": "Why Your Brain Secretly Edits Out Your Blind Spots #Shorts",
+    "title_b": "The Hidden Blind Spot Inside Your Eyes Right Now"
   }
 }
