@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-30",
+  "run": "52710084730-1",
+  "used": 154,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-30T08:30:57+00:00",
+      "note": "The Missing Billion Years Hidden in the Grand Canyon #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-30T08:31:00+00:00",
+      "note": "h2G_-q7DSx0"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-30T08:31:11+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-30T08:31:12+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-30T08:31:12+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-30T08:31:12+00:00",
+      "note": "H8zTOEQTXXU"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-30T08:31:14+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-30T08:31:15+00:00",
+      "note": "pE9fuQDjKO0"
+    }
+  ],
+  "uploads": 1
+}

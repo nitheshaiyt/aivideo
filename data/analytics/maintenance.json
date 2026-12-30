@@ -1,31 +1,33 @@
 {
-  "at": "2026-12-29T23:23+05:30",
+  "at": "2026-12-30T14:01+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "k1OcyPzKNus",
-      "playlists": [
-        "Shorts"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "k1OcyPzKNus"
-    }
-  ],
-  "comments": [
-    {
-      "id": "k1OcyPzKNus",
-      "comment_id": "UgyN8p7HgfJYyx7kK7J4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
   "ab_titles": [
     {
+      "id": "H8zTOEQTXXU",
+      "winner": "A",
+      "rate_a": 20.5,
+      "rate_b": -4.2
+    },
+    {
+      "id": "UUgitz8zg1w",
+      "winner": "B",
+      "rate_a": 0.0,
+      "rate_b": 0.5
+    },
+    {
       "id": "s-YeSGUHH24",
+      "winner": "B",
+      "rate_a": 0.0,
+      "rate_b": 0.0
+    },
+    {
+      "id": "pE9fuQDjKO0",
       "swap": "A->B",
-      "rate_a": 0.0
+      "rate_a": 0.7
     }
   ],
   "followups": [],

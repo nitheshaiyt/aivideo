@@ -4298,6 +4298,36 @@
         "Shorts",
         "amazing animal facts"
       ]
+    },
+    {
+      "date": "2026-12-30T14:01:09+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Missing Billion Years Hidden in the Grand Canyon",
+      "title": "The Missing Billion Years Hidden in the Grand Canyon",
+      "subject": "Great Unconformity",
+      "category": "geography and strange places on Earth",
+      "youtube_id": "h2G_-q7DSx0",
+      "facebook_id": "2129440591792607",
+      "publish_at": "2026-12-30T14:21:00+05:30",
+      "ab_titles": [
+        "Why a Billion Years Vanished From the Grand Canyon"
+      ],
+      "duration": 76.9,
+      "trend": {
+        "title": "In the Grand Canyon, rocks 500 million years old sit directly on rocks 1.6 billion years old. A new study dates most of the erosion that removed the layers between to more than 1.6 billion years ago - Futura, le média qui explore le monde",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMi2wJBVV95cUxOUXRzWHhtWXVVQVVWdUh6bjA4aGtxQWhuVTk5OWRXa2xRdWdZYmE5NzJIUm5SUE13YWRyak1hUmFhejlMa2xDMHg5UE92TEJIM3h1bkc2b1Y2QVUzN014OGdOMFE5Q2ZZQU5WSFNvTTBXZzFHQktBTDRoQjBwSnJ0eWZyaFlHSDFoY0VPa1ZTRHc1Ukk4WjZvUEVteVNjWU51XzAwRzBqTTlsdDZVaEd2ZHpybjVrXzhhOG8xNEpKa3poNnlWLWpfc0xyVzBtcVdrMDBhWlBRUFNONVhnd1BuTG9vTHpDNGdOd0JFcV8xZ0t1cmZla09sd2dOeHUxLTZmRzhoNVVxZGJsRjJGcTlicFIta2x1Qkl1SHRLWGk3TTFTMWxhRG9kRjBQVk9BdlE2TmVrd1pLM1RpSXBqMnZweVRkcmp4UFRlaU1RazUzNG9HYlBnbWFiLVV0VQ?oc=5"
+      },
+      "item_id": "20261230-135015-short",
+      "story": "hidden_truth",
+      "kind": "news",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261230-135015-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

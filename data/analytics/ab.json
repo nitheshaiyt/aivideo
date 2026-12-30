@@ -1240,32 +1240,41 @@
     "winner": "A"
   },
   "H8zTOEQTXXU": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Why Duck Feet Never Freeze on Solid Ice #Shorts",
     "title_b": "How Ducks Walk on Frozen Lakes Without Boots",
     "views_a": 123,
     "rate_a": 20.5,
-    "swapped_at": "2026-12-29T15:01:08.504549+00:00"
+    "swapped_at": "2026-12-29T15:01:08.504549+00:00",
+    "rate_b": -4.166666666666667,
+    "winner": "A"
   },
   "UUgitz8zg1w": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Can a Crab Crush a Lion? #Shorts",
     "title_b": "Coconut Crab vs. Lion: Who Has a Stronger Bite?",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-29T15:01:08.504549+00:00"
+    "swapped_at": "2026-12-29T15:01:08.504549+00:00",
+    "rate_b": 0.5,
+    "winner": "B"
   },
   "s-YeSGUHH24": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "What If Earth Lost Its Magnetic Field? #Shorts",
     "title_b": "3 Terrifying Things If Earth's Shield Collapsed",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-29T17:53:21.717308+00:00"
+    "swapped_at": "2026-12-29T17:53:21.717308+00:00",
+    "rate_b": 0.0,
+    "winner": "B"
   },
   "pE9fuQDjKO0": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "The Real Science Behind 'The Last of Us' Zombie-Ant Fungus #Shorts",
-    "title_b": "Real Zombie Fungus: Inside 'The Last of Us' Parasite"
+    "title_b": "Real Zombie Fungus: Inside 'The Last of Us' Parasite",
+    "views_a": 4,
+    "rate_a": 0.6666666666666666,
+    "swapped_at": "2026-12-30T08:31:11.890239+00:00"
   }
 }

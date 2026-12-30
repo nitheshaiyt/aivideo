@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "The Wave rock formation - Arizona.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Wave_rock_formation_-_Arizona.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Romain Guy",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "rock formation",
+  "slug": "rock-formation",
+  "style": "card",
+  "file": "rock-formation.card.webp",
+  "aliases": [],
+  "created": "2026-12-30",
+  "size": [
+    512,
+    384
+  ]
+}

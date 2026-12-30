@@ -144,21 +144,10 @@
   "b15bc18db2b8",
   "d4f8e6f04ffe",
   "19c0953cc1bc",
-  "fbe37b804073"
+  "fbe37b804073",
+  "2686b9dc737a"
  ],
  "recent": [
-  {
-   "fp": "e42cfc234f9c",
-   "look": {
-    "skin": "#6B4226",
-    "hair": "#7A4A24",
-    "hair_style": "bob",
-    "shirt": "#26C6DA",
-    "pants": "#263238",
-    "accessory": "stripes"
-   },
-   "seed": "Venice vs. Mexico City: Which Historic Metropolis Sinks Into"
-  },
   {
    "fp": "24be6a69cd56",
    "look": {
@@ -866,6 +855,18 @@
     "accessory": "backpack"
    },
    "seed": "The Real Science Behind 'The Last of Us' Zombie-Ant Fungus|2"
+  },
+  {
+   "fp": "2686b9dc737a",
+   "look": {
+    "skin": "#E3A87F",
+    "hair": "#D9A441",
+    "hair_style": "short",
+    "shirt": "#8D6E63",
+    "pants": "#283149",
+    "accessory": "backpack"
+   },
+   "seed": "The Missing Billion Years Hidden in the Grand Canyon|2026-12"
   }
  ],
  "videos": []

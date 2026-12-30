@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 2,
+  "category_index": 3,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5771,6 +5771,50 @@
       "preview": "data/previews/20261229-151740-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-29T15:24:00+05:30"
+    },
+    {
+      "topic": "The Missing Billion Years Hidden in the Grand Canyon",
+      "title": "The Missing Billion Years Hidden in the Grand Canyon",
+      "category": "geography and strange places on Earth",
+      "hook": "A BILLION YEARS VANISHED HERE",
+      "subject": "Great Unconformity",
+      "score": 8.15,
+      "trend": {
+        "title": "In the Grand Canyon, rocks 500 million years old sit directly on rocks 1.6 billion years old. A new study dates most of the erosion that removed the layers between to more than 1.6 billion years ago - Futura, le média qui explore le monde",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMi2wJBVV95cUxOUXRzWHhtWXVVQVVWdUh6bjA4aGtxQWhuVTk5OWRXa2xRdWdZYmE5NzJIUm5SUE13YWRyak1hUmFhejlMa2xDMHg5UE92TEJIM3h1bkc2b1Y2QVUzN014OGdOMFE5Q2ZZQU5WSFNvTTBXZzFHQktBTDRoQjBwSnJ0eWZyaFlHSDFoY0VPa1ZTRHc1Ukk4WjZvUEVteVNjWU51XzAwRzBqTTlsdDZVaEd2ZHpybjVrXzhhOG8xNEpKa3poNnlWLWpfc0xyVzBtcVdrMDBhWlBRUFNONVhnd1BuTG9vTHpDNGdOd0JFcV8xZ0t1cmZla09sd2dOeHUxLTZmRzhoNVVxZGJsRjJGcTlicFIta2x1Qkl1SHRLWGk3TTFTMWxhRG9kRjBQVk9BdlE2TmVrd1pLM1RpSXBqMnZweVRkcmp4UFRlaU1RazUzNG9HYlBnbWFiLVV0VQ?oc=5"
+      },
+      "format": "standard",
+      "story": "hidden_truth",
+      "kind": "news",
+      "mode": "short",
+      "duration": 76.9,
+      "keywords": [
+        "Grand Canyon missing billion years",
+        "Great Unconformity",
+        "John Wesley Powell",
+        "geology facts",
+        "earth history",
+        "missing rock layers",
+        "geological mystery",
+        "Grand Canyon rocks"
+      ],
+      "publish_at": "2026-12-30T14:21:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "h2G_-q7DSx0",
+      "facebook_id": "2129440591792607",
+      "ab_titles": [
+        "Why a Billion Years Vanished From the Grand Canyon"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261230-135015-short",
+      "preview": "data/previews/20261230-135015-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-30T14:01:09+05:30"
     }
   ]
 }
