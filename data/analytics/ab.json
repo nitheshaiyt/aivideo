@@ -1280,12 +1280,14 @@
     "winner": "A"
   },
   "h2G_-q7DSx0": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "The Missing Billion Years Hidden in the Grand Canyon #Shorts",
     "title_b": "Why a Billion Years Vanished From the Grand Canyon",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-30T14:54:48.017353+00:00"
+    "swapped_at": "2026-12-30T14:54:48.017353+00:00",
+    "rate_b": 0.0,
+    "winner": "B"
   },
   "Jbq6LVHH2L4": {
     "phase": "B",
@@ -1296,8 +1298,11 @@
     "swapped_at": "2026-12-30T20:48:39.790015+00:00"
   },
   "n1klpmN4V4Q": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Why Thirsty Plants Are Loudly Screaming Right Now #Shorts",
-    "title_b": "The Silent Scream of Plants Explained by Science"
+    "title_b": "The Silent Scream of Plants Explained by Science",
+    "views_a": 0,
+    "rate_a": 0.0,
+    "swapped_at": "2026-12-30T22:46:58.889080+00:00"
   }
 }
