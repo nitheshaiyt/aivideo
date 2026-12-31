@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 6,
+  "category_index": 7,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5937,6 +5937,46 @@
       "preview": "data/previews/20261231-135209-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-31T13:59:14+05:30"
+    },
+    {
+      "topic": "What Would Happen If You Drank Water Heavy with Deuterium?",
+      "title": "What Happens If You Drink Heavy Water?",
+      "category": "science facts that sound fake",
+      "hook": "DRINKING HEAVY WATER CAN KILL YOU",
+      "subject": "heavy water toxicity",
+      "score": 7.95,
+      "format": "what_if",
+      "story": "what_would_happen",
+      "kind": "general",
+      "mode": "short",
+      "duration": 83.7,
+      "keywords": [
+        "heavy water",
+        "deuterium",
+        "what happens if you drink heavy water",
+        "science facts",
+        "chemistry facts",
+        "George de Hevesy",
+        "is heavy water poisonous",
+        "deuterium oxide",
+        "interesting science facts",
+        "crazy facts"
+      ],
+      "publish_at": "2026-12-31T17:44:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "bn0_9Z5PoHs",
+      "facebook_id": "1706528557639188",
+      "ab_titles": [
+        "Why Heavy Water Could Be Lethal to Drink"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261231-171620-short",
+      "preview": "data/previews/20261231-171620-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-31T17:22:42+05:30"
     }
   ]
 }

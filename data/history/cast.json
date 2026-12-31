@@ -148,21 +148,10 @@
   "2686b9dc737a",
   "1cf79abd557b",
   "09b87ac4c048",
-  "c8849f646df0"
+  "c8849f646df0",
+  "dbe8b6c597e8"
  ],
  "recent": [
-  {
-   "fp": "41a040168877",
-   "look": {
-    "skin": "#B57850",
-    "hair": "#1E1B1A",
-    "hair_style": "bun",
-    "shirt": "#26C6DA",
-    "pants": "#311B92",
-    "accessory": "glasses"
-   },
-   "seed": "Could a Solar Superstorm Permanently Wipe Out the Global Int"
-  },
   {
    "fp": "a33b8fea6dcf",
    "look": {
@@ -870,6 +859,18 @@
     "accessory": "scarf"
    },
    "seed": "Are 'Black Hole Stars' Real? JWST's Cosmic Discovery|2026-12"
+  },
+  {
+   "fp": "dbe8b6c597e8",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#5C3A6E",
+    "hair_style": "short",
+    "shirt": "#EC407A",
+    "pants": "#37474F",
+    "accessory": "jacket"
+   },
+   "seed": "What Would Happen If You Drank Water Heavy with Deuterium?|2"
   }
  ],
  "videos": []

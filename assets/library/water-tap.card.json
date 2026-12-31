@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Brass water tap",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=2005631",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Anita Martinz from Klagenfurt, Austria",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "water tap",
+  "slug": "water-tap",
+  "style": "card",
+  "file": "water-tap.card.webp",
+  "aliases": [],
+  "created": "2026-12-31",
+  "size": [
+    512,
+    384
+  ]
+}
