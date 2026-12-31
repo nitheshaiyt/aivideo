@@ -4479,10 +4479,14 @@
       "item_id": "20261231-202731-short",
       "story": "fact_vs_fiction",
       "kind": "general",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20261231-202731-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2027-01-01T02:26+05:30",
+      "playlists": [
+        "Shorts",
+        "unsolved history mysteries"
+      ]
     },
     {
       "date": "2026-12-31T22:12:25+05:30",

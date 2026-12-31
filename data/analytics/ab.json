@@ -1310,13 +1310,24 @@
     "winner": "B"
   },
   "nVPVzZx2l_4": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "Are Black Hole Stars Real? JWST's Quasi‑Star Discovery #Shorts",
-    "title_b": "JWST May Have Found the First Black‑Hole‑Powered Star"
+    "title_b": "JWST May Have Found the First Black‑Hole‑Powered Star",
+    "views_a": 3,
+    "rate_a": 0.5,
+    "swapped_at": "2026-12-31T20:57:02.972813+00:00"
   },
   "bn0_9Z5PoHs": {
-    "phase": "A",
+    "phase": "B",
     "title_a": "What Happens If You Drink Heavy Water? #Shorts",
-    "title_b": "Why Heavy Water Could Be Lethal to Drink"
+    "title_b": "Why Heavy Water Could Be Lethal to Drink",
+    "views_a": 2,
+    "rate_a": 0.3333333333333333,
+    "swapped_at": "2026-12-31T20:57:02.972813+00:00"
+  },
+  "_L5mdWw9GdE": {
+    "phase": "A",
+    "title_a": "The Blond Mammoth Found in Siberian Permafrost #Shorts",
+    "title_b": "Mystery of the 39,000 Year Old Blond Mammoth"
   }
 }
