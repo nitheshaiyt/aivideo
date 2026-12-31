@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T12:32+05:30",
+  "at": "2026-12-31T12:37+05:30",
   "videos": [
     {
       "id": null,
@@ -1765,7 +1765,7 @@
       "topic": "The Moment Lightning Actually Connects",
       "published": "2026-12-29T21:30+05:30",
       "privacy": "public",
-      "views": 0,
+      "views": 2,
       "likes": 0,
       "comments": 1
     },
@@ -1998,10 +1998,10 @@
       "format": null,
       "topic": "Secret Nuclear Bunker Hidden Under a Luxury Hotel",
       "published": "2026-12-30T21:30+05:30",
-      "privacy": "private",
+      "privacy": "public",
       "views": 0,
       "likes": 0,
-      "comments": 0
+      "comments": 1
     },
     {
       "id": "cKGvH60Oy3Y",
@@ -2038,13 +2038,13 @@
       "topic": "3 Psychological Illusions That Prove Your Eyes Are Lying to You",
       "published": "2026-12-28T18:40:00+05:30",
       "privacy": "public",
-      "views": 5,
+      "views": 3,
       "likes": 0,
       "comments": 1
     },
     {
       "id": "H8zTOEQTXXU",
-      "title": "How Ducks Walk on Frozen Lakes Without Boots #Shorts",
+      "title": "Why Duck Feet Never Freeze on Solid Ice #Shorts",
       "niche": "Interesting Facts Mix",
       "mode": "short",
       "format": "myth_fact",
@@ -2077,7 +2077,7 @@
       "topic": "Grip Strength of a Coconut Crab vs. The Bite Force of a Lion",
       "published": "2026-12-29T12:10:00+05:30",
       "privacy": "public",
-      "views": 3,
+      "views": 4,
       "likes": 0,
       "comments": 1
     },
@@ -2103,17 +2103,56 @@
       "topic": "The Real Science Behind 'The Last of Us' Zombie-Ant Fungus",
       "published": "2026-12-29T19:20:00+05:30",
       "privacy": "public",
-      "views": 4,
+      "views": 6,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "h2G_-q7DSx0",
+      "title": "Why a Billion Years Vanished From the Grand Canyon #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "The Missing Billion Years Hidden in the Grand Canyon",
+      "published": "2026-12-30T14:21:00+05:30",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "Jbq6LVHH2L4",
+      "title": "The Hidden Blind Spot Inside Your Eyes Right Now #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "How Your Brain Secretly Edits Out Your Blind Spots Every Single Second",
+      "published": "2026-12-30T17:25:00+05:30",
+      "privacy": "public",
+      "views": 11,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "n1klpmN4V4Q",
+      "title": "The Silent Scream of Plants Explained by Science #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "Plants Silently Scream When They Are Thirsty",
+      "published": "2026-12-30T20:35:00+05:30",
+      "privacy": "public",
+      "views": 0,
       "likes": 0,
       "comments": 1
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 162,
-      "views": 10473,
+      "videos": 165,
+      "views": 10487,
       "likes": 215,
-      "comments": 177
+      "comments": 181
     }
   },
   "top": [
@@ -2314,31 +2353,31 @@
     }
   ],
   "totals": {
-    "views": 10473,
+    "views": 10487,
     "likes": 215,
-    "comments": 177
+    "comments": 181
   },
-  "count": 162,
+  "count": 165,
   "by_format": {
     "what_if": {
       "videos": 16,
       "views": 3365
     },
     "top_list": {
-      "videos": 35,
-      "views": 2820
+      "videos": 36,
+      "views": 2829
     },
     "standard": {
-      "videos": 67,
-      "views": 3633
+      "videos": 68,
+      "views": 3637
     },
     "myth_fact": {
-      "videos": 26,
+      "videos": 27,
       "views": 389
     },
     "versus": {
       "videos": 18,
-      "views": 266
+      "views": 267
     }
   }
 }
