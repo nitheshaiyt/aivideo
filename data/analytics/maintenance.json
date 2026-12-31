@@ -1,37 +1,15 @@
 {
-  "at": "2027-01-01T02:27+05:30",
+  "at": "2027-01-01T04:10+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "_L5mdWw9GdE",
-      "playlists": [
-        "Shorts",
-        "unsolved history mysteries"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "_L5mdWw9GdE"
-    }
-  ],
-  "comments": [
-    {
-      "id": "_L5mdWw9GdE",
-      "comment_id": "UgyrtBK3P5YZGzCtzsx4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
   "ab_titles": [
     {
-      "id": "nVPVzZx2l_4",
+      "id": "_L5mdWw9GdE",
       "swap": "A->B",
-      "rate_a": 0.5
-    },
-    {
-      "id": "bn0_9Z5PoHs",
-      "swap": "A->B",
-      "rate_a": 0.3
+      "rate_a": 0.0
     }
   ],
   "followups": [],
