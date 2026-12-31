@@ -150,21 +150,10 @@
   "09b87ac4c048",
   "c8849f646df0",
   "dbe8b6c597e8",
-  "a8f367bbdf55"
+  "a8f367bbdf55",
+  "1b3e6378b17e"
  ],
  "recent": [
-  {
-   "fp": "81faddf54586",
-   "look": {
-    "skin": "#D9A27A",
-    "hair": "#A23E2B",
-    "hair_style": "bun",
-    "shirt": "#26C6DA",
-    "pants": "#311B92",
-    "accessory": "plain"
-   },
-   "seed": "The Mysterious Structure Found at the Edge of Our Solar Syst"
-  },
   {
    "fp": "6645df76c09a",
    "look": {
@@ -872,6 +861,18 @@
     "accessory": "cap"
    },
    "seed": "The Mystery of the Mummified Blond Mammoth|2026-12-31T20:28:"
+  },
+  {
+   "fp": "1b3e6378b17e",
+   "look": {
+    "skin": "#8D5A3B",
+    "hair": "#5C3A6E",
+    "hair_style": "spiky",
+    "shirt": "#FDD835",
+    "pants": "#263238",
+    "accessory": "backpack"
+   },
+   "seed": "Real-Life 'Zombie-Ant' Fungus Longevity|2026-12-31T22:10:14."
   }
  ],
  "videos": []

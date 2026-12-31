@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 8,
+  "category_index": 9,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -6021,6 +6021,34 @@
       "preview": "data/previews/20261231-202731-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-31T20:32:01+05:30"
+    },
+    {
+      "topic": "Real-Life 'Zombie-Ant' Fungus Longevity",
+      "title": "Real-Life 'Zombie-Ant' Fungus Longevity: How Long Does It Live?",
+      "category": "Real-Life 'Zombie-Ant' Fungus Longevity",
+      "hook": "ZOMBIE FUNGUS OUTLASTS ITS VICTIMS",
+      "format": "versus",
+      "story": "extreme_comparison",
+      "kind": "general",
+      "mode": "short",
+      "duration": 72.4,
+      "keywords": [
+        "real-life zombie-ant fungus longevity",
+        "zombie ant fungus",
+        "ophiocordyceps",
+        "fungus facts",
+        "nature facts",
+        "science shorts",
+        "crazy nature facts",
+        "ant parasite",
+        "biological facts"
+      ],
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "pending": "20261231-220908-short",
+      "preview": "data/previews/20261231-220908-short.jpg",
+      "date": "2026-12-31T22:12:25+05:30"
     }
   ]
 }

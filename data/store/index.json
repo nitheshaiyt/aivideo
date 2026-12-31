@@ -295,6 +295,31 @@
      "size": 1104646
     }
    ]
+  },
+  {
+   "kind": "approval",
+   "id": "20261231-220908-short",
+   "title": "Real-Life 'Zombie-Ant' Fungus Longevity: How Long Does It Live?",
+   "mode": "short",
+   "duration": 72.43333333333334,
+   "niche": "Interesting Facts Mix",
+   "created": "2026-12-31T22:12:14+05:30",
+   "release_id": 505604424,
+   "run_url": "https://github.com/nitheshaiyt/aivideo/actions/runs/53000864543",
+   "description": "Discover the incredible truth about real-life 'zombie-ant' fungus longevity. We compare the short life of an infected ant to the surprisingly long survival of the Ophiocordyceps fungus in nature.\n\nDoes this terrifying fungal persistence amaze you or creep you out? Tell me in the comments!\n\nSubscribe to NidhiVerse Simplified for daily mind-blowing facts!\n\nImage credits:\n- \"Armillaria mellea, Honey Fungus, UK 1.jpg\" by Stu's Images, CC BY-SA 3.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Armillaria_mellea,_Honey_Fungus,_UK_1.jpg\n- \"Camponotus herculeanus queen high res.jpg\" ",
+   "preview": "data/previews/20261231-220908-short.jpg",
+   "assets": [
+    {
+     "name": "20261231-220908-short-real-life-zombie-ant-fungus-longevity-how-long-doe.mp4",
+     "id": 979114232,
+     "size": 28313849
+    },
+    {
+     "name": "thumbnail.png",
+     "id": 979114579,
+     "size": 574430
+    }
+   ]
   }
  ]
 }
