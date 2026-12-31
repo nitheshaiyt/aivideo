@@ -1,474 +1,535 @@
 {
-  "date": "2026-12-31",
-  "at": "2026-12-31T12:37+05:30",
-  "niche": "Interesting Facts Mix",
-  "keywords": [
-    "interesting",
-    "rotating",
-    "mind",
-    "blowing",
-    "curiosity",
-    "driven",
-    "topics",
-    "general",
-    "english",
-    "speaking",
-    "audience",
-    "every",
-    "video",
-    "should",
-    "make",
-    "viewer",
-    "wait",
-    "what",
-    "scenarios",
-    "space",
-    "astronomy",
-    "unsolved",
-    "history",
-    "mysteries",
-    "amazing",
-    "animal",
-    "science",
-    "sound",
-    "fake",
-    "human",
-    "body",
-    "ocean",
-    "deep",
-    "ancient",
-    "civilizations",
-    "geography",
-    "strange",
-    "places",
-    "earth",
-    "technology"
-  ],
-  "sources_checked": 124,
-  "topics": [
+ "date": "2026-12-31",
+ "at": "2026-12-31T12:37+05:30",
+ "niche": "Interesting Facts Mix",
+ "keywords": [
+  "interesting",
+  "rotating",
+  "mind",
+  "blowing",
+  "curiosity",
+  "driven",
+  "topics",
+  "general",
+  "english",
+  "speaking",
+  "audience",
+  "every",
+  "video",
+  "should",
+  "make",
+  "viewer",
+  "wait",
+  "what",
+  "scenarios",
+  "space",
+  "astronomy",
+  "unsolved",
+  "history",
+  "mysteries",
+  "amazing",
+  "animal",
+  "science",
+  "sound",
+  "fake",
+  "human",
+  "body",
+  "ocean",
+  "deep",
+  "ancient",
+  "civilizations",
+  "geography",
+  "strange",
+  "places",
+  "earth",
+  "technology"
+ ],
+ "sources_checked": 124,
+ "topics": [
+  {
+   "id": 1,
+   "topic": "Indoor Critter Species",
+   "why": "Scientists discovered nearly 2,000 species of beetles, spiders, and flies sharing everyday human homes.",
+   "angle": "Explore the unseen micro-ecosystem living right inside our living rooms and why most of these tiny roommates are actually harmless.",
+   "source": "Google News SCIENCE",
+   "source_title": "Beetles, spiders and flies, oh my! Scientists find 2,000 critter species sharing our homes - PBS",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMUswUnhEZVZpMjE1VmEwRzdKajJlQXdZdE5XQWlNdW0tNzFNQVA5bU5iSTJ0VHg2YWNHVEMxRVQ3NGZjNjNzRmJDc1hwWmJyMEdjTUdhNTZCNkhjSk9sdm1xMm9hb2VhTGhEQ2dGZHJnaVlrWmdqZDBheTBlQVFEaUlCSGptbXNVWkw1NjZSeE1qZTdiTnRaeW5vbnV5STdnbHBYcUZiaVlCM3cyUG90N2RGYU5XcTR3djk0a1h2TWg?oc=5"
+  },
+  {
+   "id": 2,
+   "topic": "International Space Station Cooling Repair",
+   "why": "Astronauts successfully restored ISS functionality following a complex spacewalk to fix the station's cooling system.",
+   "angle": "Explain how temperature regulation works in the extreme vacuum of space and why keeping the ISS cool is such a massive engineering challenge.",
+   "source": "Google News SCIENCE",
+   "source_title": "Astronauts restore ISS functionality on third spacewalk to repair station’s cooling system - The Guardian",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOSjF1Sm5BVGJMcGR4cHZjYlh0S3ZPaVFVZmtnN2RjTldXOHkwR0FyODZlVEVNX3dTMHFtRjVQQ3pXazBzS3l0S0VsX0U1a29qTENib2xDWnRZc2lXWUZDOVBTUFhZbnVUVEVlRkk0TGdHUGcwM2RheG1tMWhGejFQbXRLQ0x3NVFGd19aZ044RDRVbEVGWFl3Yg?oc=5"
+  },
+  {
+   "id": 3,
+   "topic": "Microbial Survival on Mars",
+   "why": "New scientific research details how certain extremophile life forms could potentially survive the harsh, freezing conditions on Mars.",
+   "angle": "Look at the fascinating biology of extremophiles on Earth that hint at how life might cling to existence on other planets.",
+   "source": "Google News SCIENCE",
+   "source_title": "How life could survive Mars' harsh conditions - Phys.org",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAtZHo2TTJhLXJrdXY4NTFpaVNpM19yZGwwdXEtNlhZTUZ2ZVdQS0gwYVlJcUYyMUs4YURDa195aC1wVXJOWTZldkRrdGJhWjNQYUFuT3RlZXpQRXZSV0RtNHlIdThiN2hNUFI5eFVGb1BPMnNMVTRCMg?oc=5"
+  },
+  {
+   "id": 4,
+   "topic": "Quadrantid Meteor Shower",
+   "why": "A major 'fireball' meteor shower is lighting up the night sky to mark the transition into the new year.",
+   "angle": "Break down what causes meteor showers, why Quadrantids are famous for exceptionally bright fireballs, and where space debris comes from.",
+   "source": "Google News SCIENCE",
+   "source_title": "'Fireball' meteor shower to end the year and start 2027 - BBC",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1rYkZ2WjlUNVBnY0x5RjRabEdOM0liTm9oeWRoUEFuNmNMN05KYTZoUjI0RDFTczNHemYyM0R5Szk5NUIzTHFuQjA2bUJlSU4zd2dWSEktcE5FZk96ZjI4?oc=5"
+  },
+  {
+   "id": 5,
+   "topic": "Black Hole Stars",
+   "why": "Recent astrophysical research suggests black holes could burrow into giant stars and form bizarre 'black hole stars'.",
+   "angle": "Describe the mind-bending concept of a star powered by a black hole in its core rather than nuclear fusion.",
+   "source": "Google News SCIENCE",
+   "source_title": "Black Holes Could Burrow Into The Bellies of Giant Stars And Form 'Black Hole Stars' - ScienceAlert",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQaXJBYmdZaFZOS1NIaTBvMHVjdFRkTjNmam5FY1lVeW12ZU1ndTBVSmt2Vll6Sm5nWEZlREJhRnktZzBoUFgzekFOUTBsN1RPc3pVZXpidGFRdENwSWZUd0xESVBrbndvUUZPT3BTMERkLW1wNXE2SmxldktTcC1qX1BYN1Q0QTVrek1lYzlVOENtWEgwY0M2ZUk4eDBSNEptWHdaaG1uU084eHR0cWRRLQ?oc=5"
+  },
+  {
+   "id": 6,
+   "topic": "Rings and Moons of Uranus",
+   "why": "NASA recently highlighted detailed imagery and data regarding the complex ring and moon systems surrounding Uranus.",
+   "angle": "Uncover the strange tilt of Uranus and what makes its faint ring system so uniquely different from Saturn's.",
+   "source": "Google News SCIENCE",
+   "source_title": "APOD: 2026 December 29 - The Rings and Moons of Uranus - NASA Science (.gov)",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRzNvVVAtMGQwQi1FSm94cFJQUDdtTU94T3VhMlRMMWt1UlRCcm5uOVVJSWRIRzdHQk9VdjZ2NzYxblAtaXZ0dEpBcG01clFWSWVyMW5YTGRmbmRCalh4T1F3UmxlQ2VHRUVkRGpXSFluTURBczVlOUdIMDZLdklfZ0pMTEFINWVjM0lmNVNoQ2R6WWR6dlE?oc=5"
+  }
+ ],
+ "pool": [
+  {
+   "id": 100,
+   "topic": "Pacific Mahi-Mahi Migration Line",
+   "why": "Marine researchers documented mahi-mahi crossing an invisible 23-degree temperature line in the Pacific that they previously avoided for generations.",
+   "angle": "Examine how shifting ocean temperatures are rewriting animal migration habits and natural geographic barriers.",
+   "source": "Google News SCIENCE",
+   "source_title": "Mahi-mahi had not crossed one invisible 23-degree line in the Pacific for generations. Then the line itself began drifting north - A-Z Animals",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPR0YtczBIc2Z0SHlCZ3lSb3AyTE5nY2xBYzkyQWVoQWFXcVo5Nm5UOWNNbXoyRktQNHVJZkszSmJONmFEZ3AxLXBVdG1INlg2WktHNTg2TU96Vm9VRVhnejN0a3J3b0NqdmhhdFVKMlZ3ZGZQYV9qQ202b05ocmd6UjFNREtOUjRUNnp5a2lTQnl5OXI5Q0dteFFEMXFoSF9YV0N4NEIydFRxc0lGQlRXZ3BQR3hhZnFISjQzMmZHWTNDMGFVUEs0Z0RFenViT2VNZlFObUVURmplNFFvc28xVlRXdHp1dHh5bDVIRjJaeVBRQQ?oc=5"
+  },
+  {
+   "id": 101,
+   "topic": "Earth's Tectonic Plates Movement",
+   "why": "Anniversaries of historic telescope measurements are highlighting how scientists originally proved that Earth's crust is constantly moving.",
+   "angle": "Explain the sheer scale of continental drift and how lasers and telescopes helped measure the imperceptible movement of continents.",
+   "source": "Google News SCIENCE",
+   "source_title": "Historic breakthrough: 40 years ago, telescopes in Sweden and the US proved that Earth's tectonic plates are moving - Phys.org",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQamhPMkdXRlY0UGhEalNIMlUybFlKd3ZRRHpULXg0R0Y2WWp0Ui1LZERTbFBNbDNGMGRXVGZENG5GdXBodW5Uanh4aUtNdVE1aVpLblZaUjhRUU93MGdYYlJiZGhWNC10VTZiVmNUVWE3dUg4VldrTmt0ckZSNE9SSHlESGpwUDQ?oc=5"
+  },
+  {
+   "id": 102,
+   "topic": "Werwulf Historical Folklore",
+   "why": "Historical folklore regarding the 'Werwulf' has seen a massive surge in public interest and Wikipedia views.",
+   "angle": "Explore the historical and psychological origins of werewolf myths across medieval European cultures.",
+   "source": "Wikipedia most viewed",
+   "source_title": "Werwulf",
+   "traffic": "208736",
+   "url": "https://en.wikipedia.org/wiki/Werwulf"
+  },
+  {
+   "id": 103,
+   "topic": "The Color Green in Nature",
+   "why": "The color green is trending heavily across educational and scientific encyclopedic searches.",
+   "angle": "Discover why green is the most common color in living terrestrial nature and how human eyes evolved to distinguish dozens of shades of green.",
+   "source": "Wikipedia most viewed",
+   "source_title": "Green",
+   "traffic": "47990",
+   "url": "https://en.wikipedia.org/wiki/Green"
+  },
+  {
+   "id": 104,
+   "topic": "Ansel Adams Photography",
+   "why": "The legendary landscape photographer's work is experiencing a surge in online searches and appreciation.",
+   "angle": "Look at the technical brilliance behind Ansel Adams' iconic black-and-white American wilderness photography and his zone system.",
+   "source": "Wikipedia most viewed",
+   "source_title": "Ansel Adams",
+   "traffic": "88984",
+   "url": "https://en.wikipedia.org/wiki/Ansel_Adams"
+  },
+  {
+   "id": 105,
+   "topic": "Mazzy Star Dream Pop",
+   "why": "The alternative band's unique atmospheric sound is gaining renewed traction online.",
+   "angle": "Explore the physics of sound and reverb that created the distinct 'dream pop' genre in the 1990s.",
+   "source": "Wikipedia most viewed",
+   "source_title": "Mazzy Star",
+   "traffic": "61199",
+   "url": "https://en.wikipedia.org/wiki/Mazzy_Star"
+  },
+  {
+   "id": 106,
+   "topic": "Gene Wilder Film Legacy",
+   "why": "The iconic actor's timeless cinematic performances are driving major traffic on knowledge platforms.",
+   "angle": "Highlight lesser-known behind-the-scenes facts about the creation of cinematic history in classic family films.",
+   "source": "Wikipedia most viewed",
+   "source_title": "Gene Wilder",
+   "traffic": "54332",
+   "url": "https://en.wikipedia.org/wiki/Gene_Wilder"
+  },
+  {
+   "id": 107,
+   "topic": "Geography and Ecosystems of Cuba",
+   "why": "Geographical and ecological data regarding Cuba is trending globally.",
+   "angle": "Explore the unique endemic biodiversity, limestone mogotes, and distinct ecosystems found exclusively on the island.",
+   "source": "Wikipedia most viewed",
+   "source_title": "Cuba",
+   "traffic": "86180",
+   "url": "https://en.wikipedia.org/wiki/Cuba"
+  },
+  {
+   "id": 108,
+   "topic": "Alexandr Wang Tech Career",
+   "why": "Public interest in young tech innovators and data science pioneers is climbing.",
+   "angle": "Discuss the rapid growth of large-scale data labeling and how machine learning models process massive datasets.",
+   "source": "Wikipedia most viewed",
+   "source_title": "Alexandr Wang",
+   "traffic": "109188",
+   "url": "https://en.wikipedia.org/wiki/Alexandr_Wang"
+  },
+  {
+   "id": 109,
+   "topic": "Stratospheric Aerosol Footprint",
+   "why": "Studies show that high-altitude aircraft emissions are leaving a measurable sulfur and aerosol footprint in the stratosphere.",
+   "angle": "Examine the atmospheric layers of Earth and how upper-wind patterns trap particles far above commercial weather.",
+   "source": "Google News SCIENCE",
+   "source_title": "Aircraft emissions leave a growing sulfur and aerosol footprint in the stratosphere - Phys.org",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQdkZuaHV6ak9qNHdUbmhyODVMbjB2NDBOQ1RsWXh5ei03LWdOMHdRRFhPTWVBbkRES0pZcFZBYXlqLXlMR1ROMG1FSm5NSEppYnV5VHJreVBXVUZOdHhMR0tEX2tUZjFpWGZHdHBUeDkzR2RMcGVleG5iVWcwNGtmU3lMNFg?oc=5"
+  },
+  {
+   "id": 110,
+   "topic": "2027 Space Celestial Events",
+   "why": "Astronomers are mapping out a major upcoming banner year of solar and lunar spectacles for 2027.",
+   "angle": "Preview the upcoming alignment events, eclipses, and rare planetary configurations that will be visible from Earth.",
+   "source": "Google News SCIENCE",
+   "source_title": "The moon and sun team up for another banner year of space spectaculars in 2027 - AP News",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOcmNhaFh3X2ZIR2IzNl9VSWVmcGZrUEdfakdkYWNrUUxCREJtT09SYTBJX1JSbDNCQllfUzFlcHVzaDJKSmRhU25memJ0endFMjNrcXdNOUJHWWdHTlF0ZmNmelIwOVNVcjdxOGdtSmFJNmJSX0NmcW84M2kzNWhFaDllRGNiZmI1YkYzTFRYSXZ4V0hEb3Br?oc=5"
+  },
+  {
+   "id": 111,
+   "topic": "The Search for Dark Energy",
+   "why": "Recent theoretical physics papers suggest dark energy may have been hiding in unexpected cosmological structures.",
+   "angle": "Simplify the mystery of dark energy—the invisible force accelerating the expansion of the universe.",
+   "source": "Google News SCIENCE",
+   "source_title": "Scientists Spent Nearly 30 Years Chasing Dark Energy. It May Have Been Hiding in an Unlikely Place All Along. - Yahoo",
+   "traffic": "",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQdnFla1FaZ2QxbVpnLXl3aDhud2RsU29ueWFobjZtc3hnRDV0QlZ6bWc5dW5CVG9aRGxvcDAwazdLbDZkblJBV2FweGEtNExYMmhYcWZKUXZZOTZ1OGZEZWRoRDFHVDB0MXUyemVJcm1mYWRHb1VKVnRNOGZSUWV2NUdXcEZoS2RrZzhUbG5RdGZqcHpZSlE?oc=5"
+  }
+ ],
+ "raw": [
+  {
+   "topic": "san diego",
+   "source": "Google Trends US",
+   "url": "https://www.countynewscenter.com/el-nino-fueled-storm-brings-heavy-rain-to-county/",
+   "traffic": "100+"
+  },
+  {
+   "topic": "australian open",
+   "source": "Google Trends US",
+   "url": "https://sports.yahoo.com/tennis/articles/alexander-zverev-earning-1-5-230000736.html",
+   "traffic": "200+"
+  },
+  {
+   "topic": "the office",
+   "source": "Google Trends US",
+   "url": "https://www.imdb.com/news/ni66171285/",
+   "traffic": "200+"
+  },
+  {
+   "topic": "the rookie cast",
+   "source": "Google Trends US",
+   "url": "https://www.yahoo.com/entertainment/tv/articles/goodbye-reacher-abc-action-smash-200020935.html",
+   "traffic": "100+"
+  },
+  {
+   "topic": "adam driver",
+   "source": "Google Trends US",
+   "url": "https://www.superherohype.com/movies/721309-adam-driver-kylo-ren-star-wars-costume-problem",
+   "traffic": "500+"
+  },
+  {
+   "topic": "paul rudd",
+   "source": "Google Trends US",
+   "url": "https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318768995.html",
+   "traffic": "500+"
+  },
+  {
+   "topic": "hawaii women's basketball",
+   "source": "Google Trends US",
+   "url": "https://www.staradvertiser.com/2026/12/30/sports/sports-breaking/nevada-ekes-past-wahine-in-mwc-opener/",
+   "traffic": "200+"
+  },
+  {
+   "topic": "what day is it",
+   "source": "Google Trends US",
+   "url": "https://www.foxnews.com/video/6410311311112",
+   "traffic": "500+"
+  },
+  {
+   "topic": "countdown nye",
+   "source": "Google Trends US",
+   "url": "https://wsvn.com/entertainment/deco-drive/soflo-native-country-singer-ry-rivers-to-headline-fort-lauderdale-downtown-countdown-on-new-years-eve/",
+   "traffic": "200+"
+  },
+  {
+   "topic": "ಅನುಶ್ರೀ",
+   "source": "Google Trends IN",
+   "url": "https://kannada.asianetnews.com/tv-talk/anchor-anushree-gifts-two-wheeler-choreographer-vivek-achar-dance-karnataka-dance-san/articleshow-rg9rowx",
+   "traffic": "500+"
+  },
+  {
+   "topic": "ಭವಿಷ್ಯ",
+   "source": "Google Trends IN",
+   "url": "https://vijaykarnataka.com/astrology/planets-in-retrograde/jupiter-mercury-make-shadashtak-yoga-10-january-2027-lucky-zodiac-signs-and-predictions/articleshow/137185737.cms",
+   "traffic": "500+"
+  },
+  {
+   "topic": "cbi",
+   "source": "Google Trends IN",
+   "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/30/cbi-books-two-senior-nalco-officers-over-alleged-rs-376-crore-disproportionate-assets",
+   "traffic": "200+"
+  },
+  {
+   "topic": "icici bank",
+   "source": "Google Trends IN",
+   "url": "https://inshorts.com/en/news/gst-authority-upholds--229-crore-demand-against-icici-bank-1798641523027",
+   "traffic": "2000+"
+  },
+  {
+   "topic": "డిసెంబర్ 31",
+   "source": "Google Trends IN",
+   "url": "https://www.eenadu.net/telugu-news/india/daily-horoscope-for-december-31st-2026-thursday-in-telugu/0701/126238914",
+   "traffic": "2000+"
+  },
+  {
+   "topic": "ಇಂಡಿಯನ್ ಪ್ರೀಮಿಯರ್ ಲೀಗ್",
+   "source": "Google Trends IN",
+   "url": "https://kannada.asianetnews.com/cricket-sports/vaibhav-sooryavanshi-likely-to-leave-rajasthan-royals-2027-ipl-kvn/articleshow-8i32xl5",
+   "traffic": "200+"
+  },
+  {
+   "topic": "australia cricket team",
+   "source": "Google Trends IN",
+   "url": "https://www.cricbuzz.com/cricket-news/141473/nathan-smith-takes-six-but-rain-has-final-say-in-mcg-draw-cricbuzzcom",
+   "traffic": "200+"
+  },
+  {
+   "topic": "கைதி",
+   "source": "Google Trends IN",
+   "url": "https://www.hindutamil.in/news/tamilnadu/riot-by-inmates-at-madurai-central-prison-6-police-personnel-injured",
+   "traffic": "500+"
+  },
+  {
+   "topic": "pli",
+   "source": "Google Trends IN",
+   "url": "https://retail.economictimes.indiatimes.com/news/apparel-fashion/apparel/centre-extends-application-deadline-for-textile-pli-scheme-till-february-28/137168395",
+   "traffic": "200+"
+  },
+  {
+   "topic": "are supermarkets open new years day",
+   "source": "Google Trends GB",
+   "url": "https://www.independent.co.uk/extras/indybest/supermarket-uk-new-years-day-opening-times-asda-tesco-aldi-b3110488.html",
+   "traffic": "200+"
+  },
+  {
+   "topic": "musician",
+   "source": "Google Trends GB",
+   "url": "https://www.theargus.co.uk/news/26854529.southwick-beer-engine-tells-customers-tip-musicians/",
+   "traffic": "1000+"
+  },
+  {
+   "topic": "daily record",
+   "source": "Google Trends GB",
+   "url": "https://www.dailymail.com/tvshowbiz/article-16402477/Harry-Potter-fans-call-obvious-Hagrid-blunder-new-HBO-reboot-hit-record-46-8-million-viewers-three-days.html",
+   "traffic": "100+"
+  },
+  {
+   "topic": "weather birmingham",
+   "source": "Google Trends GB",
+   "url": "https://www.worcesternews.co.uk/news/26855563.yellow-snow-warning-issued-parts-worcestershire/",
+   "traffic": "200+"
+  },
+  {
+   "topic": "betfair",
+   "source": "Google Trends GB",
+   "url": "https://betting.betfair.com/cricket/big-bash/big-bash-tips-matches-18-19-20-three-players-to-bet-for-new-year-bonanza-301226-194.html",
+   "traffic": "100+"
+  },
+  {
+   "topic": "sylwester",
+   "source": "Google Trends GB",
+   "url": "https://zielona.interia.pl/wiadomosci/polska/news-wolontariusze-wyjda-na-ulice-pomagac-zwierzetom-wiele-z-nich,nId,23594716",
+   "traffic": "100+"
+  },
+  {
+   "topic": ".xxx",
+   "source": "Wikipedia most viewed",
+   "url": "https://en.wikipedia.org/wiki/.xxx",
+   "traffic": "729424"
+  },
+  {
+   "topic": "Avengers: Doomsday",
+   "source": "Wikipedia most viewed",
+   "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
+   "traffic": "314008"
+  },
+  {
+   "topic": "King (2026 film)",
+   "source": "Wikipedia most viewed",
+   "url": "https://en.wikipedia.org/wiki/King_%282026_film%29",
+   "traffic": "270276"
+  },
+  {
+   "topic": "National Payments Corporation of India",
+   "source": "Wikipedia most viewed",
+   "url": "https://en.wikipedia.org/wiki/National_Payments_Corporation_of_India",
+   "traffic": "236507"
+  },
+  {
+   "topic": "Diógenes (footballer, born 2001)",
+   "source": "Wikipedia most viewed",
+   "url": "https://en.wikipedia.org/wiki/Di%C3%B3genes_%28footballer%2C_born_2001%29",
+   "traffic": "156615"
+  },
+  {
+   "topic": "Harry Potter (TV series)",
+   "source": "Wikipedia most viewed",
+   "url": "https://en.wikipedia.org/wiki/Harry_Potter_%28TV_series%29",
+   "traffic": "155740"
+  },
+  {
+   "topic": "Irandu Vaanam",
+   "source": "Wikipedia most viewed",
+   "url": "https://en.wikipedia.org/wiki/Irandu_Vaanam",
+   "traffic": "146739"
+  },
+  {
+   "topic": "2027 PDC World Darts Championship",
+   "source": "Wikipedia most viewed",
+   "url": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
+   "traffic": "137087"
+  },
+  {
+   "topic": "Dune: Part Three",
+   "source": "Wikipedia most viewed",
+   "url": "https://en.wikipedia.org/wiki/Dune%3A_Part_Three",
+   "traffic": "135431"
+  },
+  {
+   "topic": "Clint Eastwood",
+   "source": "Wikipedia most viewed",
+   "url": "https://en.wikipedia.org/wiki/Clint_Eastwood",
+   "traffic": "114666"
+  },
+  {
+   "topic": "The Further Mis-Adventures of Cliff Booth",
+   "source": "Wikipedia most viewed",
+   "url": "https://en.wikipedia.org/wiki/The_Further_Mis-Adventures_of_Cliff_Booth",
+   "traffic": "101866"
+  },
+  {
+   "topic": "Fidel Castro",
+   "source": "Wikipedia most viewed",
+   "url": "https://en.wikipedia.org/wiki/Fidel_Castro",
+   "traffic": "96051"
+  },
+  {
+   "topic": "Aakasamlo Oka Tara",
+   "source": "Wikipedia most viewed",
+   "url": "https://en.wikipedia.org/wiki/Aakasamlo_Oka_Tara",
+   "traffic": "90792"
+  },
+  {
+   "topic": "Spider-Man: Brand New Day",
+   "source": "Wikipedia most viewed",
+   "url": "https://en.wikipedia.org/wiki/Spider-Man%3A_Brand_New_Day",
+   "traffic": "79950"
+  },
+  {
+   "topic": "Jumanji: Open World",
+   "source": "Wikipedia most viewed",
+   "url": "https://en.wikipedia.org/wiki/Jumanji%3A_Open_World",
+   "traffic": "65723"
+  },
+  {
+   "topic": "Elizabeth Holmes",
+   "source": "Wikipedia most viewed",
+   "url": "https://en.wikipedia.org/wiki/Elizabeth_Holmes",
+   "traffic": "64333"
+  }
+ ],
+ "shuffles": [
+  {
+   "at": "2026-12-31T22:05",
+   "topics": [
     {
-      "id": 1,
-      "topic": "Indoor Critter Species",
-      "why": "Scientists discovered nearly 2,000 species of beetles, spiders, and flies sharing everyday human homes.",
-      "angle": "Explore the unseen micro-ecosystem living right inside our living rooms and why most of these tiny roommates are actually harmless.",
-      "source": "Google News SCIENCE",
-      "source_title": "Beetles, spiders and flies, oh my! Scientists find 2,000 critter species sharing our homes - PBS",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMUswUnhEZVZpMjE1VmEwRzdKajJlQXdZdE5XQWlNdW0tNzFNQVA5bU5iSTJ0VHg2YWNHVEMxRVQ3NGZjNjNzRmJDc1hwWmJyMEdjTUdhNTZCNkhjSk9sdm1xMm9hb2VhTGhEQ2dGZHJnaVlrWmdqZDBheTBlQVFEaUlCSGptbXNVWkw1NjZSeE1qZTdiTnRaeW5vbnV5STdnbHBYcUZiaVlCM3cyUG90N2RGYU5XcTR3djk0a1h2TWg?oc=5"
+     "id": 200,
+     "topic": "Pacific Mahi-Mahi Migration Line",
+     "why": "Marine researchers documented mahi-mahi crossing an invisible 23-degree temperature line in the Pacific that they previously avoided for generations.",
+     "angle": "Examine how shifting ocean temperatures are rewriting animal migration habits and natural geographic barriers.",
+     "source": "Google News SCIENCE",
+     "traffic": "",
+     "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPR0YtczBIc2Z0SHlCZ3lSb3AyTE5nY2xBYzkyQWVoQWFXcVo5Nm5UOWNNbXoyRktQNHVJZkszSmJONmFEZ3AxLXBVdG1INlg2WktHNTg2TU96Vm9VRVhnejN0a3J3b0NqdmhhdFVKMlZ3ZGZQYV9qQ202b05ocmd6UjFNREtOUjRUNnp5a2lTQnl5OXI5Q0dteFFEMXFoSF9YV0N4NEIydFRxc0lGQlRXZ3BQR3hhZnFISjQzMmZHWTNDMGFVUEs0Z0RFenViT2VNZlFObUVURmplNFFvc28xVlRXdHp1dHh5bDVIRjJaeVBRQQ?oc=5"
     },
     {
-      "id": 2,
-      "topic": "International Space Station Cooling Repair",
-      "why": "Astronauts successfully restored ISS functionality following a complex spacewalk to fix the station's cooling system.",
-      "angle": "Explain how temperature regulation works in the extreme vacuum of space and why keeping the ISS cool is such a massive engineering challenge.",
-      "source": "Google News SCIENCE",
-      "source_title": "Astronauts restore ISS functionality on third spacewalk to repair station’s cooling system - The Guardian",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOSjF1Sm5BVGJMcGR4cHZjYlh0S3ZPaVFVZmtnN2RjTldXOHkwR0FyODZlVEVNX3dTMHFtRjVQQ3pXazBzS3l0S0VsX0U1a29qTENib2xDWnRZc2lXWUZDOVBTUFhZbnVUVEVlRkk0TGdHUGcwM2RheG1tMWhGejFQbXRLQ0x3NVFGd19aZ044RDRVbEVGWFl3Yg?oc=5"
+     "id": 201,
+     "topic": "Earth's Tectonic Plates Movement",
+     "why": "Anniversaries of historic telescope measurements are highlighting how scientists originally proved that Earth's crust is constantly moving.",
+     "angle": "Explain the sheer scale of continental drift and how lasers and telescopes helped measure the imperceptible movement of continents.",
+     "source": "Google News SCIENCE",
+     "traffic": "",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQamhPMkdXRlY0UGhEalNIMlUybFlKd3ZRRHpULXg0R0Y2WWp0Ui1LZERTbFBNbDNGMGRXVGZENG5GdXBodW5Uanh4aUtNdVE1aVpLblZaUjhRUU93MGdYYlJiZGhWNC10VTZiVmNUVWE3dUg4VldrTmt0ckZSNE9SSHlESGpwUDQ?oc=5"
     },
     {
-      "id": 3,
-      "topic": "Microbial Survival on Mars",
-      "why": "New scientific research details how certain extremophile life forms could potentially survive the harsh, freezing conditions on Mars.",
-      "angle": "Look at the fascinating biology of extremophiles on Earth that hint at how life might cling to existence on other planets.",
-      "source": "Google News SCIENCE",
-      "source_title": "How life could survive Mars' harsh conditions - Phys.org",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAtZHo2TTJhLXJrdXY4NTFpaVNpM19yZGwwdXEtNlhZTUZ2ZVdQS0gwYVlJcUYyMUs4YURDa195aC1wVXJOWTZldkRrdGJhWjNQYUFuT3RlZXpQRXZSV0RtNHlIdThiN2hNUFI5eFVGb1BPMnNMVTRCMg?oc=5"
+     "id": 202,
+     "topic": "Werwulf Historical Folklore",
+     "why": "Historical folklore regarding the 'Werwulf' has seen a massive surge in public interest and Wikipedia views.",
+     "angle": "Explore the historical and psychological origins of werewolf myths across medieval European cultures.",
+     "source": "Wikipedia most viewed",
+     "traffic": "208736",
+     "url": "https://en.wikipedia.org/wiki/Werwulf"
     },
     {
-      "id": 4,
-      "topic": "Quadrantid Meteor Shower",
-      "why": "A major 'fireball' meteor shower is lighting up the night sky to mark the transition into the new year.",
-      "angle": "Break down what causes meteor showers, why Quadrantids are famous for exceptionally bright fireballs, and where space debris comes from.",
-      "source": "Google News SCIENCE",
-      "source_title": "'Fireball' meteor shower to end the year and start 2027 - BBC",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1rYkZ2WjlUNVBnY0x5RjRabEdOM0liTm9oeWRoUEFuNmNMN05KYTZoUjI0RDFTczNHemYyM0R5Szk5NUIzTHFuQjA2bUJlSU4zd2dWSEktcE5FZk96ZjI4?oc=5"
+     "id": 203,
+     "topic": "The Color Green in Nature",
+     "why": "The color green is trending heavily across educational and scientific encyclopedic searches.",
+     "angle": "Discover why green is the most common color in living terrestrial nature and how human eyes evolved to distinguish dozens of shades of green.",
+     "source": "Wikipedia most viewed",
+     "traffic": "47990",
+     "url": "https://en.wikipedia.org/wiki/Green"
     },
     {
-      "id": 5,
-      "topic": "Black Hole Stars",
-      "why": "Recent astrophysical research suggests black holes could burrow into giant stars and form bizarre 'black hole stars'.",
-      "angle": "Describe the mind-bending concept of a star powered by a black hole in its core rather than nuclear fusion.",
-      "source": "Google News SCIENCE",
-      "source_title": "Black Holes Could Burrow Into The Bellies of Giant Stars And Form 'Black Hole Stars' - ScienceAlert",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQaXJBYmdZaFZOS1NIaTBvMHVjdFRkTjNmam5FY1lVeW12ZU1ndTBVSmt2Vll6Sm5nWEZlREJhRnktZzBoUFgzekFOUTBsN1RPc3pVZXpidGFRdENwSWZUd0xESVBrbndvUUZPT3BTMERkLW1wNXE2SmxldktTcC1qX1BYN1Q0QTVrek1lYzlVOENtWEgwY0M2ZUk4eDBSNEptWHdaaG1uU084eHR0cWRRLQ?oc=5"
+     "id": 204,
+     "topic": "Ansel Adams Photography",
+     "why": "The legendary landscape photographer's work is experiencing a surge in online searches and appreciation.",
+     "angle": "Look at the technical brilliance behind Ansel Adams' iconic black-and-white American wilderness photography and his zone system.",
+     "source": "Wikipedia most viewed",
+     "traffic": "88984",
+     "url": "https://en.wikipedia.org/wiki/Ansel_Adams"
     },
     {
-      "id": 6,
-      "topic": "Rings and Moons of Uranus",
-      "why": "NASA recently highlighted detailed imagery and data regarding the complex ring and moon systems surrounding Uranus.",
-      "angle": "Uncover the strange tilt of Uranus and what makes its faint ring system so uniquely different from Saturn's.",
-      "source": "Google News SCIENCE",
-      "source_title": "APOD: 2026 December 29 - The Rings and Moons of Uranus - NASA Science (.gov)",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRzNvVVAtMGQwQi1FSm94cFJQUDdtTU94T3VhMlRMMWt1UlRCcm5uOVVJSWRIRzdHQk9VdjZ2NzYxblAtaXZ0dEpBcG01clFWSWVyMW5YTGRmbmRCalh4T1F3UmxlQ2VHRUVkRGpXSFluTURBczVlOUdIMDZLdklfZ0pMTEFINWVjM0lmNVNoQ2R6WWR6dlE?oc=5"
+     "id": 205,
+     "topic": "Mazzy Star Dream Pop",
+     "why": "The alternative band's unique atmospheric sound is gaining renewed traction online.",
+     "angle": "Explore the physics of sound and reverb that created the distinct 'dream pop' genre in the 1990s.",
+     "source": "Wikipedia most viewed",
+     "traffic": "61199",
+     "url": "https://en.wikipedia.org/wiki/Mazzy_Star"
     }
-  ],
-  "pool": [
-    {
-      "id": 100,
-      "topic": "Pacific Mahi-Mahi Migration Line",
-      "why": "Marine researchers documented mahi-mahi crossing an invisible 23-degree temperature line in the Pacific that they previously avoided for generations.",
-      "angle": "Examine how shifting ocean temperatures are rewriting animal migration habits and natural geographic barriers.",
-      "source": "Google News SCIENCE",
-      "source_title": "Mahi-mahi had not crossed one invisible 23-degree line in the Pacific for generations. Then the line itself began drifting north - A-Z Animals",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPR0YtczBIc2Z0SHlCZ3lSb3AyTE5nY2xBYzkyQWVoQWFXcVo5Nm5UOWNNbXoyRktQNHVJZkszSmJONmFEZ3AxLXBVdG1INlg2WktHNTg2TU96Vm9VRVhnejN0a3J3b0NqdmhhdFVKMlZ3ZGZQYV9qQ202b05ocmd6UjFNREtOUjRUNnp5a2lTQnl5OXI5Q0dteFFEMXFoSF9YV0N4NEIydFRxc0lGQlRXZ3BQR3hhZnFISjQzMmZHWTNDMGFVUEs0Z0RFenViT2VNZlFObUVURmplNFFvc28xVlRXdHp1dHh5bDVIRjJaeVBRQQ?oc=5"
-    },
-    {
-      "id": 101,
-      "topic": "Earth's Tectonic Plates Movement",
-      "why": "Anniversaries of historic telescope measurements are highlighting how scientists originally proved that Earth's crust is constantly moving.",
-      "angle": "Explain the sheer scale of continental drift and how lasers and telescopes helped measure the imperceptible movement of continents.",
-      "source": "Google News SCIENCE",
-      "source_title": "Historic breakthrough: 40 years ago, telescopes in Sweden and the US proved that Earth's tectonic plates are moving - Phys.org",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQamhPMkdXRlY0UGhEalNIMlUybFlKd3ZRRHpULXg0R0Y2WWp0Ui1LZERTbFBNbDNGMGRXVGZENG5GdXBodW5Uanh4aUtNdVE1aVpLblZaUjhRUU93MGdYYlJiZGhWNC10VTZiVmNUVWE3dUg4VldrTmt0ckZSNE9SSHlESGpwUDQ?oc=5"
-    },
-    {
-      "id": 102,
-      "topic": "Werwulf Historical Folklore",
-      "why": "Historical folklore regarding the 'Werwulf' has seen a massive surge in public interest and Wikipedia views.",
-      "angle": "Explore the historical and psychological origins of werewolf myths across medieval European cultures.",
-      "source": "Wikipedia most viewed",
-      "source_title": "Werwulf",
-      "traffic": "208736",
-      "url": "https://en.wikipedia.org/wiki/Werwulf"
-    },
-    {
-      "id": 103,
-      "topic": "The Color Green in Nature",
-      "why": "The color green is trending heavily across educational and scientific encyclopedic searches.",
-      "angle": "Discover why green is the most common color in living terrestrial nature and how human eyes evolved to distinguish dozens of shades of green.",
-      "source": "Wikipedia most viewed",
-      "source_title": "Green",
-      "traffic": "47990",
-      "url": "https://en.wikipedia.org/wiki/Green"
-    },
-    {
-      "id": 104,
-      "topic": "Ansel Adams Photography",
-      "why": "The legendary landscape photographer's work is experiencing a surge in online searches and appreciation.",
-      "angle": "Look at the technical brilliance behind Ansel Adams' iconic black-and-white American wilderness photography and his zone system.",
-      "source": "Wikipedia most viewed",
-      "source_title": "Ansel Adams",
-      "traffic": "88984",
-      "url": "https://en.wikipedia.org/wiki/Ansel_Adams"
-    },
-    {
-      "id": 105,
-      "topic": "Mazzy Star Dream Pop",
-      "why": "The alternative band's unique atmospheric sound is gaining renewed traction online.",
-      "angle": "Explore the physics of sound and reverb that created the distinct 'dream pop' genre in the 1990s.",
-      "source": "Wikipedia most viewed",
-      "source_title": "Mazzy Star",
-      "traffic": "61199",
-      "url": "https://en.wikipedia.org/wiki/Mazzy_Star"
-    },
-    {
-      "id": 106,
-      "topic": "Gene Wilder Film Legacy",
-      "why": "The iconic actor's timeless cinematic performances are driving major traffic on knowledge platforms.",
-      "angle": "Highlight lesser-known behind-the-scenes facts about the creation of cinematic history in classic family films.",
-      "source": "Wikipedia most viewed",
-      "source_title": "Gene Wilder",
-      "traffic": "54332",
-      "url": "https://en.wikipedia.org/wiki/Gene_Wilder"
-    },
-    {
-      "id": 107,
-      "topic": "Geography and Ecosystems of Cuba",
-      "why": "Geographical and ecological data regarding Cuba is trending globally.",
-      "angle": "Explore the unique endemic biodiversity, limestone mogotes, and distinct ecosystems found exclusively on the island.",
-      "source": "Wikipedia most viewed",
-      "source_title": "Cuba",
-      "traffic": "86180",
-      "url": "https://en.wikipedia.org/wiki/Cuba"
-    },
-    {
-      "id": 108,
-      "topic": "Alexandr Wang Tech Career",
-      "why": "Public interest in young tech innovators and data science pioneers is climbing.",
-      "angle": "Discuss the rapid growth of large-scale data labeling and how machine learning models process massive datasets.",
-      "source": "Wikipedia most viewed",
-      "source_title": "Alexandr Wang",
-      "traffic": "109188",
-      "url": "https://en.wikipedia.org/wiki/Alexandr_Wang"
-    },
-    {
-      "id": 109,
-      "topic": "Stratospheric Aerosol Footprint",
-      "why": "Studies show that high-altitude aircraft emissions are leaving a measurable sulfur and aerosol footprint in the stratosphere.",
-      "angle": "Examine the atmospheric layers of Earth and how upper-wind patterns trap particles far above commercial weather.",
-      "source": "Google News SCIENCE",
-      "source_title": "Aircraft emissions leave a growing sulfur and aerosol footprint in the stratosphere - Phys.org",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQdkZuaHV6ak9qNHdUbmhyODVMbjB2NDBOQ1RsWXh5ei03LWdOMHdRRFhPTWVBbkRES0pZcFZBYXlqLXlMR1ROMG1FSm5NSEppYnV5VHJreVBXVUZOdHhMR0tEX2tUZjFpWGZHdHBUeDkzR2RMcGVleG5iVWcwNGtmU3lMNFg?oc=5"
-    },
-    {
-      "id": 110,
-      "topic": "2027 Space Celestial Events",
-      "why": "Astronomers are mapping out a major upcoming banner year of solar and lunar spectacles for 2027.",
-      "angle": "Preview the upcoming alignment events, eclipses, and rare planetary configurations that will be visible from Earth.",
-      "source": "Google News SCIENCE",
-      "source_title": "The moon and sun team up for another banner year of space spectaculars in 2027 - AP News",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOcmNhaFh3X2ZIR2IzNl9VSWVmcGZrUEdfakdkYWNrUUxCREJtT09SYTBJX1JSbDNCQllfUzFlcHVzaDJKSmRhU25memJ0endFMjNrcXdNOUJHWWdHTlF0ZmNmelIwOVNVcjdxOGdtSmFJNmJSX0NmcW84M2kzNWhFaDllRGNiZmI1YkYzTFRYSXZ4V0hEb3Br?oc=5"
-    },
-    {
-      "id": 111,
-      "topic": "The Search for Dark Energy",
-      "why": "Recent theoretical physics papers suggest dark energy may have been hiding in unexpected cosmological structures.",
-      "angle": "Simplify the mystery of dark energy—the invisible force accelerating the expansion of the universe.",
-      "source": "Google News SCIENCE",
-      "source_title": "Scientists Spent Nearly 30 Years Chasing Dark Energy. It May Have Been Hiding in an Unlikely Place All Along. - Yahoo",
-      "traffic": "",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQdnFla1FaZ2QxbVpnLXl3aDhud2RsU29ueWFobjZtc3hnRDV0QlZ6bWc5dW5CVG9aRGxvcDAwazdLbDZkblJBV2FweGEtNExYMmhYcWZKUXZZOTZ1OGZEZWRoRDFHVDB0MXUyemVJcm1mYWRHb1VKVnRNOGZSUWV2NUdXcEZoS2RrZzhUbG5RdGZqcHpZSlE?oc=5"
-    }
-  ],
-  "raw": [
-    {
-      "topic": "san diego",
-      "source": "Google Trends US",
-      "url": "https://www.countynewscenter.com/el-nino-fueled-storm-brings-heavy-rain-to-county/",
-      "traffic": "100+"
-    },
-    {
-      "topic": "australian open",
-      "source": "Google Trends US",
-      "url": "https://sports.yahoo.com/tennis/articles/alexander-zverev-earning-1-5-230000736.html",
-      "traffic": "200+"
-    },
-    {
-      "topic": "the office",
-      "source": "Google Trends US",
-      "url": "https://www.imdb.com/news/ni66171285/",
-      "traffic": "200+"
-    },
-    {
-      "topic": "the rookie cast",
-      "source": "Google Trends US",
-      "url": "https://www.yahoo.com/entertainment/tv/articles/goodbye-reacher-abc-action-smash-200020935.html",
-      "traffic": "100+"
-    },
-    {
-      "topic": "adam driver",
-      "source": "Google Trends US",
-      "url": "https://www.superherohype.com/movies/721309-adam-driver-kylo-ren-star-wars-costume-problem",
-      "traffic": "500+"
-    },
-    {
-      "topic": "paul rudd",
-      "source": "Google Trends US",
-      "url": "https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318768995.html",
-      "traffic": "500+"
-    },
-    {
-      "topic": "hawaii women's basketball",
-      "source": "Google Trends US",
-      "url": "https://www.staradvertiser.com/2026/12/30/sports/sports-breaking/nevada-ekes-past-wahine-in-mwc-opener/",
-      "traffic": "200+"
-    },
-    {
-      "topic": "what day is it",
-      "source": "Google Trends US",
-      "url": "https://www.foxnews.com/video/6410311311112",
-      "traffic": "500+"
-    },
-    {
-      "topic": "countdown nye",
-      "source": "Google Trends US",
-      "url": "https://wsvn.com/entertainment/deco-drive/soflo-native-country-singer-ry-rivers-to-headline-fort-lauderdale-downtown-countdown-on-new-years-eve/",
-      "traffic": "200+"
-    },
-    {
-      "topic": "ಅನುಶ್ರೀ",
-      "source": "Google Trends IN",
-      "url": "https://kannada.asianetnews.com/tv-talk/anchor-anushree-gifts-two-wheeler-choreographer-vivek-achar-dance-karnataka-dance-san/articleshow-rg9rowx",
-      "traffic": "500+"
-    },
-    {
-      "topic": "ಭವಿಷ್ಯ",
-      "source": "Google Trends IN",
-      "url": "https://vijaykarnataka.com/astrology/planets-in-retrograde/jupiter-mercury-make-shadashtak-yoga-10-january-2027-lucky-zodiac-signs-and-predictions/articleshow/137185737.cms",
-      "traffic": "500+"
-    },
-    {
-      "topic": "cbi",
-      "source": "Google Trends IN",
-      "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/30/cbi-books-two-senior-nalco-officers-over-alleged-rs-376-crore-disproportionate-assets",
-      "traffic": "200+"
-    },
-    {
-      "topic": "icici bank",
-      "source": "Google Trends IN",
-      "url": "https://inshorts.com/en/news/gst-authority-upholds--229-crore-demand-against-icici-bank-1798641523027",
-      "traffic": "2000+"
-    },
-    {
-      "topic": "డిసెంబర్ 31",
-      "source": "Google Trends IN",
-      "url": "https://www.eenadu.net/telugu-news/india/daily-horoscope-for-december-31st-2026-thursday-in-telugu/0701/126238914",
-      "traffic": "2000+"
-    },
-    {
-      "topic": "ಇಂಡಿಯನ್ ಪ್ರೀಮಿಯರ್ ಲೀಗ್",
-      "source": "Google Trends IN",
-      "url": "https://kannada.asianetnews.com/cricket-sports/vaibhav-sooryavanshi-likely-to-leave-rajasthan-royals-2027-ipl-kvn/articleshow-8i32xl5",
-      "traffic": "200+"
-    },
-    {
-      "topic": "australia cricket team",
-      "source": "Google Trends IN",
-      "url": "https://www.cricbuzz.com/cricket-news/141473/nathan-smith-takes-six-but-rain-has-final-say-in-mcg-draw-cricbuzzcom",
-      "traffic": "200+"
-    },
-    {
-      "topic": "கைதி",
-      "source": "Google Trends IN",
-      "url": "https://www.hindutamil.in/news/tamilnadu/riot-by-inmates-at-madurai-central-prison-6-police-personnel-injured",
-      "traffic": "500+"
-    },
-    {
-      "topic": "pli",
-      "source": "Google Trends IN",
-      "url": "https://retail.economictimes.indiatimes.com/news/apparel-fashion/apparel/centre-extends-application-deadline-for-textile-pli-scheme-till-february-28/137168395",
-      "traffic": "200+"
-    },
-    {
-      "topic": "are supermarkets open new years day",
-      "source": "Google Trends GB",
-      "url": "https://www.independent.co.uk/extras/indybest/supermarket-uk-new-years-day-opening-times-asda-tesco-aldi-b3110488.html",
-      "traffic": "200+"
-    },
-    {
-      "topic": "musician",
-      "source": "Google Trends GB",
-      "url": "https://www.theargus.co.uk/news/26854529.southwick-beer-engine-tells-customers-tip-musicians/",
-      "traffic": "1000+"
-    },
-    {
-      "topic": "daily record",
-      "source": "Google Trends GB",
-      "url": "https://www.dailymail.com/tvshowbiz/article-16402477/Harry-Potter-fans-call-obvious-Hagrid-blunder-new-HBO-reboot-hit-record-46-8-million-viewers-three-days.html",
-      "traffic": "100+"
-    },
-    {
-      "topic": "weather birmingham",
-      "source": "Google Trends GB",
-      "url": "https://www.worcesternews.co.uk/news/26855563.yellow-snow-warning-issued-parts-worcestershire/",
-      "traffic": "200+"
-    },
-    {
-      "topic": "betfair",
-      "source": "Google Trends GB",
-      "url": "https://betting.betfair.com/cricket/big-bash/big-bash-tips-matches-18-19-20-three-players-to-bet-for-new-year-bonanza-301226-194.html",
-      "traffic": "100+"
-    },
-    {
-      "topic": "sylwester",
-      "source": "Google Trends GB",
-      "url": "https://zielona.interia.pl/wiadomosci/polska/news-wolontariusze-wyjda-na-ulice-pomagac-zwierzetom-wiele-z-nich,nId,23594716",
-      "traffic": "100+"
-    },
-    {
-      "topic": ".xxx",
-      "source": "Wikipedia most viewed",
-      "url": "https://en.wikipedia.org/wiki/.xxx",
-      "traffic": "729424"
-    },
-    {
-      "topic": "Avengers: Doomsday",
-      "source": "Wikipedia most viewed",
-      "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
-      "traffic": "314008"
-    },
-    {
-      "topic": "King (2026 film)",
-      "source": "Wikipedia most viewed",
-      "url": "https://en.wikipedia.org/wiki/King_%282026_film%29",
-      "traffic": "270276"
-    },
-    {
-      "topic": "National Payments Corporation of India",
-      "source": "Wikipedia most viewed",
-      "url": "https://en.wikipedia.org/wiki/National_Payments_Corporation_of_India",
-      "traffic": "236507"
-    },
-    {
-      "topic": "Diógenes (footballer, born 2001)",
-      "source": "Wikipedia most viewed",
-      "url": "https://en.wikipedia.org/wiki/Di%C3%B3genes_%28footballer%2C_born_2001%29",
-      "traffic": "156615"
-    },
-    {
-      "topic": "Harry Potter (TV series)",
-      "source": "Wikipedia most viewed",
-      "url": "https://en.wikipedia.org/wiki/Harry_Potter_%28TV_series%29",
-      "traffic": "155740"
-    },
-    {
-      "topic": "Irandu Vaanam",
-      "source": "Wikipedia most viewed",
-      "url": "https://en.wikipedia.org/wiki/Irandu_Vaanam",
-      "traffic": "146739"
-    },
-    {
-      "topic": "2027 PDC World Darts Championship",
-      "source": "Wikipedia most viewed",
-      "url": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
-      "traffic": "137087"
-    },
-    {
-      "topic": "Dune: Part Three",
-      "source": "Wikipedia most viewed",
-      "url": "https://en.wikipedia.org/wiki/Dune%3A_Part_Three",
-      "traffic": "135431"
-    },
-    {
-      "topic": "Clint Eastwood",
-      "source": "Wikipedia most viewed",
-      "url": "https://en.wikipedia.org/wiki/Clint_Eastwood",
-      "traffic": "114666"
-    },
-    {
-      "topic": "The Further Mis-Adventures of Cliff Booth",
-      "source": "Wikipedia most viewed",
-      "url": "https://en.wikipedia.org/wiki/The_Further_Mis-Adventures_of_Cliff_Booth",
-      "traffic": "101866"
-    },
-    {
-      "topic": "Fidel Castro",
-      "source": "Wikipedia most viewed",
-      "url": "https://en.wikipedia.org/wiki/Fidel_Castro",
-      "traffic": "96051"
-    },
-    {
-      "topic": "Aakasamlo Oka Tara",
-      "source": "Wikipedia most viewed",
-      "url": "https://en.wikipedia.org/wiki/Aakasamlo_Oka_Tara",
-      "traffic": "90792"
-    },
-    {
-      "topic": "Spider-Man: Brand New Day",
-      "source": "Wikipedia most viewed",
-      "url": "https://en.wikipedia.org/wiki/Spider-Man%3A_Brand_New_Day",
-      "traffic": "79950"
-    },
-    {
-      "topic": "Jumanji: Open World",
-      "source": "Wikipedia most viewed",
-      "url": "https://en.wikipedia.org/wiki/Jumanji%3A_Open_World",
-      "traffic": "65723"
-    },
-    {
-      "topic": "Elizabeth Holmes",
-      "source": "Wikipedia most viewed",
-      "url": "https://en.wikipedia.org/wiki/Elizabeth_Holmes",
-      "traffic": "64333"
-    }
-  ]
+   ]
+  }
+ ]
 }
