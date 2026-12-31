@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Dmanisi stone tool 2",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=3136999",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Gerbil",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "stone tool",
+  "slug": "stone-tool",
+  "style": "card",
+  "file": "stone-tool.card.webp",
+  "aliases": [],
+  "created": "2026-12-31",
+  "size": [
+    512,
+    384
+  ]
+}

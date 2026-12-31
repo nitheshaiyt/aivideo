@@ -149,21 +149,10 @@
   "1cf79abd557b",
   "09b87ac4c048",
   "c8849f646df0",
-  "dbe8b6c597e8"
+  "dbe8b6c597e8",
+  "a8f367bbdf55"
  ],
  "recent": [
-  {
-   "fp": "a33b8fea6dcf",
-   "look": {
-    "skin": "#C68A62",
-    "hair": "#5C3A6E",
-    "hair_style": "bob",
-    "shirt": "#EC407A",
-    "pants": "#311B92",
-    "accessory": "plain"
-   },
-   "seed": "The Mysterious Planet Hiding Beyond Neptune That Scientists "
-  },
   {
    "fp": "81faddf54586",
    "look": {
@@ -871,6 +860,18 @@
     "accessory": "jacket"
    },
    "seed": "What Would Happen If You Drank Water Heavy with Deuterium?|2"
+  },
+  {
+   "fp": "a8f367bbdf55",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#BDBDBD",
+    "hair_style": "bob",
+    "shirt": "#5C6BC0",
+    "pants": "#5D4037",
+    "accessory": "cap"
+   },
+   "seed": "The Mystery of the Mummified Blond Mammoth|2026-12-31T20:28:"
   }
  ],
  "videos": []

@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 7,
+  "category_index": 8,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -5977,6 +5977,50 @@
       "preview": "data/previews/20261231-171620-short.jpg",
       "style": "flat-cartoon",
       "date": "2026-12-31T17:22:42+05:30"
+    },
+    {
+      "topic": "The Mystery of the Mummified Blond Mammoth",
+      "title": "The Blond Mammoth Found in Siberian Permafrost",
+      "category": "unsolved history mysteries",
+      "hook": "BLOND MAMMOTH FOUND IN ICE",
+      "subject": "Frozen mammoths",
+      "score": 7.4,
+      "trend": {
+        "title": "Tusk hunters found a blond mammoth in a Siberian cliff with deep scratches and a cut down his back. Someone had gotten to him first - A-Z Animals",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1wajctcDVDSFZSQ3JiVWV0dTg4a0ZtZWVqaEtVbDFGb2NCQ25qdm80dm53QmVZVFl1Z2p0YWNqZ0NHallFTThvQ21aZ25Wdk96RzlfY3AyMGVHYXBUd19hbm9ST3JpVVdaWnZ1V0VR?oc=5"
+      },
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 82.8,
+      "keywords": [
+        "woolly mammoth",
+        "Yuka mammoth",
+        "Siberian permafrost",
+        "ancient mystery",
+        "prehistoric humans",
+        "ice age",
+        "archaeology",
+        "paleontology"
+      ],
+      "publish_at": "2026-12-31T20:45:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "_L5mdWw9GdE",
+      "facebook_id": "2274429420136595",
+      "ab_titles": [
+        "Mystery of the 39,000 Year Old Blond Mammoth"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20261231-202731-short",
+      "preview": "data/previews/20261231-202731-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2026-12-31T20:32:01+05:30"
     }
   ]
 }

@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-31",
+  "run": "52985006640-1",
+  "used": 203,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-31T15:01:47+00:00",
+      "note": "The Blond Mammoth Found in Siberian Permafrost #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-31T15:01:49+00:00",
+      "note": "_L5mdWw9GdE"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-31T15:02:02+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-31T15:02:03+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-31T15:02:03+00:00",
+      "note": "science facts that sound fake"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-31T15:02:04+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-31T15:02:05+00:00",
+      "note": "bn0_9Z5PoHs"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-31T15:02:06+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

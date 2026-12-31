@@ -4445,9 +4445,43 @@
       "item_id": "20261231-171620-short",
       "story": "what_would_happen",
       "kind": "general",
+      "preview": "data/previews/20261231-171620-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2026-12-31T20:32+05:30",
+      "playlists": [
+        "Shorts",
+        "science facts that sound fake"
+      ]
+    },
+    {
+      "date": "2026-12-31T20:32:01+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The Mystery of the Mummified Blond Mammoth",
+      "title": "The Blond Mammoth Found in Siberian Permafrost",
+      "subject": "Frozen mammoths",
+      "category": "unsolved history mysteries",
+      "youtube_id": "_L5mdWw9GdE",
+      "facebook_id": "2274429420136595",
+      "publish_at": "2026-12-31T20:45:00+05:30",
+      "ab_titles": [
+        "Mystery of the 39,000 Year Old Blond Mammoth"
+      ],
+      "duration": 82.8,
+      "trend": {
+        "title": "Tusk hunters found a blond mammoth in a Siberian cliff with deep scratches and a cut down his back. Someone had gotten to him first - A-Z Animals",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1wajctcDVDSFZSQ3JiVWV0dTg4a0ZtZWVqaEtVbDFGb2NCQ25qdm80dm53QmVZVFl1Z2p0YWNqZ0NHallFTThvQ21aZ25Wdk96RzlfY3AyMGVHYXBUd19hbm9ST3JpVVdaWnZ1V0VR?oc=5"
+      },
+      "item_id": "20261231-202731-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20261231-171620-short.jpg",
+      "preview": "data/previews/20261231-202731-short.jpg",
       "style": "flat-cartoon"
     }
   ]
