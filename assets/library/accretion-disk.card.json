@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Artist's impression of a black hole and accretion disk (Black-Hole-5K)",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=134333478",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "NOIRLab/AURA/NSF/P. Marenfeld",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "accretion disk",
+  "slug": "accretion-disk",
+  "style": "card",
+  "file": "accretion-disk.card.webp",
+  "aliases": [],
+  "created": "2026-12-31",
+  "size": [
+    512,
+    384
+  ]
+}

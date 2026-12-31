@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Peering Back to the Early Universe (peering-back-to-the-early-universe-1)",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=137851736",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Image: NASA, ESA, CSA, S. Finkelstein (UT Austin), M. Bagley (UT Austin), R. Larson (UT Austin). Image processing: A. Pa",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "early universe",
+  "slug": "early-universe",
+  "style": "card",
+  "file": "early-universe.card.webp",
+  "aliases": [],
+  "created": "2026-12-31",
+  "size": [
+    512,
+    384
+  ]
+}

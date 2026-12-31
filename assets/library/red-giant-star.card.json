@@ -1,0 +1,20 @@
+{
+  "source": "openverse/wikimedia",
+  "title": "Red giant star artistic recreation-bpk",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=94087947",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "author": "Baperookamo",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "red giant star",
+  "slug": "red-giant-star",
+  "style": "card",
+  "file": "red-giant-star.card.webp",
+  "aliases": [],
+  "created": "2026-12-31",
+  "size": [
+    512,
+    384
+  ]
+}

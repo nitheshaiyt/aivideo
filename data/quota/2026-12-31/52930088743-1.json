@@ -1,0 +1,36 @@
+{
+  "day": "2026-12-31",
+  "run": "52930088743-1",
+  "used": 52,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2026-12-31T08:29:00+00:00",
+      "note": "Are Black Hole Stars Real? JWST's Quasi‑Star Discovery #Shor"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2026-12-31T08:29:04+00:00",
+      "note": "nVPVzZx2l_4"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-31T08:29:15+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2026-12-31T08:29:16+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}

@@ -147,21 +147,10 @@
   "fbe37b804073",
   "2686b9dc737a",
   "1cf79abd557b",
-  "09b87ac4c048"
+  "09b87ac4c048",
+  "c8849f646df0"
  ],
  "recent": [
-  {
-   "fp": "2fd1156f9816",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#1E1B1A",
-    "hair_style": "bob",
-    "shirt": "#5C6BC0",
-    "pants": "#283149",
-    "accessory": "belt"
-   },
-   "seed": "The 47-Year-Old Machine Sending Signals from Interstellar Sp"
-  },
   {
    "fp": "41a040168877",
    "look": {
@@ -869,6 +858,18 @@
     "accessory": "mustache"
    },
    "seed": "Plants Silently Scream When They Are Thirsty|2026-12-30T20:1"
+  },
+  {
+   "fp": "c8849f646df0",
+   "look": {
+    "skin": "#C68A62",
+    "hair": "#3B2A20",
+    "hair_style": "spiky",
+    "shirt": "#8D6E63",
+    "pants": "#263238",
+    "accessory": "scarf"
+   },
+   "seed": "Are 'Black Hole Stars' Real? JWST's Cosmic Discovery|2026-12"
   }
  ],
  "videos": []

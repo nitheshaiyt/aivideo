@@ -4391,6 +4391,36 @@
         "Shorts",
         "ocean and deep-sea mysteries"
       ]
+    },
+    {
+      "date": "2026-12-31T13:59:14+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "Are 'Black Hole Stars' Real? JWST's Cosmic Discovery",
+      "title": "Are Black Hole Stars Real? JWST's Quasi‑Star Discovery",
+      "subject": "Quasi-stars",
+      "category": "space and astronomy facts",
+      "youtube_id": "nVPVzZx2l_4",
+      "facebook_id": "1064059982621529",
+      "publish_at": "2026-12-31T14:33:00+05:30",
+      "ab_titles": [
+        "JWST May Have Found the First Black‑Hole‑Powered Star"
+      ],
+      "duration": 89.6,
+      "trend": {
+        "title": "Mysterious Objects Spotted by JWST Could Be 'Black Hole Stars' - ScienceAlert",
+        "source": "Google News SCIENCE",
+        "traffic": "",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQaXJBYmdZaFZOS1NIaTBvMHVjdFRkTjNmam5FY1lVeW12ZU1ndTBVSmt2Vll6Sm5nWEZlREJhRnktZzBoUFgzekFOUTBsN1RPc3pVZXpidGFRdENwSWZUd0xESVBrbndvUUZPT3BTMERkLW1wNXE2SmxldktTcC1qX1BYN1Q0QTVrek1lYzlVOENtWEgwY0M2ZUk4eDBSNEptWHdaaG1uU084eHR0cWRRLQ?oc=5"
+      },
+      "item_id": "20261231-135209-short",
+      "story": "five_things",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20261231-135209-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }
