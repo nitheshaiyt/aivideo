@@ -1,0 +1,394 @@
+{
+  "date": "2027-01-01",
+  "at": "2027-01-01T13:00+05:30",
+  "niche": "Interesting Facts Mix",
+  "keywords": [
+    "interesting",
+    "rotating",
+    "mind",
+    "blowing",
+    "curiosity",
+    "driven",
+    "topics",
+    "general",
+    "english",
+    "speaking",
+    "audience",
+    "every",
+    "video",
+    "should",
+    "make",
+    "viewer",
+    "wait",
+    "what",
+    "scenarios",
+    "space",
+    "astronomy",
+    "unsolved",
+    "history",
+    "mysteries",
+    "amazing",
+    "animal",
+    "science",
+    "sound",
+    "fake",
+    "human",
+    "body",
+    "ocean",
+    "deep",
+    "ancient",
+    "civilizations",
+    "geography",
+    "strange",
+    "places",
+    "earth",
+    "technology"
+  ],
+  "sources_checked": 128,
+  "topics": [
+    {
+      "id": 1,
+      "topic": "Cosmic Time and Astronomy Milestones",
+      "why": "Trending in science news as astronomers review top astronomical imagery and discoveries.",
+      "angle": "Explore mind-blowing facts about how looking at deep-space images is literally looking back into cosmic history.",
+      "source": "Google News SCIENCE",
+      "source_title": "Travel through cosmic time with the best astronomy images of 2026 - Space",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQU0wzcW5YNlhWeEQyYTQteUpaNDhnWjhITGwwRzlPRHZJaTRzYWFESVk4Mmt1Z0diajQzd0ltUGw1YzhNa2ZIbE5MWHFjSVpQNjVFVVR6LWhlUWVCaF9GYnFISG1aQUF2QWZtMG1oUFhiZHN2X3lxRVF4amdGZ3FZRi1WY0YtMEZkWDNZRmpyY05YbExBbnVRYmdEcFVJdw?oc=5"
+    },
+    {
+      "id": 2,
+      "topic": "Major Astronomical Events of 2027",
+      "why": "Science outlets are highlighting upcoming eclipses, supermoons, and meteor showers.",
+      "angle": "Break down the strange physics behind solar eclipses and meteor showers that make them visual phenomena.",
+      "source": "Google News SCIENCE",
+      "source_title": "All the eclipses, supermoons, meteor showers and planets to spot in 2027 - CNN",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOWFBHSWRoN05LR1ZQQUg2MDNiQk9jYTlfUXVhNWJDeGFRUVJCSk4zNDNPWklwd2pMbExocThaTnY1NFdIZFFzVE95OVQ0R055TGFCS0s2X0I1S3VvTWVuZTlHMVJyRDFPV3lnRmw4bG1wa3hoOUE3VExPTFhDS2tsanA5ZmZDYkhXVWRRYzZKWQ?oc=5"
+    },
+    {
+      "id": 3,
+      "topic": "Extremophile Life Potential on Mars",
+      "why": "Phys.org released research on how microbial life could survive just beneath the Martian surface.",
+      "angle": "Examine how extreme organisms on Earth survive intense radiation and freezing environments, offering clues for extraterrestrial life.",
+      "source": "Google News SCIENCE",
+      "source_title": "How life could survive Mars' harsh conditions - Phys.org",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAtZHo2TTJhLXJrdXY4NTFpaVNpM19yZGwwdXEtNlhZTUZ2ZVdQS0gwYVlJcUYyMUs4YURDa195aC1wVXJOWTZldkRrdGJhWjNQYUFuT3RlZXpQRXZSV0RtNHlIdThiN2hNUFI5eFVGb1BPMnNMVTRCMg?oc=5"
+    },
+    {
+      "id": 4,
+      "topic": "The Nancy Grace Roman Space Telescope",
+      "why": "New visual simulation models from NASA's upcoming telescope are capturing public interest.",
+      "angle": "Focus on how wide-field space telescopes capture massive swathes of the universe to unlock mysteries of dark energy.",
+      "source": "Google News SCIENCE",
+      "source_title": "The first stunning visuals from NASA's Roman Space Telescope - Boing Boing",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSk5JMDBMN05QaDJFamFXdVpxSWJOWEtzemlJYm9CbVpiUDNzXzJNSUNqeTRJMXVWM0g4QjVsTmh4UE5ZOUxPT3dFMkFPQkhzeHRINkQyVnd3WW9mVXpiWWpBZUJiTUhiNnl4MWFmU3lLU3FXMTB1akJ4djhTQU5OZS11c1QzU05SeDR1ZjR4Mi1BMmlXV0pXTko4WFBDVVnSAaQBQVVfeXFMUFhpcWlscFhwMVFZTE1HWXlmNENvbVVnNks2LUlRekVSWTRfWnBLNXNCOTUzek5iNTF0dGt0SGdTYWlnYTF4c3N1VExsZTBYRGN6OURoMVpkV01tUVJfVFlmY2dXZ3didUdoZGNPTGQ1dU5OR0VEcVdpNDlQbUdzZDdGX1B0TlRrUm5Dcmh5cHVfNzZIZWxpQnNVVFFRUHYyYzh5RnQ?oc=5"
+    },
+    {
+      "id": 5,
+      "topic": "JWST and Supermassive 'Black Hole Stars'",
+      "why": "Scientists analyzing James Webb Space Telescope data theorize the existence of early-universe 'black hole stars'.",
+      "angle": "Unpack the theoretical science of quasi-stars—hypothetical primordial stars powered by a central black hole.",
+      "source": "Google News SCIENCE",
+      "source_title": "Mysterious Objects Spotted by JWST Could Be 'Black Hole Stars' - ScienceAlert",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQaXJBYmdZaFZOS1NIaTBvMHVjdFRkTjNmam5FY1lVeW12ZU1ndTBVSmt2Vll6Sm5nWEZlREJhRnktZzBoUFgzekFOUTBsN1RPc3pVZXpidGFRdENwSWZUd0xESVBrbndvUUZPT3BTMERkLW1wNXE2SmxldktTcC1qX1BYN1Q0QTVrek1lYzlVOENtWEgwY0M2ZUk4eDBSNEptWHdaaG1uU084eHR0cWRRLQ?oc=5"
+    },
+    {
+      "id": 6,
+      "topic": "Geomagnetic Storms and Auroras",
+      "why": "Increased solar activity triggered widespread aurora warnings across multiple regions.",
+      "angle": "Explain the weird atmospheric science of solar winds interacting with Earth's magnetic field to create glowing gas shields.",
+      "source": "Google News SCIENCE",
+      "source_title": "Northern Lights Alert: 12 States May See Aurora Tonight As 2027 Begins - Yahoo",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOdlAySUZqb0FrcElHRC0xUWdLWEVCZlIxQ0ZZZWFNY1FJYW5XWkJOSV9CVHFKUUNvTjNOYktKVnpvMGdDRUc3Y015d3RaWWdMUjNfU1k2djJYM0RJMklQTHg3ajh5eU1rSHktLXI4X0dvel9yXzNreERQZFQ1QWhEdlBwM0NjNGZlVEl0UW5GTlZuVWVXVDF5ZUszcw?oc=5"
+    }
+  ],
+  "pool": [
+    {
+      "id": 100,
+      "topic": "Household Arthropod Biodiversity",
+      "why": "A scientific study revealed that thousands of insect and arachnid species live inside human dwellings.",
+      "angle": "Highlight amazing animal facts about microscopic creatures cohabiting in urban micro-ecosystems.",
+      "source": "Google News SCIENCE",
+      "source_title": "Beetles, spiders and flies, oh my! Scientists find 2,000 critter species sharing our homes - PBS",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMUswUnhEZVZpMjE1VmEwRzdKajJlQXdZdE5XQWlNdW0tNzFNQVA5bU5iSTJ0VHg2YWNHVEMxRVQ3NGZjNjNzRmJDc1hwWmJyMEdjTUdhNTZCNkhjSk9sdm1xMm9hb2VhTGhEQ2dGZHJnaVlrWmdqZDBheTBlQVFEaUlCSGptbXNVWkw1NjZSeE1qZTdiTnRaeW5vbnV5STdnbHBYcUZiaVlCM3cyUG90N2RGYU5XcTR3djk0a1h2TWg?oc=5"
+    },
+    {
+      "id": 101,
+      "topic": "Prehistoric Giant Sea Scorpions",
+      "why": "Fossil re-examinations question the classification of ancient massive Eurypterids.",
+      "angle": "Dive into deep-sea and ancient history mysteries about giant sea arthropods that ruled ancient oceans.",
+      "source": "Google News SCIENCE",
+      "source_title": "The Largest Ever Scorpion May Be a Crustacean - Sci.News",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1aX3V2aUk0UzVha2ctcXFCWWlmc0xuak5TbGpCei04MUxvQ2E0bEQ0U2gycDRxdnFaS1pUcUdlbXlLc19YT0ItZ0xsVHRBajNaNEhHUzRiaXo0S0JXMm1INXRmQUlOZWYybVNlUVo0TU5tT1dDakZ0OW5VOVJNbTg?oc=5"
+    },
+    {
+      "id": 102,
+      "topic": "Cordyceps Zombie-Ant Fungus",
+      "why": "Ars Technica reported new biological insights into how parasitic fungi manipulate insect corpses.",
+      "angle": "Delve into science facts that sound fake about how real-life parasitic fungi hijack host nervous systems.",
+      "source": "Google News SCIENCE",
+      "source_title": "Why zombie-ant corpses linger longer - Ars Technica",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPdXZ5NVFSaUtzMXhNcVcwa0ZqZGNCbllZLXN5NUpDQThDSVZ4dTRuSkZ5VUw0RzZVaUViY2VkRjRxV1NpU2w5WkJ5Y2drcDVTQmMxTjUtT3o5ZkRtdzhUZElSUHktdFZtamtCbUhCbE9nMWN3U3k4M3F3UU5RUjU1MFpPTQ?oc=5"
+    },
+    {
+      "id": 103,
+      "topic": "The Origins of the Windows XP Wallpaper",
+      "why": "Trending on tech channels discussing iconic digital photography history.",
+      "angle": "Tell the surprising history of 'Bliss', an unedited photograph of Sonoma County that became the most viewed photo in human history.",
+      "source": "YouTube trending IN",
+      "source_title": "Windows XP ka Wallpaper Yaad Hai",
+      "traffic": "1888267",
+      "url": "https://youtu.be/LKV_ajKGNCQ"
+    }
+  ],
+  "raw": [
+    {
+      "topic": "ryan gosling",
+      "source": "Google Trends US",
+      "url": "https://www.vulture.com/article/connor-storrie-ghost-rider-villain.html",
+      "traffic": "500+"
+    },
+    {
+      "topic": "elle fanning",
+      "source": "Google Trends US",
+      "url": "https://abcnews.com/GMA/Culture/elle-fanning-announces-engagement-gus-wenner/story?id=138620546",
+      "traffic": "200+"
+    },
+    {
+      "topic": "star wars starfighter",
+      "source": "Google Trends US",
+      "url": "https://nerdist.com/?post_type=article&p=1112558",
+      "traffic": "200+"
+    },
+    {
+      "topic": "willem dafoe",
+      "source": "Google Trends US",
+      "url": "https://www.yahoo.com/entertainment/celebrity/interviews/articles/conan-o-brien-apologizes-willem-185114656.html",
+      "traffic": "500+"
+    },
+    {
+      "topic": "lindsay lohan",
+      "source": "Google Trends US",
+      "url": "https://www.imdb.com/news/ni66172261/?ref_=nmnw_art_perm",
+      "traffic": "200+"
+    },
+    {
+      "topic": "ken jeong",
+      "source": "Google Trends US",
+      "url": "",
+      "traffic": "200+"
+    },
+    {
+      "topic": "ktvb",
+      "source": "Google Trends US",
+      "url": "https://www.ktvb.com/article/news/local/security-breach-idaho-fish-and-game-third-party-site-multiple-states-potentially-affected/277-3bb68402-183b-4a53-9084-c64c9e6024dd",
+      "traffic": "200+"
+    },
+    {
+      "topic": "space needle fireworks",
+      "source": "Google Trends US",
+      "url": "https://www.king5.com/article/news/local/seattle/seattle-prepares-to-ring-in-2027-with-fireworks-lasers-and-heightened-security/281-53cdf0f0-d9cb-404e-842a-7634495c5ea7",
+      "traffic": "200+"
+    },
+    {
+      "topic": "stranger things",
+      "source": "Google Trends US",
+      "url": "https://collider.com/netflix-stranger-things-return-2028-other-worlds-spin-off/",
+      "traffic": "500+"
+    },
+    {
+      "topic": "emilia clarke",
+      "source": "Google Trends US",
+      "url": "https://www.imdb.com/news/ni66168955/?ref_=nm_nwr_1",
+      "traffic": "200+"
+    },
+    {
+      "topic": "jonny bairstow",
+      "source": "Google Trends IN",
+      "url": "https://www.bbc.com/news/articles/cx8ddmr7glndo",
+      "traffic": "200+"
+    },
+    {
+      "topic": "பார்டர்-கவாஸ்கர் டிராபி",
+      "source": "Google Trends IN",
+      "url": "https://www.hindutamil.in/news/sports/test-series-against-australia-bumrah-expected-to-play-in-3-matches",
+      "traffic": "200+"
+    },
+    {
+      "topic": "सुकन्या समृद्धि खाता",
+      "source": "Google Trends IN",
+      "url": "https://www.aajtak.in/business/utility/story/post-office-ppf-ssy-scss-among-small-saving-scheme-interest-rates-announced-tutd-dskc-2736029-2027-01-01",
+      "traffic": "5000+"
+    },
+    {
+      "topic": "मिथुन राशि",
+      "source": "Google Trends IN",
+      "url": "https://www.indiatv.in/rashifal/mithun-yearly-rashifal-2027-by-acharya-indu-prakash-career-finance-love-marriage-health-business-2026-12-31-1262015",
+      "traffic": "200+"
+    },
+    {
+      "topic": "deepinder goyal",
+      "source": "Google Trends IN",
+      "url": "https://inshorts.com/en/news/deepinder-goyal-s-lat-tests-plane-that-can-land-in-small-towns-without-airports-1798710922000",
+      "traffic": "100+"
+    },
+    {
+      "topic": "grok 5",
+      "source": "Google Trends IN",
+      "url": "https://spacexsi.com/news/grok-5",
+      "traffic": "100+"
+    },
+    {
+      "topic": "ప్రధాన మంత్రి కిసాన్ సమ్మాన్ నిధి",
+      "source": "Google Trends IN",
+      "url": "https://tv9telugu.com/business/pm-kisan-25th-installment-update-rs-2000-payment-expected-in-february-2027-check-ekyc-and-beneficiary-status-1992729.html",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "josh brown",
+      "source": "Google Trends IN",
+      "url": "https://sports.ndtv.com/us/nhl/nhl-injury-update-latest-on-shakir-mukhamadullin-josh-norris-ilya-sorokin-and-more-12532436",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "ఆంధ్ర ప్రదేశ్",
+      "source": "Google Trends IN",
+      "url": "https://www.eenadu.net/telugu-news/andhra-pradesh/national-awards-for-four-gram-panchayats-in-ap/1701/126239546",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "meteo",
+      "source": "Google Trends GB",
+      "url": "https://www.connexionfrance.com/weather/storm-eric-to-disrupt-new-year-in-france-with-gusts-of-140km/h-and-heavy-rain/838337",
+      "traffic": "200+"
+    },
+    {
+      "topic": "天氣",
+      "source": "Google Trends GB",
+      "url": "https://www.cna.com.tw/news/ahel/202612310258.aspx",
+      "traffic": "200+"
+    },
+    {
+      "topic": "coronation street coronation street",
+      "source": "Google Trends GB",
+      "url": "https://www.digitalspy.com/soaps/coronation-street/a74822358/coronation-street-underworld/",
+      "traffic": "200+"
+    },
+    {
+      "topic": "weather today",
+      "source": "Google Trends GB",
+      "url": "https://timesofindia.indiatimes.com/weather/uk/oxfordshire-weather-today-heavy-rain-2c-to-5c-and-winds-up-to-40-kph/articleshow/137216127.cms",
+      "traffic": "200+"
+    },
+    {
+      "topic": "weather",
+      "source": "Google Trends GB",
+      "url": "https://www.bbc.co.uk/weather/articles/crvgg8jelg1xo",
+      "traffic": "500000+"
+    },
+    {
+      "topic": "manchester united f.c.",
+      "source": "Google Trends GB",
+      "url": "https://www.telegraph.co.uk/football/2027/01/01/man-utd-beware-ripped-off-in-january-transfer-window/",
+      "traffic": "500+"
+    },
+    {
+      "topic": "bristol weather",
+      "source": "Google Trends GB",
+      "url": "https://timesofindia.indiatimes.com/weather/uk/bristol-weather-today-95-chance-of-heavy-rain-strong-winds-and-temperatures-of-3c-to-6c/articleshow/137216102.cms",
+      "traffic": "200+"
+    },
+    {
+      "topic": "martin schindler",
+      "source": "Google Trends GB",
+      "url": "https://www.thesun.co.uk/sport/41563365/luke-littler-swipes-schindler-celebration-gilding/",
+      "traffic": "500+"
+    },
+    {
+      "topic": "premium bonds",
+      "source": "Google Trends GB",
+      "url": "https://www.thesun.co.uk/money/41478436/premium-bonds-next-draw-january-2027-prize-checker/",
+      "traffic": "100+"
+    },
+    {
+      "topic": ".xxx",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/.xxx",
+      "traffic": "416303"
+    },
+    {
+      "topic": "Avengers: Doomsday",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
+      "traffic": "274387"
+    },
+    {
+      "topic": "King (2026 film)",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/King_%282026_film%29",
+      "traffic": "220669"
+    },
+    {
+      "topic": "Werwulf",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Werwulf",
+      "traffic": "184047"
+    },
+    {
+      "topic": "Irandu Vaanam",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Irandu_Vaanam",
+      "traffic": "147504"
+    },
+    {
+      "topic": "Harry Potter (TV series)",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Harry_Potter_%28TV_series%29",
+      "traffic": "125013"
+    },
+    {
+      "topic": "Dune: Part Three",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Dune%3A_Part_Three",
+      "traffic": "115905"
+    },
+    {
+      "topic": "Mary Bell",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Mary_Bell",
+      "traffic": "98033"
+    },
+    {
+      "topic": "New Year's Eve",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/New_Year%27s_Eve",
+      "traffic": "92074"
+    },
+    {
+      "topic": "National Payments Corporation of India",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/National_Payments_Corporation_of_India",
+      "traffic": "89898"
+    },
+    {
+      "topic": "Peter Walker (actor)",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Peter_Walker_%28actor%29",
+      "traffic": "88159"
+    },
+    {
+      "topic": "The Further Mis-Adventures of Cliff Booth",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/The_Further_Mis-Adventures_of_Cliff_Booth",
+      "traffic": "87836"
+    }
+  ]
+}

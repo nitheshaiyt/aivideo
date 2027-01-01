@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:37+05:30",
+  "at": "2027-01-01T12:59+05:30",
   "videos": [
     {
       "id": null,
@@ -400,7 +400,7 @@
       "topic": "The true sound of dinosaur roars",
       "published": "2026-12-04T09:50:00+05:30",
       "privacy": "public",
-      "views": 60,
+      "views": 62,
       "likes": 2,
       "comments": 4
     },
@@ -634,7 +634,7 @@
       "topic": "What Does the Sun Actually Sound Like?",
       "published": "2026-12-06T20:05:00+05:30",
       "privacy": "public",
-      "views": 27,
+      "views": 29,
       "likes": 2,
       "comments": 1
     },
@@ -959,7 +959,7 @@
       "topic": "5 Bizarre Animal Defenses That Sound Like Sci-Fi",
       "published": "2026-12-12T11:15:00+05:30",
       "privacy": "public",
-      "views": 10,
+      "views": 11,
       "likes": 0,
       "comments": 1
     },
@@ -1778,7 +1778,7 @@
       "topic": "3 Superhuman Traits Hidden Inside Human DNA",
       "published": "2026-12-26T13:49:00+05:30",
       "privacy": "public",
-      "views": 6,
+      "views": 7,
       "likes": 2,
       "comments": 1
     },
@@ -1791,7 +1791,7 @@
       "topic": "The Immortal Jellyfish vs. The Bowhead Whale: Which creature plays the ultimate game against aging?",
       "published": "2026-12-26T13:45:00+05:30",
       "privacy": "public",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 1
     },
@@ -1999,7 +1999,7 @@
       "topic": "Secret Nuclear Bunker Hidden Under a Luxury Hotel",
       "published": "2026-12-30T21:30+05:30",
       "privacy": "public",
-      "views": 0,
+      "views": 2,
       "likes": 0,
       "comments": 1
     },
@@ -2051,7 +2051,7 @@
       "topic": "How Ducks Walk on Sub-Zero Ice Without Freezing Their Feet",
       "published": "2026-12-29T10:17:00+05:30",
       "privacy": "public",
-      "views": 98,
+      "views": 97,
       "likes": 0,
       "comments": 1
     },
@@ -2103,7 +2103,7 @@
       "topic": "The Real Science Behind 'The Last of Us' Zombie-Ant Fungus",
       "published": "2026-12-29T19:20:00+05:30",
       "privacy": "public",
-      "views": 6,
+      "views": 7,
       "likes": 0,
       "comments": 1
     },
@@ -2129,7 +2129,7 @@
       "topic": "How Your Brain Secretly Edits Out Your Blind Spots Every Single Second",
       "published": "2026-12-30T17:25:00+05:30",
       "privacy": "public",
-      "views": 11,
+      "views": 12,
       "likes": 0,
       "comments": 1
     },
@@ -2142,17 +2142,69 @@
       "topic": "Plants Silently Scream When They Are Thirsty",
       "published": "2026-12-30T20:35:00+05:30",
       "privacy": "public",
+      "views": 1,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "nVPVzZx2l_4",
+      "title": "JWST May Have Found the First Black‑Hole‑Powered Star #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "top_list",
+      "topic": "Are 'Black Hole Stars' Real? JWST's Cosmic Discovery",
+      "published": "2026-12-31T14:33:00+05:30",
+      "privacy": "public",
+      "views": 6,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "bn0_9Z5PoHs",
+      "title": "Why Heavy Water Could Be Lethal to Drink #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "what_if",
+      "topic": "What Would Happen If You Drank Water Heavy with Deuterium?",
+      "published": "2026-12-31T17:44:00+05:30",
+      "privacy": "public",
+      "views": 6,
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "_L5mdWw9GdE",
+      "title": "Mystery of the 39,000 Year Old Blond Mammoth #Shorts",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The Mystery of the Mummified Blond Mammoth",
+      "published": "2026-12-31T20:45:00+05:30",
+      "privacy": "public",
       "views": 0,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "id": null,
+      "title": "Real-Life 'Zombie-Ant' Fungus Longevity: How Long Does It Live?",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "versus",
+      "topic": "Real-Life 'Zombie-Ant' Fungus Longevity",
+      "published": "2026-12-31T22:12:25+05:30",
+      "privacy": null,
+      "views": 0,
+      "likes": 0,
+      "comments": 0
     }
   ],
   "by_niche": {
     "Interesting Facts Mix": {
-      "videos": 165,
-      "views": 10487,
+      "videos": 169,
+      "views": 10510,
       "likes": 215,
-      "comments": 181
+      "comments": 184
     }
   },
   "top": [
@@ -2353,31 +2405,31 @@
     }
   ],
   "totals": {
-    "views": 10487,
+    "views": 10510,
     "likes": 215,
-    "comments": 181
+    "comments": 184
   },
-  "count": 165,
+  "count": 169,
   "by_format": {
     "what_if": {
-      "videos": 16,
-      "views": 3365
+      "videos": 17,
+      "views": 3371
     },
     "top_list": {
-      "videos": 36,
-      "views": 2829
+      "videos": 37,
+      "views": 2838
     },
     "standard": {
       "videos": 68,
-      "views": 3637
+      "views": 3644
     },
     "myth_fact": {
-      "videos": 27,
+      "videos": 28,
       "views": 389
     },
     "versus": {
-      "videos": 18,
-      "views": 267
+      "videos": 19,
+      "views": 268
     }
   }
 }
