@@ -151,21 +151,10 @@
   "c8849f646df0",
   "dbe8b6c597e8",
   "a8f367bbdf55",
-  "1b3e6378b17e"
+  "1b3e6378b17e",
+  "c946b93e0bae"
  ],
  "recent": [
-  {
-   "fp": "6645df76c09a",
-   "look": {
-    "skin": "#8D5A3B",
-    "hair": "#BDBDBD",
-    "hair_style": "bob",
-    "shirt": "#8D6E63",
-    "pants": "#37474F",
-    "accessory": "collar"
-   },
-   "seed": "Chameleons Do Not Change Color to Blend into Their Surroundi"
-  },
   {
    "fp": "ec15e76d1a5e",
    "look": {
@@ -873,6 +862,18 @@
     "accessory": "backpack"
    },
    "seed": "Real-Life 'Zombie-Ant' Fungus Longevity|2026-12-31T22:10:14."
+  },
+  {
+   "fp": "c946b93e0bae",
+   "look": {
+    "skin": "#8D5A3B",
+    "hair": "#3B2A20",
+    "hair_style": "spiky",
+    "shirt": "#E53935",
+    "pants": "#2E3A59",
+    "accessory": "mustache"
+   },
+   "seed": "Space Is Not a Complete Vacuum of Absolute Zero Cold|2027-01"
   }
  ],
  "videos": []

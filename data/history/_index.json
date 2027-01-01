@@ -4501,6 +4501,30 @@
       "story": "extreme_comparison",
       "kind": "general",
       "preview": "data/previews/20261231-220908-short.jpg"
+    },
+    {
+      "date": "2027-01-01T14:23:43+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "Space Is Not a Complete Vacuum of Absolute Zero Cold",
+      "title": "Why Space Isn't a Freezing Vacuum at Absolute Zero",
+      "subject": "space temperature",
+      "category": "space and astronomy facts",
+      "youtube_id": "2AE7UUbJdFM",
+      "facebook_id": "1181760478008395",
+      "publish_at": "2027-01-01T14:43:00+05:30",
+      "ab_titles": [
+        "The Truth About Space Temperature: Not Instant Freeze"
+      ],
+      "duration": 89.0,
+      "item_id": "20270101-141628-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20270101-141628-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }

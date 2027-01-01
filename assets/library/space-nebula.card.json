@@ -1,0 +1,20 @@
+{
+  "source": "openverse/nasa",
+  "title": "Lagoon Nebula",
+  "page": "https://www.flickr.com/photos/24662369@N07/27717718518",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "NASA Goddard Photo and Video",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "space nebula",
+  "slug": "space-nebula",
+  "style": "card",
+  "file": "space-nebula.card.webp",
+  "aliases": [],
+  "created": "2027-01-01",
+  "size": [
+    512,
+    384
+  ]
+}

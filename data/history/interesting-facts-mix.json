@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 9,
+  "category_index": 10,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -6049,6 +6049,46 @@
       "pending": "20261231-220908-short",
       "preview": "data/previews/20261231-220908-short.jpg",
       "date": "2026-12-31T22:12:25+05:30"
+    },
+    {
+      "topic": "Space Is Not a Complete Vacuum of Absolute Zero Cold",
+      "title": "Why Space Isn't a Freezing Vacuum at Absolute Zero",
+      "category": "space and astronomy facts",
+      "hook": "SPACE ISN'T FREEZING",
+      "subject": "space temperature",
+      "score": 8.75,
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 89.0,
+      "keywords": [
+        "space temperature",
+        "vacuum myth",
+        "cosmic microwave background",
+        "space freezing myth",
+        "astronaut heat loss",
+        "space physics facts",
+        "why space isn’t cold",
+        "space radiation",
+        "interstellar medium density",
+        "space myths"
+      ],
+      "publish_at": "2027-01-01T14:43:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "2AE7UUbJdFM",
+      "facebook_id": "1181760478008395",
+      "ab_titles": [
+        "The Truth About Space Temperature: Not Instant Freeze"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20270101-141628-short",
+      "preview": "data/previews/20270101-141628-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2027-01-01T14:23:43+05:30"
     }
   ]
 }

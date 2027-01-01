@@ -1310,27 +1310,33 @@
     "winner": "B"
   },
   "nVPVzZx2l_4": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "Are Black Hole Stars Real? JWST's Quasi‑Star Discovery #Shorts",
     "title_b": "JWST May Have Found the First Black‑Hole‑Powered Star",
     "views_a": 3,
     "rate_a": 0.5,
-    "swapped_at": "2026-12-31T20:57:02.972813+00:00"
+    "swapped_at": "2026-12-31T20:57:02.972813+00:00",
+    "rate_b": 0.6666666666666666,
+    "winner": "B"
   },
   "bn0_9Z5PoHs": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "What Happens If You Drink Heavy Water? #Shorts",
     "title_b": "Why Heavy Water Could Be Lethal to Drink",
     "views_a": 2,
     "rate_a": 0.3333333333333333,
-    "swapped_at": "2026-12-31T20:57:02.972813+00:00"
+    "swapped_at": "2026-12-31T20:57:02.972813+00:00",
+    "rate_b": 0.6666666666666666,
+    "winner": "B"
   },
   "_L5mdWw9GdE": {
-    "phase": "B",
+    "phase": "done",
     "title_a": "The Blond Mammoth Found in Siberian Permafrost #Shorts",
     "title_b": "Mystery of the 39,000 Year Old Blond Mammoth",
     "views_a": 0,
     "rate_a": 0.0,
-    "swapped_at": "2026-12-31T22:40:22.445478+00:00"
+    "swapped_at": "2026-12-31T22:40:22.445478+00:00",
+    "rate_b": 0.6666666666666666,
+    "winner": "B"
   }
 }
