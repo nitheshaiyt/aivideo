@@ -4549,10 +4549,14 @@
       "item_id": "20270101-172811-short",
       "story": "untold_story",
       "kind": "news",
-      "log_pending": true,
-      "playlist_pending": true,
       "preview": "data/previews/20270101-172811-short.jpg",
-      "style": "flat-cartoon"
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2027-01-02T02:52+05:30",
+      "playlists": [
+        "Shorts",
+        "ancient civilizations"
+      ]
     }
   ]
 }

@@ -1,0 +1,77 @@
+{
+  "day": "2027-01-01",
+  "run": "53201537753-1",
+  "used": 255,
+  "calls": [
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2027-01-01T21:22:05+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2027-01-01T21:22:05+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2027-01-01T21:22:06+00:00",
+      "note": "ancient civilizations"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2027-01-01T21:22:07+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2027-01-01T21:22:07+00:00",
+      "note": "kvfcTA6pp6k"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2027-01-01T21:22:08+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2027-01-01T21:22:08+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2027-01-01T21:22:08+00:00",
+      "note": "2AE7UUbJdFM"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2027-01-01T21:22:08+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2027-01-01T21:22:09+00:00",
+      "note": "kvfcTA6pp6k"
+    }
+  ]
+}
