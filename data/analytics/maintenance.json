@@ -1,39 +1,11 @@
 {
-  "at": "2027-01-02T02:52+05:30",
+  "at": "2027-01-02T04:15+05:30",
   "verify_public": [],
-  "playlists": [
-    {
-      "id": "kvfcTA6pp6k",
-      "playlists": [
-        "Shorts",
-        "ancient civilizations"
-      ]
-    }
-  ],
-  "log_channel": [
-    {
-      "id": "kvfcTA6pp6k"
-    }
-  ],
-  "comments": [
-    {
-      "id": "kvfcTA6pp6k",
-      "comment_id": "Ugwv9zkeiBsUBgOZomR4AaABAg"
-    }
-  ],
+  "playlists": [],
+  "log_channel": [],
+  "comments": [],
   "headsup": [],
-  "ab_titles": [
-    {
-      "id": "2AE7UUbJdFM",
-      "swap": "A->B",
-      "rate_a": 0.2
-    },
-    {
-      "id": "kvfcTA6pp6k",
-      "swap": "A->B",
-      "rate_a": 0.0
-    }
-  ],
+  "ab_titles": [],
   "followups": [],
   "clips": [],
   "series": []
