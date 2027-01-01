@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 10,
+  "category_index": 11,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -6089,6 +6089,46 @@
       "preview": "data/previews/20270101-141628-short.jpg",
       "style": "flat-cartoon",
       "date": "2027-01-01T14:23:43+05:30"
+    },
+    {
+      "topic": "The microscopic tardigrade protein that shields human DNA from lethal radiation",
+      "title": "The microscopic tardigrade protein that shields human DNA from lethal radiation",
+      "category": "ancient civilizations",
+      "hook": "DNA PROTECTED BY WATER‑BEAR",
+      "subject": "tardigrade protein",
+      "score": 8.7,
+      "format": "standard",
+      "story": "untold_story",
+      "kind": "news",
+      "mode": "short",
+      "duration": 92.2,
+      "keywords": [
+        "tardigrade protein",
+        "Dsup",
+        "radiation protection",
+        "space travel",
+        "DNA damage",
+        "human cells",
+        "mouse study",
+        "Futura 2026",
+        "Asian Scientist 2016",
+        "scientific breakthrough"
+      ],
+      "publish_at": "2027-01-01T19:45:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "kvfcTA6pp6k",
+      "facebook_id": "4710937379129776",
+      "ab_titles": [
+        "How a water‑bear protein could make astronauts radiation‑proof"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20270101-172811-short",
+      "preview": "data/previews/20270101-172811-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2027-01-01T17:33:03+05:30"
     }
   ]
 }

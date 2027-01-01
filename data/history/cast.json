@@ -152,21 +152,10 @@
   "dbe8b6c597e8",
   "a8f367bbdf55",
   "1b3e6378b17e",
-  "c946b93e0bae"
+  "c946b93e0bae",
+  "19aec634e059"
  ],
  "recent": [
-  {
-   "fp": "ec15e76d1a5e",
-   "look": {
-    "skin": "#B57850",
-    "hair": "#BDBDBD",
-    "hair_style": "bob",
-    "shirt": "#E53935",
-    "pants": "#283149",
-    "accessory": "collar"
-   },
-   "seed": "The parasitic wasp that forces host spiders to build protect"
-  },
   {
    "fp": "6507e6967c2b",
    "look": {
@@ -874,6 +863,18 @@
     "accessory": "mustache"
    },
    "seed": "Space Is Not a Complete Vacuum of Absolute Zero Cold|2027-01"
+  },
+  {
+   "fp": "19aec634e059",
+   "look": {
+    "skin": "#8D5A3B",
+    "hair": "#5C3A6E",
+    "hair_style": "bob",
+    "shirt": "#8D6E63",
+    "pants": "#2E3A59",
+    "accessory": "stripes"
+   },
+   "seed": "The microscopic tardigrade protein that shields human DNA fr"
   }
  ],
  "videos": []

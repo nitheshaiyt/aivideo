@@ -1,0 +1,64 @@
+{
+  "day": "2027-01-01",
+  "run": "53135027963-1",
+  "used": 203,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2027-01-01T12:02:45+00:00",
+      "note": "The microscopic tardigrade protein that shields human DNA fr"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2027-01-01T12:02:47+00:00",
+      "note": "kvfcTA6pp6k"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2027-01-01T12:03:04+00:00",
+      "note": ""
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2027-01-01T12:03:04+00:00",
+      "note": "Shorts"
+    },
+    {
+      "op": "playlistItems.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2027-01-01T12:03:05+00:00",
+      "note": "space and astronomy facts"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2027-01-01T12:03:06+00:00",
+      "note": ""
+    },
+    {
+      "op": "commentThreads.insert",
+      "n": 1,
+      "cost": 50,
+      "at": "2027-01-01T12:03:06+00:00",
+      "note": "2AE7UUbJdFM"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2027-01-01T12:03:07+00:00",
+      "note": ""
+    }
+  ],
+  "uploads": 1
+}
