@@ -1,0 +1,364 @@
+{
+  "date": "2027-01-02",
+  "at": "2027-01-02T12:28+05:30",
+  "niche": "Interesting Facts Mix",
+  "keywords": [
+    "interesting",
+    "rotating",
+    "mind",
+    "blowing",
+    "curiosity",
+    "driven",
+    "topics",
+    "general",
+    "english",
+    "speaking",
+    "audience",
+    "every",
+    "video",
+    "should",
+    "make",
+    "viewer",
+    "wait",
+    "what",
+    "scenarios",
+    "space",
+    "astronomy",
+    "unsolved",
+    "history",
+    "mysteries",
+    "amazing",
+    "animal",
+    "science",
+    "sound",
+    "fake",
+    "human",
+    "body",
+    "ocean",
+    "deep",
+    "ancient",
+    "civilizations",
+    "geography",
+    "strange",
+    "places",
+    "earth",
+    "technology"
+  ],
+  "sources_checked": 128,
+  "topics": [
+    {
+      "id": 1,
+      "topic": "Artemis Space Missions",
+      "why": "Artemis III and major lunar missions are scheduled as key space milestones for 2027.",
+      "angle": "Explore how lunar landers navigate the moon's South Pole and why water ice there could change deep space travel forever.",
+      "source": "Google News SCIENCE",
+      "source_title": "Artemis III, Starship, Blue Moon and more: 12 space missions to watch in 2027 - Space",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxONHdBSjczVXpjUHIzS1UyNjZDTDBDbk05WkZEV2tBcllsTFo0VElfTGUwVGZMWWRuTk9qYnFOaWYtdmhfejdrZWRVSm1ZdkM1R1lHRjNYdEJQWXNWU1BNTFdYcFB3TGR0LVJHVXh4UXdqdzhtLWtIY0V3YjFUQkVoeldnVklVMHJ5c01IemxGSFFYbnA1OUFvOUJwSG9rSzBuX0V1bFRqandWZE1VcXZWRWx0cVRueExFdWp5S3M2aG8?oc=5"
+    },
+    {
+      "id": 2,
+      "topic": "Meteor Shower Fireballs",
+      "why": "The year's first major meteor shower peaked with visible bright fireballs in the night sky.",
+      "angle": "Explain the science of why some meteors burn with bright, colorful fireballs depending on their chemical composition.",
+      "source": "Google News SCIENCE",
+      "source_title": "The Year’s First Major Meteor Shower Has a 6-hour Peak This Weekend—and Could Bring Bright Fireballs - Travel + Leisure",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPSTVMbkxDdTRlNlhna1pGdTdhd1FxN0Fta3JFUFF6Sm00WEU4VUZxLVhTbk5jQ2JfeVo1UXIzR0ZTT25GNktCR05ndmhaeElpbzVrRlZiSVR5ZExKSU5vMmlaMkI4aVZDRmlQc1lqOElXTkkwdTd6cU53R1pGYTloaGQ0bkdwVUZJdkd2R2pyRDc3d2s?oc=5"
+    },
+    {
+      "id": 3,
+      "topic": "The Fifth Force of Nature",
+      "why": "New physics research suggests clues pointing beyond the four fundamental forces of nature.",
+      "angle": "Break down what the four known fundamental forces are and how a potential fifth force could rewrite quantum physics.",
+      "source": "Google News SCIENCE",
+      "source_title": "Could there be a fifth force of nature? New research offers a clue - Yahoo",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxORnpMM0k0dVdGOUZUc0RGQXlXd054WnlmQUhTOWo5dUw4Wm1uTkZVV0ZYVXdiSzMxTDFlUmU5Vmc2VHd0MFk0ZEF2eTJkZzl2Zk15RnlfT1lKS1RBU2ZWUDhBTmVBOEpPQ2VRQ3J0NkdMcEkwLTN2X1BpdUdoRkp5a2wwcF9Vb0ZrSnJhSmVoT1I2UFRMWE5n?oc=5"
+    },
+    {
+      "id": 4,
+      "topic": "Redefining the Second",
+      "why": "Metrologists and atomic physicists are working to update the global standard definition of the second.",
+      "angle": "Discover how ultra-precise optical atomic clocks work and why changing the definition of time affects global navigation.",
+      "source": "Google News SCIENCE",
+      "source_title": "Everything everywhere not all at once: why scientists are working to redefine the second - The Guardian",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbEpiR0RaOFUxdXpZWGlYRUJNZ2gwTHU5N1Z0ZV9TMFNkbnZBQVRHSERkVnlaa2ZIS3JTYm9mNjhPOWM4ZUJUcEJXU3JGMXR2LVhlVDVVWFpvMm1XcDFNNjJNVVVJRTJXdFV5anVDdzBnSndEd0FnWFZLZHk1Y2IyV0dSWmlSOFBTZjFOc0VJaFVLWUpMcDI1ZklUYjJvaXpPZHM2bTdSV19BUUwyM3ZYNmRrbFJRTjRxUnRtSEVfX2lKSlIzWHRVMWhfX2JyRHNu?oc=5"
+    },
+    {
+      "id": 5,
+      "topic": "Indoor Arthropod Biodiversity",
+      "why": "Studies reveal that average human households harbor over 2,000 distinct species of tiny insects and arthropods.",
+      "angle": "Uncover the invisible ecosystem lurking in everyday homes and how these microscopic roommates actually help maintain room air quality.",
+      "source": "Google News SCIENCE",
+      "source_title": "Nightmare-Inducing Study Reveals We Share Our Homes With More Than 2,000 Species of Creepy Crawlies - ScienceAlert",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPWGNST1RJY2JoeG5MS2tCa0tDMi1XSFRBZWRJT2pISVFUUjg5M1JnRk0wU3Uyb1VGNTJScWwwdll6eVFiYmFWMzVZMlg3NFVNcDJvWlRoWmNubXNXd0huZHFyaUw2V0xNZTdKQlB5RUE4bVZNb2FJVVNrQkw4N2lPZWtmODFNVjdNa3Z2SEIxM1dTaU4tb0FzRjVpMjIzZ3VCWk9mcmdOSnBsdjZxM2pQN3NKZVRiQ3h5LS03blNld2dBMUZNV3c?oc=5"
+    },
+    {
+      "id": 6,
+      "topic": "James Webb Space Telescope Star Nurseries",
+      "why": "The JWST captured high-resolution infrared imagery of star-forming regions in neighboring galaxies.",
+      "angle": "Detail how infrared vision pierces dense cosmic dust clouds to reveal the exact moment protostars light up.",
+      "source": "Google News SCIENCE",
+      "source_title": "JWST Peers Deep Into Our Neighboring Galaxy's Baby Star Nursery, And It's Stunning - ScienceAlert",
+      "traffic": "",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQNmFTNzJLNVRLWDBwWFVUckR3dWRsZmFldE1tMlo5WVoteEdVX2RqcmhZeElQaWxzRkRVMlk4Uy10MmVsZHRPWkE4VERrczFsWGdaNUpZSmZZYmJNaUVWRnh1RXA2S2JMdTlaLTJieWlKcTlGbk4zZ1JqWGppQU5RcjF6OUg1UXlzVVptY2xVMXVfT0JYNkJmdEZabnBRR0U4UWllQTNQa1dXb0JZ?oc=5"
+    }
+  ],
+  "pool": [
+    {
+      "id": 100,
+      "topic": "Windows XP Wallpaper Origins",
+      "why": "The story behind the famous 'Bliss' landscape photograph gained renewed social media interest.",
+      "angle": "Tell the history of an unedited California photograph that became the most-viewed image in human history.",
+      "source": "YouTube trending IN",
+      "source_title": "Windows XP ka Wallpaper Yaad Hai",
+      "traffic": "2112242",
+      "url": "https://youtu.be/LKV_ajKGNCQ"
+    }
+  ],
+  "raw": [
+    {
+      "topic": "joseph baena",
+      "source": "Google Trends US",
+      "url": "https://people.com/katherine-schwarzenegger-shares-family-christmas-photos-with-parents-maria-shriver-arnold-12433033",
+      "traffic": "100+"
+    },
+    {
+      "topic": "cuban drones",
+      "source": "Google Trends US",
+      "url": "https://www.cnn.com/2027/01/01/americas/inside-cuban-drone-facility-us-airstrikes-intl-latam",
+      "traffic": "5000+"
+    },
+    {
+      "topic": "mortgage loan rates today",
+      "source": "Google Trends US",
+      "url": "https://abcnews.com/Business/wireStory/average-us-30-year-mortgage-rate-rises-725-139283810",
+      "traffic": "200+"
+    },
+    {
+      "topic": "how many episodes in season 3 of p valley",
+      "source": "Google Trends US",
+      "url": "https://www.thereviewgeek.com/pvalley-s3e7releasedate/",
+      "traffic": "10000+"
+    },
+    {
+      "topic": "iphone 20",
+      "source": "Google Trends US",
+      "url": "https://www.phonearena.com/news/iphone-20-pro-secret-revealed-how-apples-new-curved-display-hides-its-bezels_id185876",
+      "traffic": "200+"
+    },
+    {
+      "topic": "hayden christensen",
+      "source": "Google Trends US",
+      "url": "https://comicbook.com/tv-shows/news/in-ahsoka-season-2-hayden-christensen-added-elements-of-another-anakin-skywalker-performers-work/",
+      "traffic": "500+"
+    },
+    {
+      "topic": "rosario dawson",
+      "source": "Google Trends US",
+      "url": "https://www.starwars.com/news/ahsoka-final-trailer-podcast-announce",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "superbad",
+      "source": "Google Trends US",
+      "url": "https://people.com/hilary-duff-reveals-most-emotional-part-of-her-year-ahead-of-new-years-rockin-eve-performance-exclusive-12391124",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "in a world full of zombies i'm the only one who doesn't get attacked",
+      "source": "Google Trends US",
+      "url": "https://www.animenewsnetwork.com/preview-guide/2027/winter/i-am-the-only-one-who-is-not-attacked-in-the-world-filled-with-zombies-18/.244935",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "chris evans",
+      "source": "Google Trends US",
+      "url": "https://people.com/chris-evans-holidays-changed-since-welcoming-daughter-alma-exclusive-12427372",
+      "traffic": "1000+"
+    },
+    {
+      "topic": "वृंदा दिनेश",
+      "source": "Google Trends IN",
+      "url": "https://www.aajtak.in/sports/cricket/story/vrinda-dinesh-double-century-201-runs-senior-women-one-day-trophy-karnataka-vs-assam-rcb-wpl-2027-tspoa-dskc-2736064-2027-01-01",
+      "traffic": "500+"
+    },
+    {
+      "topic": "राशिफल",
+      "source": "Google Trends IN",
+      "url": "https://www.indiatv.in/rashifal/2-january-2027-ka-rashifal-shaniwar-today-saturday-horoscope-daily-rashifal-mesh-se-lekar-meen-all-12-zodiac-sign-in-hindi-2027-01-02-1262737",
+      "traffic": "10000+"
+    },
+    {
+      "topic": "ఇండియన్ అడ్మినిస్ట్రేటివ్ సర్వీస్",
+      "source": "Google Trends IN",
+      "url": "https://telugu.oneindia.com/news/india/centre-amends-ias-seniority-rules-fixing-2026-as-allotment-year-for-officers-under-supreme-court-jud-521625.html",
+      "traffic": "200+"
+    },
+    {
+      "topic": "विवाह",
+      "source": "Google Trends IN",
+      "url": "https://www.bhaskar.com/local/mp/bhopal/news/vivah-muhurat-2027-bhopal-shubh-tithi-calendar-list-140166452.html",
+      "traffic": "200+"
+    },
+    {
+      "topic": "nakhrewaalii",
+      "source": "Google Trends IN",
+      "url": "https://www.filmfare.com/features/exclusive-i-have-tried-to-run-away-from-acting-but-it-keeps-pulling-me-back-pragati-srivastava-87990.html",
+      "traffic": "2000+"
+    },
+    {
+      "topic": "விஜய்",
+      "source": "Google Trends IN",
+      "url": "https://www.nakkheeran.in/24-by-7-news/chief-minister-vijay-to-visit-keeladi-minister-shares-key-information-12978533",
+      "traffic": "500+"
+    },
+    {
+      "topic": "sbi internet banking",
+      "source": "Google Trends IN",
+      "url": "https://www.ap7am.com/en/142610/sbi-customers-flag-app-and-digital-transaction-issues",
+      "traffic": "200+"
+    },
+    {
+      "topic": "टेलीविजन चैनल",
+      "source": "Google Trends IN",
+      "url": "https://www.indiatv.in/tech/tech-news/telecommunication-rules-2026-tv-radio-broadcasting-new-rules-2027-01-01-1262650",
+      "traffic": "200+"
+    },
+    {
+      "topic": "விமானம்",
+      "source": "Google Trends IN",
+      "url": "https://www.dinamani.com/world/2027/Jan/02/airstrike-on-dubai-indian-killed-two-injured",
+      "traffic": "200+"
+    },
+    {
+      "topic": "turkish airlines",
+      "source": "Google Trends GB",
+      "url": "https://www.flightglobal.com/fleets/2026/12/turkish-airlines-switches-batch-of-a350s-to-1000-variant-and-expands-a350f-order/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "etihad airways",
+      "source": "Google Trends GB",
+      "url": "https://www.futuretravelexperience.com/2027/01/etihad-airways-partners-with-databricks-to-accelerate-ai-adoption-across-airline-operations/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "etihad",
+      "source": "Google Trends GB",
+      "url": "https://gulfnews.com/business/aviation/abu-dhabis-etihad-airways-fleet-hits-record-150-aircraft-with-latest-airbus-a350-delivery-1.500801772",
+      "traffic": "100+"
+    },
+    {
+      "topic": "uae missiles",
+      "source": "Google Trends GB",
+      "url": "https://www.wsj.com/livecoverage/us-iran-war-latest-news/card/jordan-says-it-intercepted-missiles-in-its-airspace-7O2XHMrsIlTYha549Jo5",
+      "traffic": "200+"
+    },
+    {
+      "topic": "ramadan 2027",
+      "source": "Google Trends GB",
+      "url": "https://islamchannel.tv/islamic-calendar-2027-what-are-the-key-hijri-1448-1449-dates/",
+      "traffic": "100+"
+    },
+    {
+      "topic": "qatar",
+      "source": "Google Trends GB",
+      "url": "https://www.wsj.com/livecoverage/us-iran-war-latest-news/card/qatar-says-it-intercepted-aerial-attacks-36tfABKqcqhBsPl7bRaQ",
+      "traffic": "200+"
+    },
+    {
+      "topic": ".xxx",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/.xxx",
+      "traffic": "292179"
+    },
+    {
+      "topic": "Avengers: Doomsday",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
+      "traffic": "280088"
+    },
+    {
+      "topic": "New Year's Day",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/New_Year%27s_Day",
+      "traffic": "248016"
+    },
+    {
+      "topic": "Mary Bell",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Mary_Bell",
+      "traffic": "239758"
+    },
+    {
+      "topic": "King (2026 film)",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/King_%282026_film%29",
+      "traffic": "196178"
+    },
+    {
+      "topic": "Werwulf",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Werwulf",
+      "traffic": "183810"
+    },
+    {
+      "topic": "Journey (band)",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Journey_%28band%29",
+      "traffic": "147476"
+    },
+    {
+      "topic": "Harry Potter (TV series)",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Harry_Potter_%28TV_series%29",
+      "traffic": "145876"
+    },
+    {
+      "topic": "Irandu Vaanam",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Irandu_Vaanam",
+      "traffic": "141203"
+    },
+    {
+      "topic": "Steve Perry",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Steve_Perry",
+      "traffic": "140570"
+    },
+    {
+      "topic": "Andy Cohen",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Andy_Cohen",
+      "traffic": "139180"
+    },
+    {
+      "topic": "Bear Bachmeier",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Bear_Bachmeier",
+      "traffic": "128113"
+    },
+    {
+      "topic": "Arnel Pineda",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Arnel_Pineda",
+      "traffic": "127587"
+    },
+    {
+      "topic": "Anderson Cooper",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Anderson_Cooper",
+      "traffic": "125726"
+    },
+    {
+      "topic": "Auld Lang Syne",
+      "source": "Wikipedia most viewed",
+      "url": "https://en.wikipedia.org/wiki/Auld_Lang_Syne",
+      "traffic": "113003"
+    }
+  ]
+}
