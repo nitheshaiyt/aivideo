@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 11,
+  "category_index": 0,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -6129,6 +6129,46 @@
       "preview": "data/previews/20270101-172811-short.jpg",
       "style": "flat-cartoon",
       "date": "2027-01-01T17:33:03+05:30"
+    },
+    {
+      "topic": "The unique psychological trick your visual cortex uses to edit out blinking",
+      "title": "Your Brain Edits Out Your Blinks Here",
+      "category": "psychology and brain facts",
+      "hook": "YOUR BRAIN HIDES BLINKS",
+      "subject": "cortical suppression",
+      "score": 8.75,
+      "format": "myth_fact",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "mode": "short",
+      "duration": 92.4,
+      "keywords": [
+        "visual cortex",
+        "blinking trick",
+        "saccadic masking",
+        "brain editing",
+        "vision science",
+        "psychology facts",
+        "human eye",
+        "neuroscience",
+        "perception",
+        "mind blowing facts"
+      ],
+      "publish_at": "2027-01-02T14:06:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "RCGrCvcUWu0",
+      "facebook_id": "1199261649143616",
+      "ab_titles": [
+        "Why You Never See Black When You Blink"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20270102-133724-short",
+      "preview": "data/previews/20270102-133724-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2027-01-02T13:42:05+05:30"
     }
   ]
 }

@@ -153,21 +153,10 @@
   "a8f367bbdf55",
   "1b3e6378b17e",
   "c946b93e0bae",
-  "19aec634e059"
+  "19aec634e059",
+  "496c30595c34"
  ],
  "recent": [
-  {
-   "fp": "6507e6967c2b",
-   "look": {
-    "skin": "#D9A27A",
-    "hair": "#1E1B1A",
-    "hair_style": "bun",
-    "shirt": "#8D6E63",
-    "pants": "#4E342E",
-    "accessory": "backpack"
-   },
-   "seed": "The Surprise New Mammal Discovered in North America|2026-12-"
-  },
   {
    "fp": "889a098f6439",
    "look": {
@@ -875,6 +864,18 @@
     "accessory": "stripes"
    },
    "seed": "The microscopic tardigrade protein that shields human DNA fr"
+  },
+  {
+   "fp": "496c30595c34",
+   "look": {
+    "skin": "#B57850",
+    "hair": "#3B2A20",
+    "hair_style": "spiky",
+    "shirt": "#EC407A",
+    "pants": "#4E342E",
+    "accessory": "belt"
+   },
+   "seed": "The unique psychological trick your visual cortex uses to ed"
   }
  ],
  "videos": []

@@ -1,0 +1,50 @@
+{
+  "day": "2027-01-02",
+  "run": "53269937674-1",
+  "used": 103,
+  "calls": [
+    {
+      "op": "videos.insert",
+      "n": 1,
+      "cost": 0,
+      "at": "2027-01-02T08:11:51+00:00",
+      "note": "Your Brain Edits Out Your Blinks Here #Shorts"
+    },
+    {
+      "op": "thumbnails.set",
+      "n": 1,
+      "cost": 50,
+      "at": "2027-01-02T08:11:53+00:00",
+      "note": "RCGrCvcUWu0"
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2027-01-02T08:12:06+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2027-01-02T08:12:07+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.list",
+      "n": 1,
+      "cost": 1,
+      "at": "2027-01-02T08:12:07+00:00",
+      "note": ""
+    },
+    {
+      "op": "videos.update",
+      "n": 1,
+      "cost": 50,
+      "at": "2027-01-02T08:12:07+00:00",
+      "note": "2AE7UUbJdFM"
+    }
+  ],
+  "uploads": 1
+}

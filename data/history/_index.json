@@ -4557,6 +4557,30 @@
         "Shorts",
         "ancient civilizations"
       ]
+    },
+    {
+      "date": "2027-01-02T13:42:05+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "myth_fact",
+      "topic": "The unique psychological trick your visual cortex uses to edit out blinking",
+      "title": "Your Brain Edits Out Your Blinks Here",
+      "subject": "cortical suppression",
+      "category": "psychology and brain facts",
+      "youtube_id": "RCGrCvcUWu0",
+      "facebook_id": "1199261649143616",
+      "publish_at": "2027-01-02T14:06:00+05:30",
+      "ab_titles": [
+        "Why You Never See Black When You Blink"
+      ],
+      "duration": 92.4,
+      "item_id": "20270102-133724-short",
+      "story": "fact_vs_fiction",
+      "kind": "general",
+      "log_pending": true,
+      "playlist_pending": true,
+      "preview": "data/previews/20270102-133724-short.jpg",
+      "style": "flat-cartoon"
     }
   ]
 }
