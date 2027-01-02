@@ -1,0 +1,20 @@
+{
+  "source": "wikimedia-commons",
+  "title": "2018 Gulf of Mexico Brine Pool.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2018_Gulf_of_Mexico_Brine_Pool.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Image courtesy of the NOAA Office of Ocean Exploration and Research.",
+  "cutout": "card",
+  "quality": 0.7,
+  "subject": "brine pool",
+  "slug": "brine-pool",
+  "style": "card",
+  "file": "brine-pool.card.webp",
+  "aliases": [],
+  "created": "2027-01-02",
+  "size": [
+    512,
+    384
+  ]
+}

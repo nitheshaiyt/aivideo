@@ -154,21 +154,10 @@
   "1b3e6378b17e",
   "c946b93e0bae",
   "19aec634e059",
-  "496c30595c34"
+  "496c30595c34",
+  "498f81c069c6"
  ],
  "recent": [
-  {
-   "fp": "889a098f6439",
-   "look": {
-    "skin": "#FFDCC2",
-    "hair": "#D9A441",
-    "hair_style": "bob",
-    "shirt": "#00BFA5",
-    "pants": "#2E3A59",
-    "accessory": "glasses"
-   },
-   "seed": "5 Bizarre Medical Anomalies That Defied Modern Science|2026-"
-  },
   {
    "fp": "b6b06fe01388",
    "look": {
@@ -876,6 +865,18 @@
     "accessory": "belt"
    },
    "seed": "The unique psychological trick your visual cortex uses to ed"
+  },
+  {
+   "fp": "498f81c069c6",
+   "look": {
+    "skin": "#D9A27A",
+    "hair": "#5C3A6E",
+    "hair_style": "bun",
+    "shirt": "#8D6E63",
+    "pants": "#5D4037",
+    "accessory": "scarf"
+   },
+   "seed": "Antarctica holds a massive blood-red waterfall that flows co"
   }
  ],
  "videos": []

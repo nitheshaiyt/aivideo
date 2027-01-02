@@ -1,6 +1,6 @@
 {
   "niche": "Interesting Facts Mix",
-  "category_index": 0,
+  "category_index": 1,
   "videos": [
     {
       "topic": "Hunting Wives Season 2",
@@ -6169,6 +6169,45 @@
       "preview": "data/previews/20270102-133724-short.jpg",
       "style": "flat-cartoon",
       "date": "2027-01-02T13:42:05+05:30"
+    },
+    {
+      "topic": "Antarctica holds a massive blood-red waterfall that flows constantly from a fissure in Taylor Glacier",
+      "title": "Why Is This Antarctic Glacier Bleeding?",
+      "category": "geography and strange places on Earth",
+      "hook": "A GLACIER IS BLEEDING",
+      "subject": "Blood Falls Antarctica",
+      "score": 8.9,
+      "format": "standard",
+      "story": "mystery_of",
+      "kind": "general",
+      "mode": "short",
+      "duration": 84.6,
+      "keywords": [
+        "Blood Falls Antarctica",
+        "Taylor Glacier",
+        "strange places on Earth",
+        "geography facts",
+        "Antarctica waterfall",
+        "iron rich brine",
+        "mysterious places",
+        "science facts",
+        "extreme nature"
+      ],
+      "publish_at": "2027-01-02T17:23:00+05:30",
+      "niche": "Interesting Facts Mix",
+      "language": "en",
+      "user_script": false,
+      "youtube_id": "GbOxj34s0qQ",
+      "facebook_id": "1187446657008568",
+      "ab_titles": [
+        "The Mystery of Antarctica's Blood-Red Waterfall"
+      ],
+      "log_pending": true,
+      "playlist_pending": true,
+      "item_id": "20270102-162856-short",
+      "preview": "data/previews/20270102-162856-short.jpg",
+      "style": "flat-cartoon",
+      "date": "2027-01-02T16:34:23+05:30"
     }
   ]
 }

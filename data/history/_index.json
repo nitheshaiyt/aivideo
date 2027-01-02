@@ -4577,9 +4577,37 @@
       "item_id": "20270102-133724-short",
       "story": "fact_vs_fiction",
       "kind": "general",
+      "preview": "data/previews/20270102-133724-short.jpg",
+      "style": "flat-cartoon",
+      "verified": true,
+      "public_at": "2027-01-02T16:34+05:30",
+      "playlists": [
+        "Shorts",
+        "psychology and brain facts"
+      ]
+    },
+    {
+      "date": "2027-01-02T16:34:23+05:30",
+      "niche": "Interesting Facts Mix",
+      "mode": "short",
+      "format": "standard",
+      "topic": "Antarctica holds a massive blood-red waterfall that flows constantly from a fissure in Taylor Glacier",
+      "title": "Why Is This Antarctic Glacier Bleeding?",
+      "subject": "Blood Falls Antarctica",
+      "category": "geography and strange places on Earth",
+      "youtube_id": "GbOxj34s0qQ",
+      "facebook_id": "1187446657008568",
+      "publish_at": "2027-01-02T17:23:00+05:30",
+      "ab_titles": [
+        "The Mystery of Antarctica's Blood-Red Waterfall"
+      ],
+      "duration": 84.6,
+      "item_id": "20270102-162856-short",
+      "story": "mystery_of",
+      "kind": "general",
       "log_pending": true,
       "playlist_pending": true,
-      "preview": "data/previews/20270102-133724-short.jpg",
+      "preview": "data/previews/20270102-162856-short.jpg",
       "style": "flat-cartoon"
     }
   ]
